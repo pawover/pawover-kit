@@ -1256,10 +1256,7 @@ const rules = {
    * @descEN require a certain macro variable name
    * @see https://eslint.vuejs.org/rules/require-macro-variable-name.html
    */
-  "vue/require-macro-variable-name": [
-    2,
-    { defineProps: "props", defineEmits: "emits", defineSlots: "slots", useSlots: "slots", useAttrs: "attrs" },
-  ],
+  "vue/require-macro-variable-name": 2,
   /**
    * @desc 要求组件必须有 name 属性
    * @descEN require a name property in Vue components
