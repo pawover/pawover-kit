@@ -6,7 +6,7 @@
     "url": "https://github.com/pawover"
   },
   "description": "Zod v4 schemas: id, string, number, int, bigint, boolean, symbol, propertyKey, and record validators with nullable variants",
-  "version": "0.1.0",
+  "version": "0.2.0-alpha.0",
   "type": "module",
   "keywords": [
     "pawover",
