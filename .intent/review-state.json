@@ -2876,6 +2876,19 @@
         "SKILL.md aligned to the same names this round",
         "pnpm exec intent validate passed"
       ]
+    },
+    "source:docs/agents/project-facts.md": {
+      "fingerprint": "778a853bd144a00ca39bcdb9e14c7d570c66b826542a2ba7908e4bfc9e71dac6",
+      "snapshot": {
+        "docs/agents/project-facts.md": "d2d5936405e02acbabcacb79895a6ecd79d4222311fdfe368659f790d277edba"
+      },
+      "head": "19fa00916f44b8c15baff3386301b038e06446f3",
+      "outcome": "no-change",
+      "reason": "docs/agents/project-facts.md is the pawover suite project-facts document added by this task; it records commands, directories, thresholds and artifact locations, and does not change any skill's guidance, examples, or runtime behavior.",
+      "evidence": [
+        "Changed: docs/agents/project-facts.md at 19fa00916f44b8c15baff3386301b038e06446f3",
+        "Content is repository facts only; no skill file or source behavior is described differently"
+      ]
     }
   }
 }
