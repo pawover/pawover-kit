@@ -56,9 +56,7 @@
       "head": "a35ca29fa7a926c3105511b8f9405ae7e606daa3",
       "outcome": "updated",
       "reason": "Clarified that only the /react subpath needs the optional react peer, while the sibling /alova subpath is framework-agnostic.",
-      "evidence": [
-        "packages/hooks/skills/react-hooks/SKILL.md"
-      ]
+      "evidence": ["packages/hooks/skills/react-hooks/SKILL.md"]
     },
     "skill:packages/types/skills/types/SKILL.md": {
       "fingerprint": "b4d61d3c2bc66f54305d014c6b78736ffddab8d0feea590ccdeee1c9ef3a4605",
@@ -108,24 +106,24 @@
       "head": "4ff4bd16e2f00f0a781561cf4726c62666d4e233",
       "outcome": "updated",
       "reason": "specialized.md no longer lists resolveSymbol among the emptyText formatters; it now states resolveSymbol takes a currency code and has no emptyText contract.",
-      "evidence": [
-        "intent maintainer check: examples compile",
-        "docs-only change; no code or test impact"
-      ]
+      "evidence": ["intent maintainer check: examples compile", "docs-only change; no code or test impact"]
     },
     "skill:packages/zod/skills/zod-schemas/SKILL.md": {
-      "fingerprint": "8cc36f370f54d736f3566e96ce90c28d0d58e5c1c5031e5a07f90d033597a185",
+      "fingerprint": "0876e7df0791793d36293a70aa5c3adc0aaa9843a93929cb4cd021af43adf086",
       "snapshot": {
-        "packages/zod/skills/zod-schemas/SKILL.md": "38d5130a2b050feddbdbb44b2296ba7d0cc03bf4c3c8fa66158d44b60ccaefe0",
+        "packages/zod/skills/zod-schemas/SKILL.md": "28ff071ee5f4c42b69e2ff2113ce857a23130c6bc552692d4231c458957782cb",
         "packages/zod/src/index.ts": "8754f6ec4cf4e7256101b0df9b78816339947dd7e20414ec30a1a122f7e55071",
         "packages/zod/src/server.ts": "c48d780e73198f778237bbfefc0dd1fc23d8f88779f546f26a17c055142339f8",
-        "packages/zod/src/type.ts": "76d3f131bcf6c472babdf8ce1b63910c1aa563f7ed1f681c039f1c373ac538a5"
+        "packages/zod/src/type.ts": "fc3c9ddb656dfcabc9515d6f725329f048c2bc932e0306cf639772b672a72e52"
       },
-      "head": "948686cbd56793d76e9585d18b4c63fe33073070",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "updated",
-      "reason": "Clarified that id and number schemas accept finite numbers only.",
+      "reason": "SKILL.md tables, imports, .parse examples and the z.infer paragraph now use the six renamed int* exports; remaining integer(s) occurrences are English prose common nouns. Reviewed against the renamed packages/zod/src/type.ts snapshot; this ticket did not edit source.",
       "evidence": [
-        "intent validate passed 7 skills; examples compile; the edits are documentation-only and do not change runtime code. Previous pnpm test:ci passed (33 files, 910 tests, build, smoke, global-type checks, pack checks)."
+        "packages/zod/skills/zod-schemas/SKILL.md:33,38,96-98,104-108,160,167,176",
+        "packages/zod/src/type.ts:23-33 exports int/intAllowEmpty/intPositive/intPositiveAllowEmpty/intNegative/intNegativeAllowEmpty",
+        "pnpm exec intent validate: Validated 7 skill files - all passed",
+        "grep integer in SKILL.md: only prose lines remain"
       ]
     },
     "skill:skills/kit/SKILL.md": {
@@ -141,19 +139,17 @@
       "head": "6083c717ee9b822e3c17643fb6f34d2d3a3200f6",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
-      "evidence": [
-        "Changed: package.json at 6083c717ee9b822e3c17643fb6f34d2d3a3200f6"
-      ]
+      "evidence": ["Changed: package.json at 6083c717ee9b822e3c17643fb6f34d2d3a3200f6"]
     },
     "planning:_artifacts": {
-      "fingerprint": "91af8f6ccf13cd8f6916bc208c3165bafc7c370bf9fb8cdac1722590541ccbc6",
+      "fingerprint": "519a844c4630e39e9009643d7293f0efb6f2b0e1a8ae5a3b238979efc6a6daf4",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "637a1c38d2a25d2fb17f7069f0ecf86d12575847b63d2347316dcd736f03bd5e",
-        "_artifacts/skill_spec.md": "28be9390e5841d76416be1bdfb155a2f77c8f89903ae8fe1c92489ab0c8fcdea",
+        "_artifacts/domain_map.yaml": "2eafeb2a0f71c7993bb4b6d576a18fd5373ba0939c29aeafc18dbfb3308b916c",
+        "_artifacts/skill_spec.md": "b757ffd91b38120758534bdf39a5b6c268a8a61393a9ff6ee9bc92ef4333707e",
         "_artifacts/skill_tree.yaml": "a5fe5f242193fce6bfe388024b9256022376dca0075bab69e27c8cf99a215ffc",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "b16533e80b2720bce99b40709b22b0a629f3eb5499b46724e5133108f3845dea",
+        "package.json": "08083aea4bcc8662c3ab55940e85ad18e2b32c6f6e68252512cae4314827dc9c",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "bfbd5781f94ef3de3afded601d9d4831b9f006843f4ce8745793a736106f44b5",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "ff9cfa4be8a2af15fc8b71c4b7d5e7c7d231c624b975d7a7b1d05f9251efbd02",
         "packages/eslint-rules/src/config.ts": "18ffcedf629e4e1c9b8508a267cf33579b213cb25ec4557f8bb7e7417c7d237d",
@@ -208,19 +204,21 @@
         "packages/utils/src/type/typeUtil.ts": "35a62814c9146a731e334126791ae6049f9bab099f2981dda2587f5c6487a2d2",
         "packages/utils/src/validate/validateUtil.ts": "6d8205011cbed94af6c5af848980752e0702df5feccc218f6087adf66e0ee3e9",
         "packages/utils/src/vite/viteUtil.ts": "343eead87f17bdd153d552e9c7dc0973418a2a0040c4c8b60a7350f208757fcf",
-        "packages/zod/skills/zod-schemas/SKILL.md": "38d5130a2b050feddbdbb44b2296ba7d0cc03bf4c3c8fa66158d44b60ccaefe0",
+        "packages/zod/skills/zod-schemas/SKILL.md": "28ff071ee5f4c42b69e2ff2113ce857a23130c6bc552692d4231c458957782cb",
         "packages/zod/src/index.ts": "8754f6ec4cf4e7256101b0df9b78816339947dd7e20414ec30a1a122f7e55071",
         "packages/zod/src/server.ts": "c48d780e73198f778237bbfefc0dd1fc23d8f88779f546f26a17c055142339f8",
-        "packages/zod/src/type.ts": "76d3f131bcf6c472babdf8ce1b63910c1aa563f7ed1f681c039f1c373ac538a5",
+        "packages/zod/src/type.ts": "fc3c9ddb656dfcabc9515d6f725329f048c2bc932e0306cf639772b672a72e52",
         "site/guide/import-paths.md": "4328a8580b56abcedf33e0ee66c76a7c746ca84e6e49fde19984999fc60ac0c2",
         "site/guide/installation.md": "b602a655c99affcd239443ef1bddf462630fd6d0a05a2a1f57b4c9554ff7e435",
         "skills/kit/SKILL.md": "36a8af5a863ea15f42b0de249c594a0e4f1e34cac08a8ea6e1e7ac0e35efd664"
       },
-      "head": "6083c717ee9b822e3c17643fb6f34d2d3a3200f6",
-      "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
+      "outcome": "updated",
+      "reason": "Planning records reconciled for the int* rename: skill_spec.md inventory/failure rows and domain_map.yaml zod covers/tasks/failure mode use the new names; the earlier batch note and all prior review records are preserved.",
       "evidence": [
-        "Changed: package.json at 6083c717ee9b822e3c17643fb6f34d2d3a3200f6"
+        "_artifacts/skill_spec.md:30,42 updated; 2026-12-03 ticket #68 batch note appended",
+        "_artifacts/domain_map.yaml:482,491,526-532 updated to int*",
+        "_artifacts/skill_tree.yaml untouched: intent-managed fields unchanged"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -231,9 +229,7 @@
       "head": "06aff01f70a489ef5a7533e6aa6c15ca7548fb32",
       "outcome": "no-change",
       "reason": "Resolved merge conflict with origin/feature by keeping the current changeset content (root package removed from frontmatter) and the latest review-state snapshot; no guidance change.",
-      "evidence": [
-        "Changed: .changeset/tanstack-intent-skills.md at 06aff01f70a489ef5a7533e6aa6c15ca7548fb32"
-      ]
+      "evidence": ["Changed: .changeset/tanstack-intent-skills.md at 06aff01f70a489ef5a7533e6aa6c15ca7548fb32"]
     },
     "source:.changeset/pre/tanstack-intent-skills.md": {
       "fingerprint": "a44ebc03359a8b866a9d5656b98399549f649a5d060b0a993027172382a862ce",
@@ -243,9 +239,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: .changeset/pre/tanstack-intent-skills.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: .changeset/pre/tanstack-intent-skills.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:.changeset/shiny-vans-wave.md": {
       "fingerprint": "31e19f90ab412753f68adcf4d7d82c9d4f595b2148510f15e77eec2633db6f10",
@@ -255,9 +249,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Changeset entry; no skill guidance is affected.",
-      "evidence": [
-        ".changeset/shiny-vans-wave.md is release metadata"
-      ]
+      "evidence": [".changeset/shiny-vans-wave.md is release metadata"]
     },
     "source:packages/eslint-rules/CHANGELOG.md": {
       "fingerprint": "38db785195f01b622bdc016148430b5ebc6e77f7f4521db15d30e9a0af6afffe",
@@ -267,9 +259,7 @@
       "head": "6083c717ee9b822e3c17643fb6f34d2d3a3200f6",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
-      "evidence": [
-        "Changed: packages/eslint-rules/CHANGELOG.md at 6083c717ee9b822e3c17643fb6f34d2d3a3200f6"
-      ]
+      "evidence": ["Changed: packages/eslint-rules/CHANGELOG.md at 6083c717ee9b822e3c17643fb6f34d2d3a3200f6"]
     },
     "source:packages/hooks/CHANGELOG.md": {
       "fingerprint": "fbc962ed569273d3dcd0be9481252baa405a3f3cc22a70e303697240e90c7a15",
@@ -279,9 +269,7 @@
       "head": "940ac3cda89fc802418a9421a43215bb5dea2c8a",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
-      "evidence": [
-        "Changed: packages/hooks/CHANGELOG.md at 940ac3cda89fc802418a9421a43215bb5dea2c8a"
-      ]
+      "evidence": ["Changed: packages/hooks/CHANGELOG.md at 940ac3cda89fc802418a9421a43215bb5dea2c8a"]
     },
     "source:packages/types/CHANGELOG.md": {
       "fingerprint": "b07a8fced50c636d66e6a5f162fd3fd784ec45b763e407f0c872bb41b4649898",
@@ -291,9 +279,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: packages/types/CHANGELOG.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: packages/types/CHANGELOG.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:packages/utils/CHANGELOG.md": {
       "fingerprint": "de1b33124bfd6ad15b3d8c807d4ccac0c7a5390f9829fe205a1cb99c26dd25bb",
@@ -303,9 +289,7 @@
       "head": "940ac3cda89fc802418a9421a43215bb5dea2c8a",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
-      "evidence": [
-        "Changed: packages/utils/CHANGELOG.md at 940ac3cda89fc802418a9421a43215bb5dea2c8a"
-      ]
+      "evidence": ["Changed: packages/utils/CHANGELOG.md at 940ac3cda89fc802418a9421a43215bb5dea2c8a"]
     },
     "source:packages/zod/CHANGELOG.md": {
       "fingerprint": "9ed0cb5a4b5e24ebd48307d02a45721f45eecad09ef15e2557692430f6c3396c",
@@ -315,9 +299,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: packages/zod/CHANGELOG.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: packages/zod/CHANGELOG.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:review-report.json": {
       "fingerprint": "de966105f0e6c046c46f683b04cdd90bc55ea6909bcf8b9820175f75469fb85a",
@@ -327,9 +309,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: review-report.json at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: review-report.json at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/eslint-rules/functions/default.md": {
       "fingerprint": "254d29680f14d0c9c5e616cca5a6b97ca27fed109c1bb7098562bfd27bdc5af7",
@@ -339,9 +319,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; reflects updated source types, no skill guidance impact.",
-      "evidence": [
-        "site/api/eslint-rules/functions/default.md regenerated from updated source"
-      ]
+      "evidence": ["site/api/eslint-rules/functions/default.md regenerated from updated source"]
     },
     "source:site/api/eslint-rules/interfaces/PawoverOptions.md": {
       "fingerprint": "328cf07402a2757e4b7de0fab5f35102da491d016b6e0b8b0de16befb89e335f",
@@ -351,9 +329,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; no skill guidance impact.",
-      "evidence": [
-        "regenerated from updated source"
-      ]
+      "evidence": ["regenerated from updated source"]
     },
     "source:site/api/eslint-rules/interfaces/ReactOptions.md": {
       "fingerprint": "17be22f54b4d1e21339a0adc8e8ce0cc92100101be3819b85e62714ec3fe846d",
@@ -363,9 +339,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; no skill guidance impact.",
-      "evidence": [
-        "regenerated from updated source"
-      ]
+      "evidence": ["regenerated from updated source"]
     },
     "source:site/api/eslint-rules/interfaces/RulesOverrideOptions.md": {
       "fingerprint": "dacd7b08ab13fbd2083e225f967201a412d06153a631efd80faf037be68fb169",
@@ -375,9 +349,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; no skill guidance impact.",
-      "evidence": [
-        "regenerated from updated source"
-      ]
+      "evidence": ["regenerated from updated source"]
     },
     "source:site/api/eslint-rules/interfaces/TypeScriptOptions.md": {
       "fingerprint": "9fd9fce3b91615a365cc56c2994891e42b13818400b7cf50c0d602185d04f499",
@@ -387,9 +359,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; no skill guidance impact.",
-      "evidence": [
-        "regenerated from updated source"
-      ]
+      "evidence": ["regenerated from updated source"]
     },
     "source:site/api/eslint-rules/type-aliases/ConfigLayer.md": {
       "fingerprint": "3e4b1de2a208c272dcf8c154bc1ba9a4e7ecacc7cbc03faa754f72209dabf202",
@@ -399,9 +369,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; no skill guidance impact.",
-      "evidence": [
-        "regenerated from updated source"
-      ]
+      "evidence": ["regenerated from updated source"]
     },
     "source:site/api/eslint-rules/type-aliases/ConfigNames.md": {
       "fingerprint": "ffe49ec84a1c2242d3c8aa818c4110402dc16ed5954b25622bc2ed0fcf311414",
@@ -411,9 +379,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; no skill guidance impact.",
-      "evidence": [
-        "regenerated from updated source"
-      ]
+      "evidence": ["regenerated from updated source"]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverUserConfig.md": {
       "fingerprint": "fd2816282a3e1a0d3a2c0e2cdec3cbde9f039084044b97bb1d249474e4528ed4",
@@ -423,9 +389,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; no skill guidance impact.",
-      "evidence": [
-        "regenerated from updated source"
-      ]
+      "evidence": ["regenerated from updated source"]
     },
     "source:site/api/eslint-rules/type-aliases/ReactCompilerPreset.md": {
       "fingerprint": "c166e34fc9c73c474d36e4caee9fddadd1df19f4bcfe68c3d7ad7ead2d0c7307",
@@ -447,9 +411,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; no skill guidance impact.",
-      "evidence": [
-        "regenerated from updated source"
-      ]
+      "evidence": ["regenerated from updated source"]
     },
     "source:site/api/eslint-rules/type-aliases/RuleMap.md": {
       "fingerprint": "fb9219e039c30173c3c4bf940f746a718d77759ab930f9362e96a70fed469f2d",
@@ -459,9 +421,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; no skill guidance impact.",
-      "evidence": [
-        "regenerated from updated source"
-      ]
+      "evidence": ["regenerated from updated source"]
     },
     "source:site/api/eslint-rules/type-aliases/Severity.md": {
       "fingerprint": "8efe6c2dbff0e67c90aabea8f2bfca96a400c6d9587b9ac358db5509be72c5f3",
@@ -471,9 +431,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; no skill guidance impact.",
-      "evidence": [
-        "regenerated from updated source"
-      ]
+      "evidence": ["regenerated from updated source"]
     },
     "source:site/api/eslint-rules/type-aliases/SeverityLevel.md": {
       "fingerprint": "70d0ae411f361220542ff1b269c9d53320a24d7d441349cd8be5cb854ba3a61d",
@@ -483,9 +441,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; no skill guidance impact.",
-      "evidence": [
-        "regenerated from updated source"
-      ]
+      "evidence": ["regenerated from updated source"]
     },
     "source:site/api/eslint-rules/type-aliases/SeverityName.md": {
       "fingerprint": "1f6f07313a1560e2ac0b96aac1c084dc47422ee5f416e8b3c65f714c004dad7c",
@@ -495,9 +451,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; no skill guidance impact.",
-      "evidence": [
-        "regenerated from updated source"
-      ]
+      "evidence": ["regenerated from updated source"]
     },
     "source:site/api/eslint-rules/variables/GLOB_EXCLUDE.md": {
       "fingerprint": "95692ce686a2104ca2d3732a14fe9f451a270402e51409b2d2c87ca9947f09b8",
@@ -519,9 +473,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_JSX.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/eslint-rules/variables/GLOB_JSX.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/eslint-rules/variables/GLOB_SOURCE.md": {
       "fingerprint": "5467de05debe12f22af9e8207d973845642660c7699c3e04d9b2701f0ced9134",
@@ -555,9 +507,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_VUE.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/eslint-rules/variables/GLOB_VUE.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/hooks/alova/functions/useAlovaPagination.md": {
       "fingerprint": "a6066c64831fb4696d6a61fa2d1c0d37fdb5a1d5e926fe4282ce82f8275b372c",
@@ -615,9 +565,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/hooks/react/functions/useLatest.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/hooks/react/functions/useLatest.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/hooks/react/functions/useMount.md": {
       "fingerprint": "2c614f5c8540e48cec1a2078db2271cf2b565339f7ae6541fee4c69702320bff",
@@ -627,9 +575,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/hooks/react/functions/useMount.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/hooks/react/functions/useMount.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/hooks/react/functions/useResponsive.md": {
       "fingerprint": "579e22763a8e9cff7edff7c98dc576fed59c73aa1987fd296c1c50093cbd533c",
@@ -651,9 +597,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/hooks/react/functions/useTitle.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/hooks/react/functions/useTitle.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/hooks/react/functions/useUnmount.md": {
       "fingerprint": "7c1bebaca7adcd7c3dab75786a16321a3bf78042b29c4ab51fbbfcd12892c1c0",
@@ -663,9 +607,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/hooks/react/functions/useUnmount.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/hooks/react/functions/useUnmount.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/hooks/react/interfaces/ResponsiveHookOptions.md": {
       "fingerprint": "62c8431d896a6ef6e441576828b1784387ac434ae2a33077365d53bb1f0bebe0",
@@ -831,9 +773,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/types/index/type-aliases/Nullish.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/types/index/type-aliases/Nullish.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/types/index/type-aliases/PlainObject.md": {
       "fingerprint": "74a5d31fe89b82da54ab1d9aaac586431f0a822f14f8f7efe5e0739a31d90d14",
@@ -867,9 +807,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/types/index/type-aliases/TreeLike.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/types/index/type-aliases/TreeLike.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/types/index/type-aliases/TreeLikeOptionalChildren.md": {
       "fingerprint": "e9e29c2e28efc4c983e225eac995baa4c596d4d0fd651483bee84cf4d36ff6aa",
@@ -891,9 +829,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/types/react/type-aliases/Props.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/types/react/type-aliases/Props.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/types/react/type-aliases/PropsWithChildren.md": {
       "fingerprint": "565bf5250afc91a067fdfccc69765be46d48ad4b0615d78811bef5749d2097da",
@@ -927,9 +863,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/index/classes/ArrayUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/index/classes/ArrayUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/utils/index/classes/CurrencyUtil.md": {
       "fingerprint": "956c96b23fd836579179d4f6392741c2b3eb0ea4c47d30402685ef0841d835d8",
@@ -939,9 +873,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/index/classes/CurrencyUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/index/classes/CurrencyUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/utils/index/classes/DateTimeUtil.md": {
       "fingerprint": "79ae9fa0070b5fbddd8190d09841159a4a0f8c47aafa52f8866b457ba310bebf",
@@ -951,9 +883,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/index/classes/DateTimeUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/index/classes/DateTimeUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/utils/index/classes/EnvUtil.md": {
       "fingerprint": "a9094767a9691586db76146d9eeb2b2f3f31d8f4d52da5af08b99463bc7d3206",
@@ -963,9 +893,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/index/classes/EnvUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/index/classes/EnvUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/utils/index/classes/FunctionUtil.md": {
       "fingerprint": "de6644674a2f5f40517f31c13d5c75395f00c54b65547adab82d68e925892ec7",
@@ -975,9 +903,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/index/classes/FunctionUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/index/classes/FunctionUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/utils/index/classes/I18nUtil.md": {
       "fingerprint": "9cb3b9d559487b4874216da14656e10a451f35b0443073730906a6b55b5471a7",
@@ -987,9 +913,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/index/classes/I18nUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/index/classes/I18nUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/utils/index/classes/MimeUtil.md": {
       "fingerprint": "c5c55e3a366b5ec3ed16ec6059b63c48f68e61e3647e8e331f59ecd7315d8f9b",
@@ -999,9 +923,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/index/classes/MimeUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/index/classes/MimeUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/utils/index/classes/NumberUtil.md": {
       "fingerprint": "31f19d752e1788e8d1cd19c8eb466811ab1f2c5bd5f9a526426267194c9e9bdc",
@@ -1011,9 +933,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/index/classes/NumberUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/index/classes/NumberUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/utils/index/classes/ObjectUtil.md": {
       "fingerprint": "397743e7466ef1aca818bb007495996c03c9af8d9f63cfad86e59c4e21b34f56",
@@ -1023,9 +943,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/index/classes/ObjectUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/index/classes/ObjectUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/utils/index/classes/StringUtil.md": {
       "fingerprint": "bacfc03699bfba2d2fdee6dc043c1c2a5573664ea62eabd573ff046872ecf1df",
@@ -1035,9 +953,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/index/classes/StringUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/index/classes/StringUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/utils/index/classes/ThemeUtil.md": {
       "fingerprint": "33b4c1d7205ce4e8557913b405fb413c31e342873336c730a8f613fb8208e9e2",
@@ -1047,9 +963,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/index/classes/ThemeUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/index/classes/ThemeUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/utils/index/classes/TreeUtil.md": {
       "fingerprint": "fafebf0f6d6e9baaec484eb566756505c397a4ceff65e048e83698263266403a",
@@ -1059,9 +973,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/index/classes/TreeUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/index/classes/TreeUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/utils/index/classes/TypeUtil.md": {
       "fingerprint": "bf9869a9fbc0e7592a939ff2109acfee9c6fdafe0ae7ca603af205b8016c4e35",
@@ -1071,9 +983,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/index/classes/TypeUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/index/classes/TypeUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/utils/index/classes/ValidateUtil.md": {
       "fingerprint": "0ea7a53eee295a18faab3655003e926950f2beeab2bd0a209c999266d9425b0b",
@@ -1083,9 +993,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/index/classes/ValidateUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/index/classes/ValidateUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/utils/index/interfaces/FormatterOptions.md": {
       "fingerprint": "15020607204edbb6b753f74bfd97237988a5798dd75dd734f08d7b0d336cea19",
@@ -1119,9 +1027,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/index/interfaces/ZipOptions.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/index/interfaces/ZipOptions.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/utils/index/type-aliases/CountryCode.md": {
       "fingerprint": "2ce8e8d1d2c61234a77f860b1101fdc15cbf59ab985e7c85f4ee7fdfc108a33a",
@@ -1251,9 +1157,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/math/classes/MathUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/math/classes/MathUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/utils/vite/classes/ViteUtil.md": {
       "fingerprint": "30d424324107c0f80e8c2de86f075d69a9e3e6fcda7bbad6e4a1c024366948bb",
@@ -1263,368 +1167,426 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
-      "evidence": [
-        "Changed: site/api/utils/vite/classes/ViteUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
-      ]
+      "evidence": ["Changed: site/api/utils/vite/classes/ViteUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"]
     },
     "source:site/api/zod/variables/any.md": {
-      "fingerprint": "1ee972c00a2ace905b047fc05535c95f3686d1d8560e40275604ccde2e9cf32d",
+      "fingerprint": "8c012259711137956785fc52011776bf3bb3be468a316dee507b3e0b91ba6af3",
       "snapshot": {
-        "site/api/zod/variables/any.md": "718b196d5b6c65f87a30d0555b3fbffa780d6b72209bf0ea2fa0e02f8866ae04"
+        "site/api/zod/variables/any.md": "da9464b76bfcf86dc9721c44d88860c01b7954c7cc2e165d36819edd7198b049"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/any.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/any.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/anyObject.md": {
-      "fingerprint": "b0d8f75872d5b9ab1655ef278c475516d9d6730177f669adfd5c554a572ba80c",
+      "fingerprint": "ff9a82bf7a75d59d97b26ecb8ca0ae82f0a32286f95442e1d30604289269f5e9",
       "snapshot": {
-        "site/api/zod/variables/anyObject.md": "56828d47e115a12bd1320f81df943a87682944d8da1300c06d092beea238f868"
+        "site/api/zod/variables/anyObject.md": "4ae42504677752d940781efa90f47eb4bb496648efbe629d6f36b23e91f2d6ad"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/anyObject.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/anyObject.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/bigint.md": {
-      "fingerprint": "9330ce7e6a5697fa096030ede23e01d7159a647249edd3da4f8e3bdcd1a050b5",
+      "fingerprint": "e176d427d3fd56d2c8fe3d039630c61a6c4d3fa412ab91387ac0c4b4d68681b1",
       "snapshot": {
-        "site/api/zod/variables/bigint.md": "9422718113f6432b82cdeb75bceb3b161760ad8cb8beb630b732b9988aca6c00"
+        "site/api/zod/variables/bigint.md": "4659b6cf406f8767f943565a7dda2a9252d1573e49e62032c5e459e3ddac9ca9"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/bigint.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/bigint.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/bigintAllowEmpty.md": {
-      "fingerprint": "11afd587c43aaa7246a0d404e43d049be2a2702ee5fcd08c16d1a7e2aaf0b06f",
+      "fingerprint": "ec49271aa1e4554f935091a43a583bbfdb7a9891df01db37e7c61653a612c8a3",
       "snapshot": {
-        "site/api/zod/variables/bigintAllowEmpty.md": "408b038738bb385a65c5a5e408fec8dab603a08d0837a46cc8aa5b76f10f45c4"
+        "site/api/zod/variables/bigintAllowEmpty.md": "54024a5582004f650ff2c2151c343e45194eec3fef9429a02f1b0bcfbfeff2bd"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/bigintAllowEmpty.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/bigintAllowEmpty.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/bigintNegative.md": {
-      "fingerprint": "82472f86d3f32f783827e019fb5145317207af8fca26da0182c52240d0bc12d7",
+      "fingerprint": "a3614248a97152e2ed7b9b504c0b1e7dab19a84e3441ca90b8e799e1c7ce7658",
       "snapshot": {
-        "site/api/zod/variables/bigintNegative.md": "f8ec34895fac7e6b434c85c6b8e1f02fad2b06a4228b691df869a543c66c11cb"
+        "site/api/zod/variables/bigintNegative.md": "2c55a4d0d919f5f79fa29b16556cd5d5d1ce6ca5adbcd2d70eacabdbab5cff50"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/bigintNegative.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/bigintNegative.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/bigintNegativeAllowEmpty.md": {
-      "fingerprint": "4fb9cba040f7cfde317a26b89372a81239c6ad6ffe8db7a843a0747fb0f34281",
+      "fingerprint": "267a62acdedd1df14ba23f7d3b9493494e2b2559b2f07cda118d114c26197f9b",
       "snapshot": {
-        "site/api/zod/variables/bigintNegativeAllowEmpty.md": "f77ba4a986f8ee8e11b3b02117fcd6af2c8678bc68d01fef60b8470a51620235"
+        "site/api/zod/variables/bigintNegativeAllowEmpty.md": "fc38270e797829551c8433955a823d251e60c1d721c2cd8b7ea3c662b4cce926"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/bigintNegativeAllowEmpty.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/bigintNegativeAllowEmpty.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/bigintPositive.md": {
-      "fingerprint": "c87b8e9ec993fcb96952d66be077859bc99e340a9ea05201af288bec8aeedae4",
+      "fingerprint": "902dd1899c25fd75954f16dacf0ea6cf0cbc025023d48db7899358b91438a7c5",
       "snapshot": {
-        "site/api/zod/variables/bigintPositive.md": "9dfbae393848d0af44ecd28b58647532d6eb0dae70e5f7c3a82d253d2be07be6"
+        "site/api/zod/variables/bigintPositive.md": "c9431827febab915eb467a6b962a90fa130bc5dad8b533c5587f98a84bf11f32"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/bigintPositive.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/bigintPositive.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/bigintPositiveAllowEmpty.md": {
-      "fingerprint": "0d334222311c47f2a3462267bae122dfdfcf3a8d2cbf70196c7ce5e62014384d",
+      "fingerprint": "449ea79091479db034f2b1a7c395c4d927ad55b6030b0a33f5eb51b60a4bb2a6",
       "snapshot": {
-        "site/api/zod/variables/bigintPositiveAllowEmpty.md": "a45e43350b913a1a85771a66652f4dcfab3533a42215399ddd21d06b59326597"
+        "site/api/zod/variables/bigintPositiveAllowEmpty.md": "8b4b6420fda6a9d4dde8bc44500d31b73aab44868ba9fae08ef0b890b967d33e"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/bigintPositiveAllowEmpty.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/bigintPositiveAllowEmpty.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/boolean.md": {
-      "fingerprint": "1d41beddf7eb68aeb0da13fcbd12cabce2e04f0746bf53c457c827377fd4de79",
+      "fingerprint": "ed98620a0f60ce2660e499f164eef0dde2a2776a407379699dbeae88a7ba9763",
       "snapshot": {
-        "site/api/zod/variables/boolean.md": "30cd5c8ee0bb3241f1c6a26d212d6d4a20d7f1af6beda521ad4d2241f07c8936"
+        "site/api/zod/variables/boolean.md": "7ba6201faa92f779719fed88104c9b9fae6187c73b37584b10f3c9be4a6c623e"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/boolean.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/boolean.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/booleanAllowEmpty.md": {
-      "fingerprint": "c7c026141ac850da1cb9137bc01154bc786c9fdfacacbc8fe84d2cb9d85b1b9d",
+      "fingerprint": "f8d88fef09e9dcaafaf418af44e74df99c4b4081e251395be26264aad26afbb8",
       "snapshot": {
-        "site/api/zod/variables/booleanAllowEmpty.md": "ae9bdd6ba9617d4ef6511477511058b9c27ae1f4935fb576d34597b59198f9e8"
+        "site/api/zod/variables/booleanAllowEmpty.md": "3e9d65dd57396b46c1a210e6d1cf8430f144cca15d34b429bca9b1312c2f922a"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/booleanAllowEmpty.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/booleanAllowEmpty.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/empty.md": {
-      "fingerprint": "3968c86ee1724ab24b0367a546b4b5ef058856f883ae6172397503428a147df4",
+      "fingerprint": "e8fba8f478db82683e7f30c9d850a996de63d9b830e68c8582703b0d94a8d2a0",
       "snapshot": {
-        "site/api/zod/variables/empty.md": "ff5d865a9b64c92357e02f017b2b24afaeae73dbba48ae10043e126108588cd6"
+        "site/api/zod/variables/empty.md": "fb7467c50925a6b8cc681ee5388570a31d7bdbc4c3894e240ba59cf58c85cb15"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/empty.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/empty.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/id.md": {
-      "fingerprint": "1c54aac0881e2bd2f1d8c901b057f0ae6f45c403926ce3c25efe943768878b7b",
+      "fingerprint": "7d66d208a266cb9bd3651a35a428ded4ccd70c5dc7e675061013b3c20e6a0aa7",
       "snapshot": {
-        "site/api/zod/variables/id.md": "42b0d634a944d53bee449ba3c2664f60f184cd10d3331981afd39ff37d404390"
+        "site/api/zod/variables/id.md": "308465c7b1e0e62a5eff63ed72a2a53a9f8dbcca06119770d814776b8c9e32d9"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/id.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/id.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/idAllowEmpty.md": {
-      "fingerprint": "a1cdba44d3a93d748dee3870b35e700a0315e6b3b9003f9a7afd788ed27f0e8e",
+      "fingerprint": "e5dac5034531dac748011d4ca071aa4e99f6c9bbadf575a3facc3aa157a9b1e5",
       "snapshot": {
-        "site/api/zod/variables/idAllowEmpty.md": "185374751bbbeedbe67baf3d81b819af5ef83a5a4997064ff5e228d096625047"
+        "site/api/zod/variables/idAllowEmpty.md": "c1afe5524d5ef34c0f4a2366cf0cc80f46a4a216eb281b23a027730ec94062ad"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/idAllowEmpty.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/idAllowEmpty.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/integer.md": {
-      "fingerprint": "4da14ab397d439d232d09d4b7a2f0ff457794e017aed22e69ef360054bb89012",
+      "fingerprint": "490161c0476c9c769dac9f7fe24756ecea66880a75be56001d9a49eb1e246e7f",
       "snapshot": {
-        "site/api/zod/variables/integer.md": "93199c298021a4124627f682c9ab6283bbb886ee7f49e178d329c0aa4ccb2c13"
+        "site/api/zod/variables/integer.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Old generated page was deleted by the ticket #67 rename (git status D); no guidance remains at this path and the API index now points to the int* page.",
       "evidence": [
-        "Changed: site/api/zod/variables/integer.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "path no longer exists on disk",
+        "replacement page exists under the int* name",
+        "site/api/zod/index.md no longer links integer* pages"
       ]
     },
     "source:site/api/zod/variables/integerAllowEmpty.md": {
-      "fingerprint": "57062626c20411e74fb4580782c47211781bc24585747b3057620a2e6e786a1e",
+      "fingerprint": "7c8dae3179b24758e8ec7e0fdca3424db25688ef09cc8a3ccc656ff3e3fccfdc",
       "snapshot": {
-        "site/api/zod/variables/integerAllowEmpty.md": "26491f5bd574f942928b211b975d68530a98a50b039448efd7f67722c9e0a360"
+        "site/api/zod/variables/integerAllowEmpty.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Old generated page was deleted by the ticket #67 rename (git status D); no guidance remains at this path and the API index now points to the int* page.",
       "evidence": [
-        "Changed: site/api/zod/variables/integerAllowEmpty.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "path no longer exists on disk",
+        "replacement page exists under the int* name",
+        "site/api/zod/index.md no longer links integer* pages"
       ]
     },
     "source:site/api/zod/variables/integerNegative.md": {
-      "fingerprint": "73d88ba97d34aa8bacf8766238565632fc4c2beb701b6ccdffe33b0b270cc7f4",
+      "fingerprint": "3dfa7aaa36b692f885989342504d64646d176485673b4ce6d2351e7a0833b978",
       "snapshot": {
-        "site/api/zod/variables/integerNegative.md": "24e0c17db5ea6790d9345d3a672f31298ee983a1d7bf94b6192bbd4fbd4fa96c"
+        "site/api/zod/variables/integerNegative.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Old generated page was deleted by the ticket #67 rename (git status D); no guidance remains at this path and the API index now points to the int* page.",
       "evidence": [
-        "Changed: site/api/zod/variables/integerNegative.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "path no longer exists on disk",
+        "replacement page exists under the int* name",
+        "site/api/zod/index.md no longer links integer* pages"
       ]
     },
     "source:site/api/zod/variables/integerNegativeAllowEmpty.md": {
-      "fingerprint": "c9173542ed3ff0751961989536d6a7991026a4ca6f490d791187bb326c29a77d",
+      "fingerprint": "f38b1e9ec61df07b8d7d9069072f847f44a5d67a5283f2314d8793a9754f5361",
       "snapshot": {
-        "site/api/zod/variables/integerNegativeAllowEmpty.md": "2ac7f22c490abce5804e4fc66d9d3a8ddbc4e747ba657d4bbb8283f7e496efbb"
+        "site/api/zod/variables/integerNegativeAllowEmpty.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Old generated page was deleted by the ticket #67 rename (git status D); no guidance remains at this path and the API index now points to the int* page.",
       "evidence": [
-        "Changed: site/api/zod/variables/integerNegativeAllowEmpty.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "path no longer exists on disk",
+        "replacement page exists under the int* name",
+        "site/api/zod/index.md no longer links integer* pages"
       ]
     },
     "source:site/api/zod/variables/integerPositive.md": {
-      "fingerprint": "211c4eac48b8d17a05e9365a1ef0d31c046446e92441e5e0cc507648412af840",
+      "fingerprint": "92f91522ba7d453ea7202c0d19850ee25c9d90cd49755697c8a859fbc90e3ba5",
       "snapshot": {
-        "site/api/zod/variables/integerPositive.md": "5229f1d6acd206e94e4a14bc60f1847de3b0254442c92f34a8a133b361561e61"
+        "site/api/zod/variables/integerPositive.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Old generated page was deleted by the ticket #67 rename (git status D); no guidance remains at this path and the API index now points to the int* page.",
       "evidence": [
-        "Changed: site/api/zod/variables/integerPositive.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "path no longer exists on disk",
+        "replacement page exists under the int* name",
+        "site/api/zod/index.md no longer links integer* pages"
       ]
     },
     "source:site/api/zod/variables/integerPositiveAllowEmpty.md": {
-      "fingerprint": "318fa6c78f979e52bd2dc0dbfeaf5c0bb397d18425cb0e678babb3bc56ec9250",
+      "fingerprint": "16ce272fb35733d96132aafe10def89d6717634a80c62fe36716151e14913f15",
       "snapshot": {
-        "site/api/zod/variables/integerPositiveAllowEmpty.md": "c11f94fdd9a8a2b6120b2f2bd0c7923188707a7387f602a14a295f5905a48888"
+        "site/api/zod/variables/integerPositiveAllowEmpty.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Old generated page was deleted by the ticket #67 rename (git status D); no guidance remains at this path and the API index now points to the int* page.",
       "evidence": [
-        "Changed: site/api/zod/variables/integerPositiveAllowEmpty.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "path no longer exists on disk",
+        "replacement page exists under the int* name",
+        "site/api/zod/index.md no longer links integer* pages"
       ]
     },
     "source:site/api/zod/variables/never.md": {
-      "fingerprint": "e2e85be7c6f710cd968e085fa32b0e3e3ea82e8c4e04cf05b3fca74f9c287579",
+      "fingerprint": "80474e04b255f171604e5ef1604d1e62494da1532ecba50c64b13557c4a31a46",
       "snapshot": {
-        "site/api/zod/variables/never.md": "aa5c64c29b7679ee71713e98ad0be84893b22d696a155339d5e726547fac06bf"
+        "site/api/zod/variables/never.md": "66f567a5cf2feeb8d95c711ba67dd66ecfde03a9e2b4a05e059df97eae328245"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/never.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/never.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/number.md": {
-      "fingerprint": "8ec4e716595f7c545431a7c32a8ebed0f3388e12ff1a9af3f2c04d5e76147a19",
+      "fingerprint": "45798ce01a6a2526bc0ec8a8d07ec67233231d560a7ea8f5065c2b21256eb9fe",
       "snapshot": {
-        "site/api/zod/variables/number.md": "87e7e408643f19d92c700668bd62c0b5038ba0a7ec9a0327156890df5eb735cf"
+        "site/api/zod/variables/number.md": "de9312d731ddc8ab32d1d97f5cf2d8713478d88256b7926cb0aa6af31520f9a1"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/number.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/number.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/numberAllowEmpty.md": {
-      "fingerprint": "c33c1101c419924e03606f183f3cbc3192fafaa0bd7b610ee46b05980b5e5a33",
+      "fingerprint": "0cddfc2ae76b736cbfe19ce9f039c19380a43a022bbc56fdb0568e6a82373b23",
       "snapshot": {
-        "site/api/zod/variables/numberAllowEmpty.md": "00af76acf2786de615ce8b701f743cf0789b2d748bf79b29062a55ec842d7b52"
+        "site/api/zod/variables/numberAllowEmpty.md": "2c7695170e4b76729f393534f3c5f00bbcc23832bec07dad79fa917be305e693"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/numberAllowEmpty.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/numberAllowEmpty.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/plainObject.md": {
-      "fingerprint": "e8d5eeddcb7ded8023ade72c4526dcfbf4db8f26501e103d9f2591aae87945a9",
+      "fingerprint": "e3c9acb95aad20340db2dee028cac5201a6930d7d7b7db4166445f0938f02d4e",
       "snapshot": {
-        "site/api/zod/variables/plainObject.md": "8cf380ef185ddd4187965f553e4071bec4d1ddd50c8fb2c5c28c7692f46dce9b"
+        "site/api/zod/variables/plainObject.md": "5ffe8deca337b2bc4d4e0df773f44227b29463cef7cc6609b935e68146f96208"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/plainObject.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/plainObject.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/propertyKey.md": {
-      "fingerprint": "d7af87e445e5dfd6ababaa3b229cde40aa69b851c3256faebc8a040aad0574f2",
+      "fingerprint": "400ee9d59344e978208f199108d86eb0ffa8f534b227289cf32dcf95743274a0",
       "snapshot": {
-        "site/api/zod/variables/propertyKey.md": "f5bdf92d0a25997e1af3877e6dddf4187f77afa05afa73bee6576a0d01df32d0"
+        "site/api/zod/variables/propertyKey.md": "69c89a2a5ce479cac7826efd8703c5b38c24f7d292cc15e349cbd08bd95544e9"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/propertyKey.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/propertyKey.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/string.md": {
-      "fingerprint": "7fa7e2d8421d70968bb8b9cd489266e3376f146fd53cbf8efa46218ed0eb9748",
+      "fingerprint": "cee958845151d8cfd7c2b876e84fb1f22d179fc1d82a72de70b3d303ef93150d",
       "snapshot": {
-        "site/api/zod/variables/string.md": "3161b1e5b7b5d9b82df63512a589c9eecb0f75d2c8f772a16cd9f4c688ce55b6"
+        "site/api/zod/variables/string.md": "7040e1867379687797733cce8a7ecbce7005ef100789ac6e1fc720265ae8cfd5"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/string.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/string.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/stringAllowEmpty.md": {
-      "fingerprint": "44f44ecec65f6604dc623d3edbb7f6cfe04da4a527667538d18da21822de14d5",
+      "fingerprint": "983379ec04d8828f46b4e78171f93bc68333d26e5b140efb8dc7e94a1519e46c",
       "snapshot": {
-        "site/api/zod/variables/stringAllowEmpty.md": "8d9dde9238248df758cdde5500763887a3e9ad367cb7d44b8f327f7e44015a9a"
+        "site/api/zod/variables/stringAllowEmpty.md": "f579b4fbb54919c30f22845e7293558e04eba7b1fb057009a50d7ff36dd8e24c"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/stringAllowEmpty.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/stringAllowEmpty.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/stringEmpty.md": {
-      "fingerprint": "badd67385a4dca16848d6ac8848a7c54da63f2fc89aaf1d9eca7b52cd251d8ab",
+      "fingerprint": "9781a1dab2a167f2fb7f35f35dddeedd3c83e03e93aa09375a376645fac51083",
       "snapshot": {
-        "site/api/zod/variables/stringEmpty.md": "c98fb3b898ea999247283272c502be9527519a154c41ef6bdbe0dc14d76dc8d0"
+        "site/api/zod/variables/stringEmpty.md": "8477833d4276002512efcf507851f3fc1b5807c9633389361b6453cef945d861"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/stringEmpty.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/stringEmpty.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/stringNoEmpty.md": {
-      "fingerprint": "29cfa01d94b44897815f03246bac1a7c73586b03d544700a8cb7048ad6c39d15",
+      "fingerprint": "417b0582c946e1061ed68eb6505ecbde304fb6149dcd547a8d6d103e6f8ce08f",
       "snapshot": {
-        "site/api/zod/variables/stringNoEmpty.md": "90e0ce795e99a8699a319d55e64aa9e1d8d6ec20cc8f471a4a68f33c8616413d"
+        "site/api/zod/variables/stringNoEmpty.md": "7e57fe7d52968d7a1d918919cc4a2e3b8e3a77bae24463b1fac45f6fa5974a9c"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/stringNoEmpty.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/stringNoEmpty.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/symbol.md": {
-      "fingerprint": "1609aaa42d798cabf7ee4439500b04cab85a0328b555836e20ebb7173d7e910e",
+      "fingerprint": "9f2ee006163ab3d45625975211496a22dc9341e3a5562032492542354e132dd9",
       "snapshot": {
-        "site/api/zod/variables/symbol.md": "b1a4d6014da059ea4dd16c662219dfbbe9adeb70254ec0cca18cac5aae32abab"
+        "site/api/zod/variables/symbol.md": "308147124ba935a01afeb53f869acf9a6ad6741aec2056a5f694083ea3778138"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/symbol.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/symbol.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:site/api/zod/variables/unknown.md": {
-      "fingerprint": "050e22844966666af306467e9d23ae7e311652da1a810c8f35ba1daf4ff4a028",
+      "fingerprint": "1d964ce53229d6d8c9ca292db39f5144b684006f6c01037a6527ec3bae689c37",
       "snapshot": {
-        "site/api/zod/variables/unknown.md": "a49b4c0ed02edebb41cee262adc48b02b0e04a18d86b0a63a654a436e84058e6"
+        "site/api/zod/variables/unknown.md": "f390d165b9f6fd0a170d5e2695322fc2c0f653b8172bbaad01e52d465c6bd443"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "Generated API reference reflects current source JSDoc only; no skill guidance change is required for this page. Spot-checked against source.",
       "evidence": [
-        "Changed: site/api/zod/variables/unknown.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/zod/unknown.md: generated from packages/zod/src/type.ts JSDoc",
+        "spot checks: bigint.md -> type.ts:40 BigInt 整数; plainObject.md -> type.ts:71 未知值对象",
+        "SKILL.md carries the guidance and passed intent validate"
       ]
     },
     "source:test/unit/eslint-rules/eslintRules.test.ts": {
@@ -1648,9 +1610,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Changeset entry; no skill guidance is affected.",
-      "evidence": [
-        ".changeset/bump-eslint-plugins.md is release metadata, not guidance"
-      ]
+      "evidence": [".changeset/bump-eslint-plugins.md is release metadata, not guidance"]
     },
     "source:.changeset/quick-style-switches.md": {
       "fingerprint": "c09988f075d2812c4fef1411c0c5fddffff1e573f73d8d3cd1f1025c9b152ae5",
@@ -1698,9 +1658,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc index; no skill guidance impact.",
-      "evidence": [
-        "site/api/eslint-rules/index.md regenerated"
-      ]
+      "evidence": ["site/api/eslint-rules/index.md regenerated"]
     },
     "source:site/api/eslint-rules/interfaces/StylisticOptions.md": {
       "fingerprint": "dd9a2e4afe496abb7ba810bedc1ff30e69cd95f9a2c730946a565d801583f146",
@@ -1710,9 +1668,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; the underlying type is now source-grounded in the skill references.",
-      "evidence": [
-        "regenerated from updated source"
-      ]
+      "evidence": ["regenerated from updated source"]
     },
     "source:site/api/eslint-rules/interfaces/VueOptions.md": {
       "fingerprint": "8fa53df3a617e8bf3a840f0200ec18974a57aac7886902417ba54fe3525eaee0",
@@ -1722,9 +1678,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; the underlying type is now source-grounded in the skill references.",
-      "evidence": [
-        "regenerated from updated source"
-      ]
+      "evidence": ["regenerated from updated source"]
     },
     "source:site/api/eslint-rules/type-aliases/StylisticQuotes.md": {
       "fingerprint": "fabac45d635064207e58379acb6693a34c2e0e1ca4f7f6ccc5c5a6ef3e1ae3ee",
@@ -1734,9 +1688,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; the underlying type is now source-grounded in the skill references.",
-      "evidence": [
-        "regenerated from updated source"
-      ]
+      "evidence": ["regenerated from updated source"]
     },
     "source:site/api/eslint-rules/type-aliases/VueNamingCasing.md": {
       "fingerprint": "ae9a60a6654389f19d02ff703c9677356fc375a9078caf6b29b0465d5ae22bbe",
@@ -1746,9 +1698,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Auto-generated API doc; the underlying type is now source-grounded in the skill references.",
-      "evidence": [
-        "regenerated from updated source"
-      ]
+      "evidence": ["regenerated from updated source"]
     },
     "source:site/examples/eslint-config.md": {
       "fingerprint": "1b9fd4d9ce034506d4f3ca4b17bb6f5f9fe82e40e56c98fd9059e6b3b607ed3d",
@@ -1758,9 +1708,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Example doc regenerated from updated source; the skill already covers the same patterns.",
-      "evidence": [
-        "site/examples/eslint-config.md regenerated"
-      ]
+      "evidence": ["site/examples/eslint-config.md regenerated"]
     },
     "source:site/guide/introduction.md": {
       "fingerprint": "a396e7fa0e77e0a6c15d2682db1be607ec0a00178621d78d766b8eea2b8c1d48",
@@ -1770,9 +1718,7 @@
       "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
       "reason": "Guide regenerated; no skill guidance impact.",
-      "evidence": [
-        "site/guide/introduction.md regenerated"
-      ]
+      "evidence": ["site/guide/introduction.md regenerated"]
     },
     "source:.changeset/pre/bump-eslint-plugins.md": {
       "fingerprint": "ba57926d5fd1571bdda21322dcc467243444d232a8941533d8ccf0529b04e482",
@@ -1873,9 +1819,7 @@
       "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
       "outcome": "no-change",
       "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
-      "evidence": [
-        "Changed: scripts/intentReview.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
-      ]
+      "evidence": ["Changed: scripts/intentReview.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"]
     },
     "source:scripts/releaseMerge.ts": {
       "fingerprint": "3d8cf94eb9e85c62b5125d39923dcc6a9672118b10eaf5b066667850c0e7e5d1",
@@ -1885,9 +1829,7 @@
       "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
       "outcome": "no-change",
       "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
-      "evidence": [
-        "Changed: scripts/releaseMerge.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
-      ]
+      "evidence": ["Changed: scripts/releaseMerge.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"]
     },
     "source:scripts/syncMain.ts": {
       "fingerprint": "db9065b6532a139fb0f1a3150fb5781008fd4803cd32bc7d3899cfa4e2022f35",
@@ -1897,9 +1839,7 @@
       "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
       "outcome": "no-change",
       "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
-      "evidence": [
-        "Changed: scripts/syncMain.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
-      ]
+      "evidence": ["Changed: scripts/syncMain.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"]
     },
     "source:.changeset/README.md": {
       "fingerprint": "7cf9d01b0cb9a2295d4c71fa27037f50c29028ca209eb11107856f977e7aeb72",
@@ -1923,9 +1863,7 @@
       "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
       "outcome": "no-change",
       "reason": "T11 workflow 改动：job 名、step 名、终端输出英文文案更新（由 T11 实施，T12 文档同步配套）。不涉及 skill 内容。",
-      "evidence": [
-        "T11 实施 workflow 改动，T12 文档同步配套"
-      ]
+      "evidence": ["T11 实施 workflow 改动，T12 文档同步配套"]
     },
     "source:.github/workflows/release.yml": {
       "fingerprint": "122031733d55295b16a8ae2ce92df533a02a91e86770366cc9c292b090967ba3",
@@ -1935,9 +1873,7 @@
       "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
       "outcome": "no-change",
       "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
-      "evidence": [
-        "Changed: .github/workflows/release.yml at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
-      ]
+      "evidence": ["Changed: .github/workflows/release.yml at 471868d7a729aecb6d07d5e67e4153ea48a85a67"]
     },
     "source:docs/agents/ci-review.md": {
       "fingerprint": "36913945eae6358251cea18362a2d19d22accc783008fde659810acfbcbec25b",
@@ -1947,9 +1883,7 @@
       "head": "02fe96550587b8757ef3b1940a1f79956a2863d7",
       "outcome": "no-change",
       "reason": "CI/发布链路修复与文档同步：在 T1-A/T1-B/T1-C/T1-D 缺陷条目后添加已修复指针，指向任务流 T2/T3/T4 的实施文档与脚本。不改结论。",
-      "evidence": [
-        "Changed: docs/agents/ci-review.md at 02fe965"
-      ]
+      "evidence": ["Changed: docs/agents/ci-review.md at 02fe965"]
     },
     "source:docs/agents/intent-baseline-flow.md": {
       "fingerprint": "b408b255620e50154da33426537d978a75990805512763393cbf98f89ee84949",
@@ -1959,9 +1893,7 @@
       "head": "02fe96550587b8757ef3b1940a1f79956a2863d7",
       "outcome": "no-change",
       "reason": "T5 第 3 轮事实修正：release-app.md 修正步骤名（Merge version PR and dispatch → Wait for version PR CI, merge and trigger publish）；intent-baseline-flow.md 修正常量名（AUTO_RECORD_PATHS → RELEASE_METADATA_PATHS）并将第七节四个待确认问题标记为已确认（方案 A）。未改变任何 skill 的对外行为。",
-      "evidence": [
-        "Documentation wording fixes at T5 round 3"
-      ]
+      "evidence": ["Documentation wording fixes at T5 round 3"]
     },
     "source:docs/agents/release-app.md": {
       "fingerprint": "be704029c07048060b20688db3c7c3aef921eabbce96b555623e5457f01fcd89",
@@ -1971,9 +1903,7 @@
       "head": "b948049dc52d2305377fe1b0b42b76e988e97a44",
       "outcome": "no-change",
       "reason": "T8 第 2 轮修正：release-app.md warning 文案补充（或 RELEASE_APP_ID），与 release.yml 实际告警一致。未改变任何 skill 的对外行为。",
-      "evidence": [
-        "T8 round 2 wording fix"
-      ]
+      "evidence": ["T8 round 2 wording fix"]
     },
     "source:scripts/checkChangesets.ts": {
       "fingerprint": "18e39fc396456f12bf6839d67c45f5884c45ffa9153f88f6d62fe918e041df96",
@@ -1983,9 +1913,7 @@
       "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
       "outcome": "no-change",
       "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
-      "evidence": [
-        "Changed: scripts/checkChangesets.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
-      ]
+      "evidence": ["Changed: scripts/checkChangesets.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"]
     },
     "source:scripts/recordVersionReview.ts": {
       "fingerprint": "f3879555fe508f875afd9336c50365c802db85d8475e707243aad40bb10ee69e",
@@ -1995,9 +1923,7 @@
       "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
       "outcome": "no-change",
       "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
-      "evidence": [
-        "Changed: scripts/recordVersionReview.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
-      ]
+      "evidence": ["Changed: scripts/recordVersionReview.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"]
     },
     "source:scripts/verifyReleasePlan.ts": {
       "fingerprint": "e648c0d733446861d2a2d30beffcdfd27a128f17e736ee96e51e968fa335371a",
@@ -2007,9 +1933,7 @@
       "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
       "outcome": "no-change",
       "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
-      "evidence": [
-        "Changed: scripts/verifyReleasePlan.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
-      ]
+      "evidence": ["Changed: scripts/verifyReleasePlan.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"]
     },
     "source:scripts/wait-ci-green.sh": {
       "fingerprint": "c326eb9afcd316ad57d8c7a052c412412a17e0e8cb6798220c068ce012e528ad",
@@ -2019,9 +1943,7 @@
       "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
       "outcome": "no-change",
       "reason": "T11 脚本改动：终端输出中文文案更新（由 T11 实施，T12 文档同步配套）。不涉及 skill 内容。",
-      "evidence": [
-        "T11 实施脚本改动，T12 文档同步配套"
-      ]
+      "evidence": ["T11 实施脚本改动，T12 文档同步配套"]
     },
     "source:test/unit/utils/scripts/intentReview.test.ts": {
       "fingerprint": "eeef2ab0d1578848e146a0e02338d0863bae8c25c8e000bd39dd3bbe44de017f",
@@ -2031,9 +1953,7 @@
       "head": "02fe96550587b8757ef3b1940a1f79956a2863d7",
       "outcome": "no-change",
       "reason": "CI/发布链路修复：新增 scripts/intentReview.ts 的单测（白名单过滤、注解构造）。属于测试代码，非 skill 或 planning 内容。",
-      "evidence": [
-        "Changed: test/unit/utils/scripts/intentReview.test.ts at 02fe965"
-      ]
+      "evidence": ["Changed: test/unit/utils/scripts/intentReview.test.ts at 02fe965"]
     },
     "source:.changeset/pre/close-no-unstable-context-value.md": {
       "fingerprint": "636bfa355bd5532f6896ad87c058886dc1f78f22b52cd68db853c8582e3409f8",
@@ -2055,9 +1975,7 @@
       "head": "782335f39aa3d7f7c43d6339420b61f46c3de0c0",
       "outcome": "no-change",
       "reason": "release-main 发布准备提交：剔除 .changeset/pre 归档、将各包 prerelease 版本号剥离为稳定版本（含根 package.json）、无发布合并改动本身；无任何源码实现、skill 内容、exports 或 planning 记录变动，guidance 无需更新。",
-      "evidence": [
-        "Changed: .changeset/pre/eslint-rules-composer.md at 782335f39aa3d7f7c43d6339420b61f46c3de0c0"
-      ]
+      "evidence": ["Changed: .changeset/pre/eslint-rules-composer.md at 782335f39aa3d7f7c43d6339420b61f46c3de0c0"]
     },
     "source:.changeset/pre/eslint-rules-list-style.md": {
       "fingerprint": "997917ba8cdae62b49cfadc65632e7103f87be88cc464255634ff6483de56352",
@@ -2067,9 +1985,7 @@
       "head": "782335f39aa3d7f7c43d6339420b61f46c3de0c0",
       "outcome": "no-change",
       "reason": "release-main 发布准备提交：剔除 .changeset/pre 归档、将各包 prerelease 版本号剥离为稳定版本（含根 package.json）、无发布合并改动本身；无任何源码实现、skill 内容、exports 或 planning 记录变动，guidance 无需更新。",
-      "evidence": [
-        "Changed: .changeset/pre/eslint-rules-list-style.md at 782335f39aa3d7f7c43d6339420b61f46c3de0c0"
-      ]
+      "evidence": ["Changed: .changeset/pre/eslint-rules-list-style.md at 782335f39aa3d7f7c43d6339420b61f46c3de0c0"]
     },
     "source:.changeset/pre/eslint-rules-plugin-upgrade.md": {
       "fingerprint": "846b92c940ee6ce121908a3b66474ee46b34be284e9fbfee4dbeeb3b9d644792",
@@ -2079,9 +1995,7 @@
       "head": "782335f39aa3d7f7c43d6339420b61f46c3de0c0",
       "outcome": "no-change",
       "reason": "release-main 发布准备提交：剔除 .changeset/pre 归档、将各包 prerelease 版本号剥离为稳定版本（含根 package.json）、无发布合并改动本身；无任何源码实现、skill 内容、exports 或 planning 记录变动，guidance 无需更新。",
-      "evidence": [
-        "Changed: .changeset/pre/eslint-rules-plugin-upgrade.md at 782335f39aa3d7f7c43d6339420b61f46c3de0c0"
-      ]
+      "evidence": ["Changed: .changeset/pre/eslint-rules-plugin-upgrade.md at 782335f39aa3d7f7c43d6339420b61f46c3de0c0"]
     },
     "source:.changeset/pre/eslint-rules-self-contained-preset.md": {
       "fingerprint": "809ef24927d666032f297eb6e2bc715b5e07d874ea81ec44c71860448ce92a6b",
@@ -2103,9 +2017,7 @@
       "head": "782335f39aa3d7f7c43d6339420b61f46c3de0c0",
       "outcome": "no-change",
       "reason": "release-main 发布准备提交：剔除 .changeset/pre 归档、将各包 prerelease 版本号剥离为稳定版本（含根 package.json）、无发布合并改动本身；无任何源码实现、skill 内容、exports 或 planning 记录变动，guidance 无需更新。",
-      "evidence": [
-        "Changed: .changeset/pre/react-compiler-switch.md at 782335f39aa3d7f7c43d6339420b61f46c3de0c0"
-      ]
+      "evidence": ["Changed: .changeset/pre/react-compiler-switch.md at 782335f39aa3d7f7c43d6339420b61f46c3de0c0"]
     },
     "source:.changeset/pre/strict-void-return-allow-any.md": {
       "fingerprint": "7e032e7b353937df06333bd63559575802239f83f6a4650e8fec113143dd0409",
@@ -2127,9 +2039,7 @@
       "head": "782335f39aa3d7f7c43d6339420b61f46c3de0c0",
       "outcome": "no-change",
       "reason": "release-main 发布准备提交：剔除 .changeset/pre 归档、将各包 prerelease 版本号剥离为稳定版本（含根 package.json）、无发布合并改动本身；无任何源码实现、skill 内容、exports 或 planning 记录变动，guidance 无需更新。",
-      "evidence": [
-        "Changed: .changeset/pre/types-global-entry.md at 782335f39aa3d7f7c43d6339420b61f46c3de0c0"
-      ]
+      "evidence": ["Changed: .changeset/pre/types-global-entry.md at 782335f39aa3d7f7c43d6339420b61f46c3de0c0"]
     },
     "source:.changeset/pre/utils-tree-to-rows-refactor.md": {
       "fingerprint": "9e3b03ab5584fc045c0add33f7994825d8c95f456ebcf4851facb00385c786ff",
@@ -2139,9 +2049,7 @@
       "head": "782335f39aa3d7f7c43d6339420b61f46c3de0c0",
       "outcome": "no-change",
       "reason": "release-main 发布准备提交：剔除 .changeset/pre 归档、将各包 prerelease 版本号剥离为稳定版本（含根 package.json）、无发布合并改动本身；无任何源码实现、skill 内容、exports 或 planning 记录变动，guidance 无需更新。",
-      "evidence": [
-        "Changed: .changeset/pre/utils-tree-to-rows-refactor.md at 782335f39aa3d7f7c43d6339420b61f46c3de0c0"
-      ]
+      "evidence": ["Changed: .changeset/pre/utils-tree-to-rows-refactor.md at 782335f39aa3d7f7c43d6339420b61f46c3de0c0"]
     },
     "source:commitlint.config.js": {
       "fingerprint": "587bcbed45d746ab1e8435078262ee1cfc510602687d647a361ac2e349e011e8",
@@ -2151,9 +2059,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: commitlint.config.js at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: commitlint.config.js at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:cz.config.cjs": {
       "fingerprint": "73062856dda00b1110acff2076263fc6298f872165b25f3169ed50defd85939d",
@@ -2163,9 +2069,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: cz.config.cjs at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: cz.config.cjs at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:docs/agents/architecture.md": {
       "fingerprint": "2b2e2f0bf6e8c5b07f1cde5944dcf83f3e8f009ca531c49930817031803d57e8",
@@ -2175,9 +2079,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: docs/agents/architecture.md at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: docs/agents/architecture.md at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:eslint.config.js": {
       "fingerprint": "e778c057bf4bfb6d587f1727893b0bd4f72f325bcf93d7815d0c790ad974f24b",
@@ -2187,9 +2089,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: eslint.config.js at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: eslint.config.js at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:packages/eslint-rules/src/core.antfu.ts": {
       "fingerprint": "4679e33cc713b887a5b477136a280f34df13aa6ef24771ace22ab4874fd984b8",
@@ -2199,9 +2099,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: packages/eslint-rules/src/core.antfu.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: packages/eslint-rules/src/core.antfu.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:packages/eslint-rules/src/core.imports.ts": {
       "fingerprint": "e2a47e3b0f095623ff32df271d50336a3c3073719e28e06cc61c2e1632ae2b7e",
@@ -2211,9 +2109,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: packages/eslint-rules/src/core.imports.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: packages/eslint-rules/src/core.imports.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:packages/eslint-rules/src/core.reactHooks.ts": {
       "fingerprint": "cf219696cba9ab3029fa99a19bc71b174c86e16321087e06745718e32a6dc906",
@@ -2223,9 +2119,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: packages/eslint-rules/src/core.reactHooks.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: packages/eslint-rules/src/core.reactHooks.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:packages/eslint-rules/src/plugins.ts": {
       "fingerprint": "b3d33123c0297de44f85ac07f65a9448caa686b9e5dc9038dfe7db014ec93cec",
@@ -2235,9 +2129,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: packages/eslint-rules/src/plugins.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: packages/eslint-rules/src/plugins.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:packages/eslint-rules/src/preset.ts": {
       "fingerprint": "018f1c2fdb6870df4bf516b9d1970cdedf0b5d0dbce26bbf7c8193367e3798ab",
@@ -2247,9 +2139,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: packages/eslint-rules/src/preset.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: packages/eslint-rules/src/preset.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:packages/utils/src/tree/filter.ts": {
       "fingerprint": "8af67d7ec35e4c31a3b1609d0a969d82c8fe5f08ddbaac2af9207c8efb533815",
@@ -2259,9 +2149,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: packages/utils/src/tree/filter.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: packages/utils/src/tree/filter.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:packages/utils/src/tree/find.ts": {
       "fingerprint": "753a2ebb484344588d4c03218d7b526c2ed39d977b7dfa3d1037f92caee87107",
@@ -2271,9 +2159,7 @@
       "head": "a35ca29fa7a926c3105511b8f9405ae7e606daa3",
       "outcome": "out-of-scope",
       "reason": "Change comes from a separate utils workstream and does not affect the alova hooks documentation task.",
-      "evidence": [
-        "packages/utils/src/tree/find.ts"
-      ]
+      "evidence": ["packages/utils/src/tree/find.ts"]
     },
     "source:packages/utils/src/tree/forEach.ts": {
       "fingerprint": "e4a049b39f0b3e0ac9a4d4aa5f8006a2110362990feb69c22c820ae242559008",
@@ -2283,9 +2169,7 @@
       "head": "a35ca29fa7a926c3105511b8f9405ae7e606daa3",
       "outcome": "out-of-scope",
       "reason": "Change comes from a separate utils workstream and does not affect the alova hooks documentation task.",
-      "evidence": [
-        "packages/utils/src/tree/forEach.ts"
-      ]
+      "evidence": ["packages/utils/src/tree/forEach.ts"]
     },
     "source:packages/utils/src/tree/map.ts": {
       "fingerprint": "e5a82d29e42d92658081d4b2860b22fd2474295044f399149de651c29e3cce7b",
@@ -2295,9 +2179,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: packages/utils/src/tree/map.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: packages/utils/src/tree/map.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:packages/utils/src/tree/utils.ts": {
       "fingerprint": "515270d291f73ab5cf37d391d34f0d956eb0ba0fe2ead35e0da3c27ff67f6b2b",
@@ -2307,9 +2189,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: packages/utils/src/tree/utils.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: packages/utils/src/tree/utils.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:prettier.config.js": {
       "fingerprint": "18160e0ebcec77cd5f72a470e7bc677d1c9b0f264eedfd2006bd7301ab4e5eda",
@@ -2319,9 +2199,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: prettier.config.js at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: prettier.config.js at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:scripts/bumpRoot.ts": {
       "fingerprint": "dbb37a6f3c371d27ce276e6d15553a8b220d5f7a0aa0bb5c20984de27a0a50da",
@@ -2331,9 +2209,7 @@
       "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
       "outcome": "no-change",
       "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
-      "evidence": [
-        "Changed: scripts/bumpRoot.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
-      ]
+      "evidence": ["Changed: scripts/bumpRoot.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"]
     },
     "source:scripts/checkPack.ts": {
       "fingerprint": "b473dac8452a678e42d1c633456e826e81580ea5fbaa738ce2f42c4e0d5117d0",
@@ -2343,9 +2219,7 @@
       "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
       "outcome": "no-change",
       "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
-      "evidence": [
-        "Changed: scripts/checkPack.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
-      ]
+      "evidence": ["Changed: scripts/checkPack.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"]
     },
     "source:scripts/checkPackageTypes.ts": {
       "fingerprint": "9d76d548d1c64cb1416431a7735ecf4ddb83ef875f8fe837fdfe7f26daf09a1c",
@@ -2355,9 +2229,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: scripts/checkPackageTypes.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: scripts/checkPackageTypes.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:scripts/packages.ts": {
       "fingerprint": "8453faaa703ebc8e9fdf87d09b97c323a25f5e0ff005ba639be160579cc48534",
@@ -2367,9 +2239,7 @@
       "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
       "outcome": "no-change",
       "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
-      "evidence": [
-        "Changed: scripts/packages.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
-      ]
+      "evidence": ["Changed: scripts/packages.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"]
     },
     "source:scripts/syncBaseline.ts": {
       "fingerprint": "da133754c795db251c8c86b2533724fe508b3d54df18772a4dd3308bf9289b20",
@@ -2379,10 +2249,7 @@
       "head": "0a77e9603dc312fed104dbce2942744f7c5f4134",
       "outcome": "no-change",
       "reason": "Script behavior changed to patch only version fields and delete the prerelease archive without merging main. No skill maps this script or describes its internals, so no guidance statement is invalidated; the release docs were updated separately.",
-      "evidence": [
-        "scripts/syncBaseline.ts header design notes",
-        "no skill source lists scripts/syncBaseline.ts"
-      ]
+      "evidence": ["scripts/syncBaseline.ts header design notes", "no skill source lists scripts/syncBaseline.ts"]
     },
     "source:site/api/eslint-rules.md": {
       "fingerprint": "5727e50171735f7c9330f7c5362b2b73d8afc9ca85b200d8b613ac845b63e792",
@@ -2392,9 +2259,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: site/api/eslint-rules.md at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: site/api/eslint-rules.md at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:test/scripts/globalTypes.ts": {
       "fingerprint": "18b2808ebed8473e96e18cb064becece8a5fcaf686698f394f3db3e570987408",
@@ -2404,9 +2269,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: test/scripts/globalTypes.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: test/scripts/globalTypes.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:test/scripts/smoke.ts": {
       "fingerprint": "7e17d8480e184af58cc99f71b52f08cd6105d663a209b872b2a514492930721e",
@@ -2416,9 +2279,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: test/scripts/smoke.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: test/scripts/smoke.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:test/types/eslint-rules/eslintRulesApi.test.type.ts": {
       "fingerprint": "74881e6c18c02925a0575446c13bce677ab31f169d86e7b0b79e51b14bd14283",
@@ -2440,9 +2301,7 @@
       "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
       "outcome": "no-change",
       "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
-      "evidence": [
-        "Changed: vitest.config.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
-      ]
+      "evidence": ["Changed: vitest.config.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"]
     },
     "source:README.md": {
       "fingerprint": "c6859f381d5b4b4ca12d3d1eb7a52e6e4e01999f41eb38cf6d6bb25affcc97f5",
@@ -2452,9 +2311,7 @@
       "head": "0a77e9603dc312fed104dbce2942744f7c5f4134",
       "outcome": "updated",
       "reason": "The stable-baseline row now points to re-running scripts/syncBaseline.ts (version-only patch plus .changeset/pre/ removal) instead of merging origin/main, matching the implemented script.",
-      "evidence": [
-        "README.md command table stable-baseline row"
-      ]
+      "evidence": ["README.md command table stable-baseline row"]
     },
     "source:site/guide/contributing.md": {
       "fingerprint": "61d20505d97d5fbd71a0ddeb45a4a076128fa1a86e3b3cc461495ff618384ba1",
@@ -2464,9 +2321,7 @@
       "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
       "outcome": "no-change",
       "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
-      "evidence": [
-        "Changed: site/guide/contributing.md at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
-      ]
+      "evidence": ["Changed: site/guide/contributing.md at 471868d7a729aecb6d07d5e67e4153ea48a85a67"]
     },
     "source:scripts/syncEntry.ts": {
       "fingerprint": "94fd54a4d4a894aa7fa4550ea092a3cfc7fbf9ad224e7145c4d9ac1b723bac5b",
@@ -2476,9 +2331,7 @@
       "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
       "outcome": "no-change",
       "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
-      "evidence": [
-        "Changed: scripts/syncEntry.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
-      ]
+      "evidence": ["Changed: scripts/syncEntry.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"]
     },
     "source:scripts/verifyRelease.ts": {
       "fingerprint": "41e1cf3c250e6142ba60c60dafc3ee24683f5c8d433e2c4cfd61ca4b31f7a5d8",
@@ -2488,9 +2341,7 @@
       "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
       "outcome": "no-change",
       "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
-      "evidence": [
-        "Changed: scripts/verifyRelease.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
-      ]
+      "evidence": ["Changed: scripts/verifyRelease.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"]
     },
     "source:.changeset/add-currency-format-helpers.md": {
       "fingerprint": "411fa81c817af302e6d73b33605b5a8a2ad4c19c0a5e12e5d2dd088fd5e30ae1",
@@ -2500,9 +2351,7 @@
       "head": "536dba0b5d61fd3765742a5f22e140ab9df2c784",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
-      "evidence": [
-        "Changed: .changeset/add-currency-format-helpers.md at 536dba0b5d61fd3765742a5f22e140ab9df2c784"
-      ]
+      "evidence": ["Changed: .changeset/add-currency-format-helpers.md at 536dba0b5d61fd3765742a5f22e140ab9df2c784"]
     },
     "source:.scratch/currency-requirement-analysis.md": {
       "fingerprint": "84ca687746899c98a88bbf9adfe5ae2b06d636cb469d44c785d788e825b55b77",
@@ -2512,9 +2361,7 @@
       "head": "03d2633f00010910a3e50a543c8112dceebc9abe",
       "outcome": "out-of-scope",
       "reason": "Temporary planning record kept outside tracked source; it is not library guidance and its conclusions are superseded by the delivered API.",
-      "evidence": [
-        ".scratch/currency-requirement-analysis.md is an untracked scratch file"
-      ]
+      "evidence": [".scratch/currency-requirement-analysis.md is an untracked scratch file"]
     },
     "source:.scratch/g11-decision.md": {
       "fingerprint": "f9bd37fdcb03f55530f994d7d0602893440cf81f7b34bba1d7b3018d8377a1e3",
@@ -2524,9 +2371,7 @@
       "head": "03d2633f00010910a3e50a543c8112dceebc9abe",
       "outcome": "out-of-scope",
       "reason": "Temporary CRM-facing decision note in an untracked scratch directory; not part of the skill or library contract.",
-      "evidence": [
-        ".scratch/g11-decision.md is an untracked scratch file"
-      ]
+      "evidence": [".scratch/g11-decision.md is an untracked scratch file"]
     },
     "source:packages/utils/src/currency/index.type.ts": {
       "fingerprint": "e13bfc4ec6d1d2636892fe6c6d37b001b15cd3577120f9abe2be6c6fa6d61436",
@@ -2536,9 +2381,7 @@
       "head": "4ff4bd16e2f00f0a781561cf4726c62666d4e233",
       "outcome": "no-change",
       "reason": "Type-only ResolveSymbolOptions addition; guidance already documents the object form.",
-      "evidence": [
-        "ResolveSymbolOptions in packages/utils/src/currency/index.type.ts"
-      ]
+      "evidence": ["ResolveSymbolOptions in packages/utils/src/currency/index.type.ts"]
     },
     "source:test/types/utils/utilsApi.test.type.ts": {
       "fingerprint": "35fe6def4e26049c85baf3a74a5a566fd0bb9a84f319c79a7070e555d32c2f35",
@@ -2548,9 +2391,7 @@
       "head": "4ff4bd16e2f00f0a781561cf4726c62666d4e233",
       "outcome": "no-change",
       "reason": "Reverse assertion for Intl.Locale positional input matches the documented guard.",
-      "evidence": [
-        "test/types/utils/utilsApi.test.type.ts Intl.Locale case"
-      ]
+      "evidence": ["test/types/utils/utilsApi.test.type.ts Intl.Locale case"]
     },
     "source:test/unit/utils/currencyUtil.test.ts": {
       "fingerprint": "dd08cc078dc7ba326d636700e464898263e0bcc09c2c3645e37212567344a78d",
@@ -2560,9 +2401,7 @@
       "head": "4ff4bd16e2f00f0a781561cf4726c62666d4e233",
       "outcome": "no-change",
       "reason": "Guard cases assert the documented runtime failure for string/array/Intl.Locale inputs.",
-      "evidence": [
-        "test/unit/utils/currencyUtil.test.ts positional guard case"
-      ]
+      "evidence": ["test/unit/utils/currencyUtil.test.ts positional guard case"]
     },
     "source:test/unit/utils/mathUtil.test.ts": {
       "fingerprint": "52be37fe020fb9a4945263dcf1b9d871de291e9f36f6af02fb872304eb8421e9",
@@ -2572,9 +2411,7 @@
       "head": "16b228fcd9f0ff110b566ca3876fd8ba7f1f3f34",
       "outcome": "no-change",
       "reason": "Tests assert exact scientific-notation conversion for numbers and numeric strings, matching the documented behavior.",
-      "evidence": [
-        "pnpm vitest run test/unit/utils/mathUtil.test.ts — passed"
-      ]
+      "evidence": ["pnpm vitest run test/unit/utils/mathUtil.test.ts — passed"]
     },
     "source:test/unit/utils/typeUtil.test.ts": {
       "fingerprint": "56164d2d798f4819fccef5a8523a08f7e9e73a189d13fcab9b7f1b741e2ed046",
@@ -2584,9 +2421,7 @@
       "head": "03d2633f00010910a3e50a543c8112dceebc9abe",
       "outcome": "no-change",
       "reason": "Tests cover isFiniteNumber, which SKILL.md documents as the guard before numeric formatting.",
-      "evidence": [
-        "pnpm vitest run test/unit/utils/typeUtil.test.ts — passed"
-      ]
+      "evidence": ["pnpm vitest run test/unit/utils/typeUtil.test.ts — passed"]
     },
     "source:.changeset/update-vue-define-macros-order.md": {
       "fingerprint": "5e859220a7a4edc8f62dc74298dfec96864bca88556c6fd2b638a71f27878a5e",
@@ -2596,9 +2431,7 @@
       "head": "536dba0b5d61fd3765742a5f22e140ab9df2c784",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
-      "evidence": [
-        "Changed: .changeset/update-vue-define-macros-order.md at 536dba0b5d61fd3765742a5f22e140ab9df2c784"
-      ]
+      "evidence": ["Changed: .changeset/update-vue-define-macros-order.md at 536dba0b5d61fd3765742a5f22e140ab9df2c784"]
     },
     "source:.changeset/pre/add-currency-format-helpers.md": {
       "fingerprint": "bd77ecdb729ec14d84180a071b2ade98eaacb830abb360a235ddeb9764c7770d",
@@ -2608,9 +2441,7 @@
       "head": "536dba0b5d61fd3765742a5f22e140ab9df2c784",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
-      "evidence": [
-        "Changed: .changeset/pre/add-currency-format-helpers.md at 536dba0b5d61fd3765742a5f22e140ab9df2c784"
-      ]
+      "evidence": ["Changed: .changeset/pre/add-currency-format-helpers.md at 536dba0b5d61fd3765742a5f22e140ab9df2c784"]
     },
     "source:.changeset/pre/update-vue-define-macros-order.md": {
       "fingerprint": "dcdce998ccded9e00dc66aa8f4c9a386ebfe8942d9cebcedd355c7dbefbf54d7",
@@ -2632,9 +2463,7 @@
       "head": "2ef97154e86515c1cdbb70b6ac4bc99cf4eb4117",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
-      "evidence": [
-        "Changed: .changeset/republish-currency-formatting.md at 2ef97154e86515c1cdbb70b6ac4bc99cf4eb4117"
-      ]
+      "evidence": ["Changed: .changeset/republish-currency-formatting.md at 2ef97154e86515c1cdbb70b6ac4bc99cf4eb4117"]
     },
     "source:.changeset/pre/republish-currency-formatting.md": {
       "fingerprint": "eb8a84262e734704ffbba860c004a0e2b13a5a22656d80efbd741c1e511aa1ac",
@@ -2656,9 +2485,7 @@
       "head": "0a77e9603dc312fed104dbce2942744f7c5f4134",
       "outcome": "no-change",
       "reason": "New unit coverage for status parsing, version patching, archive cleanup and guard paths; it locks script behavior rather than documenting user-facing guidance.",
-      "evidence": [
-        "pnpm vitest run test/unit/utils/scripts/syncBaseline.test.ts — 17 passed"
-      ]
+      "evidence": ["pnpm vitest run test/unit/utils/scripts/syncBaseline.test.ts — 17 passed"]
     },
     "source:.changeset/fix-scientific-notation-and-percent-grouping.md": {
       "fingerprint": "7bfbe8c26bb028173ba24153942728bc0cd76f4a13d88e774ef258acfe5a2a88",
@@ -2692,9 +2519,7 @@
       "head": "ca937ca77afd685ec410323165e1f3f49fd16bff",
       "outcome": "no-change",
       "reason": "rootParentId narrowed to PropertyKey; guidance already describes accepted marker values.",
-      "evidence": [
-        "RowsToTreeOptions.rootParentId"
-      ]
+      "evidence": ["RowsToTreeOptions.rootParentId"]
     },
     "source:test/unit/utils/arrayUtil.test.ts": {
       "fingerprint": "b819992d85f5b0f9c8cb0376cd193a48e256b094bd496fe0e17e64a4bb51507c",
@@ -2704,9 +2529,7 @@
       "head": "4ff4bd16e2f00f0a781561cf4726c62666d4e233",
       "outcome": "no-change",
       "reason": "Existing pick cases already cover the predicate runtime; only unrelated fixture edits appear here.",
-      "evidence": [
-        "test/unit/utils/arrayUtil.test.ts"
-      ]
+      "evidence": ["test/unit/utils/arrayUtil.test.ts"]
     },
     "source:test/unit/utils/numberUtil.test.ts": {
       "fingerprint": "9e15ff60999f45277a4875144ecbce724638069851bb1bc6a6e0ba4c7662b696",
@@ -2716,9 +2539,7 @@
       "head": "a35ca29fa7a926c3105511b8f9405ae7e606daa3",
       "outcome": "no-change",
       "reason": "NaN and Infinity bound cases assert the documented finite-element contract.",
-      "evidence": [
-        "test/unit/utils/numberUtil.test.ts interval bound cases"
-      ]
+      "evidence": ["test/unit/utils/numberUtil.test.ts interval bound cases"]
     },
     "source:test/unit/utils/treeUtil.test.ts": {
       "fingerprint": "4db105f256f81b9c0ad7d325ae3742f73cdbf64f2e62a1c5ae5330d31855c5b8",
@@ -2728,9 +2549,7 @@
       "head": "4ff4bd16e2f00f0a781561cf4726c62666d4e233",
       "outcome": "no-change",
       "reason": "Frozen-array runtime case backs the documented readonly input support.",
-      "evidence": [
-        "test/unit/utils/treeUtil.test.ts readonly input case"
-      ]
+      "evidence": ["test/unit/utils/treeUtil.test.ts readonly input case"]
     },
     "source:.changeset/add-clamp-unique-and-tree-options.md": {
       "fingerprint": "e6dfa5b919eb0a885edb04cafa795fa08909444388162777f44aa358e444d02c",
@@ -2752,9 +2571,7 @@
       "head": "a35ca29fa7a926c3105511b8f9405ae7e606daa3",
       "outcome": "updated",
       "reason": "Alova Hooks peer note now states alova is the required peer and the framework package follows createAlova({ statesHook }).",
-      "evidence": [
-        "site/api/hooks.md:42-43"
-      ]
+      "evidence": ["site/api/hooks.md:42-43"]
     },
     "source:site/guide/faq.md": {
       "fingerprint": "f301b232e97832636ac3647a6a29ccce9b27b9aad77ebd77b888fc9499fd6c0b",
@@ -2764,9 +2581,7 @@
       "head": "4ff4bd16e2f00f0a781561cf4726c62666d4e233",
       "outcome": "updated",
       "reason": "FAQ install snippet now installs react alova / vue alova together, matching the kit skill example.",
-      "evidence": [
-        "site/guide/faq.md:14-22"
-      ]
+      "evidence": ["site/guide/faq.md:14-22"]
     },
     "source:.changeset/pre/add-clamp-unique-and-tree-options.md": {
       "fingerprint": "1425d62475c8f6d7ea03baa657db76d4b4d818e6ea84ee94799453c6f7a86026",
@@ -2788,9 +2603,7 @@
       "head": "940ac3cda89fc802418a9421a43215bb5dea2c8a",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
-      "evidence": [
-        "Changed: .changeset/add-root-parent-id.md at 940ac3cda89fc802418a9421a43215bb5dea2c8a"
-      ]
+      "evidence": ["Changed: .changeset/add-root-parent-id.md at 940ac3cda89fc802418a9421a43215bb5dea2c8a"]
     },
     "source:.changeset/add-pick-predicate-and-readonly-tree.md": {
       "fingerprint": "1d35ddd18e8a22921d782c65bd62f17fccf57fba7a63d7ea794944607379eae3",
@@ -2812,9 +2625,7 @@
       "head": "940ac3cda89fc802418a9421a43215bb5dea2c8a",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
-      "evidence": [
-        "Changed: .changeset/add-resolve-symbol-options.md at 940ac3cda89fc802418a9421a43215bb5dea2c8a"
-      ]
+      "evidence": ["Changed: .changeset/add-resolve-symbol-options.md at 940ac3cda89fc802418a9421a43215bb5dea2c8a"]
     },
     "source:.changeset/pre/add-pick-predicate-and-readonly-tree.md": {
       "fingerprint": "6189b3e778d65415a36655f1f29e7afe290e20e7895e85ef0fb33e5f31bbe815",
@@ -2836,9 +2647,7 @@
       "head": "940ac3cda89fc802418a9421a43215bb5dea2c8a",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
-      "evidence": [
-        "Changed: .changeset/pre/add-resolve-symbol-options.md at 940ac3cda89fc802418a9421a43215bb5dea2c8a"
-      ]
+      "evidence": ["Changed: .changeset/pre/add-resolve-symbol-options.md at 940ac3cda89fc802418a9421a43215bb5dea2c8a"]
     },
     "source:.changeset/pre/add-root-parent-id.md": {
       "fingerprint": "06f8a0603567bcd6f456e4cb6c104caf8da729e1abcc1f42c5fd383e8346a91e",
@@ -2848,9 +2657,7 @@
       "head": "940ac3cda89fc802418a9421a43215bb5dea2c8a",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
-      "evidence": [
-        "Changed: .changeset/pre/add-root-parent-id.md at 940ac3cda89fc802418a9421a43215bb5dea2c8a"
-      ]
+      "evidence": ["Changed: .changeset/pre/add-root-parent-id.md at 940ac3cda89fc802418a9421a43215bb5dea2c8a"]
     },
     "source:.changeset/pre/restore-vue-macro-default-names.md": {
       "fingerprint": "1713e67969b00deac3daafb608db55823bbefc02a7dfafb6c0ded23f3a1b25bb",
@@ -2860,9 +2667,7 @@
       "head": "bbad71c0ed2df7da7ccb91acbabe2d7f4d0d3aa8",
       "outcome": "no-change",
       "reason": "新增 changeset 仅记录发布意图，不含可被技能消费的行为指引，无指引变更需求。",
-      "evidence": [
-        ".changeset/pre/restore-vue-macro-default-names.md；pnpm check:changesets 通过"
-      ]
+      "evidence": [".changeset/pre/restore-vue-macro-default-names.md；pnpm check:changesets 通过"]
     },
     "source:.changeset/restore-vue-macro-default-names.md": {
       "fingerprint": "e5d70db08b50daecfe354947f8e27a26decd835b4cd8988c3232f046079835e8",
@@ -2872,8 +2677,174 @@
       "head": "6083c717ee9b822e3c17643fb6f34d2d3a3200f6",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "evidence": ["Changed: .changeset/restore-vue-macro-default-names.md at 6083c717ee9b822e3c17643fb6f34d2d3a3200f6"]
+    },
+    "source:.changeset/zod-skill-description.md": {
+      "fingerprint": "f66bd02db829e55c4e6065aa3d5eaa2aa264a441bc6845f4584af2ab80303710",
+      "snapshot": {
+        ".changeset/zod-skill-description.md": "78dd9357a0da1bd2513edcbe3447ca89b58f635dc128d9afe17ca06d43578b0a"
+      },
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
+      "outcome": "updated",
+      "reason": "Changelog text now uses int* names, records the rename, and states this file keeps patch while the merged result follows ticket #67 minor.",
       "evidence": [
-        "Changed: .changeset/restore-vue-macro-default-names.md at 6083c717ee9b822e3c17643fb6f34d2d3a3200f6"
+        ".changeset/zod-skill-description.md body: int* names and rename note",
+        "frontmatter remains @pawover/kit-zod patch",
+        "pnpm check:changesets passed"
+      ]
+    },
+    "source:.changeset/zod-int-schema.md": {
+      "fingerprint": "cbd57dfa658413f344de955297307c5a9804bfc3eebedf0c7e1e3912966e089e",
+      "snapshot": {
+        ".changeset/zod-int-schema.md": "b48970b47bbdb7ef866a114f9487f618d5b286ff6598c29ce4c3f52abf280193"
+      },
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
+      "outcome": "updated",
+      "reason": "Ticket #67 changeset bumped to minor and describes the six integer* to int* renames with no aliases; this ticket only reviewed its actual content and did not modify it.",
+      "evidence": [
+        ".changeset/zod-int-schema.md frontmatter: @pawover/kit-zod minor",
+        "body lists the six new export names and no aliases",
+        "pnpm check:changesets passed; no root @pawover/kit reference"
+      ]
+    },
+    "source:site/api/zod/index.md": {
+      "fingerprint": "a95e902e418109f291a5a7a8009f309ad199053e0319cd6416f01b49605ced99",
+      "snapshot": {
+        "site/api/zod/index.md": "5bf07df7b98f7bb680a6dc8189b6b1ba8f5e99910d670b1214ce30c713ce63c1"
+      },
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
+      "outcome": "updated",
+      "reason": "Generated API index lists only the renamed int* variable pages; old integer* links are gone.",
+      "evidence": [
+        "site/api/zod/index.md Variables section: int/intAllowEmpty/intNegative/intNegativeAllowEmpty/intPositive/intPositiveAllowEmpty",
+        "no integer* links remain",
+        "Generated by ticket #67 docs:gen; not edited here"
+      ]
+    },
+    "source:site/api/zod/variables/int.md": {
+      "fingerprint": "b852bd1bece14d3a694bfd65c64583828cabeac6d3039be6e73ec23792fbd3a0",
+      "snapshot": {
+        "site/api/zod/variables/int.md": "595441ad2dfb0c9c4a7c017e9a585ca1237f9718cf9317861611717699ff86fb"
+      },
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
+      "outcome": "updated",
+      "reason": "Generated page uses the renamed int* export and the safe-integer JSDoc from the renamed source; it replaces the deleted integer* page.",
+      "evidence": [
+        "site/api/zod/variables/int.md: Variable heading and ZodInt/int* type reflect the new export",
+        "description matches packages/zod/src/type.ts:23-33 安全整数（|n| <= 2^53-1）",
+        "Generated by ticket #67 docs:gen; not edited here"
+      ]
+    },
+    "source:site/api/zod/variables/intAllowEmpty.md": {
+      "fingerprint": "ab25ad6f1f48b3227801b4f26ba1041205827e7a562ce7a809edee503af0763c",
+      "snapshot": {
+        "site/api/zod/variables/intAllowEmpty.md": "90d4fddb95e617e26aacf75bd10198f143882b00855202d1592f713a8683e658"
+      },
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
+      "outcome": "updated",
+      "reason": "Generated page uses the renamed int* export and the safe-integer JSDoc from the renamed source; it replaces the deleted integer* page.",
+      "evidence": [
+        "site/api/zod/variables/intAllowEmpty.md: Variable heading and ZodInt/int* type reflect the new export",
+        "description matches packages/zod/src/type.ts:23-33 安全整数（|n| <= 2^53-1）",
+        "Generated by ticket #67 docs:gen; not edited here"
+      ]
+    },
+    "source:site/api/zod/variables/intNegative.md": {
+      "fingerprint": "d08d73184155fe577ede0f76c9d23764d4767e4ff15b113d5b7cd8645aae2ece",
+      "snapshot": {
+        "site/api/zod/variables/intNegative.md": "fbfdfb5529c02397140810223bc3cfa0e85d802196849e032c3639af8160502b"
+      },
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
+      "outcome": "updated",
+      "reason": "Generated page uses the renamed int* export and the safe-integer JSDoc from the renamed source; it replaces the deleted integer* page.",
+      "evidence": [
+        "site/api/zod/variables/intNegative.md: Variable heading and ZodInt/int* type reflect the new export",
+        "description matches packages/zod/src/type.ts:23-33 安全整数（|n| <= 2^53-1）",
+        "Generated by ticket #67 docs:gen; not edited here"
+      ]
+    },
+    "source:site/api/zod/variables/intNegativeAllowEmpty.md": {
+      "fingerprint": "9be636371d9c66b283c2517e31f23943b7f285d6c6d2b98d6c4e4abad0511464",
+      "snapshot": {
+        "site/api/zod/variables/intNegativeAllowEmpty.md": "f998699f424fd3a3f7ff067c35ca487e589bc528cd0a7f4fac66957ece645131"
+      },
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
+      "outcome": "updated",
+      "reason": "Generated page uses the renamed int* export and the safe-integer JSDoc from the renamed source; it replaces the deleted integer* page.",
+      "evidence": [
+        "site/api/zod/variables/intNegativeAllowEmpty.md: Variable heading and ZodInt/int* type reflect the new export",
+        "description matches packages/zod/src/type.ts:23-33 安全整数（|n| <= 2^53-1）",
+        "Generated by ticket #67 docs:gen; not edited here"
+      ]
+    },
+    "source:site/api/zod/variables/intPositive.md": {
+      "fingerprint": "5f3ccaaf54907424d7c0c7d487b7594414fe3dc201667d8cdbddcc8de023c374",
+      "snapshot": {
+        "site/api/zod/variables/intPositive.md": "284ee79e6ebea06de62f95bc2491a174b461ee8e746725934fb0bf358c13f421"
+      },
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
+      "outcome": "updated",
+      "reason": "Generated page uses the renamed int* export and the safe-integer JSDoc from the renamed source; it replaces the deleted integer* page.",
+      "evidence": [
+        "site/api/zod/variables/intPositive.md: Variable heading and ZodInt/int* type reflect the new export",
+        "description matches packages/zod/src/type.ts:23-33 安全整数（|n| <= 2^53-1）",
+        "Generated by ticket #67 docs:gen; not edited here"
+      ]
+    },
+    "source:site/api/zod/variables/intPositiveAllowEmpty.md": {
+      "fingerprint": "c5dfb22e91f0bc8d51b9a2f7996dca1b780dad1d2e5899233658a57f42bc1283",
+      "snapshot": {
+        "site/api/zod/variables/intPositiveAllowEmpty.md": "6666d14677c623a22171e669d4c52b3c566541162ca8a0f46b97328ef844b19c"
+      },
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
+      "outcome": "updated",
+      "reason": "Generated page uses the renamed int* export and the safe-integer JSDoc from the renamed source; it replaces the deleted integer* page.",
+      "evidence": [
+        "site/api/zod/variables/intPositiveAllowEmpty.md: Variable heading and ZodInt/int* type reflect the new export",
+        "description matches packages/zod/src/type.ts:23-33 安全整数（|n| <= 2^53-1）",
+        "Generated by ticket #67 docs:gen; not edited here"
+      ]
+    },
+    "source:test/types/zod/zodApi.test.type.ts": {
+      "fingerprint": "9a1857757061600e101ed9669cdfec4ee9074ae4f085aa044f2f53c6b32893f5",
+      "snapshot": {
+        "test/types/zod/zodApi.test.type.ts": "06eeaa997536e369be0f3e3b2668aaa5c031cd15d8a8153a9b6735ed2d227e98"
+      },
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
+      "outcome": "no-change",
+      "reason": "Test file was updated by ticket #67 to the renamed int* exports; it is executable evidence for the rename, not skill guidance. No test file was edited in this ticket.",
+      "evidence": [
+        "test/types/zod/zodApi.test.type.ts imports/exercises int* exports",
+        "SKILL.md aligned to the same names this round",
+        "pnpm exec intent validate passed"
+      ]
+    },
+    "source:test/unit/zod/numberSchema.test.ts": {
+      "fingerprint": "06fe6533567c3101e70ebf29ff11fe3106b37cc506486d04a1d2724a8c28b520",
+      "snapshot": {
+        "test/unit/zod/numberSchema.test.ts": "e3fd6be2f39ea5aa7e3c6f648af472d2081dd0bed212e5e8cc04fa5b085c8c34"
+      },
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
+      "outcome": "no-change",
+      "reason": "Test file was updated by ticket #67 to the renamed int* exports; it is executable evidence for the rename, not skill guidance. No test file was edited in this ticket.",
+      "evidence": [
+        "test/unit/zod/numberSchema.test.ts imports/exercises int* exports",
+        "SKILL.md aligned to the same names this round",
+        "pnpm exec intent validate passed"
+      ]
+    },
+    "source:test/unit/zod/otherSchema.test.ts": {
+      "fingerprint": "c4080d41e6ff9ee70868763ffa942b951e56525ad6877bdf7e413c719ee646a2",
+      "snapshot": {
+        "test/unit/zod/otherSchema.test.ts": "a8fe8fbae0bf22346cd06cdcc7abb77a7450a8a5d3c756dda392ae7072352ce1"
+      },
+      "head": "f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca",
+      "outcome": "no-change",
+      "reason": "Test file was updated by ticket #67 to the renamed int* exports; it is executable evidence for the rename, not skill guidance. No test file was edited in this ticket.",
+      "evidence": [
+        "test/unit/zod/otherSchema.test.ts imports/exercises int* exports",
+        "SKILL.md aligned to the same names this round",
+        "pnpm exec intent validate passed"
       ]
     }
   }

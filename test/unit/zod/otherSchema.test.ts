@@ -13,6 +13,14 @@ describe("empty schema", () => {
   it("should reject a string", () => {
     expect(() => empty.parse("")).toThrow();
   });
+
+  it("should reject 0", () => {
+    expect(() => empty.parse(0)).toThrow();
+  });
+
+  it("should reject false", () => {
+    expect(() => empty.parse(false)).toThrow();
+  });
 });
 
 describe("symbol schema", () => {
@@ -77,6 +85,34 @@ describe("anyObject schema", () => {
   it("should reject non-object input", () => {
     expect(() => anyObject.parse("string")).toThrow();
   });
+
+  it("should keep symbol keys", () => {
+    const key = Symbol("key");
+    const parsed = anyObject.parse({ [key]: 1 });
+
+    expect(parsed[key]).toBe(1);
+    expect(Object.keys(parsed)).toEqual([]);
+  });
+
+  it("should read numeric keys back as strings", () => {
+    expect(anyObject.parse({ 1: "one" })).toEqual({ "1": "one" });
+  });
+
+  it("should reject an array", () => {
+    expect(() => anyObject.parse([])).toThrow();
+  });
+
+  it("should reject a Date", () => {
+    expect(() => anyObject.parse(new Date())).toThrow();
+  });
+
+  it("should reject a class instance", () => {
+    class Holder {
+      a = 1;
+    }
+
+    expect(() => anyObject.parse(new Holder())).toThrow();
+  });
 });
 
 describe("plainObject schema", () => {
@@ -86,5 +122,29 @@ describe("plainObject schema", () => {
 
   it("should reject non-object input", () => {
     expect(() => plainObject.parse(42)).toThrow();
+  });
+
+  it("should keep symbol keys", () => {
+    const key = Symbol("key");
+    const parsed = plainObject.parse({ [key]: 1 });
+
+    expect(parsed[key]).toBe(1);
+    expect(Object.keys(parsed)).toEqual([]);
+  });
+
+  it("should read numeric keys back as strings", () => {
+    expect(plainObject.parse({ 1: "one" })).toEqual({ "1": "one" });
+  });
+
+  it("should reject an array", () => {
+    expect(() => plainObject.parse([])).toThrow();
+  });
+
+  it("should reject a class instance", () => {
+    class Holder {
+      a = 1;
+    }
+
+    expect(() => plainObject.parse(new Holder())).toThrow();
   });
 });

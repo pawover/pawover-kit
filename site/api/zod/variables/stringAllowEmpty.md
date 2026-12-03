@@ -8,6 +8,6 @@
 
 > `const` **stringAllowEmpty**: `ZodOptional`\<`ZodNullable`\<`ZodString`\>\>
 
-Defined in: [type.ts:16](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/zod/src/type.ts#L16)
+Defined in: [type.ts:16](https://github.com/pawover/pawover-kit/blob/f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca/packages/zod/src/type.ts#L16)
 
 字符串-可空

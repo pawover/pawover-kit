@@ -8,4 +8,6 @@
 
 > `const` **any**: `ZodAny`
 
-Defined in: [type.ts:54](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/zod/src/type.ts#L54)
+Defined in: [type.ts:56](https://github.com/pawover/pawover-kit/blob/f7a5ff4ba41945f7caaf5ac6d2e09d2a187e53ca/packages/zod/src/type.ts#L56)
+
+任意值

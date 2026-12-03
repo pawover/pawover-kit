@@ -5,7 +5,7 @@
     "email": "pawover@outlook.com",
     "url": "https://github.com/pawover"
   },
-  "description": "Zod v4 schemas: id, string, number, boolean and bigint validators",
+  "description": "Zod v4 schemas: id, string, number, int, bigint, boolean, symbol, propertyKey, and record validators with nullable variants",
   "version": "0.1.0",
   "type": "module",
   "keywords": [

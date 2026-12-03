@@ -27,7 +27,7 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | `react-hooks`   | framework | `@pawover/kit-hooks`        | `useMount`, `useUnmount`, `useLatest`, `useResponsive`, `useTitle`                                                                                                                                                   | 4             |
 | `alova-hooks`   | framework | `@pawover/kit-hooks`        | `useAlovaRequest`, `useAlovaPagination`, `useAlovaWatcher`, lifecycle callbacks, `immediate` defaults                                                                                                                | 3             |
 | `eslint-preset` | core      | `@pawover/kit-eslint-rules` | Factory, group options, group/layer overrides, React Compiler switch, Vue parser, globs, style quick switches (`resolveStylisticShortcuts` / `resolveVueNamingShortcuts` / `mergeGroupOverrides` in `src/config.ts`) | 5             |
-| `zod-schemas`   | core      | `@pawover/kit-zod`          | Ids, scalar schemas, nullable variants, object records                                                                                                                                                               | 3             |
+| `zod-schemas`   | core      | `@pawover/kit-zod`          | Ids, scalar schemas, safe-int `int*` schemas, nullable variants, object records                                                                                                                                        | 4             |
 
 ## Failure mode inventory
 
@@ -39,7 +39,7 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | `react-hooks`   | 4     | Async `useMount` cleanup; SSR `useResponsive`; `useLatest` re-render assumption; multiple `useTitle` instances                                               |
 | `alova-hooks`   | 3     | Watcher `immediate`; pagination `onPageChange`; missing `alova` peer or `statesHook`                                                                         |
 | `eslint-preset` | 5     | `javascript` switch; factory `ignores`/`renamePlugins`; manual upstream plugins; React type-aware without TypeScript; quick switch precedence vs `overrides` |
-| `zod-schemas`   | 3     | `AllowEmpty` naming; `id` domain; `empty` meaning                                                                                                            |
+| `zod-schemas`   | 4     | `AllowEmpty` naming; `id` domain; `empty` meaning; safe-int bound (`int*`)                                                                                   |
 
 ## Tensions and cross-references
 
@@ -293,3 +293,41 @@ The skills reuse the repository's existing tests rather than duplicating them:
   `test/types/utils/utilsApi.test.type.ts`.
 - Checks: `pnpm test:types`, `pnpm check:types:packages`, `pnpm test`;
   `pnpm check:skills` after recording.
+
+### 2026-12-03 — zod safe-integer and record guidance
+
+- Scope: `zod-schemas` guidance and the `@pawover/kit-zod` package description
+  only. The `z.int()` source change, tests, and `site/api/zod` pages belong to
+  the preceding source ticket and are the reviewed evidence, not this batch's
+  edits.
+- Guidance: `SKILL.md` now labels the integer family as safe integers
+  (`|n| ≤ 2^53−1`), documents record key and object-type behavior (symbol keys
+  kept, numeric keys read back as strings, arrays / `Date` / `Map` / class
+  instances rejected), and states that `z.infer` is the output type while
+  `z.ZodInt` still infers `number`. `library_version` moved from `0.0.4` to
+  `0.1.0` after re-verification against the package version.
+- Package metadata: the description now lists id, string, number, integer,
+  bigint, boolean, symbol, propertyKey, record, and nullable variants. The
+  intent-managed frontmatter fields and `skill_tree.yaml` are untouched.
+- Source evidence: `packages/zod/src/{index,server,type}.ts`,
+  `test/unit/zod/{numberSchema,otherSchema}.test.ts`,
+  `test/types/zod/zodApi.test.type.ts`; Spec #64 / ticket #66.
+- Checks: `pnpm exec intent validate`, `pnpm check:skills`; the zod entry is
+  recorded with 0 pending, unrelated pending items are reported separately.
+
+### 2026-12-03 — `int*` rename follow-up (ticket #68)
+
+- Scope: documentation and metadata only. The six `integer*` exports were
+  renamed to `int*` by ticket #67 with no aliases kept; source, tests, and
+  `site/api/zod` pages are the reviewed evidence, not this batch's edits.
+- Guidance: `SKILL.md` tables, imports, `.parse` examples, the `z.infer`
+  paragraph, and prose references now use `int` / `intAllowEmpty` /
+  `intPositive` / `intPositiveAllowEmpty` / `intNegative` /
+  `intNegativeAllowEmpty`. English prose uses of "integer(s)" as a common noun
+  are kept. `@pawover/kit-zod` description lists `int` instead of `integer`.
+- Records: the `zod-schemas` inventory and failure-mode rows above use the new
+  names; the earlier batch note is preserved as history. The review report is
+  regenerated and recorded after the rename so `SKILL.md`, the three zod source
+  files, the renamed `site/api/zod` pages, and both changesets have 0 pending.
+- Checks: `pnpm exec intent validate`, `pnpm check:changesets`,
+  `pnpm check:skills`; unrelated pending items are reported separately.

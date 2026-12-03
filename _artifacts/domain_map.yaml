@@ -479,15 +479,16 @@ skills:
     covers:
       - "id / idAllowEmpty"
       - "string / stringNoEmpty / stringAllowEmpty / stringEmpty"
-      - "number / integer / positive / negative"
+      - "number (finite) / int family (safe integers, |n| ≤ 2^53−1)"
       - "bigint variants"
       - "boolean / symbol / propertyKey"
-      - "anyObject / plainObject"
+      - "anyObject / plainObject (symbol keys kept, numeric keys read back as strings, plain objects only)"
       - "empty / any / unknown / never"
     tasks:
       - "Validate ids and common scalar values"
       - "Compose a form or API payload schema"
       - "Choose nullable versus empty-string variants"
+      - "Validate values with the int* schemas within the safe-integer bound"
     failure_modes:
       - mistake: "Read AllowEmpty as empty-string-friendly"
         mechanism: "stringAllowEmpty is z.string().nullish(); the nullable variant is about null/undefined."
@@ -520,6 +521,17 @@ skills:
           empty.parse(null);
         source: "packages/zod/src/type.ts"
         priority: MEDIUM
+        status: active
+        skills: [zod-schemas]
+      - mistake: "Expect int to accept values beyond the safe-integer range"
+        mechanism: "int is z.int() with format safeint; 2 ** 53 and 1e20 are rejected while Number.MAX_SAFE_INTEGER is accepted."
+        wrong_pattern: |
+          int.parse(2 ** 53); // throws
+        correct_pattern: |
+          int.parse(Number.MAX_SAFE_INTEGER);
+          bigint.parse(2n ** 53n); // for larger values
+        source: "packages/zod/src/type.ts; test/unit/zod/numberSchema.test.ts"
+        priority: HIGH
         status: active
         skills: [zod-schemas]
 

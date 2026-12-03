@@ -9,7 +9,7 @@ metadata:
     @pawover/kit-zod.
   type: core
   library: "@pawover/kit-zod"
-  library_version: "0.0.4"
+  library_version: "0.1.0"
 sources:
   - src/index.ts
   - src/server.ts
@@ -30,12 +30,12 @@ pnpm add @pawover/kit-zod zod
 
 ```ts
 import { z } from "zod";
-import { id, integerPositive, stringNoEmpty } from "@pawover/kit-zod";
+import { id, intPositive, stringNoEmpty } from "@pawover/kit-zod";
 
 const userSchema = z.object({
   id,
   name: stringNoEmpty,
-  age: integerPositive,
+  age: intPositive,
 });
 
 const user = userSchema.parse({ id: 1, name: "Ada", age: 36 });
@@ -93,26 +93,27 @@ empty string is the sole meaningful value.
 | Schema | Accepts |
 | --- | --- |
 | `number` / `numberAllowEmpty` | A finite number, optionally nullable |
-| `integer` / `integerAllowEmpty` | An integer, optionally nullable |
-| `integerPositive` / `integerPositiveAllowEmpty` | An integer `>= 0`, optionally nullable |
-| `integerNegative` / `integerNegativeAllowEmpty` | An integer `<= 0`, optionally nullable |
+| `int` / `intAllowEmpty` | A safe integer (\|n\| ≤ 2^53−1), optionally nullable |
+| `intPositive` / `intPositiveAllowEmpty` | A safe integer `>= 0` (\|n\| ≤ 2^53−1), optionally nullable |
+| `intNegative` / `intNegativeAllowEmpty` | A safe integer `<= 0` (\|n\| ≤ 2^53−1), optionally nullable |
 | `bigint` / `bigintAllowEmpty` | A bigint, optionally nullable |
 | `bigintPositive` / `bigintPositiveAllowEmpty` | A bigint `>= 0n`, optionally nullable |
 | `bigintNegative` / `bigintNegativeAllowEmpty` | A bigint `<= 0n`, optionally nullable |
 
 ```ts
-import { integerPositive, numberAllowEmpty } from "@pawover/kit-zod";
+import { intPositive, numberAllowEmpty } from "@pawover/kit-zod";
 
-integerPositive.parse(0); // 0
-integerPositive.parse(3); // 3
-integerPositive.parse(-1); // throws
+intPositive.parse(0); // 0
+intPositive.parse(3); // 3
+intPositive.parse(-1); // throws
 
 numberAllowEmpty.parse(null); // null
 numberAllowEmpty.parse(1.5); // 1.5
 ```
 
-The "positive" schemas are non-negative, so zero is valid. Add `.positive()` if
-zero must be rejected.
+The integer schemas accept safe integers only: `1e20` and `2 ** 53` are rejected
+while `Number.MAX_SAFE_INTEGER` is accepted. The "positive" schemas are
+non-negative, so zero is valid. Add `.positive()` if zero must be rejected.
 
 ### Booleans, symbols, and object records
 
@@ -140,6 +141,12 @@ plainObject.parse({ id: 1, name: "Ada" });
 Prefer `plainObject` when consumers must narrow values before use. `anyObject`
 opts out of value checking.
 
+Both record schemas accept plain objects only: arrays, `Date`, `Map`, and class
+instances are rejected. Symbol keys are preserved and do not appear in
+`Object.keys`, while numeric keys are read back as strings: `{ 1: "one" }`
+parses to `{ "1": "one" }`. `.parse` takes `unknown`, so invalid objects compile
+and fail at runtime; a `z.object` shape is checked when keys are known.
+
 ### Compose a form or payload schema
 
 Use the prebuilt schemas for individual fields and `z.object` for the shape. The
@@ -150,22 +157,24 @@ import { z } from "zod";
 import {
   booleanAllowEmpty,
   id,
-  integerPositive,
+  intPositive,
   stringNoEmpty,
 } from "@pawover/kit-zod";
 
 const createUserSchema = z.object({
   id,
   name: stringNoEmpty,
-  age: integerPositive,
+  age: intPositive,
   active: booleanAllowEmpty,
 });
 
 type CreateUser = z.infer<typeof createUserSchema>;
 ```
 
-`z.infer` keeps the schema's input / output types, so the nullable variants
-produce `boolean | null | undefined` rather than `boolean`.
+`z.infer` resolves to a schema's output type. The nullable variants therefore
+infer `boolean | null | undefined` rather than `boolean`. The integer schemas
+are declared as `z.ZodInt`, but `z.infer<typeof int>` is still `number`: the
+safe-integer bound is a runtime check, not a distinct output type.
 
 ## Common mistakes
 
@@ -184,7 +193,7 @@ numbers, and decimals. Refine it for domain-specific ids:
 ```ts
 import { z } from "zod";
 
-const positiveId = z.union([z.string().min(1), z.number().int().positive()]);
+const positiveId = z.union([z.string().min(1), z.int().positive()]);
 ```
 
 This union keeps both id forms while constraining the numeric branch. Use a
