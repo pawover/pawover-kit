@@ -48,13 +48,24 @@ feature you use:
 | Feature | Peer dependencies |
 | --- | --- |
 | React hooks | `react` |
-| Alova hooks | `alova` + `react` |
+| Alova hooks | `alova` + the framework package for your `statesHook` (`react`, `vue`, …) |
 | Math utilities (`MathUtil`, `CurrencyUtil.toRealValue`) | `mathjs` |
 | Vite proxy utility (`ViteUtil.toProxy`) | `vite` |
 | Zod schemas | `zod` |
 
 ```sh
-pnpm add react alova mathjs vite zod
+pnpm add @pawover/kit
+
+# React + alova
+pnpm add react alova
+
+# Vue + alova
+pnpm add vue alova
+
+# Other features, only when used
+pnpm add mathjs
+pnpm add vite
+pnpm add zod
 ```
 
 ## Core patterns

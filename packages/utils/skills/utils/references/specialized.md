@@ -37,10 +37,11 @@ CurrencyUtil.toRealValue(math, "0.1", undefined, false); // 0.1
 removes it, and `undefined` keeps the native `Intl` symbol. `toRealValue`
 returns `null` for `null` / `undefined` input.
 
-`numberFormat`, `moneyFormat`, `resolveSymbol`, `integerFormat`, `percentFormat`,
-and `percentText` are `Intl`-based and need no `mathjs`. The formatters default
-to `locale: "en-US"` and `emptyText: ""`, and return `emptyText` for `null`,
-`undefined`, `NaN`, and `±Infinity`.
+`numberFormat`, `moneyFormat`, `integerFormat`, `percentFormat`, and
+`percentText` are `Intl`-based and need no `mathjs`. The formatters default to
+`locale: "en-US"` and `emptyText: ""`, and return `emptyText` for `null`,
+`undefined`, `NaN`, and `±Infinity`. `resolveSymbol` is also `Intl`-based but
+takes a currency code string and has no `emptyText` contract.
 
 ```ts
 import { CurrencyUtil } from "@pawover/kit-utils";
@@ -52,12 +53,14 @@ CurrencyUtil.numberFormat(400, { minimumFractionDigits: 0, maximumFractionDigits
 CurrencyUtil.numberFormat(1234.5, { minimumFractionDigits: 0, maximumFractionDigits: 2, useGrouping: false }); // "1234.5"
 
 CurrencyUtil.resolveSymbol("CNY"); // "¥"
-CurrencyUtil.resolveSymbol("LKR", "si-LK"); // "රු."
+CurrencyUtil.resolveSymbol("LKR", { locale: "si-LK" }); // "රු."
+CurrencyUtil.resolveSymbol("AUD", { locale: "en-US" }); // "A$"
 CurrencyUtil.resolveSymbol("XYZ"); // null
 
 CurrencyUtil.moneyFormat(1234.5); // "$ 1,234.50"
 CurrencyUtil.moneyFormat(-1234.5, { signPlacement: "beforeSymbol" }); // "-$ 1,234.50"
 CurrencyUtil.moneyFormat(1234.5, { currency: "CNY", spacing: "none" }); // "¥1,234.50"
+CurrencyUtil.moneyFormat(1234.5, { currency: "AUD", symbol: "A$" }); // "A$ 1,234.50"
 CurrencyUtil.moneyFormat(1234.5, { signDisplay: "always", minusSign: "−", signPlacement: "beforeSymbol", spacing: "none" }); // "+$1,234.50"
 CurrencyUtil.moneyFormat(-1234.5, { signDisplay: "always", minusSign: "−", signPlacement: "beforeSymbol", spacing: "none" }); // "−$1,234.50"
 
@@ -66,17 +69,24 @@ CurrencyUtil.integerFormat(-2.5); // "-2"
 
 CurrencyUtil.percentFormat(0.25); // "25.0%"
 CurrencyUtil.percentFormat(0.25, { locale: "de-DE" }); // "25,0\u00A0%"
+CurrencyUtil.percentFormat(12.3456, { fractionDigits: 1, useGrouping: false }); // "1234.6%"
 
 CurrencyUtil.percentText(25); // "+25.0%"
 CurrencyUtil.percentText(-12.34); // "-12.3%"
+CurrencyUtil.percentText(12345.6, { useGrouping: false }); // "+12345.6%"
 ```
 
 `locale` changes grouping and fraction separators only; the currency symbol
 still comes from `currency` or the explicit `symbol`. `resolveSymbol(currency,
-locale?)` reads the symbol from the given locale; without it, codes in
-`CURRENCY_ENUM` use their mapped locale and the rest use `en-US`.
-`resolveSymbol` returns `null` for unknown ISO 4217 codes, while `moneyFormat`
-falls back to the uppercased code. `numberFormat` covers compact and
+{ locale? })` reads the symbol from the given locale; without it, codes in
+`CURRENCY_ENUM` use their mapped locale and the rest use `en-US`. It returns
+`null` for unknown ISO 4217 codes, accepts only the options object, and throws
+at runtime when a legacy positional locale is passed. `moneyFormat` falls back
+to the uppercased code when the symbol is unknown. Several currencies share the
+same symbol in their own locale: AUD, CAD, SGD, and NZD all resolve to `"$"`
+under `en-AU`, `en-CA`, `en-SG`, and `en-NZ`. `moneyFormat`'s `locale` never
+changes the symbol, so pass an explicit `symbol` such as `"A$"` when the amount
+must stay distinguishable. `numberFormat` covers compact and
 trailing-zero output through fraction options: compact is
 `{ minimumFractionDigits: 0, maximumFractionDigits: 2 }`, and dropping the
 grouping additionally sets `useGrouping: false`.
@@ -86,7 +96,8 @@ Negative zero formats as zero (`integerFormat(-0.5)` → `"0"`).
 sign and spacing follow the locale; `showSign: true` adds the locale sign,
 including for `0`. `percentText` takes a percent value instead, defaults to
 showing `+` for positives, and keeps the sign of values that round to `0.0`
-(`0.04` → `"+0.0%"`).
+(`0.04` → `"+0.0%"`). Both percent formatters accept `useGrouping: false` to
+drop thousands separators.
 `moneyFormat` signs through `signDisplay`: `"auto"` (default) only signs
 negatives, `"always"` signs positives and `0`, and `"exceptZero"` signs
 positives only. `minusSign` overrides the locale's native minus character.
@@ -225,10 +236,13 @@ ThemeUtil.THEME_MODE.DARK; // "dark"
 
 `MathUtil` is exposed from `@pawover/kit-utils/math` because `mathjs` is an
 optional peer. It wraps `mathjs` `bignumber` conversion, decimal formatting, and
-expression evaluation. `evaluate` accepts trusted expressions only; do not pass
-untrusted user input to it. `toPercent` / `fromPercent` need no `mathjs`: they
-convert between decimal and percent with a fixed precision, and return `null`
-for `null`, `undefined`, `NaN`, and `±Infinity`.
+expression evaluation. Numbers and numeric strings (including scientific
+notation such as `1e-7`) go straight to `bignumber`; only dirty text like
+`$1,234.56` is cleaned through `StringUtil.toNumber` first. `evaluate` accepts
+trusted expressions only; do not pass untrusted user input to it.
+`toPercent` / `fromPercent` need no `mathjs`: they convert between decimal and
+percent with a fixed precision, and return `null` for `null`, `undefined`, `NaN`,
+and `±Infinity`.
 
 ```ts
 import { create, all } from "mathjs";
@@ -270,3 +284,37 @@ const proxy = ViteUtil.toProxy(proxyList, { timeout: 5000 });
 `options` is spread into every proxy entry after the defaults, so it can override
 `changeOrigin`, `ws`, `secure`, or `rewrite`. Do not enable `secure: false` in a
 production proxy.
+
+## Helper quick reference
+
+A few frequently needed behaviors live on the core classes; their detailed
+behavior belongs with the class references linked below.
+
+| Helper | Behavior |
+| --- | --- |
+| `NumberUtil.clamp(value, [lower, upper])` | Bounds a number to a closed interval; validates its arguments like `within` (finite value, tuple of two finite numbers) and throws when `lower > upper`. The interval is always closed; `within` lets `includeLeft` / `includeRight` choose open or closed bounds. |
+| `ArrayUtil.uniqueBy(list, keyFn)` | Keeps the first item per `keyFn` result, preserves order, and accepts `readonly` input; `keyFn` receives the original input index. |
+| `TreeUtil.find` / `TreeUtil.forEach` option `prune(row, meta)` | Returning `true` skips that node's subtree; the node itself is still visited, and `find` can still match it. Keep it pure; its evaluation point depends on `strategy`. |
+| `TreeUtil.rowsToTree` option `orphan: "promote" \| "drop"` | `"promote"` (default) turns missing-parent rows into roots; `"drop"` discards them with their subtrees. Neither mode emits a parent cycle. |
+| `TreeUtil.rowsToTree` option `rootParentId` | Treats rows whose `parentId` equals this sentinel value, such as `"0"` or `0`, as roots; this holds even when a row with that id exists. Omit it when roots are the nullish or self-referencing parent rows, or, under `orphan: "promote"`, rows with a missing parent. |
+| `TreeUtil.treeToRows` options | The traversal options without `prune`; `parentId` and other fields are copied as-is. |
+
+```ts
+import { ArrayUtil, NumberUtil, TreeUtil } from "@pawover/kit-utils";
+
+NumberUtil.clamp(11, [1, 10]); // 10
+ArrayUtil.uniqueBy([{ id: 1 }, { id: 1 }], (row) => row.id); // [{ id: 1 }]
+
+const tree = [{ id: 1, disabled: false, children: [{ id: 2, disabled: true }] }];
+TreeUtil.find(tree, (row) => row.id === 2, { prune: (row) => row.disabled });
+
+const rows: { id: number; parentId: number | null }[] = [
+  { id: 1, parentId: null },
+  { id: 2, parentId: 999 },
+];
+TreeUtil.rowsToTree(rows, { orphan: "drop" }); // [{ id: 1, parentId: null, children: [] }]
+```
+
+See [array, object, and string helpers](array-object-string.md) for `uniqueBy`
+in context and [tree operations](tree.md) for `prune` and `orphan`.
+

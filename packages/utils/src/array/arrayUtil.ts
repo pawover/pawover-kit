@@ -274,8 +274,42 @@ export class ArrayUtil {
   }
 
   /**
+   * 按标识去重
+   * - 通过 `keyFn` 的返回值判重，保留首次出现的元素与原顺序
+   *
+   * @param initialList 初始数组
+   * @param keyFn 标识函数，`index` 为去重前原数组的下标
+   * @returns 去重后的新数组
+   * @example
+   * ```ts
+   * ArrayUtil.uniqueBy([{ id: 1 }, { id: 2 }, { id: 1 }], (row) => row.id); // [{ id: 1 }, { id: 2 }]
+   * ArrayUtil.uniqueBy([3, 1, 3, 2], (n) => n); // [3, 1, 2]
+   * ```
+   */
+  static uniqueBy<T, K = T> (initialList: readonly T[], keyFn: (row: T, index: number) => K): T[] {
+    if (!TypeUtil.isArray(initialList)) {
+      return [];
+    }
+
+    const keys = new Set<K>();
+
+    return initialList.filter((row, index) => {
+      const key = keyFn(row, index);
+
+      if (keys.has(key)) {
+        return false;
+      }
+
+      keys.add(key);
+
+      return true;
+    });
+  }
+
+  /**
    * 数组选择
    * - 一次性应用 `filter` 和 `map` 操作
+   * - `filter` 为类型谓词时，返回类型与 `mapper` 入参收窄为谓词目标类型
    *
    * @param initialList 初始数组
    * @param filter filter 函数
@@ -284,14 +318,25 @@ export class ArrayUtil {
    * @example
    * ```ts
    * const list = [1, 2, 3, 4];
+   * const animals = [{ kind: "cat" as const, meows: true }, { kind: "dog" as const, barks: true }];
    *
-   * // 重载 1: 仅过滤
+   * // 重载 1: 类型谓词，无 mapper，返回收窄后的类型
+   * ArrayUtil.pick(animals, (row): row is { kind: "cat"; meows: boolean } => row.kind === "cat");
+   * // [{ kind: "cat", meows: true }]
+   *
+   * // 重载 2: 类型谓词 + mapper，mapper 入参为收窄后的类型
+   * ArrayUtil.pick(animals, (row): row is { kind: "cat"; meows: boolean } => row.kind === "cat", (row) => row.meows);
+   * // [true]
+   *
+   * // 重载 3: 普通条件，无 mapper
    * ArrayUtil.pick(list, (n) => n % 2 === 0); // [2, 4]
    *
-   * // 重载 2: 过滤 + 映射
+   * // 重载 4: 普通条件 + mapper
    * ArrayUtil.pick(list, (n) => n % 2 === 0, (n) => n * 2); // [4, 8]
    * ```
    */
+  static pick<const T, S extends T> (initialList: readonly T[], filter: (row: T, index: number) => row is S): S[];
+  static pick<const T, S extends T, K> (initialList: readonly T[], filter: (row: T, index: number) => row is S, mapper: (row: S, index: number) => K): K[];
   static pick<const T> (initialList: readonly T[], filter: (row: T, index: number) => boolean): T[];
   static pick<const T, K = T> (initialList: readonly T[], filter: (row: T, index: number) => boolean, mapper: (row: T, index: number) => K): K[];
   static pick<const T, K = T> (initialList: readonly T[], filter: (row: T, index: number) => boolean, mapper?: ((row: T, index: number) => K) | undefined) {

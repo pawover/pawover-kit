@@ -1,5 +1,25 @@
 # @pawover/kit-utils
 
+## 1.2.0-alpha.3
+
+### Minor Changes
+
+- 08ed137: `ArrayUtil.pick` 新增类型谓词重载：`filter` 为 `(row) => row is S` 时返回 `S[]`，传 `mapper` 时其入参收窄为 `S`；`TreeUtil.forEach` / `find` / `filter` / `map` 接受 `readonly` 节点数组。
+- 08ed137: **破坏性变更（按 minor 发布）**：`CurrencyUtil.resolveSymbol` 移除位置参数 `locale`，只接受对象选项 `{ locale }`，调用方需从 `resolveSymbol(currency, "en-US")` 改为 `resolveSymbol(currency, { locale: "en-US" })`；旧的位置参数（`string` / `string[]` / `Intl.Locale`）在运行期抛错。符号解析行为与 `moneyFormat` 的符号推导不变，`moneyFormat` 的 `locale` 仍只影响数字分组与小数位。
+- 4ff4bd1: `TreeUtil.rowsToTree` 新增 `rootParentId` 选项：`parentId` 等于自定义根标记（如 `"0"` 或 `0`）的行视为根节点，即使存在同 id 的行也不挂到其下；未传时不额外识别根标记，nullish 与自引用为根，`orphan: "promote"` 下缺失父节点的行也会提升为根，默认行为不变。
+
+## 1.2.0-alpha.2
+
+### Minor Changes
+
+- 3c8581f: 新增 `NumberUtil.clamp` 与 `ArrayUtil.uniqueBy`；`NumberUtil.clamp` 与 `within` 采用一致的入参校验：`value` / `input` 必须为有限数，`interval` 必须为两个有限数字组成的二元组（`NaN` 与 `±Infinity` 抛错）。`TreeUtil.find` / `TreeUtil.forEach` 支持 `prune` 剪枝选项（返回 `true` 时不再下探该节点子树，需为纯函数，求值时机随 `strategy` 不同）；`TreeUtil.rowsToTree` 新增 `orphan` 选项，默认 `"promote"` 保持缺失父节点提升为根，可选 `"drop"` 丢弃缺失父节点的节点及其子树（两种模式都不输出父链成环的行）；`TreeUtil.treeToRows` 的 options 不含 `prune`，运行期传入也会被忽略。
+
+## 1.1.1-alpha.1
+
+### Patch Changes
+
+- 069e4b9: 修复 `CurrencyUtil.toRealValue` 对科学计数法数值的有损转换（`1e-7` 不再变成 `17`），`toBignumber` 对数字与纯数值字符串直接走 `bignumber`，脏文本仍保留抽数能力；同时为 `CurrencyUtil.percentFormat` / `CurrencyUtil.percentText` 增加 `useGrouping` 选项以支持关闭千分位。
+
 ## 1.1.1-alpha.0
 
 ### Patch Changes

@@ -1,4 +1,4 @@
-import { CurrencyUtil, I18nUtil, StringUtil, TypeUtil } from "@pawover/kit/utils";
+import { ArrayUtil, CurrencyUtil, I18nUtil, NumberUtil, StringUtil, TreeUtil, TypeUtil } from "@pawover/kit/utils";
 import type { CountryCode } from "@pawover/kit/utils";
 import { MathUtil } from "@pawover/kit/utils/math";
 import { all, create } from "mathjs";
@@ -164,6 +164,29 @@ const invalidResolveSymbol: string = CurrencyUtil.resolveSymbol("XYZ");
 // @ts-expect-error — resolveSymbol 的 locale 不接受 number
 CurrencyUtil.resolveSymbol("USD", 1);
 
+// resolveSymbol — 只接受对象选项
+CurrencyUtil.resolveSymbol("AUD", { locale: "en-US" });
+CurrencyUtil.resolveSymbol("AUD", { locale: ["zz-ZZ", "en-US"] });
+CurrencyUtil.resolveSymbol("AUD", {});
+
+// @ts-expect-error — resolveSymbol 已移除位置参数，只接受对象选项
+CurrencyUtil.resolveSymbol("AUD", "en-US");
+
+// @ts-expect-error — 位置形式传 locale 数组同样不再接受
+CurrencyUtil.resolveSymbol("AUD", ["zz-ZZ", "en-US"]);
+
+// @ts-expect-error — Intl.Locale 实例不是选项对象
+CurrencyUtil.resolveSymbol("AUD", new Intl.Locale("en-US"));
+
+// @ts-expect-error — 对象选项的 locale 不接受 number
+CurrencyUtil.resolveSymbol("AUD", { locale: 1 });
+
+// @ts-expect-error — 对象选项没有 local 字段
+CurrencyUtil.resolveSymbol("AUD", { local: "en-US" });
+
+// @ts-expect-error — 对象写法的返回值仍是 string | null
+const invalidResolveSymbolOptions: string = CurrencyUtil.resolveSymbol("XYZ", { locale: "en-US" });
+
 // CurrencyUtil 格式化方法 — locale 为 Intl.LocalesArgument，不得收窄为枚举 locale
 // @ts-expect-error — numberFormat 的 locale 不接受 number
 CurrencyUtil.numberFormat(1, { locale: 1 });
@@ -180,6 +203,12 @@ const invalidPercentFormatNull: null = CurrencyUtil.percentFormat(null);
 
 // @ts-expect-error — percentFormat 的 locale 不接受 number
 CurrencyUtil.percentFormat(0.25, { locale: 1 });
+
+// @ts-expect-error — percentFormat 的 useGrouping 不接受 number
+CurrencyUtil.percentFormat(0.25, { useGrouping: 1 });
+
+// @ts-expect-error — percentText 的 useGrouping 不接受 number
+CurrencyUtil.percentText(25, { useGrouping: 1 });
 
 // @ts-expect-error — integerFormat 的 locale 不接受 number
 CurrencyUtil.integerFormat(1, { locale: 1 });
@@ -200,3 +229,100 @@ const invalidToPercent: number = MathUtil.toPercent(0.25);
 
 // @ts-expect-error — fromPercent 返回 number | null，不是 number
 const invalidFromPercent: number = MathUtil.fromPercent(25);
+
+// NumberUtil.clamp — 返回 number，参数为 number 与二元组
+// @ts-expect-error — clamp 返回 number，不是 string
+const invalidClamp: string = NumberUtil.clamp(5, [1, 10]);
+
+// @ts-expect-error — clamp 的 value 只接受 number
+NumberUtil.clamp("5", [1, 10]);
+
+// @ts-expect-error — clamp 的 interval 必须是二元组
+NumberUtil.clamp(5, [1, 10, 20]);
+
+// ArrayUtil.uniqueBy — 返回元素类型数组，keyFn 为必填
+// @ts-expect-error — uniqueBy 返回 T[]，不是 keyFn 的返回类型
+const invalidUniqueBy: string[] = ArrayUtil.uniqueBy([1, 2], (n) => String(n));
+
+// @ts-expect-error — uniqueBy 必须提供 keyFn
+ArrayUtil.uniqueBy([1, 2]);
+
+// ArrayUtil.pick — 类型谓词重载把结果与 mapper 入参收窄为 S
+interface PickAnimal {
+  kind: "cat" | "dog";
+  name: string;
+}
+
+interface PickCat extends PickAnimal {
+  kind: "cat";
+  meows: boolean;
+}
+
+interface PickDog extends PickAnimal {
+  kind: "dog";
+  barks: boolean;
+}
+
+const pickAnimals: PickAnimal[] = [{ kind: "cat", name: "Ada" }];
+const isPickCat = (row: PickAnimal): row is PickCat => row.kind === "cat";
+const pickCats = ArrayUtil.pick(pickAnimals, isPickCat);
+const pickCatMeows = ArrayUtil.pick(pickAnimals, isPickCat, (row) => row.meows);
+
+// @ts-expect-error — 谓词无 mapper 时返回 PickCat[]，不是 PickDog[]
+const invalidPickResult: PickDog[] = ArrayUtil.pick(pickAnimals, isPickCat);
+
+// @ts-expect-error — 谓词收窄后的 mapper 返回 boolean[]，不是 PickAnimal[]
+const invalidPickMapped: PickAnimal[] = ArrayUtil.pick(pickAnimals, isPickCat, (row) => row.meows);
+
+// @ts-expect-error — 非谓词 filter 时 mapper 入参为 PickAnimal，不接受 PickCat
+ArrayUtil.pick(pickAnimals, (row) => row.kind === "cat", (row: PickCat) => row.name);
+
+// @ts-expect-error — 谓词收窄结果为 PickCat[]，不能 push PickDog
+pickCats.push({ kind: "dog", name: "Rex", barks: true });
+
+// TreeUtil — 遍历与转换方法接受 readonly 数组
+const readonlyTree: readonly { id: number; children: { id: number }[] }[] = [{ id: 1, children: [{ id: 2 }] }];
+
+TreeUtil.forEach(readonlyTree, (node) => node.id);
+TreeUtil.find(readonlyTree, (node) => node.id === 2);
+TreeUtil.filter(readonlyTree, (node) => node.id !== 2);
+TreeUtil.map(readonlyTree, (node) => ({ ...node }));
+
+// TreeUtil prune — 仅 find / forEach 支持，回调必须返回 boolean
+const prunableTree = [{ id: 1, disabled: false, children: [] as { id: number; disabled: boolean; children: unknown[] }[] }];
+
+// @ts-expect-error — prune 必须返回 boolean，不是 id
+TreeUtil.find(prunableTree, () => true, { prune: (node) => node.id });
+
+// @ts-expect-error — prune 的 meta 没有 path 字段
+TreeUtil.forEach(prunableTree, () => undefined, { prune: (_node, meta) => meta.path === undefined });
+
+// @ts-expect-error — filter 不支持 prune
+TreeUtil.filter(prunableTree, () => true, { prune: () => true });
+
+// @ts-expect-error — map 不支持 prune
+TreeUtil.map(prunableTree, (node) => node, { prune: () => true });
+
+// @ts-expect-error — treeToRows 的 options 由 TreeForeachOptions Omit 掉 prune
+TreeUtil.treeToRows(prunableTree, { prune: () => true });
+
+// TreeUtil.rowsToTree orphan — 只接受 promote / drop
+// @ts-expect-error — orphan 不接受 "keep"
+TreeUtil.rowsToTree([{ id: 1 }], { orphan: "keep" });
+
+// @ts-expect-error — orphan 不接受 boolean
+TreeUtil.rowsToTree([{ id: 1 }], { orphan: true });
+
+// TreeUtil.rowsToTree rootParentId — 接受 PropertyKey 根标记值
+TreeUtil.rowsToTree([{ id: 1 }], { rootParentId: "0" });
+TreeUtil.rowsToTree([{ id: 1 }], { rootParentId: 0 });
+TreeUtil.rowsToTree([{ id: 1 }], { rootParentId: Symbol("root") });
+
+// @ts-expect-error — rootParentId 只接受 PropertyKey，不接受对象
+TreeUtil.rowsToTree([{ id: 1 }], { rootParentId: { root: true } });
+
+// @ts-expect-error — rootParentId 只接受 PropertyKey，不接受 null
+TreeUtil.rowsToTree([{ id: 1 }], { rootParentId: null });
+
+// @ts-expect-error — rootParentId 拼写固定为 rootParentId
+TreeUtil.rowsToTree([{ id: 1 }], { rootParentID: "0" });

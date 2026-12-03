@@ -50,12 +50,12 @@ function normalize(input: unknown) {
 
 ```ts
 import { z } from "zod";
-import { id, stringNoEmpty, integerPositive } from "@pawover/kit/zod";
+import { id, stringNoEmpty, intPositive } from "@pawover/kit/zod";
 
 const userSchema = z.object({
   id: id, // string 或 number，均非空
   name: stringNoEmpty, // 非空字符串
-  age: integerPositive, // 正整数和零
+  age: intPositive, // 非负安全整数（含 0）
 });
 
 userSchema.parse({ id: 1, name: "张三", age: 18 });

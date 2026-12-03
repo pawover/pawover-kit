@@ -77,11 +77,12 @@ skills:
         status: active
         skills: [kit]
       - mistake: "Forget an optional peer dependency"
-        mechanism: "The feature fails when the corresponding module resolves alova, react, mathjs, vite, or zod."
+        mechanism: "The feature fails when the corresponding module resolves alova, the framework package for its statesHook (react, vue, ...), mathjs, vite, or zod."
         wrong_pattern: |
           pnpm add @pawover/kit
         correct_pattern: |
-          pnpm add @pawover/kit alova react
+          pnpm add @pawover/kit alova
+          # hooks/alova also needs the framework package matching createAlova's statesHook
         source: "package.json peerDependencies; site/guide/installation.md"
         priority: HIGH
         status: active
@@ -173,6 +174,9 @@ skills:
       - "NumberUtil"
       - "CurrencyUtil"
       - "CurrencyUtil formatting helpers (numberFormat / moneyFormat / resolveSymbol / integerFormat / percentFormat / percentText), moneyFormat signDisplay/minusSign, MathUtil.toPercent / fromPercent, TypeUtil.isFiniteNumber"
+      - "NumberUtil.clamp, ArrayUtil.uniqueBy, TreeUtil prune option, TreeUtil.rowsToTree orphan option, TreeUtil.rowsToTree rootParentId option"
+      - "ArrayUtil.pick type-predicate overloads; readonly tree input for forEach / find / filter / map"
+      - "CurrencyUtil.resolveSymbol object-only options (positional locale removed)"
       - "DateTimeUtil"
       - "EnvUtil"
       - "FunctionUtil"
@@ -338,7 +342,7 @@ skills:
   - name: "Alova request hooks"
     slug: alova-hooks
     domain: hooks
-    description: "Wrap Alova request, pagination, and watcher hooks with React lifecycle callbacks."
+    description: "Wrap Alova request, pagination, and watcher hooks with lifecycle callbacks; framework-agnostic, driven by the Alova instance's statesHook."
     type: framework
     framework: Alova
     packages:
@@ -350,8 +354,9 @@ skills:
       - "onBeforeRequest / onSuccess / onError / onComplete"
       - "immediate defaults"
       - "pagination update"
+      - "statesHook (ReactHook / VueHook / SvelteHook / SolidHook)"
     tasks:
-      - "Send an Alova request from a React component with lifecycle callbacks"
+      - "Send an Alova request from a React, Vue, Svelte, or Solid component with lifecycle callbacks"
       - "Add pagination state to an Alova method handler"
       - "Re-run a request when watched state changes"
     failure_modes:
@@ -376,13 +381,14 @@ skills:
         priority: HIGH
         status: active
         skills: [alova-hooks]
-      - mistake: "Forget the alova or react peer"
-        mechanism: "The hooks resolve alova/client and React at runtime."
+      - mistake: "Forget the alova peer or the framework adapter for the chosen statesHook"
+        mechanism: "The hooks resolve alova and alova/client at runtime; the framework package is resolved by the adapter imported into createAlova."
         wrong_pattern: |
           pnpm add @pawover/kit-hooks
         correct_pattern: |
-          pnpm add @pawover/kit-hooks alova react
-        source: "packages/hooks/package.json"
+          pnpm add @pawover/kit-hooks alova
+          # then, per framework: react + ReactHook, vue + VueHook, ...
+        source: "packages/hooks/package.json; packages/hooks/src/alova"
         priority: CRITICAL
         status: active
         skills: [alova-hooks, kit]
@@ -473,15 +479,16 @@ skills:
     covers:
       - "id / idAllowEmpty"
       - "string / stringNoEmpty / stringAllowEmpty / stringEmpty"
-      - "number / integer / positive / negative"
+      - "number (finite) / int family (safe integers, |n| ≤ 2^53−1)"
       - "bigint variants"
       - "boolean / symbol / propertyKey"
-      - "anyObject / plainObject"
+      - "anyObject / plainObject (symbol keys kept, numeric keys read back as strings, plain objects only)"
       - "empty / any / unknown / never"
     tasks:
       - "Validate ids and common scalar values"
       - "Compose a form or API payload schema"
       - "Choose nullable versus empty-string variants"
+      - "Validate values with the int* schemas within the safe-integer bound"
     failure_modes:
       - mistake: "Read AllowEmpty as empty-string-friendly"
         mechanism: "stringAllowEmpty is z.string().nullish(); the nullable variant is about null/undefined."
@@ -516,6 +523,17 @@ skills:
         priority: MEDIUM
         status: active
         skills: [zod-schemas]
+      - mistake: "Expect int to accept values beyond the safe-integer range"
+        mechanism: "int is z.int() with format safeint; 2 ** 53 and 1e20 are rejected while Number.MAX_SAFE_INTEGER is accepted."
+        wrong_pattern: |
+          int.parse(2 ** 53); // throws
+        correct_pattern: |
+          int.parse(Number.MAX_SAFE_INTEGER);
+          bigint.parse(2n ** 53n); // for larger values
+        source: "packages/zod/src/type.ts; test/unit/zod/numberSchema.test.ts"
+        priority: HIGH
+        status: active
+        skills: [zod-schemas]
 
 tensions:
   - name: "Aggregate import convenience vs standalone package size"
@@ -543,7 +561,7 @@ cross_references:
     reason: "Hooks are only available from /hooks/react, not the package root."
   - from: kit
     to: alova-hooks
-    reason: "Alova hooks require the alova and react peers."
+    reason: "Alova hooks require the alova peer; the UI framework comes from the Alova instance's statesHook."
   - from: kit
     to: eslint-preset
     reason: "The ESLint preset is a default export from its own subpath."
@@ -555,7 +573,7 @@ cross_references:
     reason: "TreeUtil accepts the TreeLike shapes defined by @pawover/kit-types."
   - from: react-hooks
     to: alova-hooks
-    reason: "Both live in @pawover/kit-hooks and share the React peer, but use different subpaths."
+    reason: "Both live in @pawover/kit-hooks but use different subpaths; only /react needs the react peer."
 
 gaps:
   - skill: utils

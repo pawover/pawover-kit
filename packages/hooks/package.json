@@ -109,7 +109,7 @@
   "dependencies": {
     "@pawover/kit-types": "workspace:*",
     "@pawover/kit-utils": "workspace:*",
-    "es-toolkit": "^1.53.1",
+    "es-toolkit": "^1.53.2",
     "type-fest": "^5.10.0"
   },
   "devDependencies": {

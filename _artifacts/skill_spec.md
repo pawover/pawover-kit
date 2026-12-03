@@ -27,7 +27,7 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | `react-hooks`   | framework | `@pawover/kit-hooks`        | `useMount`, `useUnmount`, `useLatest`, `useResponsive`, `useTitle`                                                                                                                                                   | 4             |
 | `alova-hooks`   | framework | `@pawover/kit-hooks`        | `useAlovaRequest`, `useAlovaPagination`, `useAlovaWatcher`, lifecycle callbacks, `immediate` defaults                                                                                                                | 3             |
 | `eslint-preset` | core      | `@pawover/kit-eslint-rules` | Factory, group options, group/layer overrides, React Compiler switch, Vue parser, globs, style quick switches (`resolveStylisticShortcuts` / `resolveVueNamingShortcuts` / `mergeGroupOverrides` in `src/config.ts`) | 5             |
-| `zod-schemas`   | core      | `@pawover/kit-zod`          | Ids, scalar schemas, nullable variants, object records                                                                                                                                                               | 3             |
+| `zod-schemas`   | core      | `@pawover/kit-zod`          | Ids, scalar schemas, safe-int `int*` schemas, nullable variants, object records                                                                                                                                        | 4             |
 
 ## Failure mode inventory
 
@@ -37,9 +37,9 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | `types`         | 4     | Runtime import of a type-only package; required `TreeLike` children; global entries imported instead of configured; callback ref with `PropsWithRef`         |
 | `utils`         | 6     | `merge` matcher append assumption; rejected tree parent; `find` mutation; `isChineseID` checksum assumption; `MathUtil` subpath; static class instantiation  |
 | `react-hooks`   | 4     | Async `useMount` cleanup; SSR `useResponsive`; `useLatest` re-render assumption; multiple `useTitle` instances                                               |
-| `alova-hooks`   | 3     | Watcher `immediate`; pagination `onPageChange`; missing `alova`/`react` peers                                                                                |
+| `alova-hooks`   | 3     | Watcher `immediate`; pagination `onPageChange`; missing `alova` peer or `statesHook`                                                                         |
 | `eslint-preset` | 5     | `javascript` switch; factory `ignores`/`renamePlugins`; manual upstream plugins; React type-aware without TypeScript; quick switch precedence vs `overrides` |
-| `zod-schemas`   | 3     | `AllowEmpty` naming; `id` domain; `empty` meaning                                                                                                            |
+| `zod-schemas`   | 4     | `AllowEmpty` naming; `id` domain; `empty` meaning; safe-int bound (`int*`)                                                                                   |
 
 ## Tensions and cross-references
 
@@ -76,7 +76,8 @@ non-obvious failure modes that are not visible from the type signatures alone.
   `test/types/`.
 - Consequential decisions:
   - Split hooks into `react-hooks` and `alova-hooks` because they have different
-    peers, APIs, and developer tasks.
+    peers, APIs, and developer tasks; `alova-hooks` is framework-agnostic and
+    takes its framework from the Alova instance's `statesHook`.
   - Keep one `utils` skill instead of one per class; the classes are commonly
     used together and share static-class and nullish conventions.
   - Document `createBeforeRequestMiddleware` as internal and direct consumers to
@@ -173,6 +174,22 @@ non-obvious failure modes that are not visible from the type signatures alone.
 - Checks: `pnpm vitest run test/unit/utils/currencyUtil.test.ts — passed`;
   `pnpm check:skills` after recording.
 
+### 2026-11-23 — utils fixes (scientific notation, percent grouping)
+
+- Scope: `MathUtil.toBignumber` keeps scientific-notation values exact (numbers
+  and numeric strings go straight to `bignumber`; dirty text such as
+  `$1,234.56` still goes through `StringUtil.toNumber`), and `percentFormat` /
+  `percentText` accept `useGrouping` (default `true`).
+- Guidance: `references/specialized.md` documents both behaviors with examples
+  (`toBignumber(math, "1e-7")` stays `1e-7`;
+  `percentFormat(..., { useGrouping: false })` drops separators).
+- Source evidence: `packages/utils/src/math/mathUtil.ts`,
+  `packages/utils/src/currency/currencyUtil.ts`,
+  `packages/utils/src/currency/index.type.ts`,
+  `test/unit/utils/{mathUtil,currencyUtil}.test.ts`.
+- Checks: `pnpm vitest run` on the two unit files — 131 passed;
+  `pnpm check:skills` after recording.
+
 ### Existing executable evidence
 
 The skills reuse the repository's existing tests rather than duplicating them:
@@ -198,3 +215,119 @@ The skills reuse the repository's existing tests rather than duplicating them:
 - Consider repository distribution (Claude/Cursor plugin or GitHub installer)
   only if the maintainer wants pre-install discovery; the current batch is
   package-only.
+
+### 2026-11-25 — `NumberUtil.clamp`, `ArrayUtil.uniqueBy`, `TreeUtil` prune / orphan
+
+- Scope: `NumberUtil.clamp(value, [lower, upper])` bounds to a closed interval,
+  validates its arguments like `within` (finite value, tuple of two finite
+  numbers), and throws on reversed bounds; `ArrayUtil.uniqueBy(list, keyFn)`
+  keeps the first item per key (`readonly` input, element-typed result, original
+  input index); `TreeUtil.find` / `TreeUtil.forEach` accept `prune(row, meta)` to
+  skip a subtree while still visiting the node, and it must be pure;
+  `TreeUtil.rowsToTree` accepts `orphan` (`"promote"` default, `"drop"` discards
+  missing-parent rows with their subtrees); `TreeUtil.treeToRows` options exclude
+  `prune`, which is also ignored at runtime.
+- Guidance: `references/specialized.md` holds the quick-reference table;
+  `references/array-object-string.md` adds `uniqueBy` to the selection table;
+  `references/tree.md` covers `prune`, `orphan`, and the `treeToRows` option
+  set; `SKILL.md` mentions all three in its core patterns. Neither `orphan` mode
+  emits a parent cycle.
+- Source evidence: `packages/utils/src/number/numberUtil.ts`,
+  `packages/utils/src/array/arrayUtil.ts`,
+  `packages/utils/src/tree/{treeUtil,find,forEach,index.type}.ts`,
+  `test/unit/utils/{numberUtil,arrayUtil,treeUtil}.test.ts`,
+  `test/types/utils/utilsApi.test.type.ts`.
+- Checks: `pnpm test:types`, `pnpm check:types:packages`, `pnpm test`,
+  `pnpm test:coverage` after implementation; `pnpm check:skills` after recording.
+
+### 2026-11-25 — `rowsToTree` `rootParentId`
+
+- Scope: `TreeUtil.rowsToTree` accepts `rootParentId` (a `PropertyKey`); a row
+  whose `parentId` equals the sentinel (for example `"0"` or `0`) is a root,
+  including in `orphan: "drop"` mode, and stays a root even when a row has that
+  id. Omitting it adds no extra root marker: nullish and self-referencing parents
+  are roots, and `orphan: "promote"` also promotes rows whose parent is missing.
+  `treeToRows` copies `parentId` as-is, and the traversal methods never read it.
+- Guidance: `references/tree.md` documents the sentinel root marker and the
+  traversal independence; `SKILL.md` and `references/specialized.md` carry short
+  mentions.
+- Source evidence: `packages/utils/src/tree/{treeUtil,index.type}.ts`,
+  `test/unit/utils/treeUtil.test.ts`, `test/types/utils/utilsApi.test.type.ts`.
+- Checks: `pnpm test:types`, `pnpm check:types:packages`, `pnpm test`,
+  `pnpm test:coverage`; `pnpm check:skills` after recording.
+
+### 2026-11-25 — `pick` predicate overloads, readonly tree inputs, symbol notes
+
+- Scope: `ArrayUtil.pick` accepts a type-predicate `filter`, returning `S[]`
+  or narrowing the `mapper` input to `S`; `TreeUtil.forEach` / `find` /
+  `filter` / `map` accept `readonly` node arrays; the docs warn that AUD / CAD /
+  SGD / NZD share `$` in their own locales and that `clamp` is always closed
+  while `within` takes `includeLeft` / `includeRight`.
+- Guidance: `references/array-object-string.md` (pick row and predicate example),
+  `references/tree.md` (readonly input), `references/specialized.md` (currency
+  symbol note, clamp row), plus JSDoc on `resolveSymbol` / `moneyFormat` /
+  `clamp`.
+- Source evidence: `packages/utils/src/array/arrayUtil.ts`,
+  `packages/utils/src/tree/treeUtil.ts`,
+  `packages/utils/src/currency/currencyUtil.ts`,
+  `packages/utils/src/number/numberUtil.ts`,
+  `test/types/utils/utilsApi.test.type.ts`.
+- Checks: `pnpm test:types`, `pnpm check:types:packages`, `pnpm test`,
+  `pnpm test:coverage`; `pnpm check:skills` after recording.
+
+### 2026-11-25 — `resolveSymbol` object-only options
+
+- Scope: `CurrencyUtil.resolveSymbol(currency, options?)` accepts only the object
+  form `{ locale }`; the positional `locale` was removed as a breaking change
+  and a runtime guard now rejects the legacy positional shapes (`string`,
+  `string[]`, `Intl.Locale`) with a migration hint. The symbol lookup behavior is
+  unchanged, and `moneyFormat`'s `locale` still affects number grouping only
+  while its symbol comes from `currency` (`CURRENCY_ENUM` locale) or an explicit
+  `symbol`.
+- Guidance: `references/specialized.md` shows the object form, states that
+  distinguishing AUD/CAD/SGD/NZD requires an explicit `symbol` for
+  `moneyFormat`, and keeps `resolveSymbol` out of the `emptyText` formatter list;
+  JSDoc documents the single object signature.
+- Source evidence: `packages/utils/src/currency/{currencyUtil,index.type}.ts`,
+  `test/unit/utils/currencyUtil.test.ts`,
+  `test/types/utils/utilsApi.test.type.ts`.
+- Checks: `pnpm test:types`, `pnpm check:types:packages`, `pnpm test`;
+  `pnpm check:skills` after recording.
+
+### 2026-12-03 — zod safe-integer and record guidance
+
+- Scope: `zod-schemas` guidance and the `@pawover/kit-zod` package description
+  only. The `z.int()` source change, tests, and `site/api/zod` pages belong to
+  the preceding source ticket and are the reviewed evidence, not this batch's
+  edits.
+- Guidance: `SKILL.md` now labels the integer family as safe integers
+  (`|n| ≤ 2^53−1`), documents record key and object-type behavior (symbol keys
+  kept, numeric keys read back as strings, arrays / `Date` / `Map` / class
+  instances rejected), and states that `z.infer` is the output type while
+  `z.ZodInt` still infers `number`. `library_version` moved from `0.0.4` to
+  `0.1.0` after re-verification against the package version.
+- Package metadata: the description now lists id, string, number, integer,
+  bigint, boolean, symbol, propertyKey, record, and nullable variants. The
+  intent-managed frontmatter fields and `skill_tree.yaml` are untouched.
+- Source evidence: `packages/zod/src/{index,server,type}.ts`,
+  `test/unit/zod/{numberSchema,otherSchema}.test.ts`,
+  `test/types/zod/zodApi.test.type.ts`; Spec #64 / ticket #66.
+- Checks: `pnpm exec intent validate`, `pnpm check:skills`; the zod entry is
+  recorded with 0 pending, unrelated pending items are reported separately.
+
+### 2026-12-03 — `int*` rename follow-up (ticket #68)
+
+- Scope: documentation and metadata only. The six `integer*` exports were
+  renamed to `int*` by ticket #67 with no aliases kept; source, tests, and
+  `site/api/zod` pages are the reviewed evidence, not this batch's edits.
+- Guidance: `SKILL.md` tables, imports, `.parse` examples, the `z.infer`
+  paragraph, and prose references now use `int` / `intAllowEmpty` /
+  `intPositive` / `intPositiveAllowEmpty` / `intNegative` /
+  `intNegativeAllowEmpty`. English prose uses of "integer(s)" as a common noun
+  are kept. `@pawover/kit-zod` description lists `int` instead of `integer`.
+- Records: the `zod-schemas` inventory and failure-mode rows above use the new
+  names; the earlier batch note is preserved as history. The review report is
+  regenerated and recorded after the rename so `SKILL.md`, the three zod source
+  files, the renamed `site/api/zod` pages, and both changesets have 0 pending.
+- Checks: `pnpm exec intent validate`, `pnpm check:changesets`,
+  `pnpm check:skills`; unrelated pending items are reported separately.

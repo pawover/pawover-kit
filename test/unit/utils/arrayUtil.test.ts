@@ -200,6 +200,25 @@ describe("ArrayUtil", () => {
     it("should return empty array when no items match filter", () => {
       expect(ArrayUtil.pick([1, 3], (n) => n > 10)).toEqual([]);
     });
+
+    it("should keep the original index for a type-predicate filter and its mapper", () => {
+      const entries = [
+        { kind: "cat" as const, meows: true },
+        { kind: "dog" as const, barks: true },
+        { kind: "cat" as const, meows: false },
+      ];
+      const isCat = (row: (typeof entries)[number]): row is { kind: "cat"; meows: boolean } => row.kind === "cat";
+      const indexes: number[] = [];
+      const meows = ArrayUtil.pick(entries, isCat, (row, index) => {
+        indexes.push(index);
+
+        return row.meows;
+      });
+
+      expect(ArrayUtil.pick(entries, isCat)).toEqual([{ kind: "cat", meows: true }, { kind: "cat", meows: false }]);
+      expect(meows).toEqual([true, false]);
+      expect(indexes).toEqual([0, 2]);
+    });
   });
 
   describe("replace", () => {
@@ -312,6 +331,66 @@ describe("ArrayUtil", () => {
 
     it("should handle empty array", () => {
       expect(ArrayUtil.fork([], (n) => true)).toEqual([[], []]);
+    });
+  });
+
+  describe("uniqueBy", () => {
+    it("should keep the first occurrence of each key", () => {
+      const list = [{ id: 1, name: "first" }, { id: 2, name: "second" }, { id: 1, name: "third" }];
+
+      expect(ArrayUtil.uniqueBy(list, (row) => row.id)).toEqual([
+        { id: 1, name: "first" },
+        { id: 2, name: "second" },
+      ]);
+    });
+
+    it("should preserve the original order", () => {
+      expect(ArrayUtil.uniqueBy([3, 1, 3, 2, 1], (n) => n)).toEqual([3, 1, 2]);
+    });
+
+    it("should accept a readonly array", () => {
+      const list: readonly number[] = [1, 1, 2];
+
+      expect(ArrayUtil.uniqueBy(list, (n) => n)).toEqual([1, 2]);
+    });
+
+    it("should pass the index to keyFn", () => {
+      const indexes: number[] = [];
+
+      ArrayUtil.uniqueBy([1, 2, 3], (n, index) => {
+        indexes.push(index);
+
+        return n;
+      });
+
+      expect(indexes).toEqual([0, 1, 2]);
+    });
+
+    it("should pass the original index of duplicate items to keyFn", () => {
+      const indexes: number[] = [];
+
+      ArrayUtil.uniqueBy([1, 1, 2], (n, index) => {
+        indexes.push(index);
+
+        return n;
+      });
+
+      expect(indexes).toEqual([0, 1, 2]);
+    });
+
+    it("should return a new array", () => {
+      const list = [1, 2];
+      const result = ArrayUtil.uniqueBy(list, (n) => n);
+
+      expect(result).not.toBe(list);
+    });
+
+    it("should return an empty array for empty input", () => {
+      expect(ArrayUtil.uniqueBy([], (n) => n)).toEqual([]);
+    });
+
+    it("should return an empty array for non-array input", () => {
+      expect(ArrayUtil.uniqueBy(null as unknown as number[], (n) => n)).toEqual([]);
     });
   });
 

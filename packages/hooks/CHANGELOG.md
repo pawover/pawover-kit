@@ -1,5 +1,28 @@
 # @pawover/kit-hooks
 
+## 0.1.1-alpha.3
+
+### Patch Changes
+
+- Updated dependencies [08ed137]
+- Updated dependencies [08ed137]
+- Updated dependencies [4ff4bd1]
+  - @pawover/kit-utils@1.2.0-alpha.3
+
+## 0.1.1-alpha.2
+
+### Patch Changes
+
+- Updated dependencies [3c8581f]
+  - @pawover/kit-utils@1.2.0-alpha.2
+
+## 0.1.1-alpha.1
+
+### Patch Changes
+
+- Updated dependencies [069e4b9]
+  - @pawover/kit-utils@1.1.1-alpha.1
+
 ## 0.1.1-alpha.0
 
 ### Patch Changes

@@ -8,4 +8,4 @@
 
 > `const` **id**: `ZodUnion`\<readonly \[`ZodString`, `ZodNumber`\]\>
 
-Defined in: [server.ts:3](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/zod/src/server.ts#L3)
+Defined in: [server.ts:3](https://github.com/pawover/pawover-kit/blob/0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef/packages/zod/src/server.ts#L3)

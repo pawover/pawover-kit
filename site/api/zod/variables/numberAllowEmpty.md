@@ -8,6 +8,6 @@
 
 > `const` **numberAllowEmpty**: `ZodOptional`\<`ZodNullable`\<`ZodNumber`\>\>
 
-Defined in: [type.ts:21](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/zod/src/type.ts#L21)
+Defined in: [type.ts:21](https://github.com/pawover/pawover-kit/blob/0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef/packages/zod/src/type.ts#L21)
 
 数字-可空

@@ -8,6 +8,6 @@
 
 > `const` **bigintPositive**: `ZodBigInt`
 
-Defined in: [type.ts:44](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/zod/src/type.ts#L44)
+Defined in: [type.ts:44](https://github.com/pawover/pawover-kit/blob/0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef/packages/zod/src/type.ts#L44)
 
-大数字-正整数和零
+BigInt 整数-正整数和零

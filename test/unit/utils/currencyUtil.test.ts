@@ -242,6 +242,41 @@ describe("CurrencyUtil", () => {
       const result = CurrencyUtil.toRealValue(math, "123.456", 2, false);
       expect(typeof result).toBe("number");
     });
+
+    it("should round scientific notation numbers to zero", () => {
+      expect(CurrencyUtil.toRealValue(math, 1e-7, 2, false)).toBe(0);
+      expect(CurrencyUtil.toRealValue(math, -3e-7, 2, false)).toBe(0);
+      expect(CurrencyUtil.toRealValue(math, 1.5e-7, 2, false)).toBe(0);
+      expect(CurrencyUtil.toRealValue(math, 9.99e-7, 2, false)).toBe(0);
+      expect(CurrencyUtil.toRealValue(math, 5.551115123125783e-17, 2, false)).toBe(0);
+    });
+
+    it("should keep the magnitude of large scientific notation numbers", () => {
+      expect(CurrencyUtil.toRealValue(math, 1e21, 2, false)).toBe(1e21);
+      expect(CurrencyUtil.toRealValue(math, 2e21, 2, false)).toBe(2e21);
+      expect(CurrencyUtil.toRealValue(math, 1.234e21, 2, false)).toBe(1.234e21);
+    });
+
+    it("should keep normal magnitudes unchanged", () => {
+      expect(CurrencyUtil.toRealValue(math, 1234.5678, 2, false)).toBe(1234.57);
+    });
+
+    it("should round scientific notation in string mode", () => {
+      expect(CurrencyUtil.toRealValue(math, 1e-7, 2)).toBe("0.00");
+      expect(CurrencyUtil.toRealValue(math, -3e-7, 2)).toBe("-0.00");
+      expect(CurrencyUtil.toRealValue(math, "5.551115123125783e-17", 2)).toBe("0.00");
+      expect(CurrencyUtil.toRealValue(math, 1e21, 2)).toBe("1000000000000000000000.00");
+    });
+
+    it("should trim surrounding whitespace in numeric strings", () => {
+      expect(CurrencyUtil.toRealValue(math, " 1e-7", 2)).toBe("0.00");
+      expect(CurrencyUtil.toRealValue(math, "1e-7 ", 2, false)).toBe(0);
+      expect(CurrencyUtil.toRealValue(math, "1e-7\n", 2, false)).toBe(0);
+    });
+
+    it("should still extract numbers from dirty text", () => {
+      expect(CurrencyUtil.toRealValue(math, "$1,234.5678", 2, false)).toBe(1234.57);
+    });
   });
 
   describe("resolveSymbol", () => {
@@ -253,20 +288,39 @@ describe("CurrencyUtil", () => {
 
     it("should return null for unknown currency code", () => {
       expect(CurrencyUtil.resolveSymbol("XYZ")).toBeNull();
-      expect(CurrencyUtil.resolveSymbol("XYZ", "si-LK")).toBeNull();
+      expect(CurrencyUtil.resolveSymbol("XYZ", { locale: "si-LK" })).toBeNull();
     });
 
     it("should use the given locale for the symbol", () => {
-      expect(CurrencyUtil.resolveSymbol("LKR", "si-LK")).toBe("රු.");
-      expect(CurrencyUtil.resolveSymbol("LKR", "ta-LK")).toBe("Rs.");
-      expect(CurrencyUtil.resolveSymbol("lkr", "si-LK")).toBe("රු.");
-      expect(CurrencyUtil.resolveSymbol("LKR", ["zz-ZZ", "si-LK"])).toBe("රු.");
-      expect(CurrencyUtil.resolveSymbol("CNY", "en-US")).toBe("CN¥");
+      expect(CurrencyUtil.resolveSymbol("LKR", { locale: "si-LK" })).toBe("රු.");
+      expect(CurrencyUtil.resolveSymbol("LKR", { locale: "ta-LK" })).toBe("Rs.");
+      expect(CurrencyUtil.resolveSymbol("lkr", { locale: "si-LK" })).toBe("රු.");
+      expect(CurrencyUtil.resolveSymbol("LKR", { locale: ["zz-ZZ", "si-LK"] })).toBe("රු.");
+      expect(CurrencyUtil.resolveSymbol("CNY", { locale: "en-US" })).toBe("CN¥");
     });
 
     it("should keep the default locale when locale is omitted", () => {
       expect(CurrencyUtil.resolveSymbol("USD")).toBe("$");
       expect(CurrencyUtil.resolveSymbol("LKR")).toBe("LKR");
+    });
+
+    it("should accept an options object as the only locale form", () => {
+      expect(CurrencyUtil.resolveSymbol("AUD", { locale: "en-US" })).toBe("A$");
+      expect(CurrencyUtil.resolveSymbol("CNY", {})).toBe(CurrencyUtil.resolveSymbol("CNY"));
+      expect(CurrencyUtil.resolveSymbol("XYZ", { locale: "en-US" })).toBeNull();
+    });
+
+    it("should reject the legacy positional locale form at runtime", () => {
+      const callWithPositional = CurrencyUtil.resolveSymbol as unknown as (currency: string, options?: unknown) => string | null;
+
+      expect(() => callWithPositional("AUD", "en-US")).toThrow("only accepts an options object");
+      expect(() => callWithPositional("AUD", ["en-US"])).toThrow("only accepts an options object");
+      expect(() => callWithPositional("AUD", new Intl.Locale("en-US"))).toThrow("only accepts an options object");
+    });
+
+    it("should read locale from options objects with any prototype", () => {
+      expect(CurrencyUtil.resolveSymbol("AUD", Object.create({ locale: "en-US" }))).toBe("A$");
+      expect(CurrencyUtil.resolveSymbol("AUD", Object.assign(Object.create(null), { locale: "en-US" }))).toBe("A$");
     });
 
     it("should return null for malformed currency code", () => {
@@ -382,6 +436,11 @@ describe("CurrencyUtil", () => {
     it("should resolve symbol from currency code", () => {
       expect(CurrencyUtil.moneyFormat(1234.5, { currency: "CNY" })).toBe("¥ 1,234.50");
       expect(CurrencyUtil.moneyFormat(1234.5, { currency: "EUR" })).toBe("€ 1,234.50");
+    });
+
+    it("should keep locale out of the symbol lookup", () => {
+      expect(CurrencyUtil.moneyFormat(1234.5, { currency: "AUD", locale: "en-US" })).toBe("$ 1,234.50");
+      expect(CurrencyUtil.moneyFormat(1234.5, { currency: "AUD", symbol: "A$" })).toBe("A$ 1,234.50");
     });
 
     it("should accept lowercase currency code", () => {
@@ -542,6 +601,11 @@ describe("CurrencyUtil", () => {
       expect(CurrencyUtil.percentFormat(0.2567, { fractionDigits: Number.NaN })).toBe("25.7%");
     });
 
+    it("should group digits by default and allow disabling grouping", () => {
+      expect(CurrencyUtil.percentFormat(12.3456, { fractionDigits: 1 })).toBe("1,234.6%");
+      expect(CurrencyUtil.percentFormat(12.3456, { fractionDigits: 1, useGrouping: false })).toBe("1234.6%");
+    });
+
     it("should show locale sign when enabled", () => {
       expect(CurrencyUtil.percentFormat(0.25, { locale: "de-DE", showSign: true })).toBe("+25,0\u00A0%");
     });
@@ -595,6 +659,11 @@ describe("CurrencyUtil", () => {
 
     it("should respect fraction digits", () => {
       expect(CurrencyUtil.percentText(12.345, { fractionDigits: 0 })).toBe("+12%");
+    });
+
+    it("should group digits by default and allow disabling grouping", () => {
+      expect(CurrencyUtil.percentText(12345.6)).toBe("+12,345.6%");
+      expect(CurrencyUtil.percentText(12345.6, { useGrouping: false })).toBe("+12345.6%");
     });
 
     it("should format percent with the given locale", () => {

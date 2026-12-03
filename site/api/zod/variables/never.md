@@ -8,4 +8,6 @@
 
 > `const` **never**: `ZodNever`
 
-Defined in: [type.ts:58](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/zod/src/type.ts#L58)
+Defined in: [type.ts:62](https://github.com/pawover/pawover-kit/blob/0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef/packages/zod/src/type.ts#L62)
+
+永不匹配的值
