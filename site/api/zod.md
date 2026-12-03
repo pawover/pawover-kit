@@ -16,9 +16,9 @@ Zod v4 Schema：30 个常用校验器，均为可直接引用的 schema 常量�
 | `empty` | `null \| undefined` 联合 |
 | `string` / `stringNoEmpty` / `stringAllowEmpty` / `stringEmpty` | 任意字符串 / 非空 / 可空 / 仅空串 |
 | `number` / `numberAllowEmpty` | 任意数字 / 可空 |
-| `integer` / `integerAllowEmpty` | 整数 / 可空 |
-| `integerPositive` / `integerPositiveAllowEmpty` | 非负整数（含 0）/ 可空 |
-| `integerNegative` / `integerNegativeAllowEmpty` | 非正整数（含 0）/ 可空 |
+| `int` / `intAllowEmpty` | 安全整数（\|n\| ≤ 2^53−1）/ 可空 |
+| `intPositive` / `intPositiveAllowEmpty` | 非负安全整数（含 0）/ 可空 |
+| `intNegative` / `intNegativeAllowEmpty` | 非正安全整数（含 0）/ 可空 |
 | `boolean` / `booleanAllowEmpty` | 布尔 / 可空 |
 | `bigint` 系列 | `bigint` / `bigintAllowEmpty` / `bigintPositive` / `bigintPositiveAllowEmpty` / `bigintNegative` / `bigintNegativeAllowEmpty` |
 | `symbol` | Symbol |
@@ -30,7 +30,7 @@ Zod v4 Schema：30 个常用校验器，均为可直接引用的 schema 常量�
 ## 用法
 
 ```ts
-import { id, stringNoEmpty, integerPositive } from "@pawover/kit/zod";
+import { id, stringNoEmpty, intPositive } from "@pawover/kit/zod";
 
 id.parse("abc"); // "abc"
 id.parse(42); // 42

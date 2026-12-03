@@ -2889,6 +2889,32 @@
         "Changed: docs/agents/project-facts.md at 19fa00916f44b8c15baff3386301b038e06446f3",
         "Content is repository facts only; no skill file or source behavior is described differently"
       ]
+    },
+    "source:site/api/zod.md": {
+      "fingerprint": "f9ee250e87bca04f8a19ac1a1564de2cce540c6193b457221f1b4800b57a75ad",
+      "snapshot": {
+        "site/api/zod.md": "83bcbc37cb2bb342361eef634facb34f15d4249667febc4a8e3f63d678331d12"
+      },
+      "head": "7e81872155f73cb33e23cda466e90bb041414123",
+      "outcome": "updated",
+      "reason": "Hand-written site pages were updated to the renamed int* exports and safe-integer semantics, matching packages/zod/src/type.ts and the zod skill guidance recorded earlier.",
+      "evidence": [
+        "Changed: site/api/zod.md at 7e81872155f73cb33e23cda466e90bb041414123",
+        "Names and safe-integer wording now match src/type.ts and SKILL.md"
+      ]
+    },
+    "source:site/examples/form-validation.md": {
+      "fingerprint": "1f77da24a39f328956eb10be2a2e6222b2a3345ec22b70b4e439a0b5aab326e7",
+      "snapshot": {
+        "site/examples/form-validation.md": "3549849f893ad827ae0867b91aab1926c897e850c9bab529993130843534149f"
+      },
+      "head": "7e81872155f73cb33e23cda466e90bb041414123",
+      "outcome": "updated",
+      "reason": "Hand-written site pages were updated to the renamed int* exports and safe-integer semantics, matching packages/zod/src/type.ts and the zod skill guidance recorded earlier.",
+      "evidence": [
+        "Changed: site/examples/form-validation.md at 7e81872155f73cb33e23cda466e90bb041414123",
+        "Names and safe-integer wording now match src/type.ts and SKILL.md"
+      ]
     }
   }
 }
