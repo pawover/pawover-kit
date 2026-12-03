@@ -127,19 +127,19 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "a13dada557a1e04936d7a57c54091368913d8035e26faa199caa5ad8b52f6687",
+      "fingerprint": "20f62241107f724ab27c15a70101abf0966fc5b392776a8e6909eb686b86a6ad",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "b16533e80b2720bce99b40709b22b0a629f3eb5499b46724e5133108f3845dea",
+        "package.json": "08083aea4bcc8662c3ab55940e85ad18e2b32c6f6e68252512cae4314827dc9c",
         "site/guide/import-paths.md": "4328a8580b56abcedf33e0ee66c76a7c746ca84e6e49fde19984999fc60ac0c2",
         "site/guide/installation.md": "b602a655c99affcd239443ef1bddf462630fd6d0a05a2a1f57b4c9554ff7e435",
         "skills/kit/SKILL.md": "36a8af5a863ea15f42b0de249c594a0e4f1e34cac08a8ea6e1e7ac0e35efd664"
       },
-      "head": "6083c717ee9b822e3c17643fb6f34d2d3a3200f6",
+      "head": "9c7a59c6b29fa6c24fb6f406221d2503c1b72217",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
-      "evidence": ["Changed: package.json at 6083c717ee9b822e3c17643fb6f34d2d3a3200f6"]
+      "reason": "Root package.json dependency version bumps for dev tooling and workspace packages only; no package exports, entry paths, or public API changes, and skill examples still compile.",
+      "evidence": ["Changed: package.json at 9c7a59c6b29fa6c24fb6f406221d2503c1b72217"]
     },
     "planning:_artifacts": {
       "fingerprint": "519a844c4630e39e9009643d7293f0efb6f2b0e1a8ae5a3b238979efc6a6daf4",

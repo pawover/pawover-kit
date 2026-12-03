@@ -13,6 +13,6 @@
     "build:source": "tsdown"
   },
   "dependencies": {
-    "rollup-plugin-visualizer": "^7.1.1"
+    "rollup-plugin-visualizer": "^7.3.0"
   }
 }
