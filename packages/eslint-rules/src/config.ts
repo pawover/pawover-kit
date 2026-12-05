@@ -10,6 +10,7 @@ import reactHooksRules from "./core.reactHooks.ts";
 import stylisticRules from "./core.stylistic.ts";
 import typescriptRules from "./core.typescript.ts";
 import vueRules from "./core.vue.ts";
+import vueTemplateRules from "./core.vueTemplate.ts";
 import { GLOB_EXCLUDE } from "./globExclude.ts";
 import { GLOB_JSX, GLOB_SOURCE, GLOB_TYPESCRIPT, GLOB_VUE } from "./globs.ts";
 import { plugins, reactTypeCheckedNames, reactTypeCheckedOff, reactWithoutTypeChecked } from "./plugins.ts";
@@ -82,6 +83,7 @@ const LAYER_NAMES = {
     setup: "pawover/vue/setup",
     parser: "pawover/vue/parser",
     rules: "pawover/vue/rules",
+    templateRules: "pawover/vue/template-rules",
   },
 } as const;
 
@@ -131,6 +133,9 @@ const importsSort = importsSortRules as unknown as PawoverESLintRuleMap;
 const react = reactRules as unknown as PawoverESLintRuleMap;
 const reactHooks = reactHooksRules as unknown as PawoverESLintRuleMap;
 const vue = vueRules as unknown as PawoverESLintRuleMap;
+const vueTemplate = vueTemplateRules as unknown as PawoverESLintRuleMap;
+/** `vueTemplate` 规则表键集合：用于把 `vue.overrides` 中的模板规则归属到模板层。 */
+const vueTemplateRuleIds = new Set(Object.keys(vueTemplate));
 
 /** react 映射中依赖类型信息的规则 id（`react/` 前缀） */
 const reactTypeCheckedRuleIds = new Set(reactTypeCheckedNames.map((name) => `react/${name}`));
@@ -320,8 +325,10 @@ export type PawoverESLintVueNamingCasing = "PascalCase" | "camelCase" | "kebab-c
 /**
  * vue 规则组选项
  *
- * 命名快捷项分别映射到模板标签、组件属性与自定义事件三条规则：单项优先于总开关 `naming`，
+ * 命名快捷项分别映射到模板标签、组件属性与自定义事件三条模板规则：单项优先于总开关 `naming`，
  * `overrides` 优先于全部快捷项。
+ *
+ * 命名快捷项依赖 `vueTemplate` 规则层（默认随 `vue` 启用）；`vueTemplate: false` 时不产生任何覆写。
  *
  * @example
  * ```ts
@@ -386,8 +393,25 @@ export interface PawoverESLintOptions {
   importsSort?: boolean | PawoverESLintRulesOverrideOptions;
   /** 启用 `react` 规则组（注册 `@eslint-react` 与 `eslint-plugin-react-hooks` 两个插件，默认开启 React Compiler 规则切换）；与 `typescript` 同开时，依赖类型信息的规则作用于 ts/tsx/jsx */
   react?: boolean | PawoverESLintReactOptions;
-  /** 启用 `vue` 规则组（vue / vue+ts 单文件组件；同时接入 vue-eslint-parser，与 `typescript` 同开时自动为 TypeScript parser 放行 `.vue` 扩展名；支持 `naming` 命名快捷项） */
+  /**
+   * 启用 `vue` 规则组的 script 规则（vue / vue+ts 单文件组件；同时接入 vue-eslint-parser，
+   * 与 `typescript` 同开时自动为 TypeScript parser 放行 `.vue` 扩展名；支持 `naming` 命名快捷项）
+   *
+   * 模板规则由 `vueTemplate` 控制，默认跟随本开关启用。
+   */
   vue?: boolean | PawoverESLintVueOptions;
+  /**
+   * 启用 `vue` 规则组的模板规则
+   *
+   * 未显式传入时跟随 `vue`：`vue: true` 默认启用，`vue: false` 默认关闭。
+   * 可独立开启（`vue: false, vueTemplate: true`），此时只检查模板；`vueTemplate: false` 时只检查 script，
+   * 且 `vue` 的 `naming` 命名快捷项无落点。
+   *
+   * 规则表包含同时作用于 script 与 template 的混合规则。
+   *
+   * @default 跟随 `vue`
+   */
+  vueTemplate?: boolean | PawoverESLintRulesOverrideOptions;
 }
 
 /** 将布尔 / 对象选项归一化为选项对象。 */
@@ -614,7 +638,6 @@ export function pawoverESLint (
     imports: enableImports = false,
     importsSort: enableImportsSort = false,
     react: enableReact = false,
-    vue: enableVue = false,
   } = options;
 
   const enableTypescript = Boolean(options.typescript);
@@ -626,14 +649,20 @@ export function pawoverESLint (
   const reactOptions = resolveOptions<PawoverESLintReactOptions>(options.react);
   const reactCompilerPreset = resolveReactCompilerPreset(reactOptions.compiler);
   const vueOptions = resolveOptions<PawoverESLintVueOptions>(options.vue);
+  const vueTemplateOptions = resolveOptions<PawoverESLintRulesOverrideOptions>(options.vueTemplate);
+  const enableVue = Boolean(options.vue);
+  const enableVueTemplate = options.vueTemplate === undefined
+    ? enableVue
+    : Boolean(options.vueTemplate);
+  const enableVueFiles = enableVue || enableVueTemplate;
 
-  const sourceFiles = enableVue
+  const sourceFiles = enableVueFiles
     ? [...GLOB_SOURCE, GLOB_VUE]
     : [...GLOB_SOURCE];
-  // 启用 vue 时，vue-eslint-parser 会把 `.vue` 交给 TypeScript parser 解析 script 块，
+  // 启用 vue 规则时，vue-eslint-parser 会把 `.vue` 交给 TypeScript parser 解析 script 块，
   // 需显式放行该非标准扩展名，否则 project service 会报「extension is non-standard」。
-  // 未启用 vue 时不触碰用户的 extraFileExtensions，原样透传。
-  const extraFileExtensions = enableVue
+  // 未启用 vue 规则时不触碰用户的 extraFileExtensions，原样透传。
+  const extraFileExtensions = enableVueFiles
     ? mergeExtraFileExtensions(typescriptOptions.parserOptions?.["extraFileExtensions"], [".vue"])
     : undefined;
   const typescriptParserOptions = {
@@ -673,7 +702,7 @@ export function pawoverESLint (
   ];
 
   if (enableTypescript) {
-    const typescriptRuleFiles = enableVue
+    const typescriptRuleFiles = enableVueFiles
       ? [...GLOB_TYPESCRIPT, GLOB_VUE]
       : [...GLOB_TYPESCRIPT];
     const typescriptParserFiles = enableReact
@@ -798,29 +827,56 @@ export function pawoverESLint (
     }
   }
 
-  if (enableVue) {
-    addGroup(configs, {
-      setup: LAYER_NAMES.vue.setup,
-      parserLayer: {
-        name: LAYER_NAMES.vue.parser,
-        files: [GLOB_VUE],
-        // vue processor 负责消费 `vue/comment-directive` 的 `clear` 消息，
-        // 缺失时每条 `clear` 都会作为错误暴露给用户。
-        processor: "vue/vue",
-        languageOptions: {
-          parser: plugins.vueParser,
-          parserOptions: enableTypescript
-            ? { parser: plugins.typescriptParser, ...typescriptParserOptions }
-            : {},
-        },
-      },
-      rules: LAYER_NAMES.vue.rules,
-      plugin: "vue",
-      pluginImpl: plugins.vue,
-      ruleMap: vue,
-      overrides: mergeGroupOverrides(resolveVueNamingShortcuts(vueOptions), vueOptions.overrides),
-      files: [GLOB_VUE],
+  if (enableVueFiles) {
+    // script 与 template 规则共用一次插件注册与 parser 注入，避免两组同时启用时重复配置。
+    configs.push({
+      name: LAYER_NAMES.vue.setup,
+      plugins: { vue: plugins.vue },
     });
+    configs.push({
+      name: LAYER_NAMES.vue.parser,
+      files: [GLOB_VUE],
+      // vue processor 负责消费 `vue/comment-directive` 的 `clear` 消息，
+      // 缺失时每条 `clear` 都会作为错误暴露给用户。
+      processor: "vue/vue",
+      languageOptions: {
+        parser: plugins.vueParser,
+        parserOptions: enableTypescript
+          ? { parser: plugins.typescriptParser, ...typescriptParserOptions }
+          : {},
+      },
+    });
+
+    const [templateOverrideEntries, scriptOverrideEntries] = ArrayUtil.fork(
+      Object.entries(vueOptions.overrides ?? {}),
+      ([ruleId]) => vueTemplateRuleIds.has(ruleId),
+    );
+
+    if (enableVue) {
+      configs.push({
+        name: LAYER_NAMES.vue.rules,
+        files: [GLOB_VUE],
+        rules: {
+          ...vue,
+          ...Object.fromEntries(scriptOverrideEntries),
+        },
+      });
+    }
+
+    if (enableVueTemplate) {
+      configs.push({
+        name: LAYER_NAMES.vue.templateRules,
+        files: [GLOB_VUE],
+        rules: {
+          ...vueTemplate,
+          ...(enableVue
+            ? resolveVueNamingShortcuts(vueOptions)
+            : {}),
+          ...Object.fromEntries(templateOverrideEntries),
+          ...(vueTemplateOptions.overrides ?? {}),
+        },
+      });
+    }
   }
 
   let result = composer<PawoverESLintConfigLayer, PawoverESLintConfigNames>(...configs);

@@ -45,6 +45,10 @@ pawoverESLint({ react: { compiler: "recommended" } });
 pawoverESLint({ react: { compiler: "latest" } });
 pawoverESLint({ react: { compiler: false } });
 
+pawoverESLint({ vue: true, vueTemplate: false });
+pawoverESLint({ vue: false, vueTemplate: true });
+pawoverESLint({ vueTemplate: { overrides: { "vue/no-v-html": "off" } } });
+
 pawoverESLint({
   react: {
     // @ts-expect-error — compiler 只接受 boolean / "recommended" / "latest"
@@ -76,6 +80,12 @@ pawoverESLint({ typescript: "yes" });
 
 // @ts-expect-error — 开关必须是 boolean 或选项对象，不是数字
 pawoverESLint({ vue: 1 });
+
+// @ts-expect-error — vueTemplate 开关必须是 boolean 或 { overrides }，不是字符串
+pawoverESLint({ vueTemplate: "yes" });
+
+// @ts-expect-error — vueTemplate 是顶层开关，不属于 PawoverESLintVueOptions
+pawoverESLint({ vue: { vueTemplate: true } });
 
 // @ts-expect-error — 顶层 parserOptions 已移除，应使用 typescript.parserOptions
 pawoverESLint({ parserOptions: "projectService" });

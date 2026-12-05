@@ -5,6 +5,7 @@ import { pawoverESLint, GLOB_EXCLUDE, GLOB_TYPESCRIPT } from "@pawover/kit/eslin
 import type { PawoverESLintConfigNames, PawoverESLintOptions } from "@pawover/kit/eslint-rules";
 import stylisticCoreRules from "../../../packages/eslint-rules/src/core.stylistic.ts";
 import vueCoreRules from "../../../packages/eslint-rules/src/core.vue.ts";
+import vueTemplateCoreRules from "../../../packages/eslint-rules/src/core.vueTemplate.ts";
 import {
   getReactHooksPresetRules,
   normalizeRuleLevel,
@@ -16,8 +17,15 @@ import {
 
 /** `core.stylistic.ts` 现状规则映射（默认值守卫基准）。 */
 const STYLISTIC_DEFAULTS = stylisticCoreRules as Record<string, unknown>;
-/** `core.vue.ts` 现状规则映射（默认值守卫基准）。 */
-const VUE_DEFAULTS = vueCoreRules as Record<string, unknown>;
+/** `core.vue.ts` script 规则映射（默认值守卫基准）。 */
+const VUE_SCRIPT_DEFAULTS = vueCoreRules as Record<string, unknown>;
+/** `core.vueTemplate.ts` 模板规则映射（默认值守卫基准）。 */
+const VUE_TEMPLATE_DEFAULTS = vueTemplateCoreRules as Record<string, unknown>;
+/** script + 模板合并后的全表（等价于拆分前 `core.vue.ts` 全表）。 */
+const VUE_DEFAULTS: Record<string, unknown> = {
+  ...VUE_SCRIPT_DEFAULTS,
+  ...VUE_TEMPLATE_DEFAULTS,
+};
 
 const ALL_OPTIONS: PawoverESLintOptions = {
   typescript: true,
@@ -76,6 +84,14 @@ function findUnresolvedRules(configs: Linter.Config[]): string[] {
 /** 按层名称查找配置。 */
 function findLayer(configs: Linter.Config[], name: PawoverESLintConfigNames): Linter.Config | undefined {
   return configs.find((config) => config.name === name);
+}
+
+/** 合并 vue script 与 template 两个规则层。 */
+function collectVueRules(configs: Linter.Config[]): Record<string, unknown> {
+  return {
+    ...findLayer(configs, "pawover/vue/rules")?.rules,
+    ...findLayer(configs, "pawover/vue/template-rules")?.rules,
+  };
 }
 
 describe("pawoverESLint", () => {
@@ -335,7 +351,7 @@ describe("layer composition", () => {
 
     expect(defaultLayers).toBe(3);
     expect(typescriptOnlyLayers).toBe(6);
-    expect(fullLayers).toBe(20);
+    expect(fullLayers).toBe(21);
   });
 
   it("should give every layer a unique name", async () => {
@@ -553,7 +569,7 @@ describe("stylistic shortcuts", () => {
   it("should not link quotes to vue/html-quotes", async () => {
     const configs = await resolvePreset({ stylistic: { quotes: "single" }, vue: true });
     const stylisticRules = findLayer(configs, "pawover/stylistic/rules")?.rules;
-    const vueRules = findLayer(configs, "pawover/vue/rules")?.rules;
+    const vueRules = findLayer(configs, "pawover/vue/template-rules")?.rules;
 
     // 快捷项只编译 stylistic 自有规则，不产生 vue 规则覆写
     expect(stylisticRules).not.toHaveProperty("vue/html-quotes");
@@ -582,6 +598,70 @@ describe("stylistic shortcuts", () => {
   });
 });
 
+describe("vue template split", () => {
+  it("should keep script and template rule keys disjoint", () => {
+    const scriptKeys = Object.keys(VUE_SCRIPT_DEFAULTS);
+    const templateKeys = Object.keys(VUE_TEMPLATE_DEFAULTS);
+
+    expect(scriptKeys.filter((ruleId) => templateKeys.includes(ruleId))).toEqual([]);
+    expect(Object.keys(VUE_DEFAULTS)).toHaveLength(252);
+  });
+
+  it("should merge script and template layers back to the pre-split table", async () => {
+    const configs = await resolvePreset({ vue: true });
+    const scriptLayer = findLayer(configs, "pawover/vue/rules");
+    const templateLayer = findLayer(configs, "pawover/vue/template-rules");
+
+    expect(Object.keys(scriptLayer?.rules ?? {})).toHaveLength(113);
+    expect(Object.keys(templateLayer?.rules ?? {})).toHaveLength(139);
+    expect(scriptLayer?.rules).toEqual(VUE_SCRIPT_DEFAULTS);
+    expect(templateLayer?.rules).toEqual(VUE_TEMPLATE_DEFAULTS);
+    expect(collectVueRules(configs)).toEqual(VUE_DEFAULTS);
+  });
+
+  it("should skip the template layer when vueTemplate is false", async () => {
+    const configs = await resolvePreset({ vue: true, vueTemplate: false });
+
+    expect(findLayer(configs, "pawover/vue/rules")).toBeDefined();
+    expect(findLayer(configs, "pawover/vue/template-rules")).toBeUndefined();
+  });
+
+  it("should allow template-only checks when vue is disabled", async () => {
+    const configs = await resolvePreset({ vue: false, vueTemplate: true });
+
+    expect(findLayer(configs, "pawover/vue/setup")).toBeDefined();
+    expect(findLayer(configs, "pawover/vue/parser")?.processor).toBe("vue/vue");
+    expect(findLayer(configs, "pawover/vue/template-rules")?.rules).toEqual(VUE_TEMPLATE_DEFAULTS);
+    expect(findLayer(configs, "pawover/vue/rules")).toBeUndefined();
+  });
+
+  it("should not apply naming shortcuts without the template layer", async () => {
+    const rules = findLayer(
+      await resolvePreset({ vue: { naming: "kebab-case" }, vueTemplate: false }),
+      "pawover/vue/rules",
+    )?.rules;
+
+    expect(rules?.["vue/component-name-in-template-casing"]).toBeUndefined();
+    expect(rules?.["vue/attribute-hyphenation"]).toBeUndefined();
+    expect(rules?.["vue/v-on-event-hyphenation"]).toBeUndefined();
+  });
+
+  it("should route vue overrides to the layer owning the rule", async () => {
+    const configs = await resolvePreset({
+      vue: {
+        overrides: {
+          "vue/no-dupe-keys": "off",
+          "vue/no-v-html": "off",
+        },
+      },
+    });
+
+    expect(findLayer(configs, "pawover/vue/rules")?.rules).toMatchObject({ "vue/no-dupe-keys": "off" });
+    expect(findLayer(configs, "pawover/vue/rules")?.rules).not.toHaveProperty("vue/no-v-html");
+    expect(findLayer(configs, "pawover/vue/template-rules")?.rules).toMatchObject({ "vue/no-v-html": "off" });
+  });
+});
+
 describe("vue naming shortcuts", () => {
   const namingRuleIds = [
     "vue/component-name-in-template-casing",
@@ -590,26 +670,28 @@ describe("vue naming shortcuts", () => {
   ] as const;
 
   it("should not add any naming override when shortcuts are omitted", async () => {
-    const layer = findLayer(await resolvePreset({ vue: {} }), "pawover/vue/rules");
+    const configs = await resolvePreset({ vue: {} });
+    const templateLayer = findLayer(configs, "pawover/vue/template-rules");
 
-    // 整表全等：命名快捷项未传时装配结果必须与 core.vue.ts 逐条一致
-    expect(layer?.rules).toEqual(VUE_DEFAULTS);
+    // 整表全等：命名快捷项未传时 script + template 合并结果必须与拆分前 core.vue.ts 逐条一致
+    expect(collectVueRules(configs)).toEqual(VUE_DEFAULTS);
     for (const ruleId of namingRuleIds) {
-      expect(layer?.rules?.[ruleId], ruleId).toEqual(VUE_DEFAULTS[ruleId]);
+      expect(templateLayer?.rules?.[ruleId], ruleId).toEqual(VUE_TEMPLATE_DEFAULTS[ruleId]);
     }
   });
 
   it("should keep the boolean vue: true path untouched", async () => {
-    const rules = findLayer(await resolvePreset({ vue: true }), "pawover/vue/rules")?.rules;
+    const configs = await resolvePreset({ vue: true });
+    const rules = collectVueRules(configs);
 
     expect(rules).toEqual(VUE_DEFAULTS);
     for (const ruleId of namingRuleIds) {
-      expect(rules?.[ruleId], ruleId).toEqual(VUE_DEFAULTS[ruleId]);
+      expect(rules?.[ruleId], ruleId).toEqual(VUE_TEMPLATE_DEFAULTS[ruleId]);
     }
   });
 
   it("should switch all three naming rules for naming: kebab-case", async () => {
-    const rules = findLayer(await resolvePreset({ vue: { naming: "kebab-case" } }), "pawover/vue/rules")?.rules;
+    const rules = findLayer(await resolvePreset({ vue: { naming: "kebab-case" } }), "pawover/vue/template-rules")?.rules;
 
     expect(rules?.["vue/component-name-in-template-casing"]).toEqual([
       2,
@@ -621,7 +703,7 @@ describe("vue naming shortcuts", () => {
   });
 
   it("should only switch the matching rule for a single templateNaming shortcut", async () => {
-    const rules = findLayer(await resolvePreset({ vue: { templateNaming: "kebab-case" } }), "pawover/vue/rules")?.rules;
+    const rules = findLayer(await resolvePreset({ vue: { templateNaming: "kebab-case" } }), "pawover/vue/template-rules")?.rules;
 
     expect(rules?.["vue/component-name-in-template-casing"]).toEqual([
       2,
@@ -629,8 +711,8 @@ describe("vue naming shortcuts", () => {
       { registeredComponentsOnly: false },
     ]);
     // 未传的单项保持预设默认值：不得回退到未传的 naming 而联动其他规则
-    expect(rules?.["vue/attribute-hyphenation"]).toEqual(VUE_DEFAULTS["vue/attribute-hyphenation"]);
-    expect(rules?.["vue/v-on-event-hyphenation"]).toEqual(VUE_DEFAULTS["vue/v-on-event-hyphenation"]);
+    expect(rules?.["vue/attribute-hyphenation"]).toEqual(VUE_TEMPLATE_DEFAULTS["vue/attribute-hyphenation"]);
+    expect(rules?.["vue/v-on-event-hyphenation"]).toEqual(VUE_TEMPLATE_DEFAULTS["vue/v-on-event-hyphenation"]);
   });
 
   it("should let single naming shortcuts win over the global naming switch", async () => {
@@ -639,7 +721,7 @@ describe("vue naming shortcuts", () => {
         naming: "kebab-case",
         templateNaming: "PascalCase",
       },
-    }), "pawover/vue/rules")?.rules;
+    }), "pawover/vue/template-rules")?.rules;
 
     expect(rules?.["vue/component-name-in-template-casing"]).toEqual([
       2,
@@ -656,7 +738,7 @@ describe("vue naming shortcuts", () => {
         naming: "camelCase",
         overrides: { "vue/attribute-hyphenation": "off" },
       },
-    }), "pawover/vue/rules")?.rules;
+    }), "pawover/vue/template-rules")?.rules;
 
     expect(rules?.["vue/attribute-hyphenation"]).toBe("off");
     expect(rules?.["vue/component-name-in-template-casing"]).toEqual([
@@ -679,7 +761,7 @@ describe("vue deprecated stylistic bridge rules", () => {
   ] as const;
 
   it("should disable rules that upstream merged into stylistic/list-style", async () => {
-    const rules = findLayer(await resolvePreset({ vue: true }), "pawover/vue/rules")?.rules;
+    const rules = collectVueRules(await resolvePreset({ vue: true }));
 
     // 上游复用 @stylistic 实现会触发运行时弃用告警，默认必须为 0 且不带配置对象
     for (const ruleId of deprecatedBridgeRuleIds) {
@@ -690,7 +772,7 @@ describe("vue deprecated stylistic bridge rules", () => {
 
 describe("vue severity tuning and stylistic alignment", () => {
   it("should soften rules that cannot be assumed for every consumer", async () => {
-    const rules = findLayer(await resolvePreset({ vue: true }), "pawover/vue/rules")?.rules;
+    const rules = collectVueRules(await resolvePreset({ vue: true }));
 
     // `useTemplateRef` 是 Vue 3.5+ API，预设不假设消费端版本，降为警告提醒迁移
     expect(rules?.["vue/prefer-use-template-ref"]).toBe(1);
@@ -701,7 +783,7 @@ describe("vue severity tuning and stylistic alignment", () => {
   });
 
   it("should align the template operator style with the stylistic group", async () => {
-    const rules = findLayer(await resolvePreset({ vue: true }), "pawover/vue/rules")?.rules;
+    const rules = collectVueRules(await resolvePreset({ vue: true }));
 
     // 运算符置于行首，与 stylistic/operator-linebreak 方向一致；三元表达式保留宽赦
     expect(rules?.["vue/operator-linebreak"]).toEqual([2, "before", { overrides: { "?": "ignore", ":": "ignore" } }]);
