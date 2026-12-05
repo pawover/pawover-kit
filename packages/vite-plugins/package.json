@@ -6,7 +6,7 @@
     "url": "https://github.com/pawover"
   },
   "description": "Vite plugins: CSS @layer order injection, asset type generation, and a naive-ui css-render layering runtime plugin",
-  "version": "0.0.0",
+  "version": "0.1.0-alpha.0",
   "type": "module",
   "keywords": [
     "pawover",
