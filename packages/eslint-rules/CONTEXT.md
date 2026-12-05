@@ -59,7 +59,7 @@ _Avoid_: 第二个 vue 组（二者是同一规则组的 script / template 两�
 
 #### Extension Rules（扩展规则）
 
-上游 `eslint-plugin-vue` 中复刻 ESLint 核心规则的 38 条扩展规则，保留在 script 层。`vueTemplate: false` 时它们仍可能处理模板表达式（规则自身遍历模板 AST），属已确认行为，文档不得表述为「关闭模板后完全不触碰模板」。其中 37 条同时作用于 script 与 template 的混合规则归 `vueTemplate`。
+上游 `eslint-plugin-vue` 中复刻 ESLint 核心规则的 Extension Rules 实测分布为 34 条 script / 6 条 template。`vueTemplate: false` 时 template 层关闭，但 script 层规则仍可能处理模板表达式（规则自身遍历模板 AST），属已确认行为，文档不得表述为「关闭模板后完全不触碰模板」。template 层的 6 条同时作用于 script 与 template，由 `vueTemplate.overrides` 控制。
 _Avoid_: 模板规则（与纯模板规则混为一谈）
 
 #### 规则存在性校验（Rule Existence Check）

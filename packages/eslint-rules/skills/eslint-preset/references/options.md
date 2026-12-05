@@ -91,7 +91,7 @@ touched: `semi-spacing`, `semi-style`, `no-extra-semi`, `quote-props`, and
 `vue/html-quotes` (HTML attribute quotes stay at `double` regardless of the
 switch).
 
-**`VueOptions`**:
+**`PawoverESLintVueOptions`**:
 
 - `naming?: "PascalCase" | "camelCase" | "kebab-case"` — one-shot setter for
   `vue/component-name-in-template-casing`, `vue/attribute-hyphenation`, and

@@ -58,7 +58,7 @@ eslint-rules 中启用、但 Oxlint 无原生实现的规则记录在 `src/unsup
 | :--- | :--- | :--- |
 | `javascript` | 5 | `no-dupe-args`、`require-atomic-updates`、`no-octal`、`no-undef-init`、`strict` |
 | `typescript` | 2 | `ts/member-ordering`、`ts/typedef` |
-| `stylistic` | 63 | 原生无 stylistic 插件；全部 `stylistic/*` 启用项无对应 |
+| `stylistic` | 62 | 原生无 stylistic 插件；62 条 `stylistic/*` 启用项无对应（另 1 条 `jsx-pascal-case` 归 react 组） |
 | `imports` | 0 | 全部对齐 |
 | `vue` | 32 | script 中无原生对应的 Vue 规则（如 `vue/order-in-components`、`vue/define-macros-order`） |
 | `react` | 50 | 46 条无原生对应 + 4 条 type-aware |

@@ -11,7 +11,7 @@
 
 > 一个基于 TypeScript 的开源工具包合集：类型工具、静态工具类、React / Alova Hooks、ESLint / Oxlint 规则集与 Zod Schema，开箱即用、类型完备。
 
-pawover-kit 是一个 pnpm 单体仓库（monorepo），由 6 个独立可发布的子包组成。根包 `@pawover/kit` 聚合重新导出所有子包，也可以按需单独安装使用。
+pawover-kit 是一个 pnpm 单体仓库（monorepo），由 7 个独立可发布的子包组成。根包 `@pawover/kit` 聚合重新导出所有子包，也可以按需单独安装使用。
 
 > 📚 **技术文档**：[https://pawover.github.io/pawover-kit/](https://pawover.github.io/pawover-kit/) —— 完整的 API 参考、指南与实战示例见文档站；本文档只保留最简介绍。
 
@@ -30,6 +30,7 @@ pawover-kit 是一个 pnpm 单体仓库（monorepo），由 6 个独立可发布
 | `@pawover/kit-hooks` | React + Alova Hooks | [![npm version](https://img.shields.io/npm/v/@pawover/kit-hooks.svg)](https://www.npmjs.com/package/@pawover/kit-hooks) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-hooks.svg)](https://www.npmjs.com/package/@pawover/kit-hooks) |
 | `@pawover/kit-eslint-rules` | ESLint 规则集（flat config） | [![npm version](https://img.shields.io/npm/v/@pawover/kit-eslint-rules.svg)](https://www.npmjs.com/package/@pawover/kit-eslint-rules) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-eslint-rules.svg)](https://www.npmjs.com/package/@pawover/kit-eslint-rules) |
 | `@pawover/kit-oxlint-rules` | Oxlint 纯原生预设（不加载 ESLint JS 插件） | [![npm version](https://img.shields.io/npm/v/@pawover/kit-oxlint-rules.svg)](https://www.npmjs.com/package/@pawover/kit-oxlint-rules) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-oxlint-rules.svg)](https://www.npmjs.com/package/@pawover/kit-oxlint-rules) |
+| `@pawover/kit-vite-plugins` | Vite 插件：层序注入与资源类型生成、Naive UI 样式分层 | [![npm version](https://img.shields.io/npm/v/@pawover/kit-vite-plugins.svg)](https://www.npmjs.com/package/@pawover/kit-vite-plugins) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-vite-plugins.svg)](https://www.npmjs.com/package/@pawover/kit-vite-plugins) |
 | `@pawover/kit-zod` | Zod v4 校验器 | [![npm version](https://img.shields.io/npm/v/@pawover/kit-zod.svg)](https://www.npmjs.com/package/@pawover/kit-zod) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-zod.svg)](https://www.npmjs.com/package/@pawover/kit-zod) |
 
 <blockquote style="background: rgba(9, 105, 218, 0.05); border-left: 4px solid #0969da; border-radius: 6px; padding: 12px 16px;">
@@ -52,6 +53,7 @@ pnpm add @pawover/kit-utils
 pnpm add @pawover/kit-hooks
 pnpm add @pawover/kit-eslint-rules
 pnpm add @pawover/kit-oxlint-rules
+pnpm add @pawover/kit-vite-plugins
 pnpm add @pawover/kit-zod
 ```
 
@@ -90,6 +92,8 @@ generateOxlintConfig({ typescript: true });
 // Zod Schema
 id.parse("abc"); // "abc"
 ```
+
+> Oxlint 预设与 ESLint 预设的差异、未覆盖清单与 `tsrs` 说明见 [site/api/oxlint-rules.md](site/api/oxlint-rules.md)。
 
 ## 环境要求
 

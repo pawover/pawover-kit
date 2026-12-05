@@ -86,7 +86,7 @@ export default pawoverESLint({
 
 - `vue.overrides` 按规则归属分区：模板规则键路由到模板层，`vueTemplate: false` 时不生效。
 - `vueTemplate.overrides` 不做规则归属过滤，应只传模板规则。
-- 38 条 Extension Rules 保留在 script 层，`vueTemplate: false` 时仍可能处理模板表达式。
+- Extension Rules 实测为 34 条 script / 6 条 template；`vueTemplate: false` 时 script 层规则仍可能处理模板表达式。
 
 ## 换行规则与 Prettier 对齐
 
@@ -248,7 +248,7 @@ const level: PawoverESLintSeverityLevel = 2; // 数字形式
 const name: PawoverESLintSeverityName = "error"; // 名称形式
 const severity: PawoverESLintSeverity = "warn"; // 两者皆可
 
-const config: PawoverESLintRuleConfig<[boolean]> = [2, { allowProperties: true }];
+const config: PawoverESLintRuleConfig<[boolean]> = [2, true];
 const plain: PawoverESLintRuleConfig = "off";
 ```
 

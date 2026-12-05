@@ -26,5 +26,5 @@ Defined in: `packages/eslint-rules/src/index.ts`
 
 ```ts
 const a: PawoverESLintRuleConfig = "error";
-const b: PawoverESLintRuleConfig<[boolean]> = [2, { allowProperties: true }];
+const b: PawoverESLintRuleConfig<[boolean]> = [2, true];
 ```

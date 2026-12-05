@@ -1,6 +1,6 @@
 # @pawover/kit-eslint-rules
 
-自包含 ESLint flat config 预设：9 个规则组、824 条规则（按配置层累加），全部上游插件随包精确锁定并自动注册。只需安装本包即可使用，无需另行安装或注册插件。
+自包含 ESLint flat config 预设：8 个规则组（`vue` 行合计 script 与模板两层，`vueTemplate` 单独控制模板层）、824 条规则（按配置层累加），全部上游插件随包精确锁定并自动注册。只需安装本包即可使用，无需另行安装或注册插件。
 
 ## 规则组
 
@@ -71,7 +71,7 @@ export default pawoverESLint({ typescript: true })
 `vue` 控制 script 规则并挂载 `vue/vue` processor；`vueTemplate` 控制模板规则层（`pawover/vue/template-rules`）。`vueTemplate` 未显式传入时跟随 `vue`。
 
 - `vue: false, vueTemplate: true`：只检查模板。
-- `vue: true, vueTemplate: false`：只检查 script；38 条 Extension Rules 仍在 script 层，仍可能处理模板表达式。
+- `vue: true, vueTemplate: false`：只检查 script；Extension Rules 实测 34 条在 script 层、6 条在 template 层，script 层规则仍可能处理模板表达式。
 - `vue.overrides` 按规则归属分区：模板规则键路由到模板层，`vueTemplate: false` 时不生效。
 - `vueTemplate.overrides` 不做规则归属过滤，应只传模板规则。
 

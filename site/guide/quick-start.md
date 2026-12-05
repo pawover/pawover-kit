@@ -1,6 +1,6 @@
 # 快速开始
 
-六个包各取一个典型用法，一分钟看完全部能力。
+各包各取一个典型用法，一分钟看完全部能力。
 
 ```ts
 import { TypeUtil } from "@pawover/kit/utils";

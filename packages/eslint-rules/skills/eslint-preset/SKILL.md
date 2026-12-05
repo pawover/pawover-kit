@@ -193,8 +193,8 @@ pawoverESLint({ vue: false, vueTemplate: true }); // template only
 - `vue.overrides` is split by rule ownership: template rule keys route to the
   template layer and do nothing when `vueTemplate: false`.
 - `vueTemplate.overrides` is not filtered; pass template rules only.
-- 38 Extension Rules stay in the script layer, so `vueTemplate: false` can still
-  touch template expressions.
+- Extension Rules are measured at 34 script / 6 template; script-layer rules
+  can still touch template expressions when `vueTemplate: false`.
 - The `naming` shortcuts need the template layer; `vueTemplate: false` produces no
   naming overrides.
 

@@ -73,7 +73,7 @@ export type PawoverESLintSeverity = PawoverESLintSeverityName | PawoverESLintSev
  * import type { PawoverESLintRuleConfig } from "@pawover/kit-eslint-rules";
  *
  * const a: PawoverESLintRuleConfig = "error";
- * const b: PawoverESLintRuleConfig<[boolean]> = [2, { allowProperties: true }];
+ * const b: PawoverESLintRuleConfig<[boolean]> = [2, true];
  * ```
  */
 export type PawoverESLintRuleConfig<RuleOptions extends unknown[] = unknown[]> =

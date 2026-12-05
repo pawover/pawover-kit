@@ -128,4 +128,4 @@ Defined in: `packages/eslint-rules/src/config.ts`
 
 Defined in: `packages/eslint-rules/src/config.ts`
 
-启用 `vue` 规则组的模板规则；未传入时跟随 `vue`（`vue: true` 默认启用，`vue: false` 默认关闭）。`vue: false, vueTemplate: true` 只检查模板；`vueTemplate: false` 时只检查 script，38 条 Extension Rules 仍可能处理模板表达式。`vueTemplate.overrides` 不做规则归属过滤。
+启用 `vue` 规则组的模板规则；未传入时跟随 `vue`（`vue: true` 默认启用，`vue: false` 默认关闭）。`vue: false, vueTemplate: true` 只检查模板；`vueTemplate: false` 时只检查 script，但 script 层规则（含 34 条 script 侧 Extension Rules）仍可能处理模板表达式。`vueTemplate.overrides` 不做规则归属过滤。

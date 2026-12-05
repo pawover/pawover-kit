@@ -3,7 +3,7 @@
  * 参考 Nuxt 的 scripts/test-attw.ts：绕开 atw `--pack` 内部调用 `npm pack` 的坑
  * （npm 读不懂 pnpm 的 workspace: 协议，在 monorepo 中不稳定），改为：
  * `pnpm pack`（pnpm 原生处理 workspace 协议）→ atw 直查生成的 tgz → 清理临时目录。
- * 覆盖根包 + 5 个子包；额外校验：exports 声明的每个目标文件必须存在于 tgz 内
+ * 覆盖根包 + 6 个子包；额外校验：exports 声明的每个目标文件必须存在于 tgz 内
  * （防止指向未打包的 src / 失效的 metadata.json 等）；attw（node16 profile）
  * 对全部 tarball 逐一检查类型解析。
  * 用法：pnpm check:pack
