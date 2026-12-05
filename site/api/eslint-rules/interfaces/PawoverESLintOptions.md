@@ -6,7 +6,7 @@
 
 # Interface: PawoverESLintOptions
 
-Defined in: [config.ts:381](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L381)
+Defined in: [config.ts:381](https://github.com/pawover/pawover-kit/blob/3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b/packages/eslint-rules/src/config.ts#L381)
 
 预设工厂选项
 
@@ -18,7 +18,7 @@ Defined in: [config.ts:381](https://github.com/pawover/pawover-kit/blob/1778057b
 ```ts
 const options: PawoverESLintOptions = {
   typescript: {
-    overrides: { "ts/strict-void-return": [1, { allowReturnAny: true }] },
+    overrides: { "typescript/strict-void-return": [1, { allowReturnAny: true }] },
   },
   react: true,
 };
@@ -38,29 +38,29 @@ const options: PawoverESLintOptions = {
 
 > `optional` **antfu?**: `boolean` \| [`PawoverESLintRulesOverrideOptions`](PawoverESLintRulesOverrideOptions.md)
 
-Defined in: [config.ts:389](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L389)
+Defined in: [config.ts:389](https://github.com/pawover/pawover-kit/blob/3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b/packages/eslint-rules/src/config.ts#L389)
 
 启用 `antfu` 规则组
 
 ***
 
-### imports?
+### import?
 
-> `optional` **imports?**: `boolean` \| [`PawoverESLintRulesOverrideOptions`](PawoverESLintRulesOverrideOptions.md)
+> `optional` **import?**: `boolean` \| [`PawoverESLintRulesOverrideOptions`](PawoverESLintRulesOverrideOptions.md)
 
-Defined in: [config.ts:391](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L391)
+Defined in: [config.ts:391](https://github.com/pawover/pawover-kit/blob/3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b/packages/eslint-rules/src/config.ts#L391)
 
-启用 `imports` 规则组（eslint-plugin-import-lite）
+启用 `import` 规则组（eslint-plugin-import-lite）
 
 ***
 
-### importsSort?
+### importSort?
 
-> `optional` **importsSort?**: `boolean` \| [`PawoverESLintRulesOverrideOptions`](PawoverESLintRulesOverrideOptions.md)
+> `optional` **importSort?**: `boolean` \| [`PawoverESLintRulesOverrideOptions`](PawoverESLintRulesOverrideOptions.md)
 
-Defined in: [config.ts:393](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L393)
+Defined in: [config.ts:393](https://github.com/pawover/pawover-kit/blob/3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b/packages/eslint-rules/src/config.ts#L393)
 
-启用 `importsSort` 规则组（eslint-plugin-simple-import-sort）
+启用 `importSort` 规则组（eslint-plugin-simple-import-sort）
 
 ***
 
@@ -68,7 +68,7 @@ Defined in: [config.ts:393](https://github.com/pawover/pawover-kit/blob/1778057b
 
 > `optional` **javascript?**: [`PawoverESLintRulesOverrideOptions`](PawoverESLintRulesOverrideOptions.md)
 
-Defined in: [config.ts:383](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L383)
+Defined in: [config.ts:383](https://github.com/pawover/pawover-kit/blob/3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b/packages/eslint-rules/src/config.ts#L383)
 
 javascript 规则组覆盖选项（该组常开）
 
@@ -78,7 +78,7 @@ javascript 规则组覆盖选项（该组常开）
 
 > `optional` **react?**: `boolean` \| [`PawoverESLintReactOptions`](PawoverESLintReactOptions.md)
 
-Defined in: [config.ts:395](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L395)
+Defined in: [config.ts:395](https://github.com/pawover/pawover-kit/blob/3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b/packages/eslint-rules/src/config.ts#L395)
 
 启用 `react` 规则组（注册 `@eslint-react` 与 `eslint-plugin-react-hooks` 两个插件，默认开启 React Compiler 规则切换）；与 `typescript` 同开时，依赖类型信息的规则作用于 ts/tsx/jsx
 
@@ -88,7 +88,7 @@ Defined in: [config.ts:395](https://github.com/pawover/pawover-kit/blob/1778057b
 
 > `optional` **stylistic?**: `boolean` \| [`PawoverESLintStylisticOptions`](PawoverESLintStylisticOptions.md)
 
-Defined in: [config.ts:387](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L387)
+Defined in: [config.ts:387](https://github.com/pawover/pawover-kit/blob/3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b/packages/eslint-rules/src/config.ts#L387)
 
 启用 `stylistic` 规则组（支持 `quotes` / `semi` 风格快捷项）
 
@@ -98,7 +98,7 @@ Defined in: [config.ts:387](https://github.com/pawover/pawover-kit/blob/1778057b
 
 > `optional` **typescript?**: `boolean` \| [`PawoverESLintTypeScriptOptions`](PawoverESLintTypeScriptOptions.md)
 
-Defined in: [config.ts:385](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L385)
+Defined in: [config.ts:385](https://github.com/pawover/pawover-kit/blob/3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b/packages/eslint-rules/src/config.ts#L385)
 
 启用 `typescript` 规则组（ts / tsx 文件；同时注册 TypeScript parser，默认启用 type-aware 解析）
 
@@ -108,7 +108,7 @@ Defined in: [config.ts:385](https://github.com/pawover/pawover-kit/blob/1778057b
 
 > `optional` **vue?**: `boolean` \| [`PawoverESLintVueOptions`](PawoverESLintVueOptions.md)
 
-Defined in: [config.ts:402](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L402)
+Defined in: [config.ts:402](https://github.com/pawover/pawover-kit/blob/3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b/packages/eslint-rules/src/config.ts#L402)
 
 启用 `vue` 规则组的 script 规则（vue / vue+ts 单文件组件；同时接入 vue-eslint-parser，
 与 `typescript` 同开时自动为 TypeScript parser 放行 `.vue` 扩展名；支持 `naming` 命名快捷项）
@@ -121,7 +121,7 @@ Defined in: [config.ts:402](https://github.com/pawover/pawover-kit/blob/1778057b
 
 > `optional` **vueTemplate?**: `boolean` \| [`PawoverESLintRulesOverrideOptions`](PawoverESLintRulesOverrideOptions.md)
 
-Defined in: [config.ts:414](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L414)
+Defined in: [config.ts:414](https://github.com/pawover/pawover-kit/blob/3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b/packages/eslint-rules/src/config.ts#L414)
 
 启用 `vue` 规则组的模板规则
 

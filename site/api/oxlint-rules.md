@@ -23,7 +23,7 @@ export default {
   extends: [
     pawoverOxlint({
       typescript: { typeAware: true },
-      imports: { overrides: { "import/no-cycle": "error" } },
+      import: { overrides: { "import/no-cycle": "error" } },
       react: true,
       vue: true,
     }),
@@ -36,13 +36,13 @@ export default {
 | `javascript` | 117 | 常开 | 只接受 `{ overrides }` |
 | `typescript` | 44 | `typescript: true` | 默认 `typeAware: true` |
 | `stylistic` | 0 | `stylistic: true` | 原生无 stylistic 插件，空表；保留组开关是为了参数形状对齐 |
-| `imports` | 6 | `imports: true` | `import/*` 原生插件 |
+| `import` | 6 | `import: true` | `import/*` 原生插件 |
 | `react` | 38 | `react: true` | 含 hooks 规则；`react-hooks/*` 诊断 |
 | `vue` | 42 | `vue: true` | 仅 `<script>`，不含模板规则 |
 
 每组只接受 `{ overrides }`（`PawoverOxlintRulesOverrideOptions`）。优先级：分组 `overrides` > 预设值 > Oxlint 默认（`categories`）。severity 直接使用 `0 | 1 | 2`（Oxlint schema 同时接受 `"off" | "warn" | "error"`）。
 
-不提供：`mode`、`native`、顶层 `rules`、`jsPlugins`、`react.tier`、`react.compiler`、`vue.naming`、`antfu`、`importsSort`。
+不提供：`mode`、`native`、顶层 `rules`、`jsPlugins`、`react.tier`、`react.compiler`、`vue.naming`、`antfu`、`importSort`。
 
 ## 纯原生边界
 
@@ -58,9 +58,9 @@ eslint-rules 中启用、但 Oxlint 无原生实现的规则记录在 `src/unsup
 | 组 | 未覆盖数 | 代表项 |
 | :--- | :--- | :--- |
 | `javascript` | 5 | `no-dupe-args`、`require-atomic-updates`、`no-octal`、`no-undef-init`、`strict` |
-| `typescript` | 2 | `ts/member-ordering`、`ts/typedef` |
+| `typescript` | 2 | `typescript/member-ordering`、`typescript/typedef` |
 | `stylistic` | 62 | 原生无 stylistic 插件；62 条 `stylistic/*` 启用项无对应（另 1 条 `jsx-pascal-case` 归 react 组） |
-| `imports` | 0 | 全部对齐 |
+| `import` | 0 | 全部对齐 |
 | `vue` | 32 | script 中无原生对应的 Vue 规则（如 `vue/order-in-components`、`vue/define-macros-order`） |
 | `react` | 50 | 46 条无原生对应 + 4 条 type-aware |
 
@@ -100,5 +100,5 @@ pnpm exec pawover-oxlint --check
 ## 抽样验证记录
 
 - 对齐抽样表：`test/unit/oxlint-rules/alignment.ts`（每组 1–3 条代表规则，回看 eslint-rules 原始值）。
-- 抽样双跑：`test/integration/oxlint-rules/sampleParity.test.ts`（javascript / typescript / imports / react / vue 各取代表规则，断言诊断存在性一致）。
+- 抽样双跑：`test/integration/oxlint-rules/sampleParity.test.ts`（javascript / typescript / import / react / vue 各取代表规则，断言诊断存在性一致）。
 - 版本记录以 `node_modules/oxlint/package.json` 的 `1.96.0` 与 `tsrs` 固定版本为准；升级 oxlint 后需人工抽样复核，不设自动漂移守卫。

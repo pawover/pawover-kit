@@ -2,8 +2,8 @@
 name: eslint-preset
 description: >-
   Use when configuring ESLint flat config with @pawover/kit-eslint-rules,
-  including enabling TypeScript, React, Vue, stylistic, antfu, imports, or
-  importsSort groups; overriding rules per group or per layer; handling React
+  including enabling TypeScript, React, Vue, stylistic, antfu, import, or
+  importSort groups; overriding rules per group or per layer; handling React
   Compiler rules; and applying stylistic (quotes / semi) or vue (naming /
   templateNaming / attributeNaming / eventNaming) quick switches.
 metadata:
@@ -60,8 +60,8 @@ const fullConfig = pawoverESLint({
   typescript: true,
   stylistic: true,
   antfu: true,
-  imports: true,
-  importsSort: true,
+  import: true,
+  importSort: true,
   react: true,
 });
 ```
@@ -75,8 +75,8 @@ const fullConfig = pawoverESLint({
 | `typescript`  | TypeScript plugin, parser, and rules          | `**/*.{ts,tsx}`; adds `*.vue` when `vue` is enabled                                                                     |
 | `stylistic`   | Stylistic rules                               | source files                                                                                                            |
 | `antfu`       | `eslint-plugin-antfu` rules                   | source files                                                                                                            |
-| `imports`     | `eslint-plugin-import-lite` rules             | source files                                                                                                            |
-| `importsSort` | `eslint-plugin-simple-import-sort` rules      | source files                                                                                                            |
+| `import`      | `eslint-plugin-import-lite` rules             | source files                                                                                                            |
+| `importSort`  | `eslint-plugin-simple-import-sort` rules      | source files                                                                                                            |
 | `react`       | `@eslint-react` + `eslint-plugin-react-hooks` | source files; type-aware rules also cover `*.jsx`                                                                       |
 | `vue`         | Vue parser, `vue/vue` processor, and script rules | `**/*.vue`; when `typescript` is also enabled, the TypeScript parser's `extraFileExtensions` additionally admits `.vue` |
 | `vueTemplate` | Vue template rules                            | `**/*.vue`; follows `vue` by default (`vue: false, vueTemplate: true` is allowed)                                       |
@@ -117,7 +117,7 @@ import { pawoverESLint } from "@pawover/kit-eslint-rules";
 const overrideConfig = pawoverESLint({
   typescript: {
     overrides: {
-      "ts/consistent-type-definitions": ["error", "interface"],
+      "typescript/consistent-type-definitions": ["error", "interface"],
     },
   },
   react: {
@@ -138,7 +138,7 @@ const typeAwareConfig = pawoverESLint({
   typescript: {
     filesTypeAware: GLOB_TYPESCRIPT,
     overridesTypeAware: {
-      "ts/no-unsafe-assignment": "warn",
+      "typescript/no-unsafe-assignment": "warn",
     },
   },
 });
@@ -237,14 +237,14 @@ import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
 const layerConfig = pawoverESLint({ typescript: true }).override("pawover/typescript/rules", {
   rules: {
-    "ts/consistent-type-definitions": ["error", "interface"],
+    "typescript/consistent-type-definitions": ["error", "interface"],
   },
 });
 ```
 
 Layer names are `pawover/<group>/<setup|parser|rules|type-aware>`; the Vue
 template layer is `pawover/vue/template-rules`. Group names use kebab-case
-(`importsSort` → `imports-sort`). The global ignore layer is `pawover/ignores`.
+(`importSort` → `import-sort`). The global ignore layer is `pawover/ignores`.
 See [the options reference](references/options.md) for the complete layer list.
 
 ### Append or prepend your own config
@@ -307,7 +307,7 @@ use the composer's `.renamePlugins()`:
 
 ```ts no-check
 pawoverESLint({ ignores: ["dist/**"] });
-pawoverESLint({ renamePlugins: { ts: "typescript" } });
+pawoverESLint({ renamePlugins: { typescript: "ts" } });
 ```
 
 Use:
@@ -317,7 +317,7 @@ import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
 const customConfig = pawoverESLint({ typescript: true })
   .append({ ignores: ["dist/**"] })
-  .renamePlugins({ ts: "typescript" });
+  .renamePlugins({ typescript: "ts" });
 ```
 
 ### Installing the preset's plugins manually

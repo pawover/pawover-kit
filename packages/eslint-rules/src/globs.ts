@@ -15,7 +15,7 @@ const GLOB_SOURCE = ["**/*.{js,cjs,mjs,jsx,ts,tsx}"];
 /**
  * TypeScript 源文件（ts / tsx）
  *
- * 类型感知规则与 TypeScript parser 的默认作用范围；后置覆盖 `ts/*` 类型感知规则时应使用该常量限定 `files`。
+ * 类型感知规则与 TypeScript parser 的默认作用范围；后置覆盖 `typescript/*` 类型感知规则时应使用该常量限定 `files`。
  *
  * @example
  * ```ts

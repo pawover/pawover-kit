@@ -18,7 +18,7 @@ _Avoid_: 配置生成器、defineConfig（那是 ESLint 官方 API）
 
 #### 配置层（Config Layer）
 
-预设产出的单个 flat config 对象，带唯一 `name`（`pawover/<规则组>/<setup|parser|rules|type-aware>`；组名使用 kebab-case，如 `importsSort` → `imports-sort`；全局忽略层为 `pawover/ignores`）。名称用于 composer 的 `override(name, config)` 精确定位。
+预设产出的单个 flat config 对象，带唯一 `name`（`pawover/<规则组>/<setup|parser|rules|type-aware>`；组名使用 kebab-case，如 `importSort` → `import-sort`；全局忽略层为 `pawover/ignores`）。名称用于 composer 的 `override(name, config)` 精确定位。
 _Avoid_: 配置块、片段
 
 #### Setup 层（Setup Layer）
@@ -49,7 +49,7 @@ _Avoid_: 外部工具库（那是另起炉灶的做法，本包复用既有工�
 
 #### 注册名（Registration Name）
 
-插件在 flat config `plugins` 字段中的键名，与规则映射的命名空间前缀一一对应（`ts`、`stylistic`、`antfu`、`imports`、`importsSort`、`react`、`react-hooks`、`vue`）。部分注册名与上游包名不同（如 `importsSort` 对应 eslint-plugin-simple-import-sort）。
+插件在 flat config `plugins` 字段中的键名，与规则映射的命名空间前缀一一对应（`typescript`、`stylistic`、`antfu`、`import`、`import-sort`、`react`、`react-hooks`、`vue`）。部分注册名与上游包名不同（如 `import-sort` 对应 eslint-plugin-simple-import-sort）。
 _Avoid_: 插件别名（口语可用）
 
 #### 模板规则层（Vue Template Layer）

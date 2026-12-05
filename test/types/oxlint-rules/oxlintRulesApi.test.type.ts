@@ -7,12 +7,12 @@ pawoverOxlint({
   javascript: { overrides: { "eslint/no-console": "warn" } },
   typescript: { typeAware: false, overrides: { "typescript/no-explicit-any": "warn" } },
   stylistic: true,
-  imports: { overrides: { "import/no-cycle": "error" } },
+  import: { overrides: { "import/no-cycle": "error" } },
   react: true,
   vue: true,
 });
 pawoverOxlint({
-  imports: {
+  import: {
     overrides: {
       "eslint/no-console": 2,
       "eslint/no-unused-vars": ["warn", { args: "none" }],
@@ -44,8 +44,11 @@ pawoverOxlint({ rules: {} });
 // @ts-expect-error — 无 antfu 组
 pawoverOxlint({ antfu: true });
 
-// @ts-expect-error — 无 importsSort 组
-pawoverOxlint({ importsSort: true });
+// @ts-expect-error — 无 importSort 组
+pawoverOxlint({ importSort: true });
+
+// @ts-expect-error — 旧选项键 imports 已改名为 import
+pawoverOxlint({ imports: true });
 
 // @ts-expect-error — typescript.typeAware 只接受 boolean
 pawoverOxlint({ typescript: { typeAware: "yes" } });

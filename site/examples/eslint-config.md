@@ -20,8 +20,8 @@ export default pawoverESLint();
 | `typescript`  | `typescript` 规则组 + TypeScript parser（默认 `projectService`）       | `**/*.{ts,tsx}`（开启 `vue` 时并入 `*.vue`） |
 | `stylistic`   | `stylistic` 规则组                                                     | 全部源文件                                   |
 | `antfu`       | `antfu` 规则组                                                         | 全部源文件                                   |
-| `imports`     | `imports` 规则组（eslint-plugin-import-lite）                          | 全部源文件                                   |
-| `importsSort` | `importsSort` 规则组（eslint-plugin-simple-import-sort）               | 全部源文件                                   |
+| `import`      | `import` 规则组（eslint-plugin-import-lite）                           | 全部源文件                                   |
+| `importSort`  | `importSort` 规则组（eslint-plugin-simple-import-sort）                | 全部源文件                                   |
 | `react`       | `react` + `react-hooks` 两个插件与规则组（默认开启 Compiler 规则切换） | `**/*.{js,cjs,mjs,jsx,ts,tsx}`               |
 | `vue`         | `vue` script 规则组 + vue-eslint-parser                               | `**/*.vue`                                   |
 | `vueTemplate` | `vue` 模板规则组（默认跟随 `vue`，可独立开关）                        | `**/*.vue`                                   |
@@ -48,7 +48,7 @@ export default pawoverESLint({
   typescript: true,
   stylistic: true,
   antfu: true,
-  imports: true,
+  import: true,
   react: true,
 });
 ```
@@ -127,7 +127,7 @@ export default pawoverESLint({ antfu: true }).append({
 export default pawoverESLint({
   typescript: {
     overrides: {
-      "ts/consistent-type-definitions": ["error", "interface"],
+      "typescript/consistent-type-definitions": ["error", "interface"],
     },
   },
   react: {
@@ -179,7 +179,7 @@ export default pawoverESLint({
   typescript: {
     filesTypeAware: GLOB_TYPESCRIPT,
     overridesTypeAware: {
-      "ts/no-unsafe-assignment": "warn",
+      "typescript/no-unsafe-assignment": "warn",
     },
   },
 });
@@ -195,12 +195,12 @@ export default pawoverESLint({ typescript: true }, { rules: { "no-console": "err
 
 ### 按层名称覆盖
 
-每层配置都有唯一 `name`（`pawover/<规则组>/<setup|parser|rules|type-aware>`，组名使用 kebab-case，如 `importsSort` → `imports-sort`；全局忽略层为 `pawover/ignores`），可用 composer 的 `override` 精确定位：
+每层配置都有唯一 `name`（`pawover/<规则组>/<setup|parser|rules|type-aware>`，组名使用 kebab-case，如 `importSort` → `import-sort`；全局忽略层为 `pawover/ignores`），可用 composer 的 `override` 精确定位：
 
 ```ts
 export default pawoverESLint({ typescript: true }).override("pawover/typescript/rules", {
   rules: {
-    "ts/consistent-type-definitions": ["error", "interface"],
+    "typescript/consistent-type-definitions": ["error", "interface"],
   },
 });
 ```

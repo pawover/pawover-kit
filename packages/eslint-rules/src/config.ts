@@ -2,8 +2,8 @@ import { ArrayUtil } from "@pawover/kit-utils";
 import type { Linter } from "eslint";
 import { composer, type FlatConfigComposer } from "eslint-flat-config-utils";
 import antfuRules from "./core.antfu.ts";
-import importsRules from "./core.imports.ts";
-import importsSortRules from "./core.importsSort.ts";
+import importRules from "./core.imports.ts";
+import importSortRules from "./core.importsSort.ts";
 import javascriptRules from "./core.javascript.ts";
 import reactRules from "./core.react.ts";
 import reactHooksRules from "./core.reactHooks.ts";
@@ -66,13 +66,13 @@ const LAYER_NAMES = {
     setup: "pawover/antfu/setup",
     rules: "pawover/antfu/rules",
   },
-  imports: {
-    setup: "pawover/imports/setup",
-    rules: "pawover/imports/rules",
+  import: {
+    setup: "pawover/import/setup",
+    rules: "pawover/import/rules",
   },
-  importsSort: {
-    setup: "pawover/imports-sort/setup",
-    rules: "pawover/imports-sort/rules",
+  importSort: {
+    setup: "pawover/import-sort/setup",
+    rules: "pawover/import-sort/rules",
   },
   react: {
     setup: "pawover/react/setup",
@@ -128,8 +128,8 @@ const javascript = javascriptRules as unknown as PawoverESLintRuleMap;
 const typescript = typescriptRules as unknown as PawoverESLintRuleMap;
 const stylistic = stylisticRules as unknown as PawoverESLintRuleMap;
 const antfu = antfuRules as unknown as PawoverESLintRuleMap;
-const imports = importsRules as unknown as PawoverESLintRuleMap;
-const importsSort = importsSortRules as unknown as PawoverESLintRuleMap;
+const imports = importRules as unknown as PawoverESLintRuleMap;
+const importSort = importSortRules as unknown as PawoverESLintRuleMap;
 const react = reactRules as unknown as PawoverESLintRuleMap;
 const reactHooks = reactHooksRules as unknown as PawoverESLintRuleMap;
 const vue = vueRules as unknown as PawoverESLintRuleMap;
@@ -201,7 +201,7 @@ function addGroup (configs: PawoverESLintConfigLayer[], options: RulesGroupOptio
  * @example
  * ```ts
  * const options: PawoverESLintRulesOverrideOptions = {
- *   overrides: { "ts/consistent-type-definitions": ["error", "interface"] },
+ *   overrides: { "typescript/consistent-type-definitions": ["error", "interface"] },
  * };
  * ```
  */
@@ -253,8 +253,8 @@ export interface PawoverESLintStylisticOptions extends PawoverESLintRulesOverrid
  * @example
  * ```ts
  * const options: PawoverESLintTypeScriptOptions = {
- *   overrides: { "ts/consistent-type-definitions": ["error", "interface"] },
- *   overridesTypeAware: { "ts/no-unsafe-assignment": "warn" },
+ *   overrides: { "typescript/consistent-type-definitions": ["error", "interface"] },
+ *   overridesTypeAware: { "typescript/no-unsafe-assignment": "warn" },
  *   parserOptions: { tsconfigRootDir: import.meta.dirname },
  * };
  * ```
@@ -363,7 +363,7 @@ export interface PawoverESLintVueOptions extends PawoverESLintRulesOverrideOptio
  * ```ts
  * const options: PawoverESLintOptions = {
  *   typescript: {
- *     overrides: { "ts/strict-void-return": [1, { allowReturnAny: true }] },
+ *     overrides: { "typescript/strict-void-return": [1, { allowReturnAny: true }] },
  *   },
  *   react: true,
  * };
@@ -387,10 +387,10 @@ export interface PawoverESLintOptions {
   stylistic?: boolean | PawoverESLintStylisticOptions;
   /** 启用 `antfu` 规则组 */
   antfu?: boolean | PawoverESLintRulesOverrideOptions;
-  /** 启用 `imports` 规则组（eslint-plugin-import-lite） */
-  imports?: boolean | PawoverESLintRulesOverrideOptions;
-  /** 启用 `importsSort` 规则组（eslint-plugin-simple-import-sort） */
-  importsSort?: boolean | PawoverESLintRulesOverrideOptions;
+  /** 启用 `import` 规则组（eslint-plugin-import-lite） */
+  import?: boolean | PawoverESLintRulesOverrideOptions;
+  /** 启用 `importSort` 规则组（eslint-plugin-simple-import-sort） */
+  importSort?: boolean | PawoverESLintRulesOverrideOptions;
   /** 启用 `react` 规则组（注册 `@eslint-react` 与 `eslint-plugin-react-hooks` 两个插件，默认开启 React Compiler 规则切换）；与 `typescript` 同开时，依赖类型信息的规则作用于 ts/tsx/jsx */
   react?: boolean | PawoverESLintReactOptions;
   /**
@@ -599,7 +599,7 @@ function mergeExtraFileExtensions (provided: unknown, required: readonly string[
  *
  * export default pawoverESLint({
  *   typescript: {
- *     overrides: { "ts/strict-void-return": [1, { allowReturnAny: true }] },
+ *     overrides: { "typescript/strict-void-return": [1, { allowReturnAny: true }] },
  *   },
  *   react: true,
  * });
@@ -623,7 +623,7 @@ function mergeExtraFileExtensions (provided: unknown, required: readonly string[
  *
  * export default pawoverESLint({ typescript: true })
  *   .override("pawover/typescript/rules", {
- *     rules: { "ts/consistent-type-definitions": ["error", "interface"] },
+ *     rules: { "typescript/consistent-type-definitions": ["error", "interface"] },
  *   });
  * ```
  */
@@ -635,8 +635,8 @@ export function pawoverESLint (
     javascript: javascriptOptions,
     stylistic: enableStylistic = false,
     antfu: enableAntfu = false,
-    imports: enableImports = false,
-    importsSort: enableImportsSort = false,
+    import: enableImport = false,
+    importSort: enableImportSort = false,
     react: enableReact = false,
   } = options;
 
@@ -644,8 +644,8 @@ export function pawoverESLint (
   const typescriptOptions = resolveOptions<PawoverESLintTypeScriptOptions>(options.typescript);
   const stylisticOptions = resolveOptions<PawoverESLintStylisticOptions>(options.stylistic);
   const antfuOptions = resolveOptions<PawoverESLintRulesOverrideOptions>(options.antfu);
-  const importsOptions = resolveOptions<PawoverESLintRulesOverrideOptions>(options.imports);
-  const importsSortOptions = resolveOptions<PawoverESLintRulesOverrideOptions>(options.importsSort);
+  const importOptions = resolveOptions<PawoverESLintRulesOverrideOptions>(options.import);
+  const importSortOptions = resolveOptions<PawoverESLintRulesOverrideOptions>(options.importSort);
   const reactOptions = resolveOptions<PawoverESLintReactOptions>(options.react);
   const reactCompilerPreset = resolveReactCompilerPreset(reactOptions.compiler);
   const vueOptions = resolveOptions<PawoverESLintVueOptions>(options.vue);
@@ -711,7 +711,7 @@ export function pawoverESLint (
 
     configs.push({
       name: LAYER_NAMES.typescript.setup,
-      plugins: { ts: plugins.typescript },
+      plugins: { typescript: plugins.typescript },
     });
     configs.push({
       name: LAYER_NAMES.typescript.parser,
@@ -762,26 +762,26 @@ export function pawoverESLint (
     });
   }
 
-  if (enableImports) {
+  if (enableImport) {
     addGroup(configs, {
-      setup: LAYER_NAMES.imports.setup,
-      rules: LAYER_NAMES.imports.rules,
-      plugin: "imports",
-      pluginImpl: plugins.imports,
+      setup: LAYER_NAMES.import.setup,
+      rules: LAYER_NAMES.import.rules,
+      plugin: "import",
+      pluginImpl: plugins.import,
       ruleMap: imports,
-      overrides: importsOptions.overrides,
+      overrides: importOptions.overrides,
       files: sourceFiles,
     });
   }
 
-  if (enableImportsSort) {
+  if (enableImportSort) {
     addGroup(configs, {
-      setup: LAYER_NAMES.importsSort.setup,
-      rules: LAYER_NAMES.importsSort.rules,
-      plugin: "importsSort",
-      pluginImpl: plugins.importsSort,
-      ruleMap: importsSort,
-      overrides: importsSortOptions.overrides,
+      setup: LAYER_NAMES.importSort.setup,
+      rules: LAYER_NAMES.importSort.rules,
+      plugin: "import-sort",
+      pluginImpl: plugins["import-sort"],
+      ruleMap: importSort,
+      overrides: importSortOptions.overrides,
       files: sourceFiles,
     });
   }

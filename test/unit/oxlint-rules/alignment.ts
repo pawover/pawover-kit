@@ -23,7 +23,7 @@ export const alignment: Record<string, AlignmentSample[]> = {
   typescript: [
     {
       oxlint: "typescript/no-explicit-any",
-      eslint: "ts/no-explicit-any",
+      eslint: "typescript/no-explicit-any",
       value: [
         2,
         {
@@ -34,8 +34,8 @@ export const alignment: Record<string, AlignmentSample[]> = {
     },
   ],
   stylistic: [],
-  imports: [
-    { oxlint: "import/no-duplicates", eslint: "imports/no-duplicates", value: 2 },
+  import: [
+    { oxlint: "import/no-duplicates", eslint: "import/no-duplicates", value: 2 },
   ],
   vue: [
     { oxlint: "vue/no-arrow-functions-in-watch", eslint: "vue/no-arrow-functions-in-watch", value: 2 },

@@ -28,9 +28,9 @@ pawoverESLint({ typescript: true, vue: true });
 pawoverESLint({
   typescript: {
     overrides: {
-      "ts/strict-void-return": [1, { allowReturnAny: true }],
+      "typescript/strict-void-return": [1, { allowReturnAny: true }],
     },
-    overridesTypeAware: { "ts/no-unsafe-assignment": "warn" },
+    overridesTypeAware: { "typescript/no-unsafe-assignment": "warn" },
     filesTypeAware: GLOB_TYPESCRIPT,
     parserOptions: { tsconfigRootDir: "/repo" },
   },
@@ -44,6 +44,7 @@ pawoverESLint({ react: { compiler: true } });
 pawoverESLint({ react: { compiler: "recommended" } });
 pawoverESLint({ react: { compiler: "latest" } });
 pawoverESLint({ react: { compiler: false } });
+pawoverESLint({ import: true, importSort: true });
 
 pawoverESLint({ vue: true, vueTemplate: false });
 pawoverESLint({ vue: false, vueTemplate: true });
@@ -60,9 +61,9 @@ pawoverESLint({ typescript: true });
 pawoverESLint({ typescript: true }, { rules: { "no-console": "error" } });
 pawoverESLint({ typescript: true }).append({ rules: { "no-console": "error" } });
 pawoverESLint({ typescript: true }).override("pawover/typescript/rules", {
-  rules: { "ts/no-explicit-any": "error" },
+  rules: { "typescript/no-explicit-any": "error" },
 });
-pawoverESLint({ typescript: true }).renamePlugins({ ts: "typescript" });
+pawoverESLint({ typescript: true }).renamePlugins({ typescript: "ts" });
 
 // @ts-expect-error — PawoverESLintOptions 不接受未知分组
 const badOptions: PawoverESLintOptions = { unknown: true };
@@ -88,6 +89,12 @@ pawoverESLint({ vueTemplate: "yes" });
 // @ts-expect-error — vueTemplate 是顶层开关，不属于 PawoverESLintVueOptions
 pawoverESLint({ vue: { vueTemplate: true } });
 
+// @ts-expect-error — 旧键 imports 已改名为 import
+pawoverESLint({ imports: true });
+
+// @ts-expect-error — 旧键 importsSort 已改名为 importSort
+pawoverESLint({ importsSort: true });
+
 // @ts-expect-error — 顶层 parserOptions 已移除，应使用 typescript.parserOptions
 pawoverESLint({ parserOptions: "projectService" });
 
@@ -108,7 +115,7 @@ pawoverESLint({
 
 pawoverESLint({
   // @ts-expect-error — 工厂不接受 renamePlugins（改用 composer.renamePlugins）
-  renamePlugins: { ts: "typescript" },
+  renamePlugins: { typescript: "ts" },
 });
 
 // @ts-expect-error — 工厂返回 composer（Promise），不是 flat config 数组

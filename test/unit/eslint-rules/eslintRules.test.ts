@@ -31,8 +31,8 @@ const ALL_OPTIONS: PawoverESLintOptions = {
   typescript: true,
   stylistic: true,
   antfu: true,
-  imports: true,
-  importsSort: true,
+  import: true,
+  importSort: true,
   react: true,
   vue: true,
 };
@@ -116,7 +116,7 @@ describe("pawoverESLint", () => {
     const configs = await resolvePreset(ALL_OPTIONS);
     const pluginNames = new Set(configs.flatMap((config) => Object.keys(config.plugins ?? {})));
 
-    expect(pluginNames).toEqual(new Set(["ts", "stylistic", "antfu", "imports", "importsSort", "react", "react-hooks", "vue"]));
+    expect(pluginNames).toEqual(new Set(["typescript", "stylistic", "antfu", "import", "import-sort", "react", "react-hooks", "vue"]));
   });
 
   it("should resolve every rule referenced by the fully enabled preset", async () => {
@@ -399,12 +399,21 @@ describe("composer", () => {
   it("should override a named layer", async () => {
     const configs = await pawoverESLint({ typescript: true }).override("pawover/typescript/rules", {
       rules: {
-        "ts/consistent-type-definitions": ["error", "interface"],
+        "typescript/consistent-type-definitions": ["error", "interface"],
       },
     });
     const typescriptLayer = findLayer(configs, "pawover/typescript/rules");
 
-    expect(typescriptLayer?.rules?.["ts/consistent-type-definitions"]).toEqual(["error", "interface"]);
+    expect(typescriptLayer?.rules?.["typescript/consistent-type-definitions"]).toEqual(["error", "interface"]);
+  });
+
+  it("should override the import and import-sort layers by their generated names", async () => {
+    const configs = await pawoverESLint({ import: true, importSort: true })
+      .override("pawover/import/rules", { rules: { "import/no-duplicates": "off" } })
+      .override("pawover/import-sort/rules", { rules: { "import-sort/imports": "off" } });
+
+    expect(findLayer(configs, "pawover/import/rules")?.rules?.["import/no-duplicates"]).toBe("off");
+    expect(findLayer(configs, "pawover/import-sort/rules")?.rules?.["import-sort/imports"]).toBe("off");
   });
 
   it("should let a post config use preset plugin rules without re-registering plugins", async () => {
@@ -434,18 +443,18 @@ describe("composer", () => {
       findUnresolvedRules([
         ...configs,
         {
-          rules: { "ts/no-explicit-any": "error" },
+          rules: { "typescript/no-explicit-any": "error" },
         },
       ]),
     ).toEqual([]);
   });
 
   it("should rename plugin namespaces and rule prefixes through the composer", async () => {
-    const configs = await pawoverESLint({ typescript: true }).renamePlugins({ ts: "typescript" });
+    const configs = await pawoverESLint({ typescript: true }).renamePlugins({ typescript: "custom" });
     const typescriptLayer = findLayer(configs, "pawover/typescript/rules");
 
-    expect(typescriptLayer?.rules).toHaveProperty("typescript/no-explicit-any");
-    expect(Object.keys(typescriptLayer?.rules ?? {}).some((ruleId) => ruleId.startsWith("ts/"))).toBe(false);
+    expect(typescriptLayer?.rules).toHaveProperty("custom/no-explicit-any");
+    expect(Object.keys(typescriptLayer?.rules ?? {}).some((ruleId) => ruleId.startsWith("typescript/"))).toBe(false);
   });
 });
 
@@ -453,26 +462,55 @@ describe("group overrides", () => {
   it("should merge typescript overrides into the typescript rules layer", async () => {
     const configs = await resolvePreset({
       typescript: {
-        overrides: { "ts/no-explicit-any": "error" },
+        overrides: { "typescript/no-explicit-any": "error" },
       },
     });
     const typescriptLayer = findLayer(configs, "pawover/typescript/rules");
 
-    expect(typescriptLayer?.rules?.["ts/no-explicit-any"]).toBe("error");
+    expect(typescriptLayer?.rules?.["typescript/no-explicit-any"]).toBe("error");
   });
 
   it("should add a type-aware override layer only when configured", async () => {
     const withoutOverrides = await resolvePreset({ typescript: true });
     const withOverrides = await resolvePreset({
       typescript: {
-        overridesTypeAware: { "ts/no-explicit-any": "warn" },
+        overridesTypeAware: { "typescript/no-explicit-any": "warn" },
       },
     });
     const layer = findLayer(withOverrides, "pawover/typescript/type-aware");
 
     expect(findLayer(withoutOverrides, "pawover/typescript/type-aware")).toBeUndefined();
     expect(layer?.files).toEqual(GLOB_TYPESCRIPT);
-    expect(layer?.rules).toEqual({ "ts/no-explicit-any": "warn" });
+    expect(layer?.rules).toEqual({ "typescript/no-explicit-any": "warn" });
+  });
+
+  it("should merge import overrides into the import rules layer", async () => {
+    const configs = await resolvePreset({
+      import: {
+        overrides: { "import/no-duplicates": "error" },
+      },
+    });
+    const importLayer = findLayer(configs, "pawover/import/rules");
+
+    expect(importLayer?.rules?.["import/no-duplicates"]).toBe("error");
+  });
+
+  it("should merge import sort overrides into the import-sort rules layer", async () => {
+    const configs = await resolvePreset({
+      importSort: {
+        overrides: { "import-sort/imports": "error" },
+      },
+    });
+    const importSortLayer = findLayer(configs, "pawover/import-sort/rules");
+
+    expect(importSortLayer?.rules?.["import-sort/imports"]).toBe("error");
+  });
+
+  it("should expose the import and import-sort layer names", async () => {
+    const configs = await resolvePreset({ import: true, importSort: true });
+
+    expect(findLayer(configs, "pawover/import/rules")).toBeDefined();
+    expect(findLayer(configs, "pawover/import-sort/rules")).toBeDefined();
   });
 
   it("should merge react overrides into the react rules layer", async () => {

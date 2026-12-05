@@ -17,25 +17,25 @@ import type { ESLint, Linter } from "eslint";
  */
 const plugins = {
   /** @eslint-react 插件（注册名 `react`） */
-  react: eslintReact as unknown as ESLint.Plugin,
+  "react": eslintReact as unknown as ESLint.Plugin,
   /** eslint-plugin-react-hooks 插件（注册名 `react-hooks`） */
-  reactHooks: reactHooks as unknown as ESLint.Plugin,
+  "reactHooks": reactHooks as unknown as ESLint.Plugin,
   /** eslint-plugin-vue 插件（注册名 `vue`） */
-  vue: vue as unknown as ESLint.Plugin,
+  "vue": vue as unknown as ESLint.Plugin,
   /** @stylistic 插件（注册名 `stylistic`） */
-  stylistic: stylistic as unknown as ESLint.Plugin,
+  "stylistic": stylistic as unknown as ESLint.Plugin,
   /** eslint-plugin-antfu 插件（注册名 `antfu`） */
-  antfu: antfu as unknown as ESLint.Plugin,
-  /** eslint-plugin-import-lite 插件（注册名 `imports`） */
-  imports: importLite.configs.all.plugins?.["import-lite"] as unknown as ESLint.Plugin,
-  /** eslint-plugin-simple-import-sort 插件（注册名 `importsSort`） */
-  importsSort: simpleImportSort as unknown as ESLint.Plugin,
-  /** typescript-eslint 插件（注册名 `ts`） */
-  typescript: typescriptEslint.plugin as unknown as ESLint.Plugin,
+  "antfu": antfu as unknown as ESLint.Plugin,
+  /** eslint-plugin-import-lite 插件（注册名 `import`） */
+  "import": importLite.configs.all.plugins?.["import-lite"] as unknown as ESLint.Plugin,
+  /** eslint-plugin-simple-import-sort 插件（注册名 `import-sort`） */
+  "import-sort": simpleImportSort as unknown as ESLint.Plugin,
+  /** typescript-eslint 插件（注册名 `typescript`） */
+  "typescript": typescriptEslint.plugin as unknown as ESLint.Plugin,
   /** typescript-eslint 的 TypeScript parser */
-  typescriptParser: typescriptEslint.parser as unknown as Linter.Parser,
+  "typescriptParser": typescriptEslint.parser as unknown as Linter.Parser,
   /** vue-eslint-parser（解析 `.vue` 单文件组件） */
-  vueParser: vueEslintParser as unknown as Linter.Parser,
+  "vueParser": vueEslintParser as unknown as Linter.Parser,
 };
 
 /** @eslint-react 中依赖类型信息的规则名（不含命名空间前缀） */

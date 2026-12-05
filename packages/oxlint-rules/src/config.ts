@@ -1,4 +1,4 @@
-import { importsRules } from "./core.imports.ts";
+import { importRules } from "./core.imports.ts";
 import { javascriptRules } from "./core.javascript.ts";
 import { reactRules } from "./core.react.ts";
 import { stylisticRules } from "./core.stylistic.ts";
@@ -148,7 +148,7 @@ export interface PawoverOxlintTypeScriptOptions extends PawoverOxlintRulesOverri
  * const options: PawoverOxlintOptions = {
  *   typescript: { typeAware: true },
  *   react: true,
- *   imports: { overrides: { "import/no-cycle": "error" } },
+ *   import: { overrides: { "import/no-cycle": "error" } },
  * };
  * ```
  */
@@ -159,8 +159,8 @@ export interface PawoverOxlintOptions {
   typescript?: boolean | PawoverOxlintTypeScriptOptions;
   /** stylistic 组开关或规则覆盖 */
   stylistic?: boolean | PawoverOxlintRulesOverrideOptions;
-  /** imports 组开关或规则覆盖 */
-  imports?: boolean | PawoverOxlintRulesOverrideOptions;
+  /** import 组开关或规则覆盖 */
+  import?: boolean | PawoverOxlintRulesOverrideOptions;
   /** react 组开关或规则覆盖 */
   react?: boolean | PawoverOxlintRulesOverrideOptions;
   /** vue 组开关或规则覆盖，只覆盖 script */
@@ -253,10 +253,10 @@ export function pawoverOxlint (options: PawoverOxlintOptions = {}): PawoverOxlin
     Object.assign(presetRules, stylisticRules);
     overrides.push(resolveGroupOverrides(options.stylistic));
   }
-  if (options.imports) {
+  if (options.import) {
     plugins.push("import");
-    Object.assign(presetRules, importsRules);
-    overrides.push(resolveGroupOverrides(options.imports));
+    Object.assign(presetRules, importRules);
+    overrides.push(resolveGroupOverrides(options.import));
   }
   if (options.react) {
     plugins.push("react");

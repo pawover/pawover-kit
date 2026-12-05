@@ -13,14 +13,14 @@ The factory emits layers in this order when the corresponding group is enabled:
 | `pawover/ignores`                      | The `GLOB_EXCLUDE` ignore list.                                                                                                                                                                                                       |
 | `pawover/javascript/parser`            | JavaScript parser settings (`ecmaVersion: "latest"`, `sourceType: "module"`, JSX enabled).                                                                                                                                            |
 | `pawover/javascript/rules`             | JavaScript rule map and `javascript.overrides`.                                                                                                                                                                                       |
-| `pawover/typescript/setup`             | Registers the `ts` plugin.                                                                                                                                                                                                            |
+| `pawover/typescript/setup`             | Registers the `typescript` plugin.                                                                                                                                                                                                    |
 | `pawover/typescript/parser`            | TypeScript parser with `projectService: true`, `typescript.parserOptions`, and the preset-merged `extraFileExtensions` (`.vue` appended and de-duplicated only when `vue` is enabled; user value passed through unchanged otherwise). |
 | `pawover/typescript/rules`             | TypeScript rule map and `typescript.overrides`.                                                                                                                                                                                       |
 | `pawover/typescript/type-aware`        | `typescript.overridesTypeAware` on `filesTypeAware`.                                                                                                                                                                                  |
 | `pawover/stylistic/setup` / `rules`    | Registers the `stylistic` plugin and applies its rules. `stylistic.overrides` is merged last; style shortcut keys (`quotes` / `semi`) compile into rule overrides between the rule map default and `overrides`.                       |
 | `pawover/antfu/setup` / `rules`        | Registers the `antfu` plugin and applies its rules.                                                                                                                                                                                   |
-| `pawover/imports/setup` / `rules`      | Registers the `imports` plugin and applies its rules.                                                                                                                                                                                 |
-| `pawover/imports-sort/setup` / `rules` | Registers the `importsSort` plugin and applies its rules.                                                                                                                                                                             |
+| `pawover/import/setup` / `rules`       | Registers the `import` plugin and applies its rules.                                                                                                                                                                                  |
+| `pawover/import-sort/setup` / `rules`  | Registers the `import-sort` plugin and applies its rules.                                                                                                                                                                             |
 | `pawover/react/setup`                  | Registers `react` and `react-hooks` (or the no-op `react` implementation without TypeScript).                                                                                                                                         |
 | `pawover/react/rules`                  | React base rules, hooks rules, compiler switch, and `react.overrides`.                                                                                                                                                                |
 | `pawover/react/type-aware`             | React type-aware rules and `react.overridesTypeAware`.                                                                                                                                                                                |
@@ -29,8 +29,8 @@ The factory emits layers in this order when the corresponding group is enabled:
 | `pawover/vue/rules`                    | Vue script rule map and `vue.overrides`. Style shortcut keys (`naming` / `templateNaming` / `attributeNaming` / `eventNaming`) compile into rule overrides between the rule map default and `overrides`; they need the template layer, so `vueTemplate: false` produces none. |
 | `pawover/vue/template-rules`           | Vue template rule map and `vueTemplate.overrides` (not filtered by rule ownership; pass template rules only). The layer exists only when `vueTemplate` is enabled.                                                                   |
 
-Group names in layer names use kebab-case: `importsSort` becomes
-`imports-sort`.
+Group names in layer names use kebab-case: `importSort` becomes
+`import-sort`.
 
 ## Option shapes
 
@@ -40,15 +40,15 @@ import type { PawoverESLintOptions } from "@pawover/kit-eslint-rules";
 const options: PawoverESLintOptions = {
   javascript: { overrides: { "no-console": "error" } },
   typescript: {
-    overrides: { "ts/consistent-type-definitions": ["error", "interface"] },
-    overridesTypeAware: { "ts/no-unsafe-assignment": "warn" },
+    overrides: { "typescript/consistent-type-definitions": ["error", "interface"] },
+    overridesTypeAware: { "typescript/no-unsafe-assignment": "warn" },
     filesTypeAware: ["**/*.{ts,tsx}"],
     parserOptions: { tsconfigRootDir: "/repo" },
   },
   stylistic: { quotes: "single", semi: false },
   antfu: true,
-  imports: true,
-  importsSort: true,
+  import: true,
+  importSort: true,
   react: {
     compiler: "latest",
     overrides: { "react/no-implicit-key": "warn" },
@@ -143,9 +143,9 @@ const config = pawoverESLint({ typescript: true })
   .append({ rules: { "no-console": "error" } })
   .prepend({ files: ["**/*.ts"], rules: { "no-console": "warn" } })
   .override("pawover/typescript/rules", {
-    rules: { "ts/consistent-type-definitions": ["error", "interface"] },
+    rules: { "typescript/consistent-type-definitions": ["error", "interface"] },
   })
-  .renamePlugins({ ts: "typescript" });
+  .renamePlugins({ typescript: "ts" });
 ```
 
 `append` and `prepend` accept a config, an array, a composer, or a Promise of an

@@ -12,8 +12,8 @@
 | `react` | 106 | `react: true`（含 `reactHooks`，默认开启 Compiler 规则切换） |
 | `stylistic` | 89 | `stylistic: true` |
 | `antfu` | 12 | `antfu: true` |
-| `imports` | 9 | `imports: true` |
-| `importsSort` | 2 | `importsSort: true` |
+| `import` | 9 | `import: true` |
+| `importSort` | 2 | `importSort: true` |
 
 ## 导出
 
@@ -51,7 +51,7 @@ import { pawoverESLint } from "@pawover/kit/eslint-rules";
 
 export default pawoverESLint({
   typescript: {
-    overrides: { "ts/strict-void-return": [1, { allowReturnAny: true }] },
+    overrides: { "typescript/strict-void-return": [1, { allowReturnAny: true }] },
   },
   react: true,
 });
@@ -62,7 +62,7 @@ export default pawoverESLint({
 ```ts
 export default pawoverESLint({ typescript: true })
   .override("pawover/typescript/rules", {
-    rules: { "ts/consistent-type-definitions": ["error", "interface"] },
+    rules: { "typescript/consistent-type-definitions": ["error", "interface"] },
   });
 ```
 

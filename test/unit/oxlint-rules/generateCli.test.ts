@@ -31,7 +31,7 @@ function runCli (args: string[], options: { cwd?: string; pathValue?: string } =
 
 describe("generateOxlintConfig", () => {
   it("returns JSON text with the schema and native fields only", () => {
-    const text = generateOxlintConfig({ typescript: true, imports: true, react: true, vue: true });
+    const text = generateOxlintConfig({ typescript: true, import: true, react: true, vue: true });
     const config = JSON.parse(text) as Record<string, unknown>;
 
     expect(config.$schema).toBe(schema);
@@ -119,7 +119,7 @@ describe("pawover-oxlint cli generation", () => {
     writeFileSync(configPath, generateOxlintConfig({
       typescript: true,
       stylistic: true,
-      imports: true,
+      import: true,
       react: true,
       vue: true,
     }));

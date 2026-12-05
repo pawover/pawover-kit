@@ -29,7 +29,7 @@ export interface PawoverOxlintUnsupportedRule {
 /**
  * 未覆盖规则清单
  *
- * 按 `javascript` / `typescript` / `stylistic` / `imports` / `vue` / `react` 六组列出未覆盖记录，只用于人工复核，不参与配置生成。
+ * 按 `javascript` / `typescript` / `stylistic` / `import` / `vue` / `react` 六组列出未覆盖记录，只用于人工复核，不参与配置生成。
  *
  * @example
  * ```ts
@@ -42,7 +42,7 @@ export const pawoverOxlintUnsupportedRules: {
   javascript: readonly PawoverOxlintUnsupportedRule[];
   typescript: readonly PawoverOxlintUnsupportedRule[];
   stylistic: readonly PawoverOxlintUnsupportedRule[];
-  imports: readonly PawoverOxlintUnsupportedRule[];
+  import: readonly PawoverOxlintUnsupportedRule[];
   vue: readonly PawoverOxlintUnsupportedRule[];
   react: readonly PawoverOxlintUnsupportedRule[];
 } = {
@@ -78,7 +78,7 @@ export const pawoverOxlintUnsupportedRules: {
   ],
   typescript: [
     {
-      rule: "ts/member-ordering",
+      rule: "typescript/member-ordering",
       value: [
         2,
         {
@@ -165,7 +165,7 @@ export const pawoverOxlintUnsupportedRules: {
       reason: "no-native-rule",
     },
     {
-      rule: "ts/typedef",
+      rule: "typescript/typedef",
       value: [
         2,
         {
@@ -545,7 +545,7 @@ export const pawoverOxlintUnsupportedRules: {
       reason: "no-native-rule",
     },
   ],
-  imports: [
+  import: [
   ],
   vue: [
     {

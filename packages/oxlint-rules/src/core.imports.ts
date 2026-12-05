@@ -1,11 +1,11 @@
 import type { PawoverOxlintRuleMap } from "./config.ts";
 
 /**
- * `imports` 组原生规则预设
+ * `import` 组原生规则预设
  *
  * 规则值在编写期参考 `@pawover/kit-eslint-rules` 的 `core.imports.ts`。
  */
-export const importsRules: PawoverOxlintRuleMap = {
+export const importRules: PawoverOxlintRuleMap = {
   /**
    * @desc 强制类型导入的标记风格保持一致（顶级或内联）
    * @descEN Enforce consistent style for type-only import specifiers (top-level vs inline)

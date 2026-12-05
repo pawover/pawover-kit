@@ -5,14 +5,14 @@ import { pawoverOxlint } from "@pawover/kit-oxlint-rules";
 import type { PawoverOxlintOptions } from "@pawover/kit-oxlint-rules";
 import { describe, expect, it } from "vitest";
 import javascriptCoreRules from "../../../packages/eslint-rules/src/core.javascript.ts";
-import importsCoreRules from "../../../packages/eslint-rules/src/core.imports.ts";
+import importCoreRules from "../../../packages/eslint-rules/src/core.imports.ts";
 import reactCoreRules from "../../../packages/eslint-rules/src/core.react.ts";
 import reactHooksCoreRules from "../../../packages/eslint-rules/src/core.reactHooks.ts";
 import stylisticCoreRules from "../../../packages/eslint-rules/src/core.stylistic.ts";
 import typescriptCoreRules from "../../../packages/eslint-rules/src/core.typescript.ts";
 import vueCoreRules from "../../../packages/eslint-rules/src/core.vue.ts";
 import vueTemplateCoreRules from "../../../packages/eslint-rules/src/core.vueTemplate.ts";
-import { importsRules } from "../../../packages/oxlint-rules/src/core.imports.ts";
+import { importRules } from "../../../packages/oxlint-rules/src/core.imports.ts";
 import { javascriptRules } from "../../../packages/oxlint-rules/src/core.javascript.ts";
 import { reactRules } from "../../../packages/oxlint-rules/src/core.react.ts";
 import { stylisticRules } from "../../../packages/oxlint-rules/src/core.stylistic.ts";
@@ -30,7 +30,7 @@ const coreRules = {
   javascript: javascriptCoreRules as Record<string, unknown>,
   typescript: typescriptCoreRules as Record<string, unknown>,
   stylistic: stylisticCoreRules as Record<string, unknown>,
-  imports: importsCoreRules as Record<string, unknown>,
+  import: importCoreRules as Record<string, unknown>,
   vue: vueCoreRules as Record<string, unknown>,
   react: { ...reactCoreRules, ...reactHooksCoreRules } as Record<string, unknown>,
 };
@@ -39,7 +39,7 @@ const ruleTables = {
   javascript: javascriptRules,
   typescript: typescriptRules,
   stylistic: stylisticRules,
-  imports: importsRules,
+  import: importRules,
   vue: vueRules,
   react: reactRules,
 };
@@ -55,13 +55,13 @@ describe("pawoverOxlint", () => {
   });
 
   it("does not generate jsPlugins", () => {
-    const config = pawoverOxlint({ typescript: true, imports: true, react: true, vue: true });
+    const config = pawoverOxlint({ typescript: true, import: true, react: true, vue: true });
 
     expect("jsPlugins" in config).toBe(false);
   });
 
   it("adds native plugins for enabled groups", () => {
-    const config = pawoverOxlint({ typescript: true, imports: true, react: true, vue: true });
+    const config = pawoverOxlint({ typescript: true, import: true, react: true, vue: true });
 
     expect(config.plugins).toEqual(["eslint", "oxc", "typescript", "import", "react", "vue"]);
   });
@@ -90,7 +90,7 @@ describe("pawoverOxlint", () => {
     const options: PawoverOxlintOptions = {
       typescript: true,
       stylistic: true,
-      imports: true,
+      import: true,
       react: true,
       vue: true,
     };
@@ -113,7 +113,7 @@ describe("pawoverOxlint", () => {
   });
 
   it("enables group rules when the group is on", () => {
-    const config = pawoverOxlint({ typescript: true, imports: true, react: true, vue: true });
+    const config = pawoverOxlint({ typescript: true, import: true, react: true, vue: true });
 
     expect(config.rules).toMatchObject({
       "eslint/no-debugger": 2,
@@ -163,7 +163,7 @@ describe("pawoverOxlint", () => {
     const config = pawoverOxlint({
       javascript: { overrides: { "eslint/no-debugger": 0 } },
       typescript: { overrides: { "eslint/eqeqeq": "warn" } },
-      imports: { overrides: { "import/no-duplicates": "warn" } },
+      import: { overrides: { "import/no-duplicates": "warn" } },
       react: { overrides: { "react/no-danger": 0 } },
     });
 
@@ -217,9 +217,9 @@ function isEnabledSeverity (severity: unknown): boolean {
 
 describe("unsupported rules", () => {
   it("lists unsupported rules per group in a stable shape", () => {
-    expect(Object.keys(pawoverOxlintUnsupportedRules)).toEqual(["javascript", "typescript", "stylistic", "imports", "vue", "react"]);
+    expect(Object.keys(pawoverOxlintUnsupportedRules)).toEqual(["javascript", "typescript", "stylistic", "import", "vue", "react"]);
 
-    const expectedCounts = { javascript: 5, typescript: 2, stylistic: 62, imports: 0, vue: 32, react: 50 };
+    const expectedCounts = { javascript: 5, typescript: 2, stylistic: 62, import: 0, vue: 32, react: 50 };
     for (const [group, rules] of Object.entries(pawoverOxlintUnsupportedRules)) {
       expect(rules.length).toBe(expectedCounts[group as keyof typeof expectedCounts]);
       for (const rule of rules) {

@@ -165,7 +165,7 @@ skills:
         path: skills/eslint-preset/SKILL.md,
         description: "Use when configuring ESLint flat config with
           @pawover/kit-eslint-rules, including enabling TypeScript, React, Vue,
-          stylistic, antfu, imports, or importsSort groups; overriding rules per
+          stylistic, antfu, import, or importSort groups; overriding rules per
           group or per layer; handling React Compiler rules; and applying
           stylistic (quotes / semi) or vue (naming / templateNaming /
           attributeNaming / eventNaming) quick switches.",

@@ -53,7 +53,7 @@ describe("root package subpath exports", () => {
       "javascript",
       "typescript",
       "stylistic",
-      "imports",
+      "import",
       "vue",
       "react",
     ]);
@@ -69,7 +69,7 @@ describe("root package subpath exports", () => {
       "javascript",
       "typescript",
       "stylistic",
-      "imports",
+      "import",
       "vue",
       "react",
     ]);

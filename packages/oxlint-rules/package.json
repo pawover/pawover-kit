@@ -5,7 +5,7 @@
     "email": "pawover@outlook.com",
     "url": "https://github.com/pawover"
   },
-  "description": "Pure-native Oxlint preset: javascript, typescript, stylistic, imports, react and vue rules without ESLint plugin loading",
+  "description": "Pure-native Oxlint preset: javascript, typescript, stylistic, import, react and vue rules without ESLint plugin loading",
   "version": "0.1.0-alpha.1",
   "type": "module",
   "keywords": [

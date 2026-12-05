@@ -9,7 +9,7 @@ const preset = pawoverESLint({
   },
   stylistic: true,
   antfu: true,
-  imports: true,
+  import: true,
   react: true,
 });
 
@@ -28,7 +28,7 @@ export default preset.append(
     files: ["**/*.{js,cjs,mjs,jsx,ts,tsx}"],
     rules: {
       "antfu/no-import-dist": 0,
-      "ts/no-explicit-any": 0,
+      "typescript/no-explicit-any": 0,
     },
   },
   {
