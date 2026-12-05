@@ -13,19 +13,19 @@ import vueRules from "./core.vue.ts";
 import { GLOB_EXCLUDE } from "./globExclude.ts";
 import { GLOB_JSX, GLOB_SOURCE, GLOB_TYPESCRIPT, GLOB_VUE } from "./globs.ts";
 import { plugins, reactTypeCheckedNames, reactTypeCheckedOff, reactWithoutTypeChecked } from "./plugins.ts";
-import { getReactCompilerDisabledRuleMap, getReactCompilerRuleMap, type ReactCompilerPreset } from "./reactCompiler.ts";
+import { getReactCompilerDisabledRuleMap, getReactCompilerRuleMap, type PawoverESLintReactCompilerPreset } from "./reactCompiler.ts";
 
 /**
  * flat config 规则表类型（规则映射统一转换的目标类型）
  *
  * @example
  * ```ts
- * import type { RuleMap } from "@pawover/kit-eslint-rules";
+ * import type { PawoverESLintRuleMap } from "@pawover/kit-eslint-rules";
  *
- * const rules: RuleMap = { "no-console": "error" };
+ * const rules: PawoverESLintRuleMap = { "no-console": "error" };
  * ```
  */
-export type RuleMap = NonNullable<Linter.Config["rules"]>;
+export type PawoverESLintRuleMap = NonNullable<Linter.Config["rules"]>;
 
 /**
  * 单个 flat config 配置层
@@ -34,15 +34,15 @@ export type RuleMap = NonNullable<Linter.Config["rules"]>;
  *
  * @example
  * ```ts
- * import type { ConfigLayer } from "@pawover/kit-eslint-rules";
+ * import type { PawoverESLintConfigLayer } from "@pawover/kit-eslint-rules";
  *
- * const layer: ConfigLayer = {
+ * const layer: PawoverESLintConfigLayer = {
  *   name: "custom/rules",
  *   rules: { "no-console": "error" },
  * };
  * ```
  */
-export type ConfigLayer = Linter.Config;
+export type PawoverESLintConfigLayer = Linter.Config;
 
 /** 层名字典：预设产出的全部唯一配置层名称。 */
 const LAYER_NAMES = {
@@ -97,12 +97,12 @@ type DeepValue<T> = T extends object
  *
  * @example
  * ```ts
- * import type { ConfigNames } from "@pawover/kit-eslint-rules";
+ * import type { PawoverESLintConfigNames } from "@pawover/kit-eslint-rules";
  *
- * const name: ConfigNames = "pawover/typescript/rules";
+ * const name: PawoverESLintConfigNames = "pawover/typescript/rules";
  * ```
  */
-export type ConfigNames = DeepValue<typeof LAYER_NAMES>;
+export type PawoverESLintConfigNames = DeepValue<typeof LAYER_NAMES>;
 
 /**
  * 用户追加的 flat config
@@ -111,26 +111,26 @@ export type ConfigNames = DeepValue<typeof LAYER_NAMES>;
  *
  * @example
  * ```ts
- * import type { PawoverUserConfig } from "@pawover/kit-eslint-rules";
+ * import type { PawoverESLintUserConfig } from "@pawover/kit-eslint-rules";
  *
- * const config: PawoverUserConfig = { rules: { "no-console": "error" } };
+ * const config: PawoverESLintUserConfig = { rules: { "no-console": "error" } };
  * ```
  */
-export type PawoverUserConfig =
-  | ConfigLayer
-  | ConfigLayer[]
+export type PawoverESLintUserConfig =
+  | PawoverESLintConfigLayer
+  | PawoverESLintConfigLayer[]
   | FlatConfigComposer<any>
-  | Promise<ConfigLayer[]>;
+  | Promise<PawoverESLintConfigLayer[]>;
 
-const javascript = javascriptRules as unknown as RuleMap;
-const typescript = typescriptRules as unknown as RuleMap;
-const stylistic = stylisticRules as unknown as RuleMap;
-const antfu = antfuRules as unknown as RuleMap;
-const imports = importsRules as unknown as RuleMap;
-const importsSort = importsSortRules as unknown as RuleMap;
-const react = reactRules as unknown as RuleMap;
-const reactHooks = reactHooksRules as unknown as RuleMap;
-const vue = vueRules as unknown as RuleMap;
+const javascript = javascriptRules as unknown as PawoverESLintRuleMap;
+const typescript = typescriptRules as unknown as PawoverESLintRuleMap;
+const stylistic = stylisticRules as unknown as PawoverESLintRuleMap;
+const antfu = antfuRules as unknown as PawoverESLintRuleMap;
+const imports = importsRules as unknown as PawoverESLintRuleMap;
+const importsSort = importsSortRules as unknown as PawoverESLintRuleMap;
+const react = reactRules as unknown as PawoverESLintRuleMap;
+const reactHooks = reactHooksRules as unknown as PawoverESLintRuleMap;
+const vue = vueRules as unknown as PawoverESLintRuleMap;
 
 /** react 映射中依赖类型信息的规则 id（`react/` 前缀） */
 const reactTypeCheckedRuleIds = new Set(reactTypeCheckedNames.map((name) => `react/${name}`));
@@ -150,25 +150,25 @@ type FlatConfigPlugin = NonNullable<Linter.Config["plugins"]>[string];
 /** 规则组的通用装配参数。 */
 interface RulesGroupOptions {
   /** setup 层名称 */
-  setup: ConfigNames;
+  setup: PawoverESLintConfigNames;
   /** rules 层名称 */
-  rules: ConfigNames;
+  rules: PawoverESLintConfigNames;
   /** 插件注册名（与规则命名空间前缀一致） */
   plugin: string;
   /** 插件实现 */
   pluginImpl: FlatConfigPlugin;
   /** 规则映射 */
-  ruleMap: RuleMap;
+  ruleMap: PawoverESLintRuleMap;
   /** 规则组覆盖 */
-  overrides?: RuleMap | undefined;
+  overrides?: PawoverESLintRuleMap | undefined;
   /** rules 层文件范围 */
   files: string[];
   /** 可选的 parser 层（插入 setup 与 rules 之间） */
-  parserLayer?: ConfigLayer | undefined;
+  parserLayer?: PawoverESLintConfigLayer | undefined;
 }
 
 /** 追加「setup（注册插件）→ parser（可选）→ rules（规则与文件范围）」三层。 */
-function addGroup (configs: ConfigLayer[], options: RulesGroupOptions): void {
+function addGroup (configs: PawoverESLintConfigLayer[], options: RulesGroupOptions): void {
   configs.push({
     name: options.setup,
     plugins: { [options.plugin]: options.pluginImpl },
@@ -195,14 +195,14 @@ function addGroup (configs: ConfigLayer[], options: RulesGroupOptions): void {
  *
  * @example
  * ```ts
- * const options: RulesOverrideOptions = {
+ * const options: PawoverESLintRulesOverrideOptions = {
  *   overrides: { "ts/consistent-type-definitions": ["error", "interface"] },
  * };
  * ```
  */
-export interface RulesOverrideOptions {
+export interface PawoverESLintRulesOverrideOptions {
   /** 覆盖该规则组的规则（与预设规则表浅合并，同名规则以本参数为准） */
-  overrides?: RuleMap;
+  overrides?: PawoverESLintRuleMap;
 }
 
 /**
@@ -212,10 +212,10 @@ export interface RulesOverrideOptions {
  *
  * @example
  * ```ts
- * const quotes: StylisticQuotes = "single";
+ * const quotes: PawoverESLintStylisticQuotes = "single";
  * ```
  */
-export type StylisticQuotes = "single" | "double";
+export type PawoverESLintStylisticQuotes = "single" | "double";
 
 /**
  * stylistic 规则组选项
@@ -226,18 +226,18 @@ export type StylisticQuotes = "single" | "double";
  * @example
  * ```ts
  * // 单引号 + 不写分号（自动联动 JSX 引号与 TypeScript 成员分隔符）
- * const options: StylisticOptions = { quotes: "single", semi: false };
+ * const options: PawoverESLintStylisticOptions = { quotes: "single", semi: false };
  * ```
  *
  * @example
  * ```ts
  * // 保留原有 `{ overrides }` 用法
- * const legacy: StylisticOptions = { overrides: { "stylistic/quotes": 0 } };
+ * const legacy: PawoverESLintStylisticOptions = { overrides: { "stylistic/quotes": 0 } };
  * ```
  */
-export interface StylisticOptions extends RulesOverrideOptions {
+export interface PawoverESLintStylisticOptions extends PawoverESLintRulesOverrideOptions {
   /** 引号风格：同时切换 `stylistic/quotes` 与 `stylistic/jsx-quotes`（不传则不产生覆写） */
-  quotes?: StylisticQuotes;
+  quotes?: PawoverESLintStylisticQuotes;
   /** 是否保留语句分号；传 `false` 时自动联动 `stylistic/member-delimiter-style`（不传则不产生覆写） */
   semi?: boolean;
 }
@@ -247,16 +247,16 @@ export interface StylisticOptions extends RulesOverrideOptions {
  *
  * @example
  * ```ts
- * const options: TypeScriptOptions = {
+ * const options: PawoverESLintTypeScriptOptions = {
  *   overrides: { "ts/consistent-type-definitions": ["error", "interface"] },
  *   overridesTypeAware: { "ts/no-unsafe-assignment": "warn" },
  *   parserOptions: { tsconfigRootDir: import.meta.dirname },
  * };
  * ```
  */
-export interface TypeScriptOptions extends RulesOverrideOptions {
+export interface PawoverESLintTypeScriptOptions extends PawoverESLintRulesOverrideOptions {
   /** 仅覆盖类型感知规则（作用于 `filesTypeAware` 限定的文件） */
-  overridesTypeAware?: RuleMap;
+  overridesTypeAware?: PawoverESLintRuleMap;
   /** 类型感知规则的文件范围；默认 {@link GLOB_TYPESCRIPT} */
   filesTypeAware?: string[];
   /**
@@ -273,14 +273,14 @@ export interface TypeScriptOptions extends RulesOverrideOptions {
  *
  * @example
  * ```ts
- * const options: ReactOptions = {
+ * const options: PawoverESLintReactOptions = {
  *   compiler: "latest",
  *   overrides: { "react/no-implicit-key": "warn" },
  *   overridesTypeAware: { "react/no-unused-props": "off" },
  * };
  * ```
  */
-export interface ReactOptions extends RulesOverrideOptions {
+export interface PawoverESLintReactOptions extends PawoverESLintRulesOverrideOptions {
   /**
    * React Compiler 规则切换
    *
@@ -296,13 +296,13 @@ export interface ReactOptions extends RulesOverrideOptions {
    *
    * @example
    * ```ts
-   * const options: ReactOptions = { compiler: "latest" };
-   * const legacy: ReactOptions = { compiler: false };
+   * const options: PawoverESLintReactOptions = { compiler: "latest" };
+   * const legacy: PawoverESLintReactOptions = { compiler: false };
    * ```
    */
-  compiler?: boolean | ReactCompilerPreset;
+  compiler?: boolean | PawoverESLintReactCompilerPreset;
   /** 仅覆盖依赖类型信息的 react 规则（仅在开启 `typescript` 时生效） */
-  overridesTypeAware?: RuleMap;
+  overridesTypeAware?: PawoverESLintRuleMap;
 }
 
 /**
@@ -312,10 +312,10 @@ export interface ReactOptions extends RulesOverrideOptions {
  *
  * @example
  * ```ts
- * const casing: VueNamingCasing = "kebab-case";
+ * const casing: PawoverESLintVueNamingCasing = "kebab-case";
  * ```
  */
-export type VueNamingCasing = "PascalCase" | "camelCase" | "kebab-case";
+export type PawoverESLintVueNamingCasing = "PascalCase" | "camelCase" | "kebab-case";
 
 /**
  * vue 规则组选项
@@ -326,24 +326,24 @@ export type VueNamingCasing = "PascalCase" | "camelCase" | "kebab-case";
  * @example
  * ```ts
  * // 属性与事件使用 kebab-case，仅模板标签保留 PascalCase
- * const options: VueOptions = { naming: "kebab-case", templateNaming: "PascalCase" };
+ * const options: PawoverESLintVueOptions = { naming: "kebab-case", templateNaming: "PascalCase" };
  * ```
  *
  * @example
  * ```ts
  * // 保留原有 `{ overrides }` 用法
- * const legacy: VueOptions = { overrides: { "vue/attribute-hyphenation": "off" } };
+ * const legacy: PawoverESLintVueOptions = { overrides: { "vue/attribute-hyphenation": "off" } };
  * ```
  */
-export interface VueOptions extends RulesOverrideOptions {
+export interface PawoverESLintVueOptions extends PawoverESLintRulesOverrideOptions {
   /** 命名总开关：一次设定模板标签 / 组件属性 / 自定义事件三条规则 */
-  naming?: VueNamingCasing;
+  naming?: PawoverESLintVueNamingCasing;
   /** 模板标签命名（`vue/component-name-in-template-casing`），优先于 `naming` */
-  templateNaming?: VueNamingCasing;
+  templateNaming?: PawoverESLintVueNamingCasing;
   /** 组件属性命名（`vue/attribute-hyphenation`），优先于 `naming` */
-  attributeNaming?: VueNamingCasing;
+  attributeNaming?: PawoverESLintVueNamingCasing;
   /** 自定义事件命名（`vue/v-on-event-hyphenation`），优先于 `naming` */
-  eventNaming?: VueNamingCasing;
+  eventNaming?: PawoverESLintVueNamingCasing;
 }
 
 /**
@@ -354,7 +354,7 @@ export interface VueOptions extends RulesOverrideOptions {
  *
  * @example
  * ```ts
- * const options: PawoverOptions = {
+ * const options: PawoverESLintOptions = {
  *   typescript: {
  *     overrides: { "ts/strict-void-return": [1, { allowReturnAny: true }] },
  *   },
@@ -365,29 +365,29 @@ export interface VueOptions extends RulesOverrideOptions {
  * @example
  * ```ts
  * // 风格快捷开关
- * const options: PawoverOptions = {
+ * const options: PawoverESLintOptions = {
  *   stylistic: { quotes: "single", semi: false },
  *   vue: { naming: "kebab-case" },
  * };
  * ```
  */
-export interface PawoverOptions {
+export interface PawoverESLintOptions {
   /** javascript 规则组覆盖选项（该组常开） */
-  javascript?: RulesOverrideOptions;
+  javascript?: PawoverESLintRulesOverrideOptions;
   /** 启用 `typescript` 规则组（ts / tsx 文件；同时注册 TypeScript parser，默认启用 type-aware 解析） */
-  typescript?: boolean | TypeScriptOptions;
+  typescript?: boolean | PawoverESLintTypeScriptOptions;
   /** 启用 `stylistic` 规则组（支持 `quotes` / `semi` 风格快捷项） */
-  stylistic?: boolean | StylisticOptions;
+  stylistic?: boolean | PawoverESLintStylisticOptions;
   /** 启用 `antfu` 规则组 */
-  antfu?: boolean | RulesOverrideOptions;
+  antfu?: boolean | PawoverESLintRulesOverrideOptions;
   /** 启用 `imports` 规则组（eslint-plugin-import-lite） */
-  imports?: boolean | RulesOverrideOptions;
+  imports?: boolean | PawoverESLintRulesOverrideOptions;
   /** 启用 `importsSort` 规则组（eslint-plugin-simple-import-sort） */
-  importsSort?: boolean | RulesOverrideOptions;
+  importsSort?: boolean | PawoverESLintRulesOverrideOptions;
   /** 启用 `react` 规则组（注册 `@eslint-react` 与 `eslint-plugin-react-hooks` 两个插件，默认开启 React Compiler 规则切换）；与 `typescript` 同开时，依赖类型信息的规则作用于 ts/tsx/jsx */
-  react?: boolean | ReactOptions;
+  react?: boolean | PawoverESLintReactOptions;
   /** 启用 `vue` 规则组（vue / vue+ts 单文件组件；同时接入 vue-eslint-parser，与 `typescript` 同开时自动为 TypeScript parser 放行 `.vue` 扩展名；支持 `naming` 命名快捷项） */
-  vue?: boolean | VueOptions;
+  vue?: boolean | PawoverESLintVueOptions;
 }
 
 /** 将布尔 / 对象选项归一化为选项对象。 */
@@ -398,7 +398,7 @@ function resolveOptions<T extends object> (value: boolean | T | undefined): Part
 }
 
 /** 将 React Compiler 开关归一化为官方预设名；`false` 表示回退到 `@eslint-react` 实现。 */
-function resolveReactCompilerPreset (value: boolean | ReactCompilerPreset | undefined): ReactCompilerPreset | undefined {
+function resolveReactCompilerPreset (value: boolean | PawoverESLintReactCompilerPreset | undefined): PawoverESLintReactCompilerPreset | undefined {
   if (value === false) {
     return undefined;
   }
@@ -428,8 +428,8 @@ const JSX_QUOTES_BY_QUOTES = {
  * // {"stylistic/semi": [2, "never"], "stylistic/member-delimiter-style": [...]}
  * ```
  */
-function resolveStylisticShortcuts (options: Partial<StylisticOptions>): RuleMap {
-  const rules: RuleMap = {};
+function resolveStylisticShortcuts (options: Partial<PawoverESLintStylisticOptions>): PawoverESLintRuleMap {
+  const rules: PawoverESLintRuleMap = {};
   const { quotes, semi } = options;
 
   if (quotes !== undefined) {
@@ -460,7 +460,7 @@ function resolveStylisticShortcuts (options: Partial<StylisticOptions>): RuleMap
 }
 
 /** 把命名风格转换为 `always`（kebab-case）/ `never`（PascalCase、camelCase）连字符选项。 */
-function toHyphenationOption (casing: VueNamingCasing): "always" | "never" {
+function toHyphenationOption (casing: PawoverESLintVueNamingCasing): "always" | "never" {
   return casing === "kebab-case"
     ? "always"
     : "never";
@@ -481,8 +481,8 @@ function toHyphenationOption (casing: VueNamingCasing): "always" | "never" {
  * // 三条规则同时切换为 kebab-case
  * ```
  */
-function resolveVueNamingShortcuts (options: Partial<VueOptions>): RuleMap {
-  const rules: RuleMap = {};
+function resolveVueNamingShortcuts (options: Partial<PawoverESLintVueOptions>): PawoverESLintRuleMap {
+  const rules: PawoverESLintRuleMap = {};
   const templateNaming = options.templateNaming ?? options.naming;
   const attributeNaming = options.attributeNaming ?? options.naming;
   const eventNaming = options.eventNaming ?? options.naming;
@@ -521,7 +521,7 @@ function resolveVueNamingShortcuts (options: Partial<VueOptions>): RuleMap {
  * @param overrides 用户显式规则覆盖
  * @returns 合并后的规则表；两者皆为空时返回 `undefined`，保持不传快捷项时的装配结果不变
  */
-function mergeGroupOverrides (shortcutRules: RuleMap, overrides: RuleMap | undefined): RuleMap | undefined {
+function mergeGroupOverrides (shortcutRules: PawoverESLintRuleMap, overrides: PawoverESLintRuleMap | undefined): PawoverESLintRuleMap | undefined {
   const merged = {
     ...shortcutRules,
     ...(overrides ?? {}),
@@ -571,9 +571,9 @@ function mergeExtraFileExtensions (provided: unknown, required: readonly string[
  * @example
  * ```ts
  * // TypeScript + React 项目，使用按组 overrides 覆盖规则
- * import pawover from "@pawover/kit/eslint-rules";
+ * import { pawoverESLint } from "@pawover/kit-eslint-rules";
  *
- * export default pawover({
+ * export default pawoverESLint({
  *   typescript: {
  *     overrides: { "ts/strict-void-return": [1, { allowReturnAny: true }] },
  *   },
@@ -584,9 +584,9 @@ function mergeExtraFileExtensions (provided: unknown, required: readonly string[
  * @example
  * ```ts
  * // 追加自定义配置层
- * import pawover from "@pawover/kit-eslint-rules";
+ * import { pawoverESLint } from "@pawover/kit-eslint-rules";
  *
- * export default pawover(
+ * export default pawoverESLint(
  *   { typescript: true },
  *   { rules: { "no-console": "error" } },
  * );
@@ -595,18 +595,18 @@ function mergeExtraFileExtensions (provided: unknown, required: readonly string[
  * @example
  * ```ts
  * // 按层名称覆盖
- * import pawover from "@pawover/kit-eslint-rules";
+ * import { pawoverESLint } from "@pawover/kit-eslint-rules";
  *
- * export default pawover({ typescript: true })
+ * export default pawoverESLint({ typescript: true })
  *   .override("pawover/typescript/rules", {
  *     rules: { "ts/consistent-type-definitions": ["error", "interface"] },
  *   });
  * ```
  */
-function pawover (
-  options: PawoverOptions = {},
-  ...userConfigs: PawoverUserConfig[]
-): FlatConfigComposer<ConfigLayer, ConfigNames> {
+export function pawoverESLint (
+  options: PawoverESLintOptions = {},
+  ...userConfigs: PawoverESLintUserConfig[]
+): FlatConfigComposer<PawoverESLintConfigLayer, PawoverESLintConfigNames> {
   const {
     javascript: javascriptOptions,
     stylistic: enableStylistic = false,
@@ -618,14 +618,14 @@ function pawover (
   } = options;
 
   const enableTypescript = Boolean(options.typescript);
-  const typescriptOptions = resolveOptions<TypeScriptOptions>(options.typescript);
-  const stylisticOptions = resolveOptions<StylisticOptions>(options.stylistic);
-  const antfuOptions = resolveOptions<RulesOverrideOptions>(options.antfu);
-  const importsOptions = resolveOptions<RulesOverrideOptions>(options.imports);
-  const importsSortOptions = resolveOptions<RulesOverrideOptions>(options.importsSort);
-  const reactOptions = resolveOptions<ReactOptions>(options.react);
+  const typescriptOptions = resolveOptions<PawoverESLintTypeScriptOptions>(options.typescript);
+  const stylisticOptions = resolveOptions<PawoverESLintStylisticOptions>(options.stylistic);
+  const antfuOptions = resolveOptions<PawoverESLintRulesOverrideOptions>(options.antfu);
+  const importsOptions = resolveOptions<PawoverESLintRulesOverrideOptions>(options.imports);
+  const importsSortOptions = resolveOptions<PawoverESLintRulesOverrideOptions>(options.importsSort);
+  const reactOptions = resolveOptions<PawoverESLintReactOptions>(options.react);
   const reactCompilerPreset = resolveReactCompilerPreset(reactOptions.compiler);
-  const vueOptions = resolveOptions<VueOptions>(options.vue);
+  const vueOptions = resolveOptions<PawoverESLintVueOptions>(options.vue);
 
   const sourceFiles = enableVue
     ? [...GLOB_SOURCE, GLOB_VUE]
@@ -646,7 +646,7 @@ function pawover (
   const filesTypeAware = typescriptOptions.filesTypeAware ?? [...GLOB_TYPESCRIPT];
   const reactTypeAwareFiles = ArrayUtil.merge(filesTypeAware, [GLOB_JSX]);
 
-  const configs: ConfigLayer[] = [
+  const configs: PawoverESLintConfigLayer[] = [
     {
       name: LAYER_NAMES.ignores,
       ignores: [...GLOB_EXCLUDE],
@@ -823,7 +823,7 @@ function pawover (
     });
   }
 
-  let result = composer<ConfigLayer, ConfigNames>(...configs);
+  let result = composer<PawoverESLintConfigLayer, PawoverESLintConfigNames>(...configs);
 
   if (userConfigs.length > 0) {
     result = result.append(...userConfigs);
@@ -831,5 +831,3 @@ function pawover (
 
   return result;
 }
-
-export default pawover;

@@ -11,7 +11,13 @@ import { pathToFileURL } from "node:url";
 const root = resolve(import.meta.dirname, "../..");
 const require = createRequire(import.meta.url);
 
-const entries = [
+interface SmokeEntry {
+  name: string;
+  path: string;
+  namedExports?: string[];
+}
+
+const entries: SmokeEntry[] = [
   {
     name: "@pawover/kit/utils",
     path: resolve(root, "packages/utils/dist/index.js"),
@@ -35,6 +41,7 @@ const entries = [
   {
     name: "@pawover/kit/eslint-rules",
     path: resolve(root, "packages/eslint-rules/dist/index.js"),
+    namedExports: ["pawoverESLint", "GLOB_SOURCE"],
   },
   {
     name: "@pawover/kit/oxlint-rules",
@@ -50,7 +57,7 @@ const entries = [
   },
 ];
 
-const cjsEntries = [
+const cjsEntries: SmokeEntry[] = [
   {
     name: "@pawover/kit/utils (cjs)",
     path: resolve(root, "packages/utils/dist/index.cjs"),
@@ -74,6 +81,7 @@ const cjsEntries = [
   {
     name: "@pawover/kit/eslint-rules (cjs via require(esm))",
     path: resolve(root, "packages/eslint-rules/dist/index.js"),
+    namedExports: ["pawoverESLint", "GLOB_SOURCE"],
   },
   {
     name: "@pawover/kit/oxlint-rules (cjs via require(esm))",
@@ -98,6 +106,11 @@ for (const entry of entries) {
     if (Object.keys(mod).length === 0) {
       console.warn(`  ⚠ ${entry.name} — has no named exports`);
     }
+    const missing = (entry.namedExports ?? []).filter((name) => !(name in mod));
+    if (missing.length > 0) {
+      console.error(`  ✗ ${entry.name} — missing exports: ${missing.join(", ")}`);
+      failed = true;
+    }
   } catch (err) {
     console.error(`  ✗ ${entry.name} — FAILED: ${(err instanceof Error
       ? err.message
@@ -112,6 +125,11 @@ for (const entry of cjsEntries) {
     console.log(`  ✓ ${entry.name} — required successfully`);
     if (Object.keys(mod).length === 0) {
       console.warn(`  ⚠ ${entry.name} — has no named exports`);
+    }
+    const missing = (entry.namedExports ?? []).filter((name) => !(name in mod));
+    if (missing.length > 0) {
+      console.error(`  ✗ ${entry.name} — missing exports: ${missing.join(", ")}`);
+      failed = true;
     }
   } catch (err) {
     console.error(`  ✗ ${entry.name} — FAILED: ${(err instanceof Error

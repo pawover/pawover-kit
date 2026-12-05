@@ -1,7 +1,7 @@
 // @ts-nocheck
-import pawover from "@pawover/kit-eslint-rules";
+import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
-const preset = pawover({
+const preset = pawoverESLint({
   typescript: {
     parserOptions: {
       tsconfigRootDir: import.meta.dirname,

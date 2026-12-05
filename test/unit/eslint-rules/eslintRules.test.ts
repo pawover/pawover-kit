@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { Linter } from "eslint";
 import { builtinRules } from "eslint/use-at-your-own-risk";
-import pawover, { GLOB_EXCLUDE, GLOB_TYPESCRIPT } from "@pawover/kit/eslint-rules";
-import type { ConfigNames, PawoverOptions } from "@pawover/kit/eslint-rules";
+import { pawoverESLint, GLOB_EXCLUDE, GLOB_TYPESCRIPT } from "@pawover/kit/eslint-rules";
+import type { PawoverESLintConfigNames, PawoverESLintOptions } from "@pawover/kit/eslint-rules";
 import stylisticCoreRules from "../../../packages/eslint-rules/src/core.stylistic.ts";
 import vueCoreRules from "../../../packages/eslint-rules/src/core.vue.ts";
 import {
@@ -19,7 +19,7 @@ const STYLISTIC_DEFAULTS = stylisticCoreRules as Record<string, unknown>;
 /** `core.vue.ts` 现状规则映射（默认值守卫基准）。 */
 const VUE_DEFAULTS = vueCoreRules as Record<string, unknown>;
 
-const ALL_OPTIONS: PawoverOptions = {
+const ALL_OPTIONS: PawoverESLintOptions = {
   typescript: true,
   stylistic: true,
   antfu: true,
@@ -30,8 +30,8 @@ const ALL_OPTIONS: PawoverOptions = {
 };
 
 /** 解析 composer 为 flat config 数组。 */
-async function resolvePreset(options: PawoverOptions = {}): Promise<Linter.Config[]> {
-  return await pawover(options);
+async function resolvePreset(options: PawoverESLintOptions = {}): Promise<Linter.Config[]> {
+  return await pawoverESLint(options);
 }
 
 function collectRuleIds(configs: Linter.Config[]): string[] {
@@ -74,11 +74,11 @@ function findUnresolvedRules(configs: Linter.Config[]): string[] {
 }
 
 /** 按层名称查找配置。 */
-function findLayer(configs: Linter.Config[], name: ConfigNames): Linter.Config | undefined {
+function findLayer(configs: Linter.Config[], name: PawoverESLintConfigNames): Linter.Config | undefined {
   return configs.find((config) => config.name === name);
 }
 
-describe("pawover default export", () => {
+describe("pawoverESLint", () => {
   it("should keep GLOB_EXCLUDE with common exclude patterns", () => {
     expect(GLOB_EXCLUDE).toContain("**/node_modules");
     expect(GLOB_EXCLUDE).toContain("**/dist");
@@ -361,7 +361,7 @@ describe("layer composition", () => {
 
 describe("composer", () => {
   it("should resolve to a flat config array", async () => {
-    const composer = pawover({ typescript: true });
+    const composer = pawoverESLint({ typescript: true });
     const configs = await composer;
 
     expect(Array.isArray(configs)).toBe(true);
@@ -369,7 +369,7 @@ describe("composer", () => {
   });
 
   it("should append custom configs", async () => {
-    const configs = await pawover({ typescript: true }).append({
+    const configs = await pawoverESLint({ typescript: true }).append({
       name: "custom",
       rules: { "no-console": "error" },
     });
@@ -381,7 +381,7 @@ describe("composer", () => {
   });
 
   it("should override a named layer", async () => {
-    const configs = await pawover({ typescript: true }).override("pawover/typescript/rules", {
+    const configs = await pawoverESLint({ typescript: true }).override("pawover/typescript/rules", {
       rules: {
         "ts/consistent-type-definitions": ["error", "interface"],
       },
@@ -425,7 +425,7 @@ describe("composer", () => {
   });
 
   it("should rename plugin namespaces and rule prefixes through the composer", async () => {
-    const configs = await pawover({ typescript: true }).renamePlugins({ ts: "typescript" });
+    const configs = await pawoverESLint({ typescript: true }).renamePlugins({ ts: "typescript" });
     const typescriptLayer = findLayer(configs, "pawover/typescript/rules");
 
     expect(typescriptLayer?.rules).toHaveProperty("typescript/no-explicit-any");
@@ -483,7 +483,7 @@ describe("group overrides", () => {
   });
 
   it("should let consumers append custom global ignores", async () => {
-    const configs = await pawover({ typescript: true }).append({
+    const configs = await pawoverESLint({ typescript: true }).append({
       ignores: ["dist/**"],
     });
 
