@@ -384,10 +384,6 @@ importers:
         version: 7.3.0(rolldown@1.3.4)(rollup@4.62.4)
 
   packages/oxlint-rules:
-    dependencies:
-      tsrs:
-        specifier: 7.1.0-beta.tsrs9
-        version: 7.1.0-beta.tsrs9
     devDependencies:
       '@pawover/kit-eslint-rules':
         specifier: workspace:*
@@ -401,6 +397,9 @@ importers:
       oxlint:
         specifier: 1.96.0
         version: 1.96.0
+      tsrs:
+        specifier: 7.1.0-beta.tsrs9
+        version: 7.1.0-beta.tsrs9
 
   packages/types:
     dependencies:

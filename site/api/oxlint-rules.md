@@ -2,7 +2,7 @@
 
 纯原生 Oxlint 预设：只启用 Oxlint 内置规则与原生插件，不加载任何 ESLint JS 插件。规则值在编写期参考 `@pawover/kit-eslint-rules`，未覆盖项在本文声明；用户通过各组 `overrides` 覆盖预设值。两个包各自维护规则预设，不承诺跨版本行为一致。
 
-实测基准：oxlint `1.96.0`、tsrs `7.1.0-beta.tsrs9`。
+实测基准：oxlint `1.96.0`；本仓库测试使用 tsrs `7.1.0-beta.tsrs9`，消费端可自选后端与版本。
 
 ## 导出
 
@@ -66,9 +66,17 @@ eslint-rules 中启用、但 Oxlint 无原生实现的规则记录在 `src/unsup
 
 react 的 4 条 type-aware 启用项不写入配置：`no-implicit-key`、`no-implicit-ref`、`no-leaked-conditional-rendering`、`no-unused-props`。
 
-## TypeScript / tsrs
+## TypeScript / type-aware 后端
 
-`typescript: true` 默认写入 `options.typeAware: true`，实际检查依赖 `tsrs` 可执行文件（`dependencies` 固定 `7.1.0-beta.tsrs9`）。不需要类型信息时用逃生阀关闭：
+`typescript: true` 默认写入 `options.typeAware: true`。类型感知检查需要消费端显式安装 Oxlint 支持的后端之一，本包不捆绑、也不锁定后端：
+
+```bash
+pnpm add -D tsrs@latest
+# 或
+pnpm add -D oxlint-tsgolint@latest
+```
+
+pnpm 不会把传递依赖的 bin 暴露到消费端根 `node_modules/.bin`，因此本包不通过 `dependencies` 代为安装——只装本包后 `oxlint --type-aware` 仍会报找不到 type-aware 可执行文件。后端缺失由 `oxlint` 自身报错并提示安装 `tsrs` 或 `oxlint-tsgolint`。不需要类型信息时用逃生阀关闭：
 
 ```ts
 pawoverOxlint({ typescript: { typeAware: false } });
@@ -101,4 +109,4 @@ pnpm exec pawover-oxlint --check
 
 - 对齐抽样表：`test/unit/oxlint-rules/alignment.ts`（每组 1–3 条代表规则，回看 eslint-rules 原始值）。
 - 抽样双跑：`test/integration/oxlint-rules/sampleParity.test.ts`（javascript / typescript / import / react / vue 各取代表规则，断言诊断存在性一致）。
-- 版本记录以 `node_modules/oxlint/package.json` 的 `1.96.0` 与 `tsrs` 固定版本为准；升级 oxlint 后需人工抽样复核，不设自动漂移守卫。
+- 版本记录以 `node_modules/oxlint/package.json` 的 `1.96.0` 为准；本仓库 type-aware 测试另用 tsrs `7.1.0-beta.tsrs9`，消费端自选后端与版本。升级 oxlint 后需人工抽样复核，不设自动漂移守卫。

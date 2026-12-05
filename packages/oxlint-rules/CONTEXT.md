@@ -23,7 +23,7 @@ _Avoid_: 顶层 `rules`（本包不提供）
 
 #### 类型感知后端（Type-aware Backend）
 
-`typescript` 组默认 `typeAware: true`，在配置中写入 `options.typeAware: true`，实际检查交给依赖中的 `tsrs` 可执行文件；`typescript: { typeAware: false }` 是关闭依赖类型信息规则的逃生阀。
+`typescript` 组默认 `typeAware: true`，在配置中写入 `options.typeAware: true`，实际检查交给消费端显式安装的后端（`tsrs` 或 `oxlint-tsgolint` 二选一）；本包不捆绑后端，pnpm 不会把传递依赖的 bin 暴露到消费端根 `node_modules/.bin`。`typescript: { typeAware: false }` 是关闭依赖类型信息规则的逃生阀。
 _Avoid_: ESLint type-aware（那是 eslint-rules 的 typescript-eslint 方案）
 
 ### 规则对齐

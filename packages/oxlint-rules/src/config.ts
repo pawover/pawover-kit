@@ -132,7 +132,7 @@ export interface PawoverOxlintRulesOverrideOptions {
  * ```
  */
 export interface PawoverOxlintTypeScriptOptions extends PawoverOxlintRulesOverrideOptions {
-  /** 是否启用依赖类型信息的规则，默认 `true` */
+  /** 是否启用依赖类型信息的规则，默认 `true`；需消费端自行安装 `tsrs` 或 `oxlint-tsgolint` 之一，本包不捆绑后端 */
   typeAware?: boolean;
 }
 

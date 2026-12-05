@@ -69,13 +69,11 @@
     "public": "pnpm publish --access public --tag alpha",
     "check:pack": "pnpm dlx @arethetypeswrong/cli --pack . --profile node16"
   },
-  "dependencies": {
-    "tsrs": "7.1.0-beta.tsrs9"
-  },
   "devDependencies": {
     "@pawover/kit-eslint-rules": "workspace:*",
     "@pawover/kit-internal": "workspace:*",
     "eslint": "^10.16.0",
-    "oxlint": "1.96.0"
+    "oxlint": "1.96.0",
+    "tsrs": "7.1.0-beta.tsrs9"
   }
 }
