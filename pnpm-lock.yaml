@@ -386,6 +386,9 @@ importers:
         specifier: 7.1.0-beta.tsrs9
         version: 7.1.0-beta.tsrs9
     devDependencies:
+      '@pawover/kit-eslint-rules':
+        specifier: workspace:*
+        version: link:../eslint-rules
       '@pawover/kit-internal':
         specifier: workspace:*
         version: link:../internal

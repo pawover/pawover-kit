@@ -1,3 +1,9 @@
+import { importsRules } from "./core.imports.ts";
+import { javascriptRules } from "./core.javascript.ts";
+import { stylisticRules } from "./core.stylistic.ts";
+import { typescriptRules } from "./core.typescript.ts";
+import { vueRules } from "./core.vue.ts";
+
 /**
  * Oxlint 内置插件名
  *
@@ -201,7 +207,8 @@ export interface PawoverOxlintConfig {
 /**
  * 生成纯原生 Oxlint 预设配置
  *
- * javascript 组常开，其余组按选项启用对应内置插件；不加载 ESLint JS 插件，不生成 `jsPlugins`。规则表由后续版本填充。
+ * javascript 组常开，其余组按选项启用对应内置插件；不加载 ESLint JS 插件，不生成 `jsPlugins`。
+ * 合并优先级为分组 `overrides` > 预设值 > Oxlint 默认。
  *
  * @param options 六组分组开关与各组规则覆盖
  * @returns 纯 JSON 可序列化的 Oxlint 配置对象
@@ -215,22 +222,60 @@ export interface PawoverOxlintConfig {
  */
 export function pawoverOxlint (options: PawoverOxlintOptions = {}): PawoverOxlintConfig {
   const plugins: PawoverOxlintPluginName[] = ["eslint", "oxc"];
+  const presetRules: PawoverOxlintRuleMap = { ...javascriptRules };
+  const overrides: PawoverOxlintRuleMap[] = [options.javascript?.overrides ?? {}];
 
   if (options.typescript) {
     plugins.push("typescript");
+    Object.assign(presetRules, typescriptRules);
+    overrides.push(resolveGroupOverrides(options.typescript));
+  }
+  if (options.stylistic) {
+    Object.assign(presetRules, stylisticRules);
+    overrides.push(resolveGroupOverrides(options.stylistic));
   }
   if (options.imports) {
     plugins.push("import");
+    Object.assign(presetRules, importsRules);
+    overrides.push(resolveGroupOverrides(options.imports));
   }
   if (options.react) {
     plugins.push("react");
+    overrides.push(resolveGroupOverrides(options.react));
   }
   if (options.vue) {
     plugins.push("vue");
+    Object.assign(presetRules, vueRules);
+    overrides.push(resolveGroupOverrides(options.vue));
   }
 
-  return {
+  const config: PawoverOxlintConfig = {
     plugins,
-    rules: {},
+    categories: { correctness: "error" },
+    rules: Object.assign(presetRules, ...overrides),
   };
+
+  if (options.typescript && isTypeAwareEnabled(options.typescript)) {
+    config.options = { typeAware: true };
+  }
+
+  return config;
+}
+
+function resolveGroupOverrides (
+  value: boolean | PawoverOxlintRulesOverrideOptions | undefined,
+): PawoverOxlintRuleMap {
+  if (typeof value !== "object") {
+    return {};
+  }
+
+  return value.overrides ?? {};
+}
+
+function isTypeAwareEnabled (value: boolean | PawoverOxlintTypeScriptOptions): boolean {
+  if (typeof value !== "object") {
+    return true;
+  }
+
+  return value.typeAware ?? true;
 }
