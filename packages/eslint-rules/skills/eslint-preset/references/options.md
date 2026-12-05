@@ -76,7 +76,7 @@ omitted; `vue: false, vueTemplate: true` checks templates only.
 overrides at assembly time. The precedence is
 `overrides` > per-item shortcut > group shortcut > rule map default.
 
-**`StylisticOptions`**:
+**`PawoverESLintStylisticOptions`**:
 
 - `quotes?: "single" | "double"` — toggles `stylistic/quotes` and
   `stylistic/jsx-quotes` in tandem (`single` → `prefer-single`,

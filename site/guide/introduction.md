@@ -9,7 +9,7 @@ pawover-kit 是一个 pnpm 单体仓库（monorepo），由 7 个独立可发布
 - **纯类型工具** `@pawover/kit-types`：无运行时代码，提供 `AnyObject`、`TreeLike`、`AnyFunction` 族、`AdvancedRecord`、`ApiNameCheck` 等常用类型
 - **静态工具类** `@pawover/kit-utils`：数组、字符串、对象、树、货币、日期、数学等 15 个工具类、144 个静态方法
 - **React / Alova Hooks** `@pawover/kit-hooks`：`useMount`、`useUnmount`、`useLatest`、`useResponsive`、`useTitle` 与 Alova 请求系列 Hooks
-- **ESLint flat config 预设** `@pawover/kit-eslint-rules`：自包含（上游插件随包精确锁定并自动注册，同时依赖同仓库 `@pawover/kit-utils` 作为装配期共享工具），9 大规则组（javascript / typescript / react / reactHooks / vue / stylistic / antfu / imports / importsSort）按开关启用，`vue` 与 `vueTemplate` 分 script / 模板两层，`stylistic` / `vue` 组额外提供风格与命名快捷开关
+- **ESLint flat config 预设** `@pawover/kit-eslint-rules`：自包含（上游插件随包精确锁定并自动注册，同时依赖同仓库 `@pawover/kit-utils` 作为装配期共享工具），8 大规则组（javascript / typescript / react / vue / stylistic / antfu / imports / importsSort；`reactHooks` 已并入 `react`）按开关启用，`vue` 与 `vueTemplate` 分 script / 模板两层，`stylistic` / `vue` 组额外提供风格与命名快捷开关
 - **Oxlint 纯原生预设** `@pawover/kit-oxlint-rules`：只启用 Oxlint 内置规则与原生插件，零 ESLint JS 插件；六组（javascript / typescript / stylistic / imports / react / vue script）按开关启用，`typescript` 默认经 `tsrs` 做 type-aware 检查；同时提供 `pawover-oxlint` 生成器输出带 `$schema` 的 `.oxlintrc.json`
 - **Vite 插件** `@pawover/kit-vite-plugins`：层序注入与资源类型生成，`./naive-ui-css-layer` 子路径提供 Naive UI 样式分层运行时
 - **Zod v4 Schema** `@pawover/kit-zod`：id、string、number、boolean、bigint 等 30 个常用校验器
