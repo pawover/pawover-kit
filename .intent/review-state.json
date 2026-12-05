@@ -131,31 +131,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "dfbff1c6ba05bc7ab9a86c14459289dfd60ee1d2c04aab0d0001aba07b9b58c2",
+      "fingerprint": "a603b27f4325ce4157d3903906a1ff1c5cd8815c5a6f570e54f948e6041de8e6",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "a3a380e0bace32b30ffb045e8d81e00c2f49d02b0a401c8be825e348efab147f",
+        "package.json": "9a791197a814af6fa556e2c50464efc70cf2626ac7a9641cf3cf0913de196c20",
         "site/guide/import-paths.md": "1dd7257129de6bf0a59f71408292dc1a04d5a62e227ecdadd2a9c259364973c2",
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
         "skills/kit/SKILL.md": "83ed8cf5b107832bc87c65894a734471fdfd89b0735983c9df28f319b20506e1"
       },
-      "head": "c18e389beb11fb4191650cfa0a769a71059b9350",
+      "head": "1383d1bbd29a03f63f728bc1179dc7683950c4be",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at c18e389beb11fb4191650cfa0a769a71059b9350"
+        "Changed: package.json at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "c6b097122d6deab81d60906c684b4cc851283086a6193770e91363debcfd1cdf",
+      "fingerprint": "5d157ef5cf68773a0acade4c8743ec44a40c60955d388c0f3fea9320cda69253",
       "snapshot": {
         "_artifacts/domain_map.yaml": "1cf9eb09ff3a4df848fafa2134f8a3858870236f242a03a6cbc1a58544949295",
         "_artifacts/skill_spec.md": "844506a60242c86adef69171fd19882805cd3ce9d6d101cda0907017c9ec80fb",
         "_artifacts/skill_tree.yaml": "2d2c30a772ec787da395f1d241b70cb8d41c80f0cc23e7b7e48ffae51051fbc1",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "a3a380e0bace32b30ffb045e8d81e00c2f49d02b0a401c8be825e348efab147f",
+        "package.json": "9a791197a814af6fa556e2c50464efc70cf2626ac7a9641cf3cf0913de196c20",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
         "packages/eslint-rules/src/config.ts": "0cff3b3bbf1c18528e843092224ab9916005e9014c1bec89664a03fee4539d58",
@@ -218,11 +218,11 @@
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
         "skills/kit/SKILL.md": "83ed8cf5b107832bc87c65894a734471fdfd89b0735983c9df28f319b20506e1"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "1383d1bbd29a03f63f728bc1179dc7683950c4be",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, packages/eslint-rules/skills/eslint-preset/SKILL.md, packages/eslint-rules/skills/eslint-preset/references/options.md, packages/eslint-rules/src/config.ts, packages/eslint-rules/src/core.javascript.ts, packages/eslint-rules/src/index.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: package.json at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -262,15 +262,15 @@
       ]
     },
     "source:packages/eslint-rules/CHANGELOG.md": {
-      "fingerprint": "945ff4cc414e4ae21c3278568f32fdfdaf7606ba16a25e87323944c266566b2c",
+      "fingerprint": "19c018a04fc5920f9240d881179a1cc161e2893722f1e71da561c0a19f633382",
       "snapshot": {
-        "packages/eslint-rules/CHANGELOG.md": "3efe8d363d916483d66d50e0ab9d51253350d77f7392f8fbe67ed4f5749fec00"
+        "packages/eslint-rules/CHANGELOG.md": "35b3ac6abdc73103a4b23527f0fbcbe3786e05fa8535823b543d188c1e6f25d6"
       },
-      "head": "c18e389beb11fb4191650cfa0a769a71059b9350",
+      "head": "1383d1bbd29a03f63f728bc1179dc7683950c4be",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/eslint-rules/CHANGELOG.md at c18e389beb11fb4191650cfa0a769a71059b9350"
+        "Changed: packages/eslint-rules/CHANGELOG.md at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
       ]
     },
     "source:packages/hooks/CHANGELOG.md": {
@@ -4658,15 +4658,15 @@
       ]
     },
     "source:packages/oxlint-rules/CHANGELOG.md": {
-      "fingerprint": "f4bc7cee4479eea8586ec11ffb141f4fd03d2cc38650ce23baa30dbce521b5f6",
+      "fingerprint": "0c7c679c6842c04ddd5d5a3f51b5c550bc50c2b330397cc8e17bb3274ef267d7",
       "snapshot": {
-        "packages/oxlint-rules/CHANGELOG.md": "e11d83a204aab55e8c6f5887500db66ceaea9cd1fcb358ee164169aa21520284"
+        "packages/oxlint-rules/CHANGELOG.md": "6e103d84ab22a2df5ab50c6b40f4c339af4e39e721acdb1d84fcfc28be4eebc8"
       },
-      "head": "c18e389beb11fb4191650cfa0a769a71059b9350",
+      "head": "1383d1bbd29a03f63f728bc1179dc7683950c4be",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/oxlint-rules/CHANGELOG.md at c18e389beb11fb4191650cfa0a769a71059b9350"
+        "Changed: packages/oxlint-rules/CHANGELOG.md at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
       ]
     },
     "source:packages/vite-plugins/CHANGELOG.md": {
@@ -4766,39 +4766,39 @@
       ]
     },
     "source:.changeset/eslint-rules-javascript-default.md": {
-      "fingerprint": "0d63b3c45a3c96cb776d01b2c66d1b5e1565051d0e37a7ca0838f1f692a1d147",
+      "fingerprint": "21d13a76d5d3ff553e0d153aedb5be8003f5898a59bfb8e79abe8dcbdec67897",
       "snapshot": {
-        ".changeset/eslint-rules-javascript-default.md": "33028909d34b1a0b43c423386a48c76d7d2f4204dd392e5059d65302222f9ecc"
+        ".changeset/eslint-rules-javascript-default.md": null
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "1383d1bbd29a03f63f728bc1179dc7683950c4be",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/eslint-rules-javascript-default.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: .changeset/eslint-rules-javascript-default.md at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
       ]
     },
     "source:.changeset/oxlint-rules-javascript-default.md": {
-      "fingerprint": "c0ee72a122f1cada80f0ad5de439bca6b14e8ef101fba66d98925f0537dff82d",
+      "fingerprint": "cc30068b17815f8194fa0a5175d3aaa7e2cf226d94e294bb776a16be6973b744",
       "snapshot": {
-        ".changeset/oxlint-rules-javascript-default.md": "146ae283dd3c21934348eda76d865e0c12ec2dabc7509b6108cf12bb497a91aa"
+        ".changeset/oxlint-rules-javascript-default.md": null
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "1383d1bbd29a03f63f728bc1179dc7683950c4be",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/oxlint-rules-javascript-default.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: .changeset/oxlint-rules-javascript-default.md at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
       ]
     },
     "source:.changeset/oxlint-rules-type-aware-backends.md": {
-      "fingerprint": "761eb8d0d3edd8556df4e86f66a3d43a3863c3e5c2337d2d43e116210fba4995",
+      "fingerprint": "bc13cb4e8084440ed58b7a737af1818c4da946876bc9afb5293a378b7be0ca74",
       "snapshot": {
-        ".changeset/oxlint-rules-type-aware-backends.md": "20a72a3e0e2e0e9c20d094f7b57a1a6fadb11286972c8f703193995fd025164f"
+        ".changeset/oxlint-rules-type-aware-backends.md": null
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "1383d1bbd29a03f63f728bc1179dc7683950c4be",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/oxlint-rules-type-aware-backends.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: .changeset/oxlint-rules-type-aware-backends.md at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintJavaScriptOptions.md": {
@@ -4811,6 +4811,42 @@
       "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
         "Changed: site/api/eslint-rules/interfaces/PawoverESLintJavaScriptOptions.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+      ]
+    },
+    "source:.changeset/pre/eslint-rules-javascript-default.md": {
+      "fingerprint": "146af074dd7e5c70fe156db8d2d9e615483f51a770db3e16f7cc8ad060caf144",
+      "snapshot": {
+        ".changeset/pre/eslint-rules-javascript-default.md": "33028909d34b1a0b43c423386a48c76d7d2f4204dd392e5059d65302222f9ecc"
+      },
+      "head": "1383d1bbd29a03f63f728bc1179dc7683950c4be",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/eslint-rules-javascript-default.md at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
+      ]
+    },
+    "source:.changeset/pre/oxlint-rules-javascript-default.md": {
+      "fingerprint": "3f6c7f4e6eca95b7a9c717928d62c4cc55b8d392bb102291f73de5d3a2fd17e2",
+      "snapshot": {
+        ".changeset/pre/oxlint-rules-javascript-default.md": "146ae283dd3c21934348eda76d865e0c12ec2dabc7509b6108cf12bb497a91aa"
+      },
+      "head": "1383d1bbd29a03f63f728bc1179dc7683950c4be",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/oxlint-rules-javascript-default.md at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
+      ]
+    },
+    "source:.changeset/pre/oxlint-rules-type-aware-backends.md": {
+      "fingerprint": "f14f5990e484c87d458029c5e7c4162bf72675b7064c158014b31acef0b2fdf0",
+      "snapshot": {
+        ".changeset/pre/oxlint-rules-type-aware-backends.md": "20a72a3e0e2e0e9c20d094f7b57a1a6fadb11286972c8f703193995fd025164f"
+      },
+      "head": "1383d1bbd29a03f63f728bc1179dc7683950c4be",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/oxlint-rules-type-aware-backends.md at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
       ]
     }
   }
