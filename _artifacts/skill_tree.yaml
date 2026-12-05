@@ -15,8 +15,9 @@ skills:
           package, a standalone subpackage, and a subpath such as
           @pawover/kit/utils, @pawover/kit/hooks/react,
           @pawover/kit/types/global, @pawover/kit/eslint-rules,
-          @pawover/kit/oxlint-rules, or @pawover/kit/zod; also use when an
-          import fails because the root entry only re-exports
+          @pawover/kit/oxlint-rules, @pawover/kit/vite-plugins,
+          @pawover/kit/vite-plugins/naive-ui-css-layer, or @pawover/kit/zod;
+          also use when an import fails because the root entry only re-exports
           @pawover/kit-utils, the hooks root export is empty, or an optional
           peer dependency is missing.",
         sources:

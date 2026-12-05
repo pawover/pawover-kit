@@ -120,7 +120,7 @@ Common commands:
 
 | Command | Description |
 | :--- | :--- |
-| `pnpm test` | Run all vitest suites (814 tests / 31 files, node + jsdom environments) |
+| `pnpm test` | Run all vitest suites (1340 tests / 43 files, node + jsdom environments) |
 | `pnpm test:types` | Type-check the test files |
 | `pnpm test:ci` | Full CI pipeline: type check → tests → build → smoke → pack check |
 | `pnpm build` | Build every subpackage with turbo (tsdown emits ESM/CJS builds and type declarations) |

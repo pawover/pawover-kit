@@ -1,6 +1,6 @@
 # 快速开始
 
-各包各取一个典型用法，一分钟看完全部能力。
+七个包各取一个典型用法，一分钟看完全部能力。
 
 ```ts
 import { TypeUtil } from "@pawover/kit/utils";
@@ -9,6 +9,8 @@ import { useAlovaRequest } from "@pawover/kit/hooks/alova";
 import type { AnyObject } from "@pawover/kit/types";
 import { pawoverESLint } from "@pawover/kit/eslint-rules";
 import { generateOxlintConfig } from "@pawover/kit/oxlint-rules";
+import { createPluginCssLayerOrder } from "@pawover/kit/vite-plugins";
+import { installNaiveUiCssLayer } from "@pawover/kit/vite-plugins/naive-ui-css-layer";
 import { id } from "@pawover/kit/zod";
 ```
 
@@ -60,6 +62,29 @@ export default {
 
 ```bash
 pnpm exec pawover-oxlint --out .oxlintrc.json
+```
+
+## Vite 插件
+
+构建期插件把 CSS 文件中的 `@layer` 声明内联进 HTML `head`：
+
+```ts
+// vite.config.ts
+import { createPluginCssLayerOrder } from "@pawover/kit/vite-plugins";
+
+export default {
+  plugins: [
+    createPluginCssLayerOrder({ cssFile: "src/styles/index.css", requiredLayers: ["vendor", "utilities"] }),
+  ],
+};
+```
+
+Naive UI 样式分层运行时从子路径导入，在浏览器侧把样式包进目标层：
+
+```ts
+import { installNaiveUiCssLayer } from "@pawover/kit/vite-plugins/naive-ui-css-layer";
+
+installNaiveUiCssLayer({ layerName: "vendor" });
 ```
 
 ## Zod Schema

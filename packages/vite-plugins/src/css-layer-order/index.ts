@@ -112,11 +112,7 @@ export function readCssLayerStatement (cssFile: string, requiredLayers: readonly
   try {
     validateCssLayerStatement(statement, requiredLayers);
   } catch (error) {
-    const message = error instanceof Error
-      ? error.message
-      : String(error);
-
-    throw new Error(`${cssFile} 的 ${message}`, { cause: error });
+    throw new Error(`${cssFile} 的 ${(error as Error).message}`, { cause: error });
   }
 
   return statement;

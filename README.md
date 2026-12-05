@@ -120,7 +120,7 @@ pnpm install
 
 | 命令 | 说明 |
 | :--- | :--- |
-| `pnpm test` | vitest 全量运行（814 条测试 / 31 个文件，node + jsdom 双环境） |
+| `pnpm test` | vitest 全量运行（1340 条测试 / 43 个文件，node + jsdom 双环境） |
 | `pnpm test:types` | 测试文件的类型检查 |
 | `pnpm test:ci` | 完整 CI 流程：类型检查 → 测试 → 构建 → 冒烟 → pack 检查 |
 | `pnpm build` | turbo 构建全部子包（tsdown 生成 ESM/CJS 双格式与类型声明） |

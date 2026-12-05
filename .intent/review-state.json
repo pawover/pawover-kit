@@ -133,28 +133,30 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "8e5a652970b75d5d2a616228426358715f024f573897d04e79986cf236773832",
+      "fingerprint": "94ef93acee5d48b54a026c8e7a7e1e66e95079d54122dd7c897bce268928d652",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
         "package.json": "666ea34abbe3a8c2bdfb5399928a6767d735ff8210e47fdffeb0443beeaadd01",
         "site/guide/import-paths.md": "4ed78d2b7eb8ac31ff7deee06bc2c314a51bef5476d1e9a8a103638dd8c88342",
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
-        "skills/kit/SKILL.md": "65c8428e961222057dbef19ed664da122c5b5315c82174688b737d3d3abed1c5"
+        "skills/kit/SKILL.md": "ed3b3ada3c14ead962d017944bd223991b4ebb907a759677aae558566c8f0669"
       },
-      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "head": "6d0ed61bb1759bf4232032affbe1d587d6f8e27f",
       "outcome": "updated",
-      "reason": "kit 技能已在 #82 与 vite-plugins 合并后补充 oxlint-rules / vite-plugins 子路径、命名导入与 CJS 说明；本次核对示例仍可编译，无新增缺口。",
+      "reason": "SKILL.md 同步 V8 后的包事实：description 与正文列举补入 @pawover/kit/vite-plugins 两个子路径，包计数由 6 改为 7，peer 表补 vite 行；导入路径表与根包 exports、新 API 名（createPluginCssLayerOrder 等）一致。",
       "evidence": [
-        "skills/kit/SKILL.md"
+        "skills/kit/SKILL.md:8、:29-30、:56、:92-93 与 package.json:177-196 的子路径及 packages/vite-plugins/src/index.ts 导出一致",
+        "pnpm exec intent maintainer sync 输出：Synchronized _artifacts/skill_tree.yaml（description 同步）",
+        "pnpm exec intent validate skills/kit：✅ Validated 1 skill files — all passed"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "a3a014f5916cd5153eb684059f5c4097e1a0aa30fad14c4a21b408cbbb574ac1",
+      "fingerprint": "321dd176123c402e525e77072cc75be48dd4ead6558239371cb2f40eb6a59290",
       "snapshot": {
         "_artifacts/domain_map.yaml": "daaab233c44aa75f8296a47b24a0e0724e2925c972d584475873d48d9aa9e16a",
         "_artifacts/skill_spec.md": "b757ffd91b38120758534bdf39a5b6c268a8a61393a9ff6ee9bc92ef4333707e",
-        "_artifacts/skill_tree.yaml": "f33a304d2571f069c34dd6d963b5584a247d5f4e12a9cbe95bd2673e8c896bf3",
+        "_artifacts/skill_tree.yaml": "acdbeca08bc4477cd480fdc572855579b0461ab05a0caea87aa6eaffedc9e349",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
         "package.json": "666ea34abbe3a8c2bdfb5399928a6767d735ff8210e47fdffeb0443beeaadd01",
@@ -218,14 +220,14 @@
         "packages/zod/src/type.ts": "fc3c9ddb656dfcabc9515d6f725329f048c2bc932e0306cf639772b672a72e52",
         "site/guide/import-paths.md": "4ed78d2b7eb8ac31ff7deee06bc2c314a51bef5476d1e9a8a103638dd8c88342",
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
-        "skills/kit/SKILL.md": "65c8428e961222057dbef19ed664da122c5b5315c82174688b737d3d3abed1c5"
+        "skills/kit/SKILL.md": "ed3b3ada3c14ead962d017944bd223991b4ebb907a759677aae558566c8f0669"
       },
-      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "head": "6d0ed61bb1759bf4232032affbe1d587d6f8e27f",
       "outcome": "updated",
-      "reason": "skill_tree 与 domain_map 已同步 oxlint-rules / vite-plugins 子路径与命名导入；本轮 docs:gen 后再次核对一致。",
+      "reason": "skills/kit/SKILL.md 的 description 变更后由 maintainer sync 重写 _artifacts/skill_tree.yaml 中 kit 条目的 description；domain_map 与 skill_spec 复核后无需改动，kit 的任务边界仍为「选择包与子路径」。",
       "evidence": [
-        "_artifacts/skill_tree.yaml",
-        "_artifacts/domain_map.yaml"
+        "_artifacts/skill_tree.yaml 仅 kit description 三行变更（git diff 3 insertions / 2 deletions）",
+        "_artifacts/domain_map.yaml 与 skill_spec.md 本轮无变更，kit 条目任务与决策仍准确"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -2466,15 +2468,16 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "d06a12cd2c6bb6c3efe6cfd2ca46108cb71433d5e48454738ef5768477043213",
+      "fingerprint": "f46fdcec1a317ebe3a3bee5982569ef25b82d10f385da06487505a1a1c516e44",
       "snapshot": {
-        "README.md": "f3d663a7a6eb87df1f036e5a3318e239829850331540a1c977fc6dff5ed50e0d"
+        "README.md": "d087207269bd340f6be87479161c80632a00d5df184f59e1634c03ff10bf3032"
       },
-      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "head": "6d0ed61bb1759bf4232032affbe1d587d6f8e27f",
       "outcome": "no-change",
-      "reason": "文档同步发布包清单与 Extension Rules 口径；不改变技能中的示例或操作步骤。",
+      "reason": "仅更新 pnpm test 的用例数与文件数统计（814/31 → 1340/43），不涉及任何 skill 的公开指引或包入口描述。",
       "evidence": [
-        "README.md"
+        "README.md 统计行更新；本轮 pnpm test 实测 43 文件 / 1340 用例，一致",
+        "该文件不在任何已注册 skill 的 sources 内"
       ]
     },
     "source:site/guide/contributing.md": {
@@ -3198,15 +3201,16 @@
       ]
     },
     "source:README.en.md": {
-      "fingerprint": "f2e8f3b33c56ec7a5ccafae880920cb27ba2025e916933df5211b83b55e51eeb",
+      "fingerprint": "6f28a59d2bfbb6f091bd1f582a157966325aa22ba9f72a2f16cf7ec75e8f3d2f",
       "snapshot": {
-        "README.en.md": "266efca7f2b3184a363810394fbf0a6335eccc9d4714217c554a694be3164421"
+        "README.en.md": "06be05a692ac18050b3c230bf53b824826123a2891d76dc0fa8ba74d9d550f0e"
       },
-      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "head": "6d0ed61bb1759bf4232032affbe1d587d6f8e27f",
       "outcome": "no-change",
-      "reason": "文档同步发布包清单与 Extension Rules 口径；不改变技能中的示例或操作步骤。",
+      "reason": "仅更新 pnpm test 的用例数与文件数统计（814/31 → 1340/43），不涉及任何 skill 的公开指引或包入口描述。",
       "evidence": [
-        "README.en.md"
+        "README.en.md 统计行更新；本轮 pnpm test 实测 43 文件 / 1340 用例，一致",
+        "该文件不在任何已注册 skill 的 sources 内"
       ]
     },
     "source:entry/eslint-rules.d.ts": {
@@ -3642,15 +3646,16 @@
       ]
     },
     "source:site/.vitepress/theme/HomePage.vue": {
-      "fingerprint": "e2433f2f93a170a8704c24cab157f5cee31f72c4ea1c3aecf6871bb3acc6e5f3",
+      "fingerprint": "b43b5f854ee8d3c8b6e451ef923032200e1c9fc209de4abcc27a14f204834021",
       "snapshot": {
-        "site/.vitepress/theme/HomePage.vue": "24fa4e8a87b85163bce17ac558fc913058aec7826ecc12d983861e6771de5565"
+        "site/.vitepress/theme/HomePage.vue": "87ff8d74225cebceda4eab81a64f322df1699afcf814c902dbe8643e263ba295"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "6d0ed61bb1759bf4232032affbe1d587d6f8e27f",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "首页包清单由 6 个更新为 7 个并补 vite-plugins 卡片，属站点展示数据，与 skill 指引无交叉。",
       "evidence": [
-        "site/.vitepress/theme/HomePage.vue"
+        "site/.vitepress/theme/HomePage.vue:43-52 新增 vite-plugins 卡片；hero 文案与计数改为七个包",
+        "该文件不在任何已注册 skill 的 sources 内"
       ]
     },
     "source:site/api/eslint-rules/functions/pawoverESLint.md": {
@@ -3895,16 +3900,16 @@
       ]
     },
     "source:site/guide/quick-start.md": {
-      "fingerprint": "1be2fb6b2b2e41868821e6df766c44c313899173f312ddd705332bef8b027840",
+      "fingerprint": "b11c0abb7cf2b589d9f648897516ae1378e4be1c723ccf71a16f56eff3fb229a",
       "snapshot": {
-        "site/guide/quick-start.md": "a54ff712659ab4ae1b8721de3ab647ad06166ac096b5c621003ab6a904e9b99b"
+        "site/guide/quick-start.md": "31994912982d68d993593007773875369275254da63a47c55c0c38a123f8118e"
       },
-      "head": "b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-      "outcome": "out-of-scope",
-      "reason": "并发会话改动，非本任务流 T1；本会话未修改该文件、不对其语义作结论，留待该改动归属会话按其任务流记录。",
+      "head": "6d0ed61bb1759bf4232032affbe1d587d6f8e27f",
+      "outcome": "no-change",
+      "reason": "补齐 Vite 插件入门段与 import 示例（新 API 名 createPluginCssLayerOrder），与包公开入口一致；不改变既有 skill 的结论。",
       "evidence": [
-        "Changed: site/guide/quick-start.md at b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-        "git log -1 指向 f15135e docs(kit-eslint-rules)（并发会话提交；派单点名并发项）"
+        "site/guide/quick-start.md:12-13、:67 起新增 Vite 插件段与 import 示例",
+        "示例 API 名与 packages/vite-plugins/src/css-layer-order 的导出一致"
       ]
     },
     "source:test/integration/exports/rootExports.test.ts": {
@@ -4150,15 +4155,16 @@
       ]
     },
     "source:packages/vite-plugins/src/css-layer-order/index.ts": {
-      "fingerprint": "1637e336de7959beae52638dc1a800e63d5abaf064947048d875c60e22e54236",
+      "fingerprint": "aedb11359d66b3d981229f4e841e1e039e7268659483301c9f2221dfb7a926ad",
       "snapshot": {
-        "packages/vite-plugins/src/css-layer-order/index.ts": "9f03f8f127c8e42ec15e93a8d3097afe45fbbb2e98bf9101d438ce18695b25b0"
+        "packages/vite-plugins/src/css-layer-order/index.ts": "6d990cf0ae62a2abb353c6e68e35f1b3f97c6c9fe3704d0171913405e2710e32"
       },
-      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "head": "6d0ed61bb1759bf4232032affbe1d587d6f8e27f",
       "outcome": "no-change",
-      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
+      "reason": "仅删除 readCssLayerStatement 的 catch 中不可达的 error instanceof Error 分支（catch 只会收到 Error），包装文案与 { cause } 语义不变；不改变公开 API 或 skill 指引。",
       "evidence": [
-        "packages/vite-plugins/src/css-layer-order/index.ts"
+        "packages/vite-plugins/src/css-layer-order/index.ts:112-116 保留「<cssFile> 的 <message>」文案与 cause",
+        "由 test/unit/vite-plugins 的 css-layer-order 用例覆盖；本轮 pnpm test 全绿"
       ]
     },
     "source:site/api/utils/index/index.md": {
@@ -4615,6 +4621,18 @@
       "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
       "evidence": [
         "test/unit/vite-plugins/cssLayerOrder.test.ts"
+      ]
+    },
+    "source:site/examples/tree.md": {
+      "fingerprint": "8ce80e9f9764add3e11827caa3fe06e5929a50a3e85d959bdb37380ef3cecf94",
+      "snapshot": {
+        "site/examples/tree.md": "9a5e0e8a20c95b655ad1c478b6cdf9071b95b4cc43b9d020b00f16adf168c98e"
+      },
+      "head": "6d0ed61bb1759bf4232032affbe1d587d6f8e27f",
+      "outcome": "no-change",
+      "reason": "仅中文数字写法统一（6 个方法 → 六个方法），不改变技术结论或 API 描述。",
+      "evidence": [
+        "site/examples/tree.md:3 文案变更，无 API 或示例调整"
       ]
     }
   }

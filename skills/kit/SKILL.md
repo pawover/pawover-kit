@@ -4,7 +4,9 @@ description: >-
   Use when installing @pawover/kit or choosing between the root package, a
   standalone subpackage, and a subpath such as @pawover/kit/utils,
   @pawover/kit/hooks/react, @pawover/kit/types/global,
-  @pawover/kit/eslint-rules, @pawover/kit/oxlint-rules, or @pawover/kit/zod; also use when an import fails
+  @pawover/kit/eslint-rules, @pawover/kit/oxlint-rules,
+  @pawover/kit/vite-plugins, @pawover/kit/vite-plugins/naive-ui-css-layer,
+  or @pawover/kit/zod; also use when an import fails
   because the root entry only re-exports @pawover/kit-utils, the hooks root
   export is empty, or an optional peer dependency is missing.
 metadata:
@@ -24,9 +26,9 @@ sources:
 # Choose a `@pawover/kit` entry point
 
 `@pawover/kit` is a thin re-export package. Its root `.` entry only re-exports
-`@pawover/kit-utils`; types, hooks, the ESLint / Oxlint presets, and Zod schemas
-are published through subpaths. The six standalone subpackages are also
-published separately.
+`@pawover/kit-utils`; types, hooks, the ESLint / Oxlint presets, the Vite plugins,
+and Zod schemas are published through subpaths. The seven standalone subpackages
+are also published separately.
 
 ## Setup
 
@@ -51,6 +53,7 @@ feature you use:
 | Alova hooks | `alova` + the framework package for your `statesHook` (`react`, `vue`, …) |
 | Math utilities (`MathUtil`, `CurrencyUtil.toRealValue`) | `mathjs` |
 | Vite proxy utility (`ViteUtil.toProxy`) | `vite` |
+| Vite plugins (`@pawover/kit/vite-plugins`) | `vite` |
 | Zod schemas | `zod` |
 
 ```sh
