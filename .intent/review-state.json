@@ -133,31 +133,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "a6f73a9df4c57e19cbe81bd06c71f10ff55e75871734bb4119288745f8e26f99",
+      "fingerprint": "8c85e198b3a4ce98fb895702a4628f64ce08f6f1ca4d4c5908e8899b53d284ed",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "5f37e6280eb120f332061d1e5b16d801593569f4a6e006806b8445e780f4fde6",
+        "package.json": "b8035f90028401b4e91ba541a84bb726e92d7b17b157d43560f1f8208ffc6f8a",
         "site/guide/import-paths.md": "1dd7257129de6bf0a59f71408292dc1a04d5a62e227ecdadd2a9c259364973c2",
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
         "skills/kit/SKILL.md": "83ed8cf5b107832bc87c65894a734471fdfd89b0735983c9df28f319b20506e1"
       },
-      "head": "577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3",
+      "head": "3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b",
       "outcome": "no-change",
-      "reason": "补全 oxlint 导出列举，skill 指导内容随实现同步",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: site/guide/import-paths.md, skills/kit/SKILL.md at 577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3"
+        "Changed: package.json at 3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "1841978041c84ab0396b623cbedc7543be9d4f1aa5e0b33aefcd53ff14cf9df1",
+      "fingerprint": "178b8e4e677e47479dcd865e042c3c8bc3b9ad4a9932a958f78187a47e5ac257",
       "snapshot": {
         "_artifacts/domain_map.yaml": "daaab233c44aa75f8296a47b24a0e0724e2925c972d584475873d48d9aa9e16a",
         "_artifacts/skill_spec.md": "b757ffd91b38120758534bdf39a5b6c268a8a61393a9ff6ee9bc92ef4333707e",
         "_artifacts/skill_tree.yaml": "acdbeca08bc4477cd480fdc572855579b0461ab05a0caea87aa6eaffedc9e349",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "5f37e6280eb120f332061d1e5b16d801593569f4a6e006806b8445e780f4fde6",
+        "package.json": "b8035f90028401b4e91ba541a84bb726e92d7b17b157d43560f1f8208ffc6f8a",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b1ac7c96c05f82d582411ad98b1efdc31836f027d1929d00b01c80993318dcd4",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "ca2e78222683b63519e3f3678836e0240e04ae111824953572dbd9f0eb51a6fb",
         "packages/eslint-rules/src/config.ts": "242375a84d7d146bef4e2112de91f32247c57cff9456f4ced25e94a536bcb1d0",
@@ -220,11 +220,11 @@
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
         "skills/kit/SKILL.md": "83ed8cf5b107832bc87c65894a734471fdfd89b0735983c9df28f319b20506e1"
       },
-      "head": "577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3",
+      "head": "3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b",
       "outcome": "no-change",
-      "reason": "补全 oxlint 导出列举，skill 指导内容随实现同步",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: site/guide/import-paths.md, skills/kit/SKILL.md at 577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3"
+        "Changed: package.json at 3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -4665,15 +4665,15 @@
       ]
     },
     "source:packages/oxlint-rules/CHANGELOG.md": {
-      "fingerprint": "f4e964a1f080c15e581223b15c490d0ab22415cc4f460391707b9e9a9cc167a5",
+      "fingerprint": "c6cf8ecdb7a11900569f9ae8fc1d4c0a1a3fb3cf934f7787d4266fb16d13f2f0",
       "snapshot": {
-        "packages/oxlint-rules/CHANGELOG.md": "0cd6cf1da484ae8989aa8da2294a26304575ca8cf8139b66f66bfef8197918c0"
+        "packages/oxlint-rules/CHANGELOG.md": "116da3114f600d6fb8383a704a5e92fc1851e5610090e2161c60055999bdea2e"
       },
-      "head": "461e00d9ca367871ff075be3d4564616f69bdac2",
+      "head": "3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/oxlint-rules/CHANGELOG.md at 461e00d9ca367871ff075be3d4564616f69bdac2"
+        "Changed: packages/oxlint-rules/CHANGELOG.md at 3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b"
       ]
     },
     "source:packages/vite-plugins/CHANGELOG.md": {
@@ -4689,15 +4689,27 @@
       ]
     },
     "source:.changeset/oxlint-rules-unsupported-export.md": {
-      "fingerprint": "208d2c37cad3236bebec33d5f08bd789c4a0aacd052699dedb62b3b055474899",
+      "fingerprint": "b4883d7ec09ac78f31ff68941c982121523a3cfa525ab52ce400c0af8f50cdfc",
       "snapshot": {
-        ".changeset/oxlint-rules-unsupported-export.md": "a1f35904346ed01d131c6ebfaa6c507fdbfca5c84b8c5a89eb94bb9c2fa65e29"
+        ".changeset/oxlint-rules-unsupported-export.md": null
       },
-      "head": "577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3",
+      "head": "3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b",
       "outcome": "no-change",
-      "reason": "新增 changeset 记录未覆盖规则清单导出，skill 指导内容未变",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/oxlint-rules-unsupported-export.md at 577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3"
+        "Changed: .changeset/oxlint-rules-unsupported-export.md at 3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b"
+      ]
+    },
+    "source:.changeset/pre/oxlint-rules-unsupported-export.md": {
+      "fingerprint": "d2092b9b5c0a2367f1afd63e53e3a033fef11eef17c438dcb9505a1aefd29992",
+      "snapshot": {
+        ".changeset/pre/oxlint-rules-unsupported-export.md": "a1f35904346ed01d131c6ebfaa6c507fdbfca5c84b8c5a89eb94bb9c2fa65e29"
+      },
+      "head": "3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/oxlint-rules-unsupported-export.md at 3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b"
       ]
     }
   }
