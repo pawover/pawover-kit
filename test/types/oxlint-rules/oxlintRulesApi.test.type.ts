@@ -56,3 +56,9 @@ const generatedConfig: PawoverOxlintConfig = generateOxlintConfig();
 
 // @ts-expect-error — 生成器无 mode 选项
 generateOxlintConfig({ mode: "native" });
+
+// @ts-expect-error — 只提供命名导出，不存在默认导出
+export type DefaultExport = typeof import("@pawover/kit-oxlint-rules").default;
+
+// @ts-expect-error — vue 组只覆盖 script，不存在 vueTemplate 子选项
+pawoverOxlint({ vue: { vueTemplate: true } });

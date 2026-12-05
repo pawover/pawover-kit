@@ -10,6 +10,7 @@ import reactHooksCoreRules from "../../../packages/eslint-rules/src/core.reactHo
 import stylisticCoreRules from "../../../packages/eslint-rules/src/core.stylistic.ts";
 import typescriptCoreRules from "../../../packages/eslint-rules/src/core.typescript.ts";
 import vueCoreRules from "../../../packages/eslint-rules/src/core.vue.ts";
+import vueTemplateCoreRules from "../../../packages/eslint-rules/src/core.vueTemplate.ts";
 import { importsRules } from "../../../packages/oxlint-rules/src/core.imports.ts";
 import { javascriptRules } from "../../../packages/oxlint-rules/src/core.javascript.ts";
 import { reactRules } from "../../../packages/oxlint-rules/src/core.react.ts";
@@ -93,6 +94,14 @@ describe("pawoverOxlint", () => {
     for (const ruleId of Object.keys(config.rules ?? {})) {
       expect(NATIVE_RULE_PREFIXES.some(prefix => ruleId.startsWith(prefix))).toBe(true);
     }
+  });
+
+  it("keeps template-only eslint rules out of the vue group", () => {
+    const config = pawoverOxlint({ vue: true });
+    const templateRuleIds = new Set(Object.keys(vueTemplateCoreRules));
+    const emittedTemplateRules = Object.keys(config.rules ?? {}).filter(ruleId => templateRuleIds.has(ruleId));
+
+    expect(emittedTemplateRules).toEqual([]);
   });
 
   it("enables group rules when the group is on", () => {
