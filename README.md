@@ -9,7 +9,7 @@
   [![Docs](https://img.shields.io/badge/docs-pawover--kit--docs-3B82F6.svg)](https://pawover.github.io/pawover-kit/)
 </div>
 
-> 一个基于 TypeScript 的开源工具包合集：类型工具、静态工具类、React / Alova Hooks、ESLint / Oxlint 规则集与 Zod Schema，开箱即用、类型完备。
+> 一个基于 TypeScript 的开源工具包合集：类型工具、静态工具类、React / Alova Hooks、ESLint / Oxlint 规则集、Vite 插件与 Zod Schema，开箱即用、类型完备。
 
 pawover-kit 是一个 pnpm 单体仓库（monorepo），由 7 个独立可发布的子包组成。根包 `@pawover/kit` 聚合重新导出所有子包，也可以按需单独安装使用。
 
@@ -70,6 +70,8 @@ import { useAlovaRequest } from "@pawover/kit/hooks/alova";
 import type { AnyObject } from "@pawover/kit/types";
 import { pawoverESLint } from "@pawover/kit/eslint-rules";
 import { generateOxlintConfig } from "@pawover/kit/oxlint-rules";
+import { createPluginCssLayerOrder } from "@pawover/kit/vite-plugins";
+import { installNaiveUiCssLayer } from "@pawover/kit/vite-plugins/naive-ui-css-layer";
 import { id } from "@pawover/kit/zod";
 
 // 类型工具
@@ -88,6 +90,12 @@ export default pawoverESLint({ typescript: true });
 
 // Oxlint 纯原生预设（生成带 $schema 的 .oxlintrc.json）
 generateOxlintConfig({ typescript: true });
+
+// Vite 插件：把层序声明内联进 HTML head
+createPluginCssLayerOrder({ cssFile: "src/styles/index.css", requiredLayers: ["vendor", "utilities"] });
+
+// 样式分层运行时（浏览器侧，从子路径导入）
+installNaiveUiCssLayer({ layerName: "vendor" });
 
 // Zod Schema
 id.parse("abc"); // "abc"

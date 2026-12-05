@@ -174,6 +174,26 @@
         "default": "./entry/oxlint-rules.cjs"
       }
     },
+    "./vite-plugins": {
+      "import": {
+        "types": "./entry/vite-plugins.d.ts",
+        "default": "./entry/vite-plugins.js"
+      },
+      "require": {
+        "types": "./entry/vite-plugins.d.cts",
+        "default": "./entry/vite-plugins.cjs"
+      }
+    },
+    "./vite-plugins/naive-ui-css-layer": {
+      "import": {
+        "types": "./entry/vite-plugins-naive-ui-css-layer.d.ts",
+        "default": "./entry/vite-plugins-naive-ui-css-layer.js"
+      },
+      "require": {
+        "types": "./entry/vite-plugins-naive-ui-css-layer.d.cts",
+        "default": "./entry/vite-plugins-naive-ui-css-layer.cjs"
+      }
+    },
     "./metadata.json": "./entry/metadata.json"
   },
   "publishConfig": {
@@ -230,6 +250,7 @@
     "@pawover/kit-oxlint-rules": "workspace:*",
     "@pawover/kit-types": "workspace:*",
     "@pawover/kit-utils": "workspace:*",
+    "@pawover/kit-vite-plugins": "workspace:*",
     "@pawover/kit-zod": "workspace:*"
   },
   "devDependencies": {

@@ -81,6 +81,22 @@ export default defineConfig({
         find: "@pawover/kit-oxlint-rules",
         replacement: resolve("packages/oxlint-rules/src/index.ts"),
       },
+      {
+        find: "@pawover/kit/vite-plugins/naive-ui-css-layer",
+        replacement: resolve("packages/vite-plugins/src/naive-ui-css-layer/index.ts"),
+      },
+      {
+        find: "@pawover/kit/vite-plugins",
+        replacement: resolve("packages/vite-plugins/src/index.ts"),
+      },
+      {
+        find: "@pawover/kit-vite-plugins/naive-ui-css-layer",
+        replacement: resolve("packages/vite-plugins/src/naive-ui-css-layer/index.ts"),
+      },
+      {
+        find: "@pawover/kit-vite-plugins",
+        replacement: resolve("packages/vite-plugins/src/index.ts"),
+      },
     ],
   },
   test: {
@@ -109,6 +125,8 @@ export default defineConfig({
             "test/unit/zod/**/*.test.ts",
             "test/unit/eslint-rules/**/*.test.ts",
             "test/unit/oxlint-rules/**/*.test.ts",
+            "test/unit/vite-plugins/**/*.test.ts",
+            "!test/unit/vite-plugins/**/*.dom.test.ts",
             "test/integration/**/*.test.ts",
           ],
         },
@@ -118,7 +136,7 @@ export default defineConfig({
         test: {
           name: "dom",
           environment: "jsdom",
-          include: ["test/unit/hooks/**/*.test.{ts,tsx}"],
+          include: ["test/unit/hooks/**/*.test.{ts,tsx}", "test/unit/vite-plugins/**/*.dom.test.ts"],
         },
       },
     ],

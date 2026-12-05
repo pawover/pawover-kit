@@ -8,6 +8,7 @@
  *   - utils: 核心 index + math / vite 子路径（二者不在核心入口内）
  *   - hooks: react / alova 两个子路径（根导出为空）
  *   - eslint-rules / zod: 单入口
+ *   - vite-plugins: 主入口 + naive-ui-css-layer 子路径（运行时插件不在主入口）
  */
 
 import { spawnSync } from "node:child_process";
@@ -39,6 +40,11 @@ const packages = [
     name: "@pawover/kit-eslint-rules",
     out: "site/api/eslint-rules",
     entryPoints: ["packages/eslint-rules/src/index.ts"],
+  },
+  {
+    name: "@pawover/kit-vite-plugins",
+    out: "site/api/vite-plugins",
+    entryPoints: ["packages/vite-plugins/src/index.ts", "packages/vite-plugins/src/naive-ui-css-layer/index.ts"],
   },
   {
     name: "@pawover/kit-zod",

@@ -181,6 +181,9 @@ importers:
       '@pawover/kit-utils':
         specifier: workspace:*
         version: link:packages/utils
+      '@pawover/kit-vite-plugins':
+        specifier: workspace:*
+        version: link:packages/vite-plugins
       '@pawover/kit-zod':
         specifier: workspace:*
         version: link:packages/zod
@@ -439,6 +442,15 @@ importers:
       '@pawover/kit-internal':
         specifier: workspace:*
         version: link:../internal
+
+  packages/vite-plugins:
+    devDependencies:
+      '@pawover/kit-internal':
+        specifier: workspace:*
+        version: link:../internal
+      vite:
+        specifier: ^8.0.13
+        version: 8.0.13(@types/node@26.6.11)(jiti@2.6.1)(yaml@2.9.0)
 
   packages/zod:
     devDependencies:

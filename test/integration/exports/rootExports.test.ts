@@ -50,4 +50,16 @@ describe("root package subpath exports", () => {
     expect(typeof mod.generateOxlintConfig).toBe("function");
     expect(Object.keys(mod)).not.toContain("default");
   });
+
+  it("@pawover/kit/vite-plugins should be importable", async () => {
+    const mod = await import("@pawover/kit/vite-plugins");
+    expect(mod).toBeDefined();
+    expect(typeof mod).toBe("object");
+  });
+
+  it("@pawover/kit/vite-plugins/naive-ui-css-layer should be importable", async () => {
+    const mod = await import("@pawover/kit/vite-plugins/naive-ui-css-layer");
+    expect(mod).toBeDefined();
+    expect(typeof mod).toBe("object");
+  });
 });

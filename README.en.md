@@ -9,7 +9,7 @@
   [![Docs](https://img.shields.io/badge/docs-pawover--kit--docs-3B82F6.svg)](https://pawover.github.io/pawover-kit/)
 </div>
 
-> An open-source TypeScript toolkit: type utilities, static utility classes, React / Alova hooks, ESLint / Oxlint rulesets and Zod schemas, ready to use with complete type definitions.
+> An open-source TypeScript toolkit: type utilities, static utility classes, React / Alova hooks, ESLint / Oxlint rulesets, Vite plugins and Zod schemas, ready to use with complete type definitions.
 
 pawover-kit is a pnpm monorepo made of 7 independently publishable packages. The root package `@pawover/kit` re-exports every subpackage, while each subpackage can also be installed and used on its own.
 
@@ -70,6 +70,8 @@ import { useAlovaRequest } from "@pawover/kit/hooks/alova";
 import type { AnyObject } from "@pawover/kit/types";
 import { pawoverESLint } from "@pawover/kit/eslint-rules";
 import { generateOxlintConfig } from "@pawover/kit/oxlint-rules";
+import { createPluginCssLayerOrder } from "@pawover/kit/vite-plugins";
+import { installNaiveUiCssLayer } from "@pawover/kit/vite-plugins/naive-ui-css-layer";
 import { id } from "@pawover/kit/zod";
 
 // Type utilities
@@ -88,6 +90,12 @@ export default pawoverESLint({ typescript: true });
 
 // Oxlint pure-native preset (generates .oxlintrc.json with $schema)
 generateOxlintConfig({ typescript: true });
+
+// Vite plugins: inline the @layer statement into the HTML head
+createPluginCssLayerOrder({ cssFile: "src/styles/index.css", requiredLayers: ["vendor", "utilities"] });
+
+// Style layering runtime (browser side, imported from the subpath)
+installNaiveUiCssLayer({ layerName: "vendor" });
 
 // Zod schemas
 id.parse("abc"); // "abc"

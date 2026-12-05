@@ -48,6 +48,14 @@ const entries: SmokeEntry[] = [
     path: resolve(root, "packages/oxlint-rules/dist/index.js"),
   },
   {
+    name: "@pawover/kit/vite-plugins",
+    path: resolve(root, "packages/vite-plugins/dist/index.js"),
+  },
+  {
+    name: "@pawover/kit/vite-plugins/naive-ui-css-layer",
+    path: resolve(root, "packages/vite-plugins/dist/naive-ui-css-layer.js"),
+  },
+  {
     name: "@pawover/kit/types",
     path: resolve(root, "packages/types/dist/index.js"),
   },
@@ -86,6 +94,14 @@ const cjsEntries: SmokeEntry[] = [
   {
     name: "@pawover/kit/oxlint-rules (cjs via require(esm))",
     path: resolve(root, "packages/oxlint-rules/dist/index.js"),
+  },
+  {
+    name: "@pawover/kit/vite-plugins (cjs)",
+    path: resolve(root, "packages/vite-plugins/dist/index.cjs"),
+  },
+  {
+    name: "@pawover/kit/vite-plugins/naive-ui-css-layer (cjs)",
+    path: resolve(root, "packages/vite-plugins/dist/naive-ui-css-layer.cjs"),
   },
   {
     name: "@pawover/kit/types (cjs)",
