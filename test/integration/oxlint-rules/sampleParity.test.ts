@@ -67,10 +67,37 @@ const samples: Sample[] = [
     eslintOptions: { vue: true },
     oxlintOptions: { vue: true },
   },
+  {
+    group: "react",
+    code: "import { useState } from \"react\";\n\nexport function useThing(flag) {\n  if (flag) {\n    useState(0);\n  }\n}\n",
+    filename: "hooks.js",
+    eslintRules: ["react/rules-of-hooks"],
+    oxlintRules: ["react-hooks/rules-of-hooks"],
+    eslintOptions: { react: true },
+    oxlintOptions: { react: true },
+  },
+  {
+    group: "react",
+    code: "export const list = [1, 2].map(item => <li>{item}</li>);\n",
+    filename: "key.jsx",
+    eslintRules: ["react/no-missing-key"],
+    oxlintRules: ["react/jsx-key"],
+    eslintOptions: { react: true },
+    oxlintOptions: { react: true },
+  },
+  {
+    group: "react",
+    code: "export const view = <div dangerouslySetInnerHTML={{ __html: \"<b>x</b>\" }} />;\n",
+    filename: "danger.jsx",
+    eslintRules: ["react/dom-no-dangerously-set-innerhtml"],
+    oxlintRules: ["react/no-danger"],
+    eslintOptions: { react: true },
+    oxlintOptions: { react: true },
+  },
 ];
 
 function normalizeOxlintCode (code: string): string {
-  const match = /^(\w+)\((.+)\)$/.exec(code);
+  const match = /^([\w-]+)\((.+)\)$/.exec(code);
 
   return match ? `${match[1]}/${match[2]}` : code;
 }

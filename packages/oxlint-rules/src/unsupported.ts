@@ -4,7 +4,7 @@ import type { PawoverOxlintRuleMap } from "./config.ts";
  * Oxlint 无原生实现的规则记录
  *
  * 记录 `@pawover/kit-eslint-rules` 中启用、但 Oxlint 无原生对应的规则，用于人工复核差异；不参与配置生成。
- * `react-plugin-rule` 表示该规则由 Oxlint 的 react 插件提供，归 react 组处理。
+ * `type-aware` 表示该规则依赖类型信息，Oxlint 无原生实现且不通过 JS 插件补齐。
  */
 export interface PawoverOxlintUnsupportedRule {
   /** `eslint-rules` 中的规则名 */
@@ -12,7 +12,7 @@ export interface PawoverOxlintUnsupportedRule {
   /** `eslint-rules` 中的规则值 */
   value: PawoverOxlintRuleMap[string];
   /** 未覆盖原因 */
-  reason: "no-native-rule" | "react-plugin-rule";
+  reason: "no-native-rule" | "type-aware";
 }
 
 export const unsupportedRules: {
@@ -21,6 +21,7 @@ export const unsupportedRules: {
   stylistic: readonly PawoverOxlintUnsupportedRule[];
   imports: readonly PawoverOxlintUnsupportedRule[];
   vue: readonly PawoverOxlintUnsupportedRule[];
+  react: readonly PawoverOxlintUnsupportedRule[];
 } = {
   javascript: [
     {
@@ -294,14 +295,6 @@ export const unsupportedRules: {
         { allow: "single-child" },
       ],
       reason: "no-native-rule",
-    },
-    {
-      rule: "stylistic/jsx-pascal-case",
-      value: [
-        2,
-        { allowNamespace: true, allowAllCaps: true },
-      ],
-      reason: "react-plugin-rule",
     },
     {
       rule: "stylistic/jsx-quotes",
@@ -704,6 +697,258 @@ export const unsupportedRules: {
     },
     {
       rule: "vue/template-curly-spacing",
+      value: 2,
+      reason: "no-native-rule",
+    },
+  ],
+  react: [
+    {
+      rule: "react/no-access-state-in-setstate",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-children-count",
+      value: 1,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-children-for-each",
+      value: 1,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-children-map",
+      value: 1,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-children-only",
+      value: 1,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-children-to-array",
+      value: 1,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-class-component",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-component-will-mount",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-component-will-receive-props",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-component-will-update",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-context-provider",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-create-ref",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-duplicate-key",
+      value: 1,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-forward-ref",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-implicit-key",
+      value: 1,
+      reason: "type-aware",
+    },
+    {
+      rule: "react/no-implicit-ref",
+      value: 1,
+      reason: "type-aware",
+    },
+    {
+      rule: "react/no-leaked-conditional-rendering",
+      value: 2,
+      reason: "type-aware",
+    },
+    {
+      rule: "react/no-missing-component-display-name",
+      value: 1,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-missing-context-display-name",
+      value: 1,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-misused-capture-owner-stack",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-nested-component-definitions",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-nested-lazy-component-declarations",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-unnecessary-use-prefix",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-unsafe-component-will-mount",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-unsafe-component-will-receive-props",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-unsafe-component-will-update",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-unused-class-component-members",
+      value: 1,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/no-unused-props",
+      value: 1,
+      reason: "type-aware",
+    },
+    {
+      rule: "react/no-use-context",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/use-state",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/jsx-no-children-prop-with-children",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/jsx-no-key-after-spread",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/jsx-no-leaked-dollar",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/jsx-no-leaked-semicolon",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/dom-no-flush-sync",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/dom-no-hydrate",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/dom-no-render",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/dom-no-unsafe-iframe-sandbox",
+      value: 1,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/dom-no-use-form-state",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/web-api-no-leaked-event-listener",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/web-api-no-leaked-fetch",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/web-api-no-leaked-interval",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/web-api-no-leaked-resize-observer",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/web-api-no-leaked-timeout",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/web-api-no-leaked-intersection-observer",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/naming-convention-context-name",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/naming-convention-id-name",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react/naming-convention-ref-name",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react-hooks/config",
+      value: 2,
+      reason: "no-native-rule",
+    },
+    {
+      rule: "react-hooks/gating",
       value: 2,
       reason: "no-native-rule",
     },

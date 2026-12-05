@@ -1,5 +1,6 @@
 import { importsRules } from "./core.imports.ts";
 import { javascriptRules } from "./core.javascript.ts";
+import { reactRules } from "./core.react.ts";
 import { stylisticRules } from "./core.stylistic.ts";
 import { typescriptRules } from "./core.typescript.ts";
 import { vueRules } from "./core.vue.ts";
@@ -241,6 +242,7 @@ export function pawoverOxlint (options: PawoverOxlintOptions = {}): PawoverOxlin
   }
   if (options.react) {
     plugins.push("react");
+    Object.assign(presetRules, reactRules);
     overrides.push(resolveGroupOverrides(options.react));
   }
   if (options.vue) {

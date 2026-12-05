@@ -40,4 +40,9 @@ export const alignment: Record<string, AlignmentSample[]> = {
   vue: [
     { oxlint: "vue/no-arrow-functions-in-watch", eslint: "vue/no-arrow-functions-in-watch", value: 2 },
   ],
+  react: [
+    { oxlint: "react/no-danger", eslint: "react/dom-no-dangerously-set-innerhtml", value: 1 },
+    { oxlint: "react/jsx-key", eslint: "react/no-missing-key", value: 2 },
+    { oxlint: "react/no-array-index-key", eslint: "react/no-array-index-key", value: 1 },
+  ],
 };

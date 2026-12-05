@@ -5,11 +5,14 @@ import type { PawoverOxlintOptions } from "@pawover/kit-oxlint-rules";
 import { describe, expect, it } from "vitest";
 import javascriptCoreRules from "../../../packages/eslint-rules/src/core.javascript.ts";
 import importsCoreRules from "../../../packages/eslint-rules/src/core.imports.ts";
+import reactCoreRules from "../../../packages/eslint-rules/src/core.react.ts";
+import reactHooksCoreRules from "../../../packages/eslint-rules/src/core.reactHooks.ts";
 import stylisticCoreRules from "../../../packages/eslint-rules/src/core.stylistic.ts";
 import typescriptCoreRules from "../../../packages/eslint-rules/src/core.typescript.ts";
 import vueCoreRules from "../../../packages/eslint-rules/src/core.vue.ts";
 import { importsRules } from "../../../packages/oxlint-rules/src/core.imports.ts";
 import { javascriptRules } from "../../../packages/oxlint-rules/src/core.javascript.ts";
+import { reactRules } from "../../../packages/oxlint-rules/src/core.react.ts";
 import { stylisticRules } from "../../../packages/oxlint-rules/src/core.stylistic.ts";
 import { typescriptRules } from "../../../packages/oxlint-rules/src/core.typescript.ts";
 import { vueRules } from "../../../packages/oxlint-rules/src/core.vue.ts";
@@ -27,6 +30,7 @@ const coreRules = {
   stylistic: stylisticCoreRules as Record<string, unknown>,
   imports: importsCoreRules as Record<string, unknown>,
   vue: vueCoreRules as Record<string, unknown>,
+  react: { ...reactCoreRules, ...reactHooksCoreRules } as Record<string, unknown>,
 };
 
 const ruleTables = {
@@ -35,6 +39,7 @@ const ruleTables = {
   stylistic: stylisticRules,
   imports: importsRules,
   vue: vueRules,
+  react: reactRules,
 };
 
 describe("pawoverOxlint", () => {
@@ -68,6 +73,7 @@ describe("pawoverOxlint", () => {
     expect(config.plugins).not.toContain("vue");
     expect(config.rules).not.toHaveProperty("typescript/no-explicit-any");
     expect(config.rules).not.toHaveProperty("import/no-duplicates");
+    expect(config.rules).not.toHaveProperty("react/no-danger");
     expect(config.rules).not.toHaveProperty("vue/no-arrow-functions-in-watch");
   });
 
@@ -90,14 +96,39 @@ describe("pawoverOxlint", () => {
   });
 
   it("enables group rules when the group is on", () => {
-    const config = pawoverOxlint({ typescript: true, imports: true, vue: true });
+    const config = pawoverOxlint({ typescript: true, imports: true, react: true, vue: true });
 
     expect(config.rules).toMatchObject({
       "eslint/no-debugger": 2,
       "typescript/no-explicit-any": [2, { fixToUnknown: true, ignoreRestArgs: true }],
       "import/no-duplicates": 2,
+      "react/error-boundaries": 2,
+      "react/no-danger": 1,
+      "react/rules-of-hooks": 2,
       "vue/no-arrow-functions-in-watch": 2,
     });
+  });
+
+  it("merges the react preset without react-hooks or type-aware rules", () => {
+    const config = pawoverOxlint({ react: true });
+    const ruleIds = Object.keys(config.rules ?? {});
+
+    expect(ruleIds.some(ruleId => ruleId.startsWith("react-hooks/"))).toBe(false);
+    expect(ruleIds.some(ruleId => ruleId.startsWith("@eslint-react/"))).toBe(false);
+    expect(config.rules).not.toHaveProperty("react/no-implicit-key");
+    expect(config.rules).not.toHaveProperty("react/no-implicit-ref");
+    expect(config.rules).not.toHaveProperty("react/no-leaked-conditional-rendering");
+    expect(config.rules).not.toHaveProperty("react/no-unused-props");
+  });
+
+  it("routes the stylistic jsx rules through the react preset", () => {
+    const config = pawoverOxlint({ react: true });
+
+    expect(config.rules).toMatchObject({
+      "react/jsx-pascal-case": [2, { allowNamespace: true, allowAllCaps: true }],
+      "react/jsx-curly-brace-presence": 0,
+    });
+    expect(pawoverOxlint().rules).not.toHaveProperty("react/jsx-pascal-case");
   });
 
   it("keeps stylistic group without a native preset while accepting overrides", () => {
@@ -116,11 +147,13 @@ describe("pawoverOxlint", () => {
       javascript: { overrides: { "eslint/no-debugger": 0 } },
       typescript: { overrides: { "eslint/eqeqeq": "warn" } },
       imports: { overrides: { "import/no-duplicates": "warn" } },
+      react: { overrides: { "react/no-danger": 0 } },
     });
 
     expect(config.rules?.["eslint/no-debugger"]).toBe(0);
     expect(config.rules?.["eslint/eqeqeq"]).toBe("warn");
     expect(config.rules?.["import/no-duplicates"]).toBe("warn");
+    expect(config.rules?.["react/no-danger"]).toBe(0);
   });
 
   it("writes typeAware by default and omits it when disabled", () => {
@@ -162,23 +195,28 @@ describe("preset alignment", () => {
 
 describe("unsupported rules", () => {
   it("lists unsupported rules per group in a stable shape", () => {
-    expect(Object.keys(unsupportedRules)).toEqual(["javascript", "typescript", "stylistic", "imports", "vue"]);
+    expect(Object.keys(unsupportedRules)).toEqual(["javascript", "typescript", "stylistic", "imports", "vue", "react"]);
 
-    const expectedCounts = { javascript: 5, typescript: 2, stylistic: 63, imports: 0, vue: 32 };
+    const expectedCounts = { javascript: 5, typescript: 2, stylistic: 62, imports: 0, vue: 32, react: 50 };
     for (const [group, rules] of Object.entries(unsupportedRules)) {
       expect(rules.length).toBe(expectedCounts[group as keyof typeof expectedCounts]);
       for (const rule of rules) {
         expect(Object.keys(rule)).toEqual(["rule", "value", "reason"]);
-        expect(["no-native-rule", "react-plugin-rule"]).toContain(rule.reason);
+        expect(["no-native-rule", "type-aware"]).toContain(rule.reason);
         expect(rule.value).toBeDefined();
       }
     }
   });
 
-  it("marks react plugin rules as owned by the react group", () => {
-    const reactRules = unsupportedRules.stylistic.filter(rule => rule.reason === "react-plugin-rule");
+  it("declares the type-aware react rules as unsupported", () => {
+    const typeAwareRules = unsupportedRules.react.filter(rule => rule.reason === "type-aware");
 
-    expect(reactRules.map(rule => rule.rule)).toEqual(["stylistic/jsx-pascal-case"]);
+    expect(typeAwareRules.map(rule => rule.rule)).toEqual([
+      "react/no-implicit-key",
+      "react/no-implicit-ref",
+      "react/no-leaked-conditional-rendering",
+      "react/no-unused-props",
+    ]);
   });
 
   it("keeps every unsupported rule enabled in eslint-rules", () => {
