@@ -37,6 +37,10 @@ const entries = [
     path: resolve(root, "packages/eslint-rules/dist/index.js"),
   },
   {
+    name: "@pawover/kit/oxlint-rules",
+    path: resolve(root, "packages/oxlint-rules/dist/index.js"),
+  },
+  {
     name: "@pawover/kit/types",
     path: resolve(root, "packages/types/dist/index.js"),
   },
@@ -70,6 +74,10 @@ const cjsEntries = [
   {
     name: "@pawover/kit/eslint-rules (cjs via require(esm))",
     path: resolve(root, "packages/eslint-rules/dist/index.js"),
+  },
+  {
+    name: "@pawover/kit/oxlint-rules (cjs via require(esm))",
+    path: resolve(root, "packages/oxlint-rules/dist/index.js"),
   },
   {
     name: "@pawover/kit/types (cjs)",

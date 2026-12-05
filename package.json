@@ -164,6 +164,16 @@
         "default": "./entry/eslint-rules.cjs"
       }
     },
+    "./oxlint-rules": {
+      "import": {
+        "types": "./entry/oxlint-rules.d.ts",
+        "default": "./entry/oxlint-rules.js"
+      },
+      "require": {
+        "types": "./entry/oxlint-rules.d.cts",
+        "default": "./entry/oxlint-rules.cjs"
+      }
+    },
     "./metadata.json": "./entry/metadata.json"
   },
   "publishConfig": {
@@ -217,6 +227,7 @@
   "dependencies": {
     "@pawover/kit-eslint-rules": "workspace:*",
     "@pawover/kit-hooks": "workspace:*",
+    "@pawover/kit-oxlint-rules": "workspace:*",
     "@pawover/kit-types": "workspace:*",
     "@pawover/kit-utils": "workspace:*",
     "@pawover/kit-zod": "workspace:*"
@@ -245,6 +256,7 @@
     "jsdom": "^31.0.1",
     "lint-staged": "^17.6.3",
     "mathjs": "^15.3.0",
+    "oxlint": "1.96.0",
     "prettier": "^3.10.1",
     "react-dom": "19.2.6",
     "rimraf": "^6.1.4",

@@ -31,4 +31,10 @@ describe("root package subpath exports", () => {
     const mod = await import("@pawover/kit/hooks/alova");
     expect(mod).toBeDefined();
   });
+
+  it("@pawover/kit/oxlint-rules should expose only named exports", async () => {
+    const mod = await import("@pawover/kit/oxlint-rules");
+    expect(typeof mod.pawoverOxlint).toBe("function");
+    expect(Object.keys(mod)).not.toContain("default");
+  });
 });

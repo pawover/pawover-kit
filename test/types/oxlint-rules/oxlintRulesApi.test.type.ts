@@ -1,0 +1,52 @@
+import { pawoverOxlint } from "@pawover/kit/oxlint-rules";
+import type { PawoverOxlintConfig, PawoverOxlintOptions, PawoverOxlintRuleMap } from "@pawover/kit/oxlint-rules";
+
+pawoverOxlint();
+pawoverOxlint({ typescript: true, react: true });
+
+const options: PawoverOxlintOptions = {
+  javascript: { overrides: { "eslint/no-console": "warn" } },
+  typescript: { typeAware: false, overrides: { "typescript/no-explicit-any": "warn" } },
+  stylistic: true,
+  imports: { overrides: { "import/no-cycle": "error" } },
+  react: true,
+  vue: true,
+};
+pawoverOxlint(options);
+
+const rules: PawoverOxlintRuleMap = {
+  "eslint/no-console": 2,
+  "eslint/no-unused-vars": ["warn", { args: "none" }],
+};
+const config: PawoverOxlintConfig = pawoverOxlint({ imports: { overrides: rules } });
+const plugins: PawoverOxlintConfig["plugins"] = config.plugins;
+
+// @ts-expect-error — 返回配置不是字符串
+const badReturn: string = pawoverOxlint();
+
+// @ts-expect-error — javascript 组常开，不是开关
+pawoverOxlint({ javascript: true });
+
+// @ts-expect-error — 无 mode 选项
+pawoverOxlint({ mode: "native" });
+
+// @ts-expect-error — 无 native 选项
+pawoverOxlint({ native: true });
+
+// @ts-expect-error — 无顶层 rules 选项
+pawoverOxlint({ rules: {} });
+
+// @ts-expect-error — 无 antfu 组
+pawoverOxlint({ antfu: true });
+
+// @ts-expect-error — 无 importsSort 组
+pawoverOxlint({ importsSort: true });
+
+// @ts-expect-error — typescript.typeAware 只接受 boolean
+pawoverOxlint({ typescript: { typeAware: "yes" } });
+
+// @ts-expect-error — react 组无 tier 选项
+pawoverOxlint({ react: { tier: "native" } });
+
+// @ts-expect-error — 配置类型无 jsPlugins 字段
+type JsPlugins = PawoverOxlintConfig["jsPlugins"];

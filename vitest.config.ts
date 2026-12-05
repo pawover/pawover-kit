@@ -34,6 +34,10 @@ export default defineConfig({
         replacement: resolve("packages/eslint-rules/src/index.ts"),
       },
       {
+        find: "@pawover/kit/oxlint-rules",
+        replacement: resolve("packages/oxlint-rules/src/index.ts"),
+      },
+      {
         find: "@pawover/kit/types",
         replacement: resolve("packages/types/src/index.ts"),
       },
@@ -73,6 +77,10 @@ export default defineConfig({
         find: "@pawover/kit-eslint-rules",
         replacement: resolve("packages/eslint-rules/src/index.ts"),
       },
+      {
+        find: "@pawover/kit-oxlint-rules",
+        replacement: resolve("packages/oxlint-rules/src/index.ts"),
+      },
     ],
   },
   test: {
@@ -100,6 +108,7 @@ export default defineConfig({
             "test/unit/utils/**/*.test.ts",
             "test/unit/zod/**/*.test.ts",
             "test/unit/eslint-rules/**/*.test.ts",
+            "test/unit/oxlint-rules/**/*.test.ts",
             "test/integration/**/*.test.ts",
           ],
         },
