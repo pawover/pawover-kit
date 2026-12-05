@@ -1,5 +1,11 @@
 # @pawover/kit-oxlint-rules
 
+## 0.1.0-alpha.1
+
+### Minor Changes
+
+- 3cf47e1: 导出未覆盖规则清单 `pawoverOxlintUnsupportedRules` 与记录类型 `PawoverOxlintUnsupportedRule`，供消费端读取 Oxlint 未覆盖项。
+
 ## 0.1.0-alpha.0
 
 ### Minor Changes
