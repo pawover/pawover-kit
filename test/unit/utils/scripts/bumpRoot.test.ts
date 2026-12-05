@@ -60,6 +60,33 @@ describe("computeRootVersion", () => {
     expect(rootVersion("1.5.0-alpha.2", "minor", null)).toBe("1.5.0");
   });
 
+  it("strips the prerelease for graduation without applying the bump", () => {
+    expect(computeRootVersion({
+      mainBase: "1.5.0",
+      currentRoot: "1.5.0-alpha.5",
+      bump: "patch",
+      preTag: null,
+    })).toBe("1.5.0");
+  });
+
+  it("strips the prerelease for graduation even with a minor changeset", () => {
+    expect(computeRootVersion({
+      mainBase: "1.5.0",
+      currentRoot: "1.5.0-alpha.5",
+      bump: "minor",
+      preTag: null,
+    })).toBe("1.5.0");
+  });
+
+  it("bumps a stable version normally when it is already graduated", () => {
+    expect(computeRootVersion({
+      mainBase: "1.5.0",
+      currentRoot: "1.5.0",
+      bump: "patch",
+      preTag: null,
+    })).toBe("1.5.1");
+  });
+
   it("starts at alpha.0 when the main baseline is already in sync", () => {
     expect(rootVersion("1.4.0", "minor")).toBe("1.5.0-alpha.0");
   });

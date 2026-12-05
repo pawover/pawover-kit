@@ -2411,16 +2411,16 @@
       ]
     },
     "source:scripts/bumpRoot.ts": {
-      "fingerprint": "8a0e1df669d844e72b78855cc4d83d5133b251183b025b278ababe9ffd338f9f",
+      "fingerprint": "88d4f3b302c0fcf46b8709aa89b00f1c6587b8a8eed665b3c42782049b01376e",
       "snapshot": {
-        "scripts/bumpRoot.ts": "502282a91de37a29563c33e22fe59c4369370b05bcdee93c827c677304ba134c"
+        "scripts/bumpRoot.ts": "949798e803728c531e00f488b549f93b6974e44bc965b45ac33d6a2bd33f3dc1"
       },
-      "head": "7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
+      "head": "2a6b89bd7f87f6b894b705bb2d5c1bb1ce55bc24",
       "outcome": "no-change",
-      "reason": "Release script now computes the root version from the main baseline; it is release tooling, not skill guidance or package runtime behavior.",
+      "reason": "Graduation-path correction in the release version script: stable releases now strip an existing prerelease suffix without applying another bump. Release tooling only; no skill guidance or package runtime behavior changes.",
       "evidence": [
-        "Changed: scripts/bumpRoot.ts at 7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
-        "Scoped to the root-version release fix; unrelated pending items are handled by their own task"
+        "Changed: scripts/bumpRoot.ts at 2a6b89bd7f87f6b894b705bb2d5c1bb1ce55bc24",
+        "Scoped to scripts/bumpRoot.ts and its unit tests"
       ]
     },
     "source:scripts/checkPack.ts": {
@@ -3211,16 +3211,16 @@
       ]
     },
     "source:test/unit/utils/scripts/bumpRoot.test.ts": {
-      "fingerprint": "b794ac0b82e3494a7952a41387029389fda9afc4b0756b0aa0c2670b5c227ba6",
+      "fingerprint": "c4163f7846c981cc34626a0ad413534d63a5f6dd4ed71507d3325880391bb8e3",
       "snapshot": {
-        "test/unit/utils/scripts/bumpRoot.test.ts": "2b0fa3bb65147719c4426a90b4588d26d4400b9b1c335668e8b307c3c467829d"
+        "test/unit/utils/scripts/bumpRoot.test.ts": "b1617f17a9309b371a7aed69dbe328d464e3d136ca33a1ba5217726c75c32c3c"
       },
-      "head": "7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
+      "head": "2a6b89bd7f87f6b894b705bb2d5c1bb1ce55bc24",
       "outcome": "no-change",
-      "reason": "New unit tests for the release version algorithm; no skill guidance or runtime behavior changes.",
+      "reason": "Graduation-path correction in the release version script: stable releases now strip an existing prerelease suffix without applying another bump. Release tooling only; no skill guidance or package runtime behavior changes.",
       "evidence": [
-        "Changed: test/unit/utils/scripts/bumpRoot.test.ts at 7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
-        "Scoped to the root-version release fix; unrelated pending items are handled by their own task"
+        "Changed: test/unit/utils/scripts/bumpRoot.test.ts at 2a6b89bd7f87f6b894b705bb2d5c1bb1ce55bc24",
+        "Scoped to scripts/bumpRoot.ts and its unit tests"
       ]
     }
   }
