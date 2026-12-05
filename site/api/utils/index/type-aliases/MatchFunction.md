@@ -8,7 +8,7 @@
 
 > **MatchFunction**\<`T`, `R`\> = (`row`, `index`) => `R`
 
-Defined in: [array/index.type.ts:1](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/index.type.ts#L1)
+Defined in: [array/index.type.ts:1](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/index.type.ts#L1)
 
 ## Type Parameters
 

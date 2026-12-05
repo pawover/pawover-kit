@@ -8,7 +8,7 @@
 
 > **PawoverESLintRuleConfig**\<`RuleOptions`\> = [`PawoverESLintSeverity`](PawoverESLintSeverity.md) \| \[[`PawoverESLintSeverity`](PawoverESLintSeverity.md), `...Partial<RuleOptions>`\]
 
-Defined in: `packages/eslint-rules/src/index.ts`
+Defined in: [index.ts:79](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/index.ts#L79)
 
 规则配置
 
@@ -25,6 +25,8 @@ Defined in: `packages/eslint-rules/src/index.ts`
 ## Example
 
 ```ts
+import type { PawoverESLintRuleConfig } from "@pawover/kit-eslint-rules";
+
 const a: PawoverESLintRuleConfig = "error";
 const b: PawoverESLintRuleConfig<[boolean]> = [2, true];
 ```

@@ -8,7 +8,7 @@
 
 > **pawoverESLint**(`options?`, ...`userConfigs`): `FlatConfigComposer`\<[`PawoverESLintConfigLayer`](../type-aliases/PawoverESLintConfigLayer.md), `"pawover/ignores"` \| `"pawover/javascript/parser"` \| `"pawover/javascript/rules"` \| `"pawover/typescript/setup"` \| `"pawover/typescript/parser"` \| `"pawover/typescript/rules"` \| `"pawover/typescript/type-aware"` \| `"pawover/stylistic/setup"` \| `"pawover/stylistic/rules"` \| `"pawover/antfu/setup"` \| `"pawover/antfu/rules"` \| `"pawover/imports/setup"` \| `"pawover/imports/rules"` \| `"pawover/imports-sort/setup"` \| `"pawover/imports-sort/rules"` \| `"pawover/react/setup"` \| `"pawover/react/rules"` \| `"pawover/react/type-aware"` \| `"pawover/vue/setup"` \| `"pawover/vue/parser"` \| `"pawover/vue/rules"` \| `"pawover/vue/template-rules"`\>
 
-Defined in: `packages/eslint-rules/src/config.ts`
+Defined in: [config.ts:630](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L630)
 
 创建 ESLint flat config 预设
 
@@ -17,10 +17,7 @@ Defined in: `packages/eslint-rules/src/config.ts`
 
 各规则组拆为 `setup` 层（只注册插件，不带 `files`）、`parser` 层（解析器）与
 `rules` / `type-aware` 层（规则与文件范围），因此后置配置可以直接使用预设已注册的插件规则；
-若需注册自定义插件，在自己的配置层中挂载即可。`vue` 的模板规则位于
-`pawover/vue/template-rules` 层，由 `vueTemplate` 选项控制。
-
-本函数只有命名导出，包不提供默认导出。
+若需注册自定义插件，在自己的配置层中挂载即可。
 
 ## Parameters
 
@@ -46,7 +43,7 @@ Defined in: `packages/eslint-rules/src/config.ts`
 
 ```ts
 // TypeScript + React 项目，使用按组 overrides 覆盖规则
-import { pawoverESLint } from "@pawover/kit/eslint-rules";
+import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
 export default pawoverESLint({
   typescript: {
@@ -74,11 +71,4 @@ export default pawoverESLint({ typescript: true })
   .override("pawover/typescript/rules", {
     rules: { "ts/consistent-type-definitions": ["error", "interface"] },
   });
-```
-
-```ts
-// 拆分 vue script 与模板层
-import { pawoverESLint } from "@pawover/kit-eslint-rules";
-
-export default pawoverESLint({ vue: true, vueTemplate: false });
 ```

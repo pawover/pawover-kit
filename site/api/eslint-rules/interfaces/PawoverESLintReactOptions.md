@@ -6,7 +6,7 @@
 
 # Interface: PawoverESLintReactOptions
 
-Defined in: `packages/eslint-rules/src/config.ts`
+Defined in: [config.ts:288](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L288)
 
 React 规则组选项
 
@@ -30,7 +30,7 @@ const options: PawoverESLintReactOptions = {
 
 > `optional` **compiler?**: `boolean` \| [`PawoverESLintReactCompilerPreset`](../type-aliases/PawoverESLintReactCompilerPreset.md)
 
-Defined in: `packages/eslint-rules/src/config.ts`
+Defined in: [config.ts:308](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L308)
 
 React Compiler 规则切换
 
@@ -59,9 +59,9 @@ const legacy: PawoverESLintReactOptions = { compiler: false };
 
 ### overrides?
 
-> `optional` **overrides?**: [`PawoverESLintRuleMap`](../type-aliases/PawoverESLintRuleMap.md)
+> `optional` **overrides?**: `Partial`\<`RulesConfig`\>
 
-Defined in: `packages/eslint-rules/src/config.ts`
+Defined in: [config.ts:210](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L210)
 
 覆盖该规则组的规则（与预设规则表浅合并，同名规则以本参数为准）
 
@@ -73,8 +73,8 @@ Defined in: `packages/eslint-rules/src/config.ts`
 
 ### overridesTypeAware?
 
-> `optional` **overridesTypeAware?**: [`PawoverESLintRuleMap`](../type-aliases/PawoverESLintRuleMap.md)
+> `optional` **overridesTypeAware?**: `Partial`\<`RulesConfig`\>
 
-Defined in: `packages/eslint-rules/src/config.ts`
+Defined in: [config.ts:310](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L310)
 
 仅覆盖依赖类型信息的 react 规则（仅在开启 `typescript` 时生效）

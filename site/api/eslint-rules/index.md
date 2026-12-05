@@ -17,7 +17,6 @@
 
 - [PawoverESLintConfigLayer](type-aliases/PawoverESLintConfigLayer.md)
 - [PawoverESLintConfigNames](type-aliases/PawoverESLintConfigNames.md)
-- [PawoverESLintUserConfig](type-aliases/PawoverESLintUserConfig.md)
 - [PawoverESLintReactCompilerPreset](type-aliases/PawoverESLintReactCompilerPreset.md)
 - [PawoverESLintRuleConfig](type-aliases/PawoverESLintRuleConfig.md)
 - [PawoverESLintRuleMap](type-aliases/PawoverESLintRuleMap.md)
@@ -25,6 +24,7 @@
 - [PawoverESLintSeverityLevel](type-aliases/PawoverESLintSeverityLevel.md)
 - [PawoverESLintSeverityName](type-aliases/PawoverESLintSeverityName.md)
 - [PawoverESLintStylisticQuotes](type-aliases/PawoverESLintStylisticQuotes.md)
+- [PawoverESLintUserConfig](type-aliases/PawoverESLintUserConfig.md)
 - [PawoverESLintVueNamingCasing](type-aliases/PawoverESLintVueNamingCasing.md)
 
 ## Variables

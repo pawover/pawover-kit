@@ -26,6 +26,12 @@
 ## Interfaces
 
 - [FormatterOptions](interfaces/FormatterOptions.md)
+- [IntegerFormatOptions](interfaces/IntegerFormatOptions.md)
+- [MoneyFormatOptions](interfaces/MoneyFormatOptions.md)
+- [NumberFormatOptions](interfaces/NumberFormatOptions.md)
+- [PercentFormatOptions](interfaces/PercentFormatOptions.md)
+- [PercentTextOptions](interfaces/PercentTextOptions.md)
+- [ResolveSymbolOptions](interfaces/ResolveSymbolOptions.md)
 - [ToLocaleDisplayNameOptions](interfaces/ToLocaleDisplayNameOptions.md)
 - [ZipOptions](interfaces/ZipOptions.md)
 

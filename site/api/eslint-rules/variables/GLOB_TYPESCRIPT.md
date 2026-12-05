@@ -8,7 +8,7 @@
 
 > `const` **GLOB\_TYPESCRIPT**: `string`[]
 
-Defined in: `packages/eslint-rules/src/globs.ts`
+Defined in: [globs.ts:27](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/globs.ts#L27)
 
 TypeScript 源文件（ts / tsx）
 

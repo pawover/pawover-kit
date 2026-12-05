@@ -6,7 +6,7 @@
 
 # Class: TreeUtil
 
-Defined in: [tree/treeUtil.ts:16](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/tree/treeUtil.ts#L16)
+Defined in: [tree/treeUtil.ts:16](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L16)
 
 树结构工具类
 
@@ -32,7 +32,7 @@ Defined in: [tree/treeUtil.ts:16](https://github.com/pawover/pawover-kit/blob/c9
 
 > `static` **filter**\<`T`, `CK`\>(`tree`, `callback`, `options?`): `T`[]
 
-Defined in: [tree/treeUtil.ts:224](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/tree/treeUtil.ts#L224)
+Defined in: [tree/treeUtil.ts:260](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L260)
 
 过滤树节点
 - 返回新的树结构，包含所有回调返回 true 的节点
@@ -52,7 +52,7 @@ Defined in: [tree/treeUtil.ts:224](https://github.com/pawover/pawover-kit/blob/c
 
 ###### tree
 
-`T`[]
+readonly `T`[]
 
 树结构数据
 
@@ -90,7 +90,7 @@ TreeUtil.filter(tree[0], (node) => node.visible); // { id: 1, visible: true, chi
 
 > `static` **filter**\<`T`, `CK`\>(`tree`, `callback`, `options?`): `T`
 
-Defined in: [tree/treeUtil.ts:225](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/tree/treeUtil.ts#L225)
+Defined in: [tree/treeUtil.ts:261](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L261)
 
 过滤树节点
 - 返回新的树结构，包含所有回调返回 true 的节点
@@ -150,7 +150,7 @@ TreeUtil.filter(tree[0], (node) => node.visible); // { id: 1, visible: true, chi
 
 > `static` **find**\<`T`, `CK`\>(`tree`, `callback`, `options?`): `T` \| `undefined`
 
-Defined in: [tree/treeUtil.ts:185](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/tree/treeUtil.ts#L185)
+Defined in: [tree/treeUtil.ts:221](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L221)
 
 查找树节点
 - 返回第一个回调返回 true 的节点
@@ -169,7 +169,7 @@ Defined in: [tree/treeUtil.ts:185](https://github.com/pawover/pawover-kit/blob/c
 
 ##### tree
 
-`T` \| `T`[]
+`T` \| readonly `T`[]
 
 树结构数据
 
@@ -183,7 +183,7 @@ Defined in: [tree/treeUtil.ts:185](https://github.com/pawover/pawover-kit/blob/c
 
 `TreeFindOptions`\<`T`, `CK`\> = `{}`
 
-配置项
+配置项；`prune` 返回 `true` 时跳过该节点的子树（节点本身仍会被匹配），求值时机随 `strategy` 不同，需为纯函数
 
 #### Returns
 
@@ -194,8 +194,10 @@ Defined in: [tree/treeUtil.ts:185](https://github.com/pawover/pawover-kit/blob/c
 #### Example
 
 ```ts
-const tree = [{ id: 1, children: [{ id: 2 }] }];
+const tree = [{ id: 1, disabled: false, children: [{ id: 2, disabled: true, children: [{ id: 3, disabled: false }] }] }];
 TreeUtil.find(tree, (node) => node.id === 2); // { id: 2, ... }
+
+TreeUtil.find(tree, (node) => node.id === 3, { prune: (node) => node.disabled }); // undefined，停用节点的子树不参与查找
 ```
 
 ***
@@ -204,7 +206,7 @@ TreeUtil.find(tree, (node) => node.id === 2); // { id: 2, ... }
 
 > `static` **forEach**\<`T`, `CK`\>(`tree`, `callback`, `options?`): `void`
 
-Defined in: [tree/treeUtil.ts:157](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/tree/treeUtil.ts#L157)
+Defined in: [tree/treeUtil.ts:191](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L191)
 
 遍历树节点
 
@@ -222,7 +224,7 @@ Defined in: [tree/treeUtil.ts:157](https://github.com/pawover/pawover-kit/blob/c
 
 ##### tree
 
-`T` \| `T`[]
+`T` \| readonly `T`[]
 
 树结构数据
 
@@ -236,7 +238,7 @@ Defined in: [tree/treeUtil.ts:157](https://github.com/pawover/pawover-kit/blob/c
 
 `TreeForeachOptions`\<`T`, `CK`\> = `{}`
 
-配置项
+配置项；`prune` 返回 `true` 时跳过该节点的子树（节点本身仍会被访问），求值时机随 `strategy` 不同，需为纯函数
 
 #### Returns
 
@@ -245,9 +247,12 @@ Defined in: [tree/treeUtil.ts:157](https://github.com/pawover/pawover-kit/blob/c
 #### Example
 
 ```ts
-const tree = [{ id: 1, children: [{ id: 2 }] }];
+const tree = [{ id: 1, disabled: false, children: [{ id: 2, disabled: true, children: [{ id: 3, disabled: false }] }] }];
 const ids: number[] = [];
-TreeUtil.forEach(tree, (node) => ids.push(node.id)); // ids: [1, 2] (pre-order default)
+TreeUtil.forEach(tree, (node) => ids.push(node.id)); // ids: [1, 2, 3] (pre-order default)
+
+const enabledIds: number[] = [];
+TreeUtil.forEach(tree, (node) => enabledIds.push(node.id), { prune: (node) => node.disabled }); // enabledIds: [1, 2]
 ```
 
 ***
@@ -258,7 +263,7 @@ TreeUtil.forEach(tree, (node) => ids.push(node.id)); // ids: [1, 2] (pre-order d
 
 > `static` **map**\<`R`, `T`, `CK`\>(`tree`, `callback`, `options?`): `TreeLike`\<`R`, `CK`\>[]
 
-Defined in: [tree/treeUtil.ts:257](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/tree/treeUtil.ts#L257)
+Defined in: [tree/treeUtil.ts:293](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L293)
 
 映射树节点
 - 返回新的树结构，保持层级关系
@@ -281,7 +286,7 @@ Defined in: [tree/treeUtil.ts:257](https://github.com/pawover/pawover-kit/blob/c
 
 ###### tree
 
-`T`[]
+readonly `T`[]
 
 树结构数据
 
@@ -321,7 +326,7 @@ TreeUtil.map(tree[0], (node) => ({ ...node, val: node.val * 2 }));
 
 > `static` **map**\<`R`, `T`, `CK`\>(`tree`, `callback`, `options?`): `TreeLike`\<`R`, `CK`\>
 
-Defined in: [tree/treeUtil.ts:258](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/tree/treeUtil.ts#L258)
+Defined in: [tree/treeUtil.ts:294](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L294)
 
 映射树节点
 - 返回新的树结构，保持层级关系
@@ -386,12 +391,17 @@ TreeUtil.map(tree[0], (node) => ({ ...node, val: node.val * 2 }));
 
 > `static` **rowsToTree**\<`T`, `CK`, `R`, `RK`, `PK`\>(`rows`, `options?`): `R`[]
 
-Defined in: [tree/treeUtil.ts:35](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/tree/treeUtil.ts#L35)
+Defined in: [tree/treeUtil.ts:53](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L53)
 
 行结构 转 树结构
 - 将平铺的数组转换为树形结构
 - 返回的树结构与输入行无共享节点（新对象引用），输入行不会被突变
 - 重复 id 的行只取首次出现；仅叶子/缺失父节点的 id 会作为根节点，且每个根节点只输出一次
+- `rootParentId` 指定自定义根标记：`parentId` 与该值相等的行视为根（如 `"0"`）；未传时不额外识别根标记，nullish 与自引用为根，`"promote"` 下缺失父节点的行也提升为根
+- 根标记与某行的 id 相同时，`parentId` 等于该标记的行仍作为根，不挂到该 id 下
+- `orphan` 默认为 `"promote"`：缺失父节点的行提升为根节点
+- `orphan` 为 `"drop"`：缺失父节点的行连同其子树整体丢弃
+- 两种模式都不输出父链成环（无根可达）的行，差异仅在缺失父节点的行是提升为根还是连带子树丢弃
 
 #### Type Parameters
 
@@ -443,6 +453,19 @@ const rows = [
   { id: 2, parentId: 1 },
 ];
 TreeUtil.rowsToTree(rows); // [{ id: 1, parentId: null, children: [{ id: 2, parentId: 1, children: [] }] }]
+
+const orphanRows = [
+  { id: 1, parentId: null },
+  { id: 2, parentId: 999 },
+];
+TreeUtil.rowsToTree(orphanRows, { orphan: "promote" }); // [{ id: 1, ... }, { id: 2, ... }]
+TreeUtil.rowsToTree(orphanRows, { orphan: "drop" }); // [{ id: 1, ... }]
+
+const menuRows = [
+  { id: "2", parentId: "0" },
+  { id: "3", parentId: "2" },
+];
+TreeUtil.rowsToTree(menuRows, { orphan: "drop", rootParentId: "0" }); // [{ id: "2", ..., children: [{ id: "3", ... }] }]
 ```
 
 ***
@@ -451,10 +474,11 @@ TreeUtil.rowsToTree(rows); // [{ id: 1, parentId: null, children: [{ id: 2, pare
 
 > `static` **treeToRows**\<`T`, `CK`, `R`\>(`tree`, `options?`): `R`[]
 
-Defined in: [tree/treeUtil.ts:122](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/tree/treeUtil.ts#L122)
+Defined in: [tree/treeUtil.ts:150](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L150)
 
 树结构 转 行结构
 - 将树形结构扁平化为数组
+- 不读取 `parentId`，自定义根标记值与其它字段原样保留
 
 #### Type Parameters
 
@@ -482,7 +506,7 @@ Defined in: [tree/treeUtil.ts:122](https://github.com/pawover/pawover-kit/blob/c
 
 `TreeToRowsOptions`\<`T`, `CK`\> = `{}`
 
-配置项
+配置项（遍历选项，不含 `prune`）
 
 #### Returns
 

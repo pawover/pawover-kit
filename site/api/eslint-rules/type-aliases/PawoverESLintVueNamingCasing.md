@@ -8,7 +8,7 @@
 
 > **PawoverESLintVueNamingCasing** = `"PascalCase"` \| `"camelCase"` \| `"kebab-case"`
 
-Defined in: `packages/eslint-rules/src/config.ts`
+Defined in: [config.ts:323](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L323)
 
 Vue 组件命名风格
 

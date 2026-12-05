@@ -6,7 +6,7 @@
 
 # Interface: PawoverESLintRulesOverrideOptions
 
-Defined in: `packages/eslint-rules/src/config.ts`
+Defined in: [config.ts:208](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L208)
 
 规则组覆盖选项
 
@@ -31,8 +31,8 @@ const options: PawoverESLintRulesOverrideOptions = {
 
 ### overrides?
 
-> `optional` **overrides?**: [`PawoverESLintRuleMap`](../type-aliases/PawoverESLintRuleMap.md)
+> `optional` **overrides?**: `Partial`\<`RulesConfig`\>
 
-Defined in: `packages/eslint-rules/src/config.ts`
+Defined in: [config.ts:210](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L210)
 
 覆盖该规则组的规则（与预设规则表浅合并，同名规则以本参数为准）

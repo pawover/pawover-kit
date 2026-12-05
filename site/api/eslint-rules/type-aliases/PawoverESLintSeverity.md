@@ -8,7 +8,7 @@
 
 > **PawoverESLintSeverity** = [`PawoverESLintSeverityName`](PawoverESLintSeverityName.md) \| [`PawoverESLintSeverityLevel`](PawoverESLintSeverityLevel.md)
 
-Defined in: `packages/eslint-rules/src/index.ts`
+Defined in: [index.ts:62](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/index.ts#L62)
 
 规则严重级别
 
@@ -17,6 +17,8 @@ Defined in: `packages/eslint-rules/src/index.ts`
 ## Example
 
 ```ts
+import type { PawoverESLintSeverity } from "@pawover/kit-eslint-rules";
+
 const a: PawoverESLintSeverity = 1;
 const b: PawoverESLintSeverity = "off";
 ```

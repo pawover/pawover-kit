@@ -6,7 +6,7 @@
 
 # Interface: PawoverESLintTypeScriptOptions
 
-Defined in: `packages/eslint-rules/src/config.ts`
+Defined in: [config.ts:262](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L262)
 
 TypeScript 规则组选项
 
@@ -30,7 +30,7 @@ const options: PawoverESLintTypeScriptOptions = {
 
 > `optional` **filesTypeAware?**: `string`[]
 
-Defined in: `packages/eslint-rules/src/config.ts`
+Defined in: [config.ts:266](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L266)
 
 类型感知规则的文件范围；默认 [GLOB\_TYPESCRIPT](../variables/GLOB_TYPESCRIPT.md)
 
@@ -38,9 +38,9 @@ Defined in: `packages/eslint-rules/src/config.ts`
 
 ### overrides?
 
-> `optional` **overrides?**: [`PawoverESLintRuleMap`](../type-aliases/PawoverESLintRuleMap.md)
+> `optional` **overrides?**: `Partial`\<`RulesConfig`\>
 
-Defined in: `packages/eslint-rules/src/config.ts`
+Defined in: [config.ts:210](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L210)
 
 覆盖该规则组的规则（与预设规则表浅合并，同名规则以本参数为准）
 
@@ -52,9 +52,9 @@ Defined in: `packages/eslint-rules/src/config.ts`
 
 ### overridesTypeAware?
 
-> `optional` **overridesTypeAware?**: [`PawoverESLintRuleMap`](../type-aliases/PawoverESLintRuleMap.md)
+> `optional` **overridesTypeAware?**: `Partial`\<`RulesConfig`\>
 
-Defined in: `packages/eslint-rules/src/config.ts`
+Defined in: [config.ts:264](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L264)
 
 仅覆盖类型感知规则（作用于 `filesTypeAware` 限定的文件）
 
@@ -64,7 +64,7 @@ Defined in: `packages/eslint-rules/src/config.ts`
 
 > `optional` **parserOptions?**: `Record`\<`string`, `unknown`\>
 
-Defined in: `packages/eslint-rules/src/config.ts`
+Defined in: [config.ts:273](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L273)
 
 透传给 TypeScript parser 的解析选项；与默认值浅合并，同名键以本参数为准
 

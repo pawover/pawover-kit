@@ -8,7 +8,7 @@
 
 > `const` **GLOB\_EXCLUDE**: `string`[]
 
-Defined in: `packages/eslint-rules/src/globExclude.ts`
+Defined in: [globExclude.ts:17](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/globExclude.ts#L17)
 
 全局忽略目录列表
 

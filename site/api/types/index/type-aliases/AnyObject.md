@@ -8,7 +8,7 @@
 
 > **AnyObject**\<`K`, `T`\> = `Record`\<`K`, `T`\>
 
-Defined in: [base.ts:42](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/types/src/base.ts#L42)
+Defined in: [base.ts:42](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/types/src/base.ts#L42)
 
 任意对象类型
 

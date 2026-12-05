@@ -8,7 +8,7 @@
 
 > **PropsWithChildren**\<`P`\> = `Readonly`\<`P`\> & `object`
 
-Defined in: [react.ts:39](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/types/src/react.ts#L39)
+Defined in: [react.ts:39](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/types/src/react.ts#L39)
 
 含 children 的只读 Props 类型
 

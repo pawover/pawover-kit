@@ -8,4 +8,4 @@
 
 > `const` **idAllowEmpty**: `ZodOptional`\<`ZodNullable`\<`ZodUnion`\<readonly \[`ZodString`, `ZodNumber`\]\>\>\>
 
-Defined in: [server.ts:8](https://github.com/pawover/pawover-kit/blob/0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef/packages/zod/src/server.ts#L8)
+Defined in: [server.ts:8](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/zod/src/server.ts#L8)

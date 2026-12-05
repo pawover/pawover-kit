@@ -8,7 +8,7 @@
 
 > **PlainObject**\<`K`, `T`\> = `Record`\<`K`, `T`\>
 
-Defined in: [base.ts:58](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/types/src/base.ts#L58)
+Defined in: [base.ts:58](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/types/src/base.ts#L58)
 
 普通对象类型
 

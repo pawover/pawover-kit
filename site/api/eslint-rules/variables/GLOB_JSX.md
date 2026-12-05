@@ -8,7 +8,7 @@
 
 > `const` **GLOB\_JSX**: `"**/*.jsx"` = `"**/*.jsx"`
 
-Defined in: `packages/eslint-rules/src/globs.ts`
+Defined in: [globs.ts:53](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/globs.ts#L53)
 
 JSX 组件文件
 

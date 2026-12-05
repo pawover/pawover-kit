@@ -8,7 +8,7 @@
 
 > **useAlovaRequest**\<`AG`, `Args`\>(`methodHandler`, `hookOptions?`): `UseHookExposure`\<`AG`, `Args`, `unknown`\>
 
-Defined in: [alova/useAlovaRequest.ts:7](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/hooks/src/alova/useAlovaRequest.ts#L7)
+Defined in: [alova/useAlovaRequest.ts:7](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/hooks/src/alova/useAlovaRequest.ts#L7)
 
 ## Type Parameters
 

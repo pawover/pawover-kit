@@ -8,7 +8,7 @@
 
 > **PawoverESLintConfigNames** = `DeepValue`\<*typeof* `LAYER_NAMES`\>
 
-Defined in: `packages/eslint-rules/src/config.ts`
+Defined in: [config.ts:107](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L107)
 
 各配置层名称
 

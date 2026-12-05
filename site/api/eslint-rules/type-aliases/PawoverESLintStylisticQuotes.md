@@ -8,7 +8,7 @@
 
 > **PawoverESLintStylisticQuotes** = `"single"` \| `"double"`
 
-Defined in: `packages/eslint-rules/src/config.ts`
+Defined in: [config.ts:223](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L223)
 
 引号风格快捷值
 

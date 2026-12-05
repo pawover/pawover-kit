@@ -133,26 +133,24 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "79f8b8aa3390660eb84528ee0b9f24992a79a96d6bb53af6eedcd647e3474f81",
+      "fingerprint": "8e5a652970b75d5d2a616228426358715f024f573897d04e79986cf236773832",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
         "package.json": "666ea34abbe3a8c2bdfb5399928a6767d735ff8210e47fdffeb0443beeaadd01",
         "site/guide/import-paths.md": "4ed78d2b7eb8ac31ff7deee06bc2c314a51bef5476d1e9a8a103638dd8c88342",
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
-        "skills/kit/SKILL.md": "842320ab36ef8f8fd1cab803a29bec7968b634e73ad65f50016eb5b9de3b9b68"
+        "skills/kit/SKILL.md": "65c8428e961222057dbef19ed664da122c5b5315c82174688b737d3d3abed1c5"
       },
-      "head": "b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "updated",
-      "reason": "根包 exports 新增 ./vite-plugins 与 ./vite-plugins/naive-ui-css-layer（package.json:177-196），本 skill 的导入路径表缺少这两个子路径；已在表中补两行，使 skill 与根包公开入口一致，frontmatter 的 description/sources 未改。",
+      "reason": "kit 技能已在 #82 与 vite-plugins 合并后补充 oxlint-rules / vite-plugins 子路径、命名导入与 CJS 说明；本次核对示例仍可编译，无新增缺口。",
       "evidence": [
-        "skills/kit/SKILL.md:89-90 新增 @pawover/kit/vite-plugins 与 @pawover/kit/vite-plugins/naive-ui-css-layer 两行，内容与包公开导出一致",
-        "package.json:177-196 两条 exports 子路径与表内条目一一对应",
-        "pnpm exec intent validate skills/kit：✅ Validated 1 skill files — all passed"
+        "skills/kit/SKILL.md"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "fb59e7827f418f6c2fb19ab00c3434ba7a2b8220130e9e255ab41642a8756b28",
+      "fingerprint": "a3a014f5916cd5153eb684059f5c4097e1a0aa30fad14c4a21b408cbbb574ac1",
       "snapshot": {
         "_artifacts/domain_map.yaml": "daaab233c44aa75f8296a47b24a0e0724e2925c972d584475873d48d9aa9e16a",
         "_artifacts/skill_spec.md": "b757ffd91b38120758534bdf39a5b6c268a8a61393a9ff6ee9bc92ef4333707e",
@@ -220,15 +218,14 @@
         "packages/zod/src/type.ts": "fc3c9ddb656dfcabc9515d6f725329f048c2bc932e0306cf639772b672a72e52",
         "site/guide/import-paths.md": "4ed78d2b7eb8ac31ff7deee06bc2c314a51bef5476d1e9a8a103638dd8c88342",
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
-        "skills/kit/SKILL.md": "842320ab36ef8f8fd1cab803a29bec7968b634e73ad65f50016eb5b9de3b9b68"
+        "skills/kit/SKILL.md": "65c8428e961222057dbef19ed664da122c5b5315c82174688b737d3d3abed1c5"
       },
-      "head": "b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-      "outcome": "no-change",
-      "reason": "本批量只改 skills/kit/SKILL.md 正文导入路径表，未改其 frontmatter（description / purpose / sources / library_version），也未新增或删除注册 skill；_artifacts 三份规划文档对已注册 skill 的描述仍准确，无需改动。该 item 的 changedFiles 中 eslint 预设与 site 指南条目来自并发会话，非本任务流。",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "updated",
+      "reason": "skill_tree 与 domain_map 已同步 oxlint-rules / vite-plugins 子路径与命名导入；本轮 docs:gen 后再次核对一致。",
       "evidence": [
-        "_artifacts/domain_map.yaml、skill_spec.md、skill_tree.yaml 本轮未改动（git status 无这些路径）",
-        "skills/kit/SKILL.md frontmatter（:1-22）未变，仅正文表格新增两行",
-        "pnpm exec intent validate skills/kit 通过"
+        "_artifacts/skill_tree.yaml",
+        "_artifacts/domain_map.yaml"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -508,966 +505,927 @@
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_EXCLUDE.md": {
-      "fingerprint": "9f630bf6180323ec0ed72ba469c288b202fd35f469ea1a195200b56ef099bfab",
+      "fingerprint": "649abbad5c346fb66d1ea86c2ac5a3234fd19d526eb872203654e4da4a0f3aff",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_EXCLUDE.md": "23498f3907418e2d0026d98a6440437df8c59d142a8e09f39b1c10cf519da815"
+        "site/api/eslint-rules/variables/GLOB_EXCLUDE.md": "83d4220570383b1fa1c2a507e487aee5807e9793160373804819b7b3c19b55eb"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/variables/GLOB_EXCLUDE.md"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_JSX.md": {
-      "fingerprint": "b9445efb9f184aaa717342db22043eeea3284cd15a194456874dc1b40ead34e2",
+      "fingerprint": "bd1d4af9b323b4b824943b4fefb4eba86fdc908790daea91000992db4b089b98",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_JSX.md": "b2e85101773d957b686efa3801732be6b5923ffde9b294c13edf0454f3027a7e"
+        "site/api/eslint-rules/variables/GLOB_JSX.md": "21248e6e6f3f2e00aa6cb5d904323b1a49b8849083917d6aeb7316b04dc11f6c"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/variables/GLOB_JSX.md"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_SOURCE.md": {
-      "fingerprint": "e6dafd50b419ebcfedcde1aeab80ac94dc17075dbd9c926e2ea6e3ec7faa90d3",
+      "fingerprint": "b2d11b2aefb4a6c1d5b56f8689aef614de8138e4833c93d0c8c503e48a720e06",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_SOURCE.md": "bf5e79101e427d287ec1bf781807709ecfbca5636a8345e2e8252fb33cbaa85a"
+        "site/api/eslint-rules/variables/GLOB_SOURCE.md": "e783a26dcb5593fc3d6a43f15346ce18ddf60edee1a240f4c41bb34ed0f9a19b"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/variables/GLOB_SOURCE.md"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md": {
-      "fingerprint": "6bf45c57bd2ee1be9dfdc9d937706edd66e735e451dc6c631eb06cc81b78c35e",
+      "fingerprint": "256e6b8a4b91b24153823bee649d4162c274d21ae2801a3084a6923ac5c474d2",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md": "9887bfd0a8aea7041116d9e46591cb512ebd7772536863db44665159ed53699b"
+        "site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md": "ba9b29b8dcdc4a58802e2e805bdf4fafb9b617cff2723dee174242e6e85532b2"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_VUE.md": {
-      "fingerprint": "60a49c3df7142414189bd54e05a8ce110bebc0a37d438d5aab78ac87f5c7140b",
+      "fingerprint": "98bc589638d5e022bb85c7d7ca205dba4bb45af913794e86b59bb30c3f27b6bb",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_VUE.md": "0db09eab43bd93cd9642c864f3f71ce8ba43f1aa9edcfe37842ab2760c725bbe"
+        "site/api/eslint-rules/variables/GLOB_VUE.md": "2482680a0b2e813b0a50320e7124c56e813fa68e85013b1bdf0d8bc80ecb980b"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/variables/GLOB_VUE.md"
       ]
     },
     "source:site/api/hooks/alova/functions/useAlovaPagination.md": {
-      "fingerprint": "a6066c64831fb4696d6a61fa2d1c0d37fdb5a1d5e926fe4282ce82f8275b372c",
+      "fingerprint": "ce0c863b41f787cb37178e05f22a931d40b3569e940f95ef05abb2333a904f43",
       "snapshot": {
-        "site/api/hooks/alova/functions/useAlovaPagination.md": "3408cfc42cc5e7ce972c362ae2be3517b7130f89dfd367a0e82b658de99802f6"
+        "site/api/hooks/alova/functions/useAlovaPagination.md": "cb9a353d5c9c3e351bef3be006a0579d58c083308fbc9a546bc7d6352dfc1f99"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/hooks/alova/functions/useAlovaPagination.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/hooks/alova/functions/useAlovaPagination.md"
       ]
     },
     "source:site/api/hooks/alova/functions/useAlovaRequest.md": {
-      "fingerprint": "3e40f4e669bfcfe0ce21198f5e9a280dfee058fb8b22ccd6ae6d682f2790c6f3",
+      "fingerprint": "a8517b8ced0ac293f110e2763fef22c39ddcfe73a58096e832e3b90d342dd691",
       "snapshot": {
-        "site/api/hooks/alova/functions/useAlovaRequest.md": "a0884aeb3d2f383c520383810ead26b22cc752af93da38f6ecbb9abdce8a447a"
+        "site/api/hooks/alova/functions/useAlovaRequest.md": "f360d333926915a4c8ea7100d65abd6869e50796fa263eb7bf3cfee249ec951a"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/hooks/alova/functions/useAlovaRequest.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/hooks/alova/functions/useAlovaRequest.md"
       ]
     },
     "source:site/api/hooks/alova/functions/useAlovaWatcher.md": {
-      "fingerprint": "1ecb1cfe3f11062e1532dafe90c889c32eced6802a15e06f85759a1f7f3167d1",
+      "fingerprint": "95734a836e16b73dd306dd63884b2251130609e64d361a736ecb789d2d368654",
       "snapshot": {
-        "site/api/hooks/alova/functions/useAlovaWatcher.md": "53da6a05c51d0264bd0f111738e267a7f4ff9aa38b715348985e940f56e01a29"
+        "site/api/hooks/alova/functions/useAlovaWatcher.md": "6da9121c7087ef1bc0b49bfceadeebf4d15fb4ee2abf1cc742722503c1f10e78"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/hooks/alova/functions/useAlovaWatcher.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/hooks/alova/functions/useAlovaWatcher.md"
       ]
     },
     "source:site/api/hooks/alova/type-aliases/BeforeRequestHandler.md": {
-      "fingerprint": "6e525ab804cfc662b141b50d03eee2c351ad25d0449a6b270faaaed406a02771",
+      "fingerprint": "5da830efb4445e963ce478f98579b735f6154b28edf73d34d3b25c74f4ae9d39",
       "snapshot": {
-        "site/api/hooks/alova/type-aliases/BeforeRequestHandler.md": "78a2f6b942424813d352bb88e0d4834fa6fb2512b8fc4d8454fa4c446c30bbe5"
+        "site/api/hooks/alova/type-aliases/BeforeRequestHandler.md": "35ec540c489da418a272813c982a44cc8b5922255df435570b6ed71d56dc39ea"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/hooks/alova/type-aliases/BeforeRequestHandler.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/hooks/alova/type-aliases/BeforeRequestHandler.md"
       ]
     },
     "source:site/api/hooks/react/functions/useLatest.md": {
-      "fingerprint": "6a0f2e709c330c856d761c9587af0ecab0141eee63e4b562f80da1de78b76fb8",
+      "fingerprint": "a9f2303eac2383fd0924b338a131d8767526f59935662258fda80f4d7fd7bda5",
       "snapshot": {
-        "site/api/hooks/react/functions/useLatest.md": "700ffaf690396663773fe7450755d1444e62f68cfca81b92e533c065ac5ef9b5"
+        "site/api/hooks/react/functions/useLatest.md": "ec3219fb658cf04cac69502a1084d3f421d8a81c8f1ba5c4eb029e3052aad6f4"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/hooks/react/functions/useLatest.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/hooks/react/functions/useLatest.md"
       ]
     },
     "source:site/api/hooks/react/functions/useMount.md": {
-      "fingerprint": "2c614f5c8540e48cec1a2078db2271cf2b565339f7ae6541fee4c69702320bff",
+      "fingerprint": "99ab0107ee1eecac5bb9227c34a4fe9ce466f4d69afb256f95bb991af6a64859",
       "snapshot": {
-        "site/api/hooks/react/functions/useMount.md": "9ae0c6d2471cad06c4efef9f14ebe61ad6683e02e9bc0c417ffde42a97cb6f95"
+        "site/api/hooks/react/functions/useMount.md": "9f7bbb654f2c511c75dd07faf5c94161ec91bb70414c24e485b39fb5606c2b47"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/hooks/react/functions/useMount.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/hooks/react/functions/useMount.md"
       ]
     },
     "source:site/api/hooks/react/functions/useResponsive.md": {
-      "fingerprint": "579e22763a8e9cff7edff7c98dc576fed59c73aa1987fd296c1c50093cbd533c",
+      "fingerprint": "963583b55c4780826e7db02954e0689c371c223b2f1fd8f863124aceddcbd32a",
       "snapshot": {
-        "site/api/hooks/react/functions/useResponsive.md": "e4a81b65deed2f93cfd21fc25c42e713f776685b389688f570749329bb86f05b"
+        "site/api/hooks/react/functions/useResponsive.md": "a2cd861af76ebf8687da7e2967e5a708185b562f1bc5353a4749c0a17d3f3d87"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/hooks/react/functions/useResponsive.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/hooks/react/functions/useResponsive.md"
       ]
     },
     "source:site/api/hooks/react/functions/useTitle.md": {
-      "fingerprint": "9fa6ff01a7347bc7bf36b425beb745a8b49e3740187800fa80a8b88dbbe8f8f1",
+      "fingerprint": "022b9f5e199444aa53bfe062e46ae98ead89a4212e888e172c8d84c52a4970ea",
       "snapshot": {
-        "site/api/hooks/react/functions/useTitle.md": "8049aa545e280b7493942b54d2a5bc5535b71e034d69ca0beaf716f47a82cfdd"
+        "site/api/hooks/react/functions/useTitle.md": "79f0aff8c2a878f03e5f6911faee852833dbad9de866ce6017d40c4831815446"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/hooks/react/functions/useTitle.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/hooks/react/functions/useTitle.md"
       ]
     },
     "source:site/api/hooks/react/functions/useUnmount.md": {
-      "fingerprint": "7c1bebaca7adcd7c3dab75786a16321a3bf78042b29c4ab51fbbfcd12892c1c0",
+      "fingerprint": "1832f5e410d083762528f492daf04520eb0363ab0466b8f268c9b943fb400542",
       "snapshot": {
-        "site/api/hooks/react/functions/useUnmount.md": "7362fb3253f8c28901e20a949983467a9667d715e34353a352ecc1f34f1c7a6e"
+        "site/api/hooks/react/functions/useUnmount.md": "088f28798df0914f5f6f2708226f77a74f525157e4eaaaf11f01ea9248f838c9"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/hooks/react/functions/useUnmount.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/hooks/react/functions/useUnmount.md"
       ]
     },
     "source:site/api/hooks/react/interfaces/ResponsiveHookOptions.md": {
-      "fingerprint": "62c8431d896a6ef6e441576828b1784387ac434ae2a33077365d53bb1f0bebe0",
+      "fingerprint": "500014a22abbccb9cec225db7a4cd295ed3b940f88047fd4c8269ce548492e25",
       "snapshot": {
-        "site/api/hooks/react/interfaces/ResponsiveHookOptions.md": "16246f129510ea054f77ca95f9b402f6b24586184da9870d759ea04388cfcc67"
+        "site/api/hooks/react/interfaces/ResponsiveHookOptions.md": "99f0f9194a4941480fc5bccef728b39608c431464d32b04d460cf6300ba7a240"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/hooks/react/interfaces/ResponsiveHookOptions.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/hooks/react/interfaces/ResponsiveHookOptions.md"
       ]
     },
     "source:site/api/hooks/react/type-aliases/BreakPointTokens.md": {
-      "fingerprint": "be9896becee990cecaac8667d785cda3a7d7131909fc49573565e24f9ca17706",
+      "fingerprint": "9e281568f69456cbc0b04db25601b9d5d0caea41f8883671ec33475c645b6483",
       "snapshot": {
-        "site/api/hooks/react/type-aliases/BreakPointTokens.md": "5605b8a12c1863cb950f505af56d29611f39b356cc60f5eeca11a49d38af7cd5"
+        "site/api/hooks/react/type-aliases/BreakPointTokens.md": "0be063ef60464da1ab3f83bcb17c46d5fe548c942814dce0a7ce88ff848946d7"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/hooks/react/type-aliases/BreakPointTokens.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/hooks/react/type-aliases/BreakPointTokens.md"
       ]
     },
     "source:site/api/hooks/react/variables/BREAK_POINT_TOKEN.md": {
-      "fingerprint": "d14fb6bf62bd3e1435e2ff0e626e709ecacb7676326eca4a7a7b80b2af0612b0",
+      "fingerprint": "47ae92156b9170326c38da269a487d9a8d9acffec12749148bc8bdbc64e59b39",
       "snapshot": {
-        "site/api/hooks/react/variables/BREAK_POINT_TOKEN.md": "429c9ef3438172e9f3c03adaa836e07ec0ad83ff0cc349efbb76c55a1fce632f"
+        "site/api/hooks/react/variables/BREAK_POINT_TOKEN.md": "61a77a63c71c10d03899333d5e9308e866218b6eb9398b3388c666f5dc0d85e0"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/hooks/react/variables/BREAK_POINT_TOKEN.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/hooks/react/variables/BREAK_POINT_TOKEN.md"
       ]
     },
     "source:site/api/types/index/type-aliases/AdvancedRecord.md": {
-      "fingerprint": "507d663f4f0f08469ac18c3961ad23be9af016a89c9ef6fab68c020ed9828cbe",
+      "fingerprint": "ff9318b026bb2f3191be35eaa25df851e3b954d2d8536fd563e4f538253a027d",
       "snapshot": {
-        "site/api/types/index/type-aliases/AdvancedRecord.md": "0142d9856ebad42068b26957809a51efda29986cd759bff84aafa359150ee9b8"
+        "site/api/types/index/type-aliases/AdvancedRecord.md": "376761b64d2e745d90a21550e7cdf785b3fb292bb27047ff595d991ff395a807"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/AdvancedRecord.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/index/type-aliases/AdvancedRecord.md"
       ]
     },
     "source:site/api/types/index/type-aliases/AdvancedRecordMode.md": {
-      "fingerprint": "ffe9e64a305462f37abe6ef1d0bc66f84cd714b4f4d1b333e237f292237bf0fd",
+      "fingerprint": "e227f84e694efe5374f6065fc2a96bba365c0c6d4781f08d8cdc0a04a8a99395",
       "snapshot": {
-        "site/api/types/index/type-aliases/AdvancedRecordMode.md": "3e1c39736a250a7729a156bdcadfb1cf02988bc2238ced9ce1ae78a8700a3b57"
+        "site/api/types/index/type-aliases/AdvancedRecordMode.md": "9aaa3cc6a0541bebb6a39b48557d42f67f5c2cb39feb638fc1d6974dc0c55258"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/AdvancedRecordMode.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/index/type-aliases/AdvancedRecordMode.md"
       ]
     },
     "source:site/api/types/index/type-aliases/AnyAsyncFunction.md": {
-      "fingerprint": "d999ad09bfcdbaa954ff2515441f64183285d844ea2dab4c7a10a1680e923bcd",
+      "fingerprint": "96989c4e802b7fc08fc59baecb08d0ff2bc72ddb0ebf78e586b4f9f029196339",
       "snapshot": {
-        "site/api/types/index/type-aliases/AnyAsyncFunction.md": "7ad89f36643641e6e4d55317921029669eb98d92da16ba65c8f99ab8893e4969"
+        "site/api/types/index/type-aliases/AnyAsyncFunction.md": "4620fa434ee9d06b2f9020ef95b26789a4a6fe728edd7ac7e0582d57b5f1db04"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/AnyAsyncFunction.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/index/type-aliases/AnyAsyncFunction.md"
       ]
     },
     "source:site/api/types/index/type-aliases/AnyAsyncGeneratorFunction.md": {
-      "fingerprint": "05524877585271a7df76af15f4b769fd94533ad08ebf4d696cd224d78550da4b",
+      "fingerprint": "8d8b1ec0541636c489104f4308c8d3fdd188076b4a2a6da5a00d5161ed2301b0",
       "snapshot": {
-        "site/api/types/index/type-aliases/AnyAsyncGeneratorFunction.md": "03faa6e79acf5b866330e8b29422ac54cf4067a16759900318f98d9be9577846"
+        "site/api/types/index/type-aliases/AnyAsyncGeneratorFunction.md": "3a74043f5a0430f6c48530d5549dff5f5e685769e5503c70656edf1a02839dd3"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/AnyAsyncGeneratorFunction.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/index/type-aliases/AnyAsyncGeneratorFunction.md"
       ]
     },
     "source:site/api/types/index/type-aliases/AnyFunction.md": {
-      "fingerprint": "c2b6da3c8347d266532ee37a028dfe59f90d571b3105d4f451decb7d7a8ad9f1",
+      "fingerprint": "71ff060749095b7bf3a0067fa279f67cc4d966074efeee5a81aad5c2a7cfc09d",
       "snapshot": {
-        "site/api/types/index/type-aliases/AnyFunction.md": "78624d8b8d423de31c0382ca52e41f1afebabf780866f3dbc0b4f2616aeead37"
+        "site/api/types/index/type-aliases/AnyFunction.md": "b3bd607d037c645565a00e2203d170a5c875517744f2bd4cef50b4dc074296f5"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/AnyFunction.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/index/type-aliases/AnyFunction.md"
       ]
     },
     "source:site/api/types/index/type-aliases/AnyGeneratorFunction.md": {
-      "fingerprint": "b07e4620b6235835d11e0942fccfe8b8755b09182819fc2a24f89637128d4b81",
+      "fingerprint": "33bb8c2c433aecb670c6c130d3845a185ce029e2e1308c3065330d1a8df43dae",
       "snapshot": {
-        "site/api/types/index/type-aliases/AnyGeneratorFunction.md": "58bbcaa132306041dfb1c9ccb4d00b186863819114eca54c10d3800608886f41"
+        "site/api/types/index/type-aliases/AnyGeneratorFunction.md": "77cf2cefa08631d9a3d8c0727a45cfcf8384e0892283689619dad769978b87ae"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/AnyGeneratorFunction.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/index/type-aliases/AnyGeneratorFunction.md"
       ]
     },
     "source:site/api/types/index/type-aliases/AnyObject.md": {
-      "fingerprint": "ea7c39b016005948c2225fd19e8dd6fba2aa1cfa777c80846cb5174b5d85cd02",
+      "fingerprint": "d9e2b097352911a8a22547571c4b4d2bd83e474454b657abd9189a827d8e2ebc",
       "snapshot": {
-        "site/api/types/index/type-aliases/AnyObject.md": "84e2bf1380d41bff782ac9218a924a9d4b91021643dc335b689b0b0611562522"
+        "site/api/types/index/type-aliases/AnyObject.md": "c0b387112f196c12b82092b8769bffeaa43ae4b8f9e6541d184b2606777b6fe6"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/AnyObject.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/index/type-aliases/AnyObject.md"
       ]
     },
     "source:site/api/types/index/type-aliases/ApiNameCheck.md": {
-      "fingerprint": "d184f8893575726aaaecec6118eeb43f52352dd5aa3decb509daa48e6b1256d3",
+      "fingerprint": "bc7b7c3f841970963d5a7a3058a0d0a4986012523ae6ef77f50e447df999d2dc",
       "snapshot": {
-        "site/api/types/index/type-aliases/ApiNameCheck.md": "9f292be16af209f20c6a793c631354b06eac39181d77e65c3b16c35168b41c69"
+        "site/api/types/index/type-aliases/ApiNameCheck.md": "2fb62e8942e5735fc5a9287f022d9aca22d160805785d70818b2fc964f5f7639"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/ApiNameCheck.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/index/type-aliases/ApiNameCheck.md"
       ]
     },
     "source:site/api/types/index/type-aliases/HasStringIndex.md": {
-      "fingerprint": "39a12dd429f2feebe2849998a3fc0a9e3f25291e62b89f1250e23252b10e21f8",
+      "fingerprint": "aa968750a77c210dc8147a0b8f41d330be16a6bea04e81acf19d0b7d6d0d1f6e",
       "snapshot": {
-        "site/api/types/index/type-aliases/HasStringIndex.md": "b00ff7ade571320ba8173510b4c36c9123f73f1b1bb61ed1db1c650f5212445e"
+        "site/api/types/index/type-aliases/HasStringIndex.md": "3c4f7e160d56609aa181410fa951402f7b3403a1a4743819774f20d9d1389730"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/HasStringIndex.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/index/type-aliases/HasStringIndex.md"
       ]
     },
     "source:site/api/types/index/type-aliases/IsPrimitive.md": {
-      "fingerprint": "f1a29369a5aebbce663f060f5d1f4e2de7e3a0a7273be4995896bc5eb3070c35",
+      "fingerprint": "4478db80337f64b637ffac6cd9372fe05b628ab19b99587182bf6fbce69bc672",
       "snapshot": {
-        "site/api/types/index/type-aliases/IsPrimitive.md": "58cad17668cb4e1f0ee6a4a67ef70afd47a251ad524403612cadb575307f17cd"
+        "site/api/types/index/type-aliases/IsPrimitive.md": "dac970e224478c80a4f7d94c163b345d36321be87c6943ab0e9431732340faa7"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/IsPrimitive.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/index/type-aliases/IsPrimitive.md"
       ]
     },
     "source:site/api/types/index/type-aliases/Nullish.md": {
-      "fingerprint": "ee03bccab8527588a0e8b0a7c88056d9cbfab0754b3cd0d52469ec1a1a3c92cf",
+      "fingerprint": "c24dd94cebc9765a79e09115d291b236c26bcf5c0bedad5babd59e96bec9e356",
       "snapshot": {
-        "site/api/types/index/type-aliases/Nullish.md": "610ec1f6dad2d79f3e3aabd64614394da33a9905367d734e42fa0a4040c058ed"
+        "site/api/types/index/type-aliases/Nullish.md": "851de46535183fb46be6e8dd2582cadb1e5a8358340699393ac4d9b685ab99f6"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/Nullish.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/index/type-aliases/Nullish.md"
       ]
     },
     "source:site/api/types/index/type-aliases/PlainObject.md": {
-      "fingerprint": "74a5d31fe89b82da54ab1d9aaac586431f0a822f14f8f7efe5e0739a31d90d14",
+      "fingerprint": "1f242e44bb46ac197086965c961b2bd543399657677a8c8d0ce6305355ed8bae",
       "snapshot": {
-        "site/api/types/index/type-aliases/PlainObject.md": "9accf93067dd923b32d6cbc14f98aa44561ec21e7860b261edb080dbc1eeaf2f"
+        "site/api/types/index/type-aliases/PlainObject.md": "fc3378ffbfa99a4fdc5d0ad984f6d074751a2c1a85b8f9f6d64511640ab9c621"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/PlainObject.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/index/type-aliases/PlainObject.md"
       ]
     },
     "source:site/api/types/index/type-aliases/Primitive.md": {
-      "fingerprint": "d59dbdfbb90884d72ab815e887bce42117debb8d4619ac711da58456f7d2a3d8",
+      "fingerprint": "5e9df57f3202e150fcfb25f24e6404a8355a9ee24c1d77eb3e4886b37c0bf278",
       "snapshot": {
-        "site/api/types/index/type-aliases/Primitive.md": "0a46842f5699c37a2f847e7277c04b21a8852405e16ee26556d6658d74f6f5d7"
+        "site/api/types/index/type-aliases/Primitive.md": "bfaf44223a40082c19cecae81544577838e667dabba1332081f56ea5afa8e805"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/Primitive.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/index/type-aliases/Primitive.md"
       ]
     },
     "source:site/api/types/index/type-aliases/TreeLike.md": {
-      "fingerprint": "d18ca82cfc65da8f10e83745f6607c2dd7560eaac8ea0163e50bea5ce4b28a5a",
+      "fingerprint": "4d06f8a2a4320f10c5d675d674254390191995b9af0ab5150b4299e5c9f2ce9b",
       "snapshot": {
-        "site/api/types/index/type-aliases/TreeLike.md": "2c06d6b46155c47923a3f0a042c4d2e5d81053d4a36d8d37658e3191bf4b984a"
+        "site/api/types/index/type-aliases/TreeLike.md": "4211539bbe712699ecc21a9d61fb13568e534e214feac88a1bd0d9f216876be3"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/TreeLike.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/index/type-aliases/TreeLike.md"
       ]
     },
     "source:site/api/types/index/type-aliases/TreeLikeOptionalChildren.md": {
-      "fingerprint": "e9e29c2e28efc4c983e225eac995baa4c596d4d0fd651483bee84cf4d36ff6aa",
+      "fingerprint": "eb300f47b7b53145136c4fdf08b3ffe20e587d749b18ab4ecded40d12289b27f",
       "snapshot": {
-        "site/api/types/index/type-aliases/TreeLikeOptionalChildren.md": "0726b339814d77463a7eb16e5bcb3732e858fd98cc741c8d76fc472f487d0ed1"
+        "site/api/types/index/type-aliases/TreeLikeOptionalChildren.md": "bc01f8ac9092a54034fe21a40227fd0d8808f6d9a5d7f2ef056b40f271647339"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/TreeLikeOptionalChildren.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/index/type-aliases/TreeLikeOptionalChildren.md"
       ]
     },
     "source:site/api/types/react/type-aliases/Props.md": {
-      "fingerprint": "ee049021b23250c71f9dd568b35c59dba29745e830c27a690a7ade161426ba4e",
+      "fingerprint": "d5b6140c630fc97b7cbdd87076d3fc6835b9ed70e56328f43949542537bdd5a3",
       "snapshot": {
-        "site/api/types/react/type-aliases/Props.md": "14d94545727be7a09d079681a912eebc751b3e91b34c17dece431a157faee7fd"
+        "site/api/types/react/type-aliases/Props.md": "79f4ef2d06fb1bd1b74d8cdf6c77b41518c7fe89bfc04d7f7afb317adc38b01d"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/react/type-aliases/Props.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/react/type-aliases/Props.md"
       ]
     },
     "source:site/api/types/react/type-aliases/PropsWithChildren.md": {
-      "fingerprint": "565bf5250afc91a067fdfccc69765be46d48ad4b0615d78811bef5749d2097da",
+      "fingerprint": "5b00d2c8182caf65c1a1dc01f46d068c8d5bceb8a6558c9d51450adf3644ad15",
       "snapshot": {
-        "site/api/types/react/type-aliases/PropsWithChildren.md": "474ed2603d3d1581fe0f7d98080ae259a20c4b931f52d08495f80ad2903964c7"
+        "site/api/types/react/type-aliases/PropsWithChildren.md": "dd705b4f9d63fd9608617bc73e91ead92a36737cbac3ebe3375a08017aabe725"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/react/type-aliases/PropsWithChildren.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/react/type-aliases/PropsWithChildren.md"
       ]
     },
     "source:site/api/types/react/type-aliases/PropsWithRef.md": {
-      "fingerprint": "940bfd50f72a68ebec55945e1bb0a28da34f66856e05b99e4e81a9c7f8bb9321",
+      "fingerprint": "4fe50583224b44b7ccb29dea6a856dd26ee1be4af18639e6c84a877f8c961128",
       "snapshot": {
-        "site/api/types/react/type-aliases/PropsWithRef.md": "8f66f828d61ad2e36e200a92d5935f5ed81a7d43bcf0bb23559d67b1a96a6985"
+        "site/api/types/react/type-aliases/PropsWithRef.md": "5db2915bcc48d890adcd4e9c26b3f83d127657f9dbe488f474709ed7ebb9d14b"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/types/react/type-aliases/PropsWithRef.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/types/react/type-aliases/PropsWithRef.md"
       ]
     },
     "source:site/api/utils/index/classes/ArrayUtil.md": {
-      "fingerprint": "38295ca661ec30a946d8eee9480cc3ff69a62f1420300d3594e4e953e1f56ee0",
+      "fingerprint": "0351f6ef7cb9b93eaf3a0b1f58bb27acf2107621042539bd09a9d81ab00cf803",
       "snapshot": {
-        "site/api/utils/index/classes/ArrayUtil.md": "42da0053cb3ce6c97f001ffb434c506f261a3ac07446933d3621572a72dfc405"
+        "site/api/utils/index/classes/ArrayUtil.md": "697506aca97b3ade21f396f7df4dd1b6c747433e98c19d68089cadf4a7372e4a"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/ArrayUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/classes/ArrayUtil.md"
       ]
     },
     "source:site/api/utils/index/classes/CurrencyUtil.md": {
-      "fingerprint": "956c96b23fd836579179d4f6392741c2b3eb0ea4c47d30402685ef0841d835d8",
+      "fingerprint": "c5135034cbe77af6b429c9da7b982bb70b3d9d3a85e5cf8714bf10bb83efa562",
       "snapshot": {
-        "site/api/utils/index/classes/CurrencyUtil.md": "572bdb892cc76423bbb768d2e1bd930dcebba6be85d699f550ede33eba0ee8ae"
+        "site/api/utils/index/classes/CurrencyUtil.md": "57acfd22f6302c2296715e69230dd9ab0570f0f843c8c43917c7adadb58b3425"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/CurrencyUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/classes/CurrencyUtil.md"
       ]
     },
     "source:site/api/utils/index/classes/DateTimeUtil.md": {
-      "fingerprint": "79ae9fa0070b5fbddd8190d09841159a4a0f8c47aafa52f8866b457ba310bebf",
+      "fingerprint": "734c73330e97c82c896bf817e96638a119ce0d0247a9a82fba90be2292563ac9",
       "snapshot": {
-        "site/api/utils/index/classes/DateTimeUtil.md": "da8cb08c11a033a18a48d7245ff1a8a169f3d65898c004ebe9a2b34f17caef50"
+        "site/api/utils/index/classes/DateTimeUtil.md": "a6540bbc91a88b54e700ce04d3f8939c7571cf82ef367e23414deb11d9780ba5"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/DateTimeUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/classes/DateTimeUtil.md"
       ]
     },
     "source:site/api/utils/index/classes/EnvUtil.md": {
-      "fingerprint": "a9094767a9691586db76146d9eeb2b2f3f31d8f4d52da5af08b99463bc7d3206",
+      "fingerprint": "fc8b8cc8a242dffd0b95745279149b1051bed747f3bba3d8c40394dd62642462",
       "snapshot": {
-        "site/api/utils/index/classes/EnvUtil.md": "6275739fed484fe68348a735f70d52c2a8d69d43da0ea2dca86c271c7345321f"
+        "site/api/utils/index/classes/EnvUtil.md": "05c696600dae000711f76155872daac58bef010f24cc7118550babd732a7c8b5"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/EnvUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/classes/EnvUtil.md"
       ]
     },
     "source:site/api/utils/index/classes/FunctionUtil.md": {
-      "fingerprint": "de6644674a2f5f40517f31c13d5c75395f00c54b65547adab82d68e925892ec7",
+      "fingerprint": "56abadd15544e6f20c445d07550e319147c0da0c0852d93a73cd75e9b7b2ba0a",
       "snapshot": {
-        "site/api/utils/index/classes/FunctionUtil.md": "f4e20568149b1881f585814baf0fc7a1ac33eb71dabf1a903bed39f849290b05"
+        "site/api/utils/index/classes/FunctionUtil.md": "dd00eb91fe7723abaabf185b4ef9d0fc2f7c35ed010dd6ef6f7082d3378bac24"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/FunctionUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/classes/FunctionUtil.md"
       ]
     },
     "source:site/api/utils/index/classes/I18nUtil.md": {
-      "fingerprint": "9cb3b9d559487b4874216da14656e10a451f35b0443073730906a6b55b5471a7",
+      "fingerprint": "b40d11feb3c5a9a6f60a2c8686a9c938cdefe2593e98bfaedd445d51821c8c23",
       "snapshot": {
-        "site/api/utils/index/classes/I18nUtil.md": "064081fa8f560294b8ff2660c32c3f9b300be860961d102b5f586649f178d90d"
+        "site/api/utils/index/classes/I18nUtil.md": "429ff9d15ea302b6f3dfcd2ead0e892e08a5967e17ff22a690b130adfddaefda"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/I18nUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/classes/I18nUtil.md"
       ]
     },
     "source:site/api/utils/index/classes/MimeUtil.md": {
-      "fingerprint": "c5c55e3a366b5ec3ed16ec6059b63c48f68e61e3647e8e331f59ecd7315d8f9b",
+      "fingerprint": "2699b414048a26b9ebbdbb9e4ddf6e43f1db38073a08efc25a0e494de4f19105",
       "snapshot": {
-        "site/api/utils/index/classes/MimeUtil.md": "4648683f41bbba11809daecc47106ce8da7cb2f472b66bf458a268653ce2822b"
+        "site/api/utils/index/classes/MimeUtil.md": "0872e80a8d35519f68524318e50a922b04b6a044313abe3e9de359aa6c3467bd"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/MimeUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/classes/MimeUtil.md"
       ]
     },
     "source:site/api/utils/index/classes/NumberUtil.md": {
-      "fingerprint": "31f19d752e1788e8d1cd19c8eb466811ab1f2c5bd5f9a526426267194c9e9bdc",
+      "fingerprint": "fec13db8eec87456e80281725f688910cc2dd9a5b8ea0dab85f8db12a063e01c",
       "snapshot": {
-        "site/api/utils/index/classes/NumberUtil.md": "2432f91477498e907337b768b795c74c68962ea39a6cc6bb87b65d9630e14ad6"
+        "site/api/utils/index/classes/NumberUtil.md": "26ee7701fd59063292b0b278af9f38626a5dcc72c7ee378b6573bae5ce72ecb0"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/NumberUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/classes/NumberUtil.md"
       ]
     },
     "source:site/api/utils/index/classes/ObjectUtil.md": {
-      "fingerprint": "397743e7466ef1aca818bb007495996c03c9af8d9f63cfad86e59c4e21b34f56",
+      "fingerprint": "b3c5f93e86aa359b5f84de026be0443e70911228e0fea3381ffcc8e922ae3150",
       "snapshot": {
-        "site/api/utils/index/classes/ObjectUtil.md": "33f3d272ce791fcb260921f836744e35eddd2c92c7e9af0eba243b3a271678d1"
+        "site/api/utils/index/classes/ObjectUtil.md": "5f335a14422dae63908f739263dc42254aec18388b6c8d5468706a38688662ff"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/ObjectUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/classes/ObjectUtil.md"
       ]
     },
     "source:site/api/utils/index/classes/StringUtil.md": {
-      "fingerprint": "bacfc03699bfba2d2fdee6dc043c1c2a5573664ea62eabd573ff046872ecf1df",
+      "fingerprint": "e85a457d98a83a07a66440260370cc2f4d86890718448510bdb9ffb62f36ddfd",
       "snapshot": {
-        "site/api/utils/index/classes/StringUtil.md": "ce3601b4fa17accda5f2b10a72dc4c5d6cb18d8907b93fb95fdc9c4bf05490f3"
+        "site/api/utils/index/classes/StringUtil.md": "d1972c0626063a4d7c02ed16d189274408abc434cd0aab5e2d5322b44393fad6"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/StringUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/classes/StringUtil.md"
       ]
     },
     "source:site/api/utils/index/classes/ThemeUtil.md": {
-      "fingerprint": "33b4c1d7205ce4e8557913b405fb413c31e342873336c730a8f613fb8208e9e2",
+      "fingerprint": "4fa8d854a153ad010dceded872df2d1b5b57c753d8d4f4c754ff0917c5323a8a",
       "snapshot": {
-        "site/api/utils/index/classes/ThemeUtil.md": "fb0bbe353cabb0089a1ce8ca163d067abb45c5024838334c1c2597b7fe503be4"
+        "site/api/utils/index/classes/ThemeUtil.md": "3519ac3ced76f65f2cb25f3b9d1e2287226488567b1b0162990d895c13360498"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/ThemeUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/classes/ThemeUtil.md"
       ]
     },
     "source:site/api/utils/index/classes/TreeUtil.md": {
-      "fingerprint": "fafebf0f6d6e9baaec484eb566756505c397a4ceff65e048e83698263266403a",
+      "fingerprint": "4937c8350f076e894da761d073b900fbceeb02824db16964592698f5984de74d",
       "snapshot": {
-        "site/api/utils/index/classes/TreeUtil.md": "ad8291c34158fbfef11b625c60101f71bcfcbffab5dbc59ae48a6943e944ec89"
+        "site/api/utils/index/classes/TreeUtil.md": "3ef20550622732e61ae347dbbb7d6a6d03f56f745288e64f99978baef5f8750a"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/TreeUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/classes/TreeUtil.md"
       ]
     },
     "source:site/api/utils/index/classes/TypeUtil.md": {
-      "fingerprint": "bf9869a9fbc0e7592a939ff2109acfee9c6fdafe0ae7ca603af205b8016c4e35",
+      "fingerprint": "6eb363596575fd50f5053b6306032666ad20a1d3ce0c223ca901d6e1201b5655",
       "snapshot": {
-        "site/api/utils/index/classes/TypeUtil.md": "b321b9053fcfd548538c2e09b7f8b376fe3f2e3c27b8992c3e30da9035a2f3b1"
+        "site/api/utils/index/classes/TypeUtil.md": "70faa89383877e7cf8b4fc36bb09102f57108511f2289dae9e3565cba1adffd3"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/TypeUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/classes/TypeUtil.md"
       ]
     },
     "source:site/api/utils/index/classes/ValidateUtil.md": {
-      "fingerprint": "0ea7a53eee295a18faab3655003e926950f2beeab2bd0a209c999266d9425b0b",
+      "fingerprint": "ddb7cdd17219e4cf6a77da3aef69d539fb0abf405a643c1b1ea1ea2e247f5073",
       "snapshot": {
-        "site/api/utils/index/classes/ValidateUtil.md": "4dd23a699abd21ec9148e8a6e4d631b80e9719ea09d46c1c074e69b43c1c4a6b"
+        "site/api/utils/index/classes/ValidateUtil.md": "0fd06d18e155a1374daff527530de135ace14b678d5fde64983e7c8fa411a8ec"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/ValidateUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/classes/ValidateUtil.md"
       ]
     },
     "source:site/api/utils/index/interfaces/FormatterOptions.md": {
-      "fingerprint": "15020607204edbb6b753f74bfd97237988a5798dd75dd734f08d7b0d336cea19",
+      "fingerprint": "72b4da5804c36407d8a94522ab06612768ebb25f10776b3bc6761167ef0cdf17",
       "snapshot": {
-        "site/api/utils/index/interfaces/FormatterOptions.md": "8a690c4cecb147006cd508cd9e0f51d5e027b4f5fbcc0ea53ee37febba9b9043"
+        "site/api/utils/index/interfaces/FormatterOptions.md": "2f145e717289b245eb2e27cbeeaa722f8ce89966acee12ad7ef9b5b51f03df81"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/interfaces/FormatterOptions.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/interfaces/FormatterOptions.md"
       ]
     },
     "source:site/api/utils/index/interfaces/ToLocaleDisplayNameOptions.md": {
-      "fingerprint": "4cca30cf18f96e31c64c657433638ffb53675a6674b61e2982f8651dff5a5826",
+      "fingerprint": "18b121d46639bda9a8987af94fdf86d9441fb49b9943100f06d0b5ae102fd844",
       "snapshot": {
-        "site/api/utils/index/interfaces/ToLocaleDisplayNameOptions.md": "5fcbe99854129db4735f30b2fac401d093dec91e37f77a9fc531af96f390f43a"
+        "site/api/utils/index/interfaces/ToLocaleDisplayNameOptions.md": "11278adcf9fad1a636471375d57783529fe97a4c65a1e216997e104dba8c67dc"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/interfaces/ToLocaleDisplayNameOptions.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/interfaces/ToLocaleDisplayNameOptions.md"
       ]
     },
     "source:site/api/utils/index/interfaces/ZipOptions.md": {
-      "fingerprint": "005cd1a70d03ded2f8bedd4ed340bb83111479f5b2a1821ce03d15acf5badd5b",
+      "fingerprint": "7dbd16908316b416e4179b4c1f9f88bf3e74af95eca178182c06d07bfaa82bb5",
       "snapshot": {
-        "site/api/utils/index/interfaces/ZipOptions.md": "eb8fa288eab4f4b6eff90660b30ab9e12eeb78be675ea3a07624b76e75a8bd6e"
+        "site/api/utils/index/interfaces/ZipOptions.md": "a308a57295392d83aab6d42ba090e33ac2c2008468b2529fec97b88c82f8b614"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/interfaces/ZipOptions.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/interfaces/ZipOptions.md"
       ]
     },
     "source:site/api/utils/index/type-aliases/CountryCode.md": {
-      "fingerprint": "2ce8e8d1d2c61234a77f860b1101fdc15cbf59ab985e7c85f4ee7fdfc108a33a",
+      "fingerprint": "7ed4a71596547657665243d8b318f0741e2117a172f3ce1c692664fe8b71495e",
       "snapshot": {
-        "site/api/utils/index/type-aliases/CountryCode.md": "965ffc638f9f025eba1a26fe42dab0cabd667ac9f59667f2b3a9fdd0f9a69ef8"
+        "site/api/utils/index/type-aliases/CountryCode.md": "f04a1df0c28e568da9f5326b7963bf1dde2e8979cdb1267240d0f7fc33bd77d7"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/type-aliases/CountryCode.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/type-aliases/CountryCode.md"
       ]
     },
     "source:site/api/utils/index/type-aliases/CurrencyCode.md": {
-      "fingerprint": "739eee5434137f6834ec5553fbc99a4672fb2724a2c68aeffa2b343938b49c67",
+      "fingerprint": "a811b5df3e32c7f5e6b85dbb9ec3b633336edfee44fe82e629d75784444a4be3",
       "snapshot": {
-        "site/api/utils/index/type-aliases/CurrencyCode.md": "ddc30a0e2a3b5960d0a7409cd48d3ed91bf4b6d5c8afe3e9b63734821b3be595"
+        "site/api/utils/index/type-aliases/CurrencyCode.md": "c0f44470ae12976badd857235b0cab65a0d5a8db0876c440642bbf6973428297"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/type-aliases/CurrencyCode.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/type-aliases/CurrencyCode.md"
       ]
     },
     "source:site/api/utils/index/type-aliases/CurrencyLocale.md": {
-      "fingerprint": "7a2ef7017b07a8df2882247a254debb347a9b0fd9465c4901e48181d57adbf3c",
+      "fingerprint": "c6ebfffdd3b8b3ef73790cf52d575ff3d80794d2d1c6fed5a77c6d301dff0a30",
       "snapshot": {
-        "site/api/utils/index/type-aliases/CurrencyLocale.md": "919c34f58afae3902d336f61f09c60b540c2ad59e4f38b9e97586bd8e06deb83"
+        "site/api/utils/index/type-aliases/CurrencyLocale.md": "536bf86a87c048319797f1720b3553d477da140b14357f2168e331959c7b9a18"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/type-aliases/CurrencyLocale.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/type-aliases/CurrencyLocale.md"
       ]
     },
     "source:site/api/utils/index/type-aliases/MatchFunction.md": {
-      "fingerprint": "643bc4d030581516319fa823b04e2876c165df4f922335b293fa9b2757b93dc9",
+      "fingerprint": "10bbb43325c3a413d871d7508fcebc31c4925bc5043a6b4ec0412be49afdd9d6",
       "snapshot": {
-        "site/api/utils/index/type-aliases/MatchFunction.md": "c59e83ae326a90c2d5eaeb43d205e415e938609bc354c75b57b1baca60348ddf"
+        "site/api/utils/index/type-aliases/MatchFunction.md": "602eb1097c1547fa0640b752194ed4551bb0af54502a8f91e5c0f560272c8cf5"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/type-aliases/MatchFunction.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/type-aliases/MatchFunction.md"
       ]
     },
     "source:site/api/utils/index/type-aliases/PrimaryLanguageEnum.md": {
-      "fingerprint": "8857793a29cc4f4235919851ff337d528463a73480d35ee6a24ab605763dd8d6",
+      "fingerprint": "55acf9f6f0560d499b37101da61af2957af99124247a33e9d29f7e7cb9b0825e",
       "snapshot": {
-        "site/api/utils/index/type-aliases/PrimaryLanguageEnum.md": "dcd6e50833958965c80009fb263d83d23c71e43461d410aea03638c722c66b54"
+        "site/api/utils/index/type-aliases/PrimaryLanguageEnum.md": "220fdf1658e4da74c7a9ebc421d9af33c6b7fb2aa99ea0f1c79c770f164862cf"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/type-aliases/PrimaryLanguageEnum.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/type-aliases/PrimaryLanguageEnum.md"
       ]
     },
     "source:site/api/utils/index/type-aliases/ThemeEnumValue.md": {
-      "fingerprint": "df004cd5e16e6e2702c2c4da0275fcc0a6aa6eb8275a53cb07ee56567691da12",
+      "fingerprint": "9f35122a2f380ec66cb0a6bf7b539107823aebdafc100937b42758be30c8d523",
       "snapshot": {
-        "site/api/utils/index/type-aliases/ThemeEnumValue.md": "d95c3d5313b296c942e8597676c9a16bec5d0cd3cc59cb001c42ab7e3551f6f9"
+        "site/api/utils/index/type-aliases/ThemeEnumValue.md": "6ea1ed402df6f34700eac282f53193f45fecfd76e6ba8476d4af68d321b2284f"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/type-aliases/ThemeEnumValue.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/type-aliases/ThemeEnumValue.md"
       ]
     },
     "source:site/api/utils/index/type-aliases/ThemeModeEnumValue.md": {
-      "fingerprint": "741eacbc31108c7b51cb39b55bc93ae1b6e44748882809adbb3cbae41df6fbda",
+      "fingerprint": "57a13bee3dac2ec98d11d87cb178edf5e4cbb32ff8e3bb11813e7f5cc6bf2f2d",
       "snapshot": {
-        "site/api/utils/index/type-aliases/ThemeModeEnumValue.md": "aec2a527c7a09735272fc56b3c035a26ae6db686668a97b71faf0b07c6cc3b17"
+        "site/api/utils/index/type-aliases/ThemeModeEnumValue.md": "a3376c9691ae014c1adad64ad331fa6e8d863ddc7e9d007f89471c567eadaafe"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/type-aliases/ThemeModeEnumValue.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/type-aliases/ThemeModeEnumValue.md"
       ]
     },
     "source:site/api/utils/index/type-aliases/ToBaseLanguage.md": {
-      "fingerprint": "fbd1d6646cf024732ae084961f8ee795c5b6bb582e6a5f3b1ce115c7e12ccc13",
+      "fingerprint": "f92c75c46a2332615f70fe8802b2290ac4098db2d26a6f839640338c943daefd",
       "snapshot": {
-        "site/api/utils/index/type-aliases/ToBaseLanguage.md": "c939e112cefcd8b11f73a6a11f78f60d655192734df18f5cb9cf1df0d04663ec"
+        "site/api/utils/index/type-aliases/ToBaseLanguage.md": "58a76b5a2e54036e32e3566cff1de7db6891825a0b3307c8e455d5166313da30"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/type-aliases/ToBaseLanguage.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/type-aliases/ToBaseLanguage.md"
       ]
     },
     "source:site/api/utils/index/type-aliases/ToFullLocale.md": {
-      "fingerprint": "ca6249708ee79c82294cefa6189f2a1101216523d56bec324a22ef1d3984a84f",
+      "fingerprint": "b294467736e0fa5eb200c36c53533c7fd27c39bd88af7cc8ac2bc7e8b71a49d9",
       "snapshot": {
-        "site/api/utils/index/type-aliases/ToFullLocale.md": "215118054c5a9fff7338b1fc4496dff8386d9a54b170a614fc4c2a0aace8dd67"
+        "site/api/utils/index/type-aliases/ToFullLocale.md": "0e31f0b2e1507354d71212a6db494d8e0c2fb42676c9e9a21b4e34eb5062f611"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/type-aliases/ToFullLocale.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/type-aliases/ToFullLocale.md"
       ]
     },
     "source:site/api/utils/index/type-aliases/ToLocaleDisplayNameType.md": {
-      "fingerprint": "5cbfc503940da6801a92e510aac77406714a34b686555b657b823babcb111a51",
+      "fingerprint": "fb7d136578a493b2eba382d08d5a776bbb00dd534160672fb4cd5687a8903060",
       "snapshot": {
-        "site/api/utils/index/type-aliases/ToLocaleDisplayNameType.md": "803bcba3a58c80f0de393cac1df0b218423b957f764e2d0172a3c5261a784219"
+        "site/api/utils/index/type-aliases/ToLocaleDisplayNameType.md": "4773288dba07b2c7bce71ee5e414011d5cb0a4d1568e8fba70df5a1500889a68"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/index/type-aliases/ToLocaleDisplayNameType.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/index/type-aliases/ToLocaleDisplayNameType.md"
       ]
     },
     "source:site/api/utils/math/classes/MathUtil.md": {
-      "fingerprint": "a2be7feeabec907ba75d0bd438ad35c8e13f87af9dc04764de5eaec0871338e2",
+      "fingerprint": "30aee6464ccfc8c937ddac334404f724c7ab0f57f5ba091fabfec9e2b8119b0b",
       "snapshot": {
-        "site/api/utils/math/classes/MathUtil.md": "e437815711561e17e6b87b189b406ffbda5303c328a193c05328b8fa953b4089"
+        "site/api/utils/math/classes/MathUtil.md": "44e44a12df613c8680766f7a555b9e087b281ef6bdf9ac9e766ab97027b6b0d6"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/math/classes/MathUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/math/classes/MathUtil.md"
       ]
     },
     "source:site/api/utils/vite/classes/ViteUtil.md": {
-      "fingerprint": "30d424324107c0f80e8c2de86f075d69a9e3e6fcda7bbad6e4a1c024366948bb",
+      "fingerprint": "645cbe13ffd0fb732dba2a810a8a91f421deb3ac42281ccc62a10fc1d844c07d",
       "snapshot": {
-        "site/api/utils/vite/classes/ViteUtil.md": "50b9c0ec350294251fe0cf6e20982a999e33411f1e3ebcbe8c53cdf8cf3524d8"
+        "site/api/utils/vite/classes/ViteUtil.md": "6ea36a9f2bd6991f7c6412d808651b8110d31eea80739f0f8d0c476c9ec74546"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/utils/vite/classes/ViteUtil.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/utils/vite/classes/ViteUtil.md"
       ]
     },
     "source:site/api/zod/variables/any.md": {
-      "fingerprint": "5467a32e8aee074995a6e12da4d7ec377cdf60a9f67a7c41182d6eae4064c081",
+      "fingerprint": "988d816626c6b54a5228502585456b938f992eead8218dde6b57c74af89fba91",
       "snapshot": {
-        "site/api/zod/variables/any.md": "4bde1d3a1a4891587e016ad13dd9e15a4d4952759adbcb369a961a1d9561a819"
+        "site/api/zod/variables/any.md": "9aa5820993b0227686c7c43bfed3b2f9b81ff5283a0657757fe1c5729955723d"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/any.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/any.md"
       ]
     },
     "source:site/api/zod/variables/anyObject.md": {
-      "fingerprint": "996f7207d67f734e0f46053621145e164e813029f9b250f32c3318c5f4632bf9",
+      "fingerprint": "1c19e42ac2259da9d38798816a1f8b1ecd6ab99d90709d1235424636c9444481",
       "snapshot": {
-        "site/api/zod/variables/anyObject.md": "e6fe30d1db019d1751fa452d21f02a7a22e7e502bba9a10f8871be2db7eff2a2"
+        "site/api/zod/variables/anyObject.md": "d5952c29a54b167120c0368d48f86ff0a2d5b1a00258e85e4e836819a812640f"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/anyObject.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/anyObject.md"
       ]
     },
     "source:site/api/zod/variables/bigint.md": {
-      "fingerprint": "139733ad37ac1aee9d2fb14409b5fb165b099fc48d598f85b27f76f963b1a1bb",
+      "fingerprint": "d2c2835562afaf06f4b04b03a0b02041d759dffd44bcc2f540eb439be3e3bbce",
       "snapshot": {
-        "site/api/zod/variables/bigint.md": "cab13a7c85ee0875f17d18d35318a3d502e608643c02eb1fe0306c7ec51a4bb2"
+        "site/api/zod/variables/bigint.md": "49c9a1348312e02464f0f37f85e52a08c8cca312d76c5ea505678c7deee7cef7"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/bigint.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/bigint.md"
       ]
     },
     "source:site/api/zod/variables/bigintAllowEmpty.md": {
-      "fingerprint": "0555f6736efa2022f67b0a21772c697768cc8e29d85b969d52846cf4e0479a70",
+      "fingerprint": "0f0c4ce5ea0d4a3c2e87612489d6017831a5b2ece3c1cd8e630048277a650fad",
       "snapshot": {
-        "site/api/zod/variables/bigintAllowEmpty.md": "49af495edc0670b16ccccec8fe1f05dd951d2feb5418b49ac4e1ac4913e069d3"
+        "site/api/zod/variables/bigintAllowEmpty.md": "442955c420cc0b8d69a2661162ba084948e3d90c6138e423c198c0b8f23c20b3"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/bigintAllowEmpty.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/bigintAllowEmpty.md"
       ]
     },
     "source:site/api/zod/variables/bigintNegative.md": {
-      "fingerprint": "6cebf4355ca7ffc661e8ae2f1245c972113018cf6d6cf447262d501b457430b7",
+      "fingerprint": "2de7914ee0b29775108b118246a4a57e7795271257374d13625ccc9fdf3d60d5",
       "snapshot": {
-        "site/api/zod/variables/bigintNegative.md": "18b48e817ee2214433ea1633feaa46da28e159cc181646ea973c2f8cb1ced67a"
+        "site/api/zod/variables/bigintNegative.md": "e8d1f3a65e1b5f80c522e518a9088482923c69f651d7eae78fb88beb8b4b8685"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/bigintNegative.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/bigintNegative.md"
       ]
     },
     "source:site/api/zod/variables/bigintNegativeAllowEmpty.md": {
-      "fingerprint": "8ad17546b93a9c49fabeca2f52a5af8618bc44dfed887cfaab3018887b0125bc",
+      "fingerprint": "33c8c85357978abe828d4c8f3400b6ca126ce191a20c3b179b00b87487415455",
       "snapshot": {
-        "site/api/zod/variables/bigintNegativeAllowEmpty.md": "2667db8efdf0c0132c96506c472a422fbf30280d8c4af9dbfa8813842a2fe2a1"
+        "site/api/zod/variables/bigintNegativeAllowEmpty.md": "c93747897dddfb7f52299364233dfe27800d1349c3c69d9e04750221c40278a4"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/bigintNegativeAllowEmpty.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/bigintNegativeAllowEmpty.md"
       ]
     },
     "source:site/api/zod/variables/bigintPositive.md": {
-      "fingerprint": "b289e3c1d39f50a84f2ca0e89f956a583eff2dea28362f6a578604395d52242e",
+      "fingerprint": "35ce8d64caab745deeaf9eeddc9f6301c38f3276baba8ba04dc9f2148e04e4b8",
       "snapshot": {
-        "site/api/zod/variables/bigintPositive.md": "59855807bffa50df5ecd3051b10c0e09aca7a729e4cd6755a847a5e1c11fed17"
+        "site/api/zod/variables/bigintPositive.md": "409a112c9079709b283e2b14a03d6bc9b4568773e9782a8ab60f7756c0e51784"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/bigintPositive.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/bigintPositive.md"
       ]
     },
     "source:site/api/zod/variables/bigintPositiveAllowEmpty.md": {
-      "fingerprint": "ef5969fce3e853e7cd17f216ec6083c8b7041ffc5bc02543a5f8cb4f284447b8",
+      "fingerprint": "7306407135f26ee3fb4857e8b854f3ba936ebb71c90cee336eb6bc42a97bc194",
       "snapshot": {
-        "site/api/zod/variables/bigintPositiveAllowEmpty.md": "aa8906a66ade15711714ca61740b60213b571884ceadc4c8f16f9ff7fa21c815"
+        "site/api/zod/variables/bigintPositiveAllowEmpty.md": "3ec2dd27ea1a4f323cfdc50262db041ce6fa0cdf89033c24573bc92518c52d7d"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/bigintPositiveAllowEmpty.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/bigintPositiveAllowEmpty.md"
       ]
     },
     "source:site/api/zod/variables/boolean.md": {
-      "fingerprint": "d162a0b53fb6fead00dbfac1173f979be54d9cb9c40e18c03237b158fd65d120",
+      "fingerprint": "e241ae32b1c91d88460103cb36e6ce1f3ca4356a5537ab130930b6561bfff6fa",
       "snapshot": {
-        "site/api/zod/variables/boolean.md": "a78c0c6f45c7a65f944d79e27bdb2ed060e61dd3258f9801a84addc8b5e6947b"
+        "site/api/zod/variables/boolean.md": "e2284b7643fe284ee715120d375929613ff697a4f3d06fe195ac579fbe2f16b0"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/boolean.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/boolean.md"
       ]
     },
     "source:site/api/zod/variables/booleanAllowEmpty.md": {
-      "fingerprint": "45986d2f7365039bb959b0ec7765b384a00c4bc3e3aae2a2740202845108bd4b",
+      "fingerprint": "633b90349dfb87bc64c150716f92c624607dcf76124f0059ab479ed747d1d4a3",
       "snapshot": {
-        "site/api/zod/variables/booleanAllowEmpty.md": "972887d26241eb102b9392af2db99487ca413927c71530444dfd352218ec4141"
+        "site/api/zod/variables/booleanAllowEmpty.md": "a8176f101ce8af864bdf36ccd405be37b33dad170ea904813fb4db11bb2067a6"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/booleanAllowEmpty.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/booleanAllowEmpty.md"
       ]
     },
     "source:site/api/zod/variables/empty.md": {
-      "fingerprint": "ae816ecc3822c2038f0da2c94b7bb70a228494499d4e13bd3fd620eb876db01c",
+      "fingerprint": "d6b7942ca97fbc97280128d946573835db0dd17cfa891db2aa52c0a5a0169893",
       "snapshot": {
-        "site/api/zod/variables/empty.md": "c54fe085652fa3f81e314e27845ffe88e02c925f24a1b922ab194a4c286a4457"
+        "site/api/zod/variables/empty.md": "72048757a11be194071d99b6e8f5a0513cb7b44dcca9bfc2ba8ba59c0eb52e24"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/empty.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/empty.md"
       ]
     },
     "source:site/api/zod/variables/id.md": {
-      "fingerprint": "2f393fcfd43eed2972fd104d14616c175c3eb05f7ee25f6233fc01918b2a44bc",
+      "fingerprint": "0932dba058ad4496c97146864536f925c85a271eb1499a7a58ab545d75771b4b",
       "snapshot": {
-        "site/api/zod/variables/id.md": "2df3559bb3680844f0003ab0661357926ee60db0821c1248037947ed252f22ba"
+        "site/api/zod/variables/id.md": "91a2394a66bcc0d5adc35071684916cc9199ffb7b99b0c07bb28f8eb144bb3fc"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/id.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/id.md"
       ]
     },
     "source:site/api/zod/variables/idAllowEmpty.md": {
-      "fingerprint": "8769faf33715e97ab725b750a2aba0f9c371ea8246d22b2b373c60c56ef7332c",
+      "fingerprint": "62793a9de027a98228bc585a67098b404ece99bdf83a82b0ce74bd2bdb835bf3",
       "snapshot": {
-        "site/api/zod/variables/idAllowEmpty.md": "e0dece2df6edb69d4964d9e568b4d43bf2a2faad7daad7ddc180f5433626d8d7"
+        "site/api/zod/variables/idAllowEmpty.md": "83cf37e810fb16e9c0032f3e6a948ada2cf05e46945a194f2b92b3bc98605f66"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/idAllowEmpty.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/idAllowEmpty.md"
       ]
     },
     "source:site/api/zod/variables/integer.md": {
@@ -1555,178 +1513,145 @@
       ]
     },
     "source:site/api/zod/variables/never.md": {
-      "fingerprint": "17961d4fcfec7340851c2c43ebe13ea074277765e1eee4e1dab2cb9bb53e9962",
+      "fingerprint": "c3e3dd16abb3f9d5aec2b46e1e2b85439f6f265db8b9f1511ea799a17592077a",
       "snapshot": {
-        "site/api/zod/variables/never.md": "99697efe1b6b8a57f1b857fa3daa337b7dcf627c0d9d06b68bee1826ff73d9d3"
+        "site/api/zod/variables/never.md": "053bd9b367b09b189a333d30177c10fc957c345d7d0b7c6ec52b0f187480c134"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/never.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/never.md"
       ]
     },
     "source:site/api/zod/variables/number.md": {
-      "fingerprint": "e8cf4170f743443ba77829c98181a9c4e36a075660f9edd7ce820fe778510074",
+      "fingerprint": "62b27350713667e694a8fc776f27fdfa7563b29da93964c14f241c57c0a73763",
       "snapshot": {
-        "site/api/zod/variables/number.md": "be3f3678bbbcc689c3d81f5a486113996a945768508319261d81d00a233908e9"
+        "site/api/zod/variables/number.md": "6502139b5fc37a047ca2cdb4be639498955dd0ef69be2a18f52228c14f9db41d"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/number.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/number.md"
       ]
     },
     "source:site/api/zod/variables/numberAllowEmpty.md": {
-      "fingerprint": "32d687206a520e53aa38a438d9bafecb17f67e598f9e9ec89eefa19c79a030fe",
+      "fingerprint": "f08fd0932f7f42e17fd2ed148a9546f0ae28cf77b89c5270056493f9c1b8c555",
       "snapshot": {
-        "site/api/zod/variables/numberAllowEmpty.md": "7d1f79682f92707a78df8e8c317f82986f4ce2835a2f714c5131851bb442c026"
+        "site/api/zod/variables/numberAllowEmpty.md": "3f49938f935a00111c31ecf7b3376be0529ab4d377da6b9bc96d52c1b5633231"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/numberAllowEmpty.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/numberAllowEmpty.md"
       ]
     },
     "source:site/api/zod/variables/plainObject.md": {
-      "fingerprint": "a257fb8b701cb17c8c597c7ef605aef8b31970886b6fead5bd865f360d28688c",
+      "fingerprint": "8fea4c7835eae44f243ed55ce8fa5e6c93a675d71e4a4d2eed36b64384e3caef",
       "snapshot": {
-        "site/api/zod/variables/plainObject.md": "ac273de4f3c6be78b8f5c765b06200a1543a1a3c9f7766c1fce83769db71b9cb"
+        "site/api/zod/variables/plainObject.md": "654288ede5d2c5c61a19113bf0e32d1081d6ef56bb149e26dc243d3a176888a3"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/plainObject.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/plainObject.md"
       ]
     },
     "source:site/api/zod/variables/propertyKey.md": {
-      "fingerprint": "ca84449774cda848eb6c3ca75b8b0624ed8341a4725fe2e495b15ecfb7c094c8",
+      "fingerprint": "a49730e9e11b68e07bed009e1b2a181546ec39bf20f2804b241eb2f9c0931a12",
       "snapshot": {
-        "site/api/zod/variables/propertyKey.md": "eb56479152fc5e62adfe9f448fae49f0ec6741a0db4426bf0845d9494196afc9"
+        "site/api/zod/variables/propertyKey.md": "43a75e39f44edd6d00e5c9d7b8b51e964280f770e269cf3d210572207f732d50"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/propertyKey.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/propertyKey.md"
       ]
     },
     "source:site/api/zod/variables/string.md": {
-      "fingerprint": "4cecff5c09a8ca3b183f0a5d7f7587a1eae9b5a6b6b30a4dde0ab581a52e6963",
+      "fingerprint": "d986dea7bbd54c791490fc8a665bc99c057297613104564a236cda0ba5752b0b",
       "snapshot": {
-        "site/api/zod/variables/string.md": "325d276c49f6400dc047c654f2861604c7d00e859bfa33ddf8289fe3e03d5ce6"
+        "site/api/zod/variables/string.md": "9dce220b264801d9014257e2ae0791ccce23e11a7c656be3b7cd7f64bf93fd83"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/string.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/string.md"
       ]
     },
     "source:site/api/zod/variables/stringAllowEmpty.md": {
-      "fingerprint": "1937219a7c659304b2eb2ed782c89e2c0d066bc3b28a912a4ed964a7672d94a8",
+      "fingerprint": "0feed8fbb4b55ceaed67d0e8ab132fad9399d0415806ae0ec4ca2fe5a58ae47c",
       "snapshot": {
-        "site/api/zod/variables/stringAllowEmpty.md": "2b9ba88a09878fc550eb8ba7e251c48ba01028ffae6f11b15cdf887a88b805b9"
+        "site/api/zod/variables/stringAllowEmpty.md": "6a69cefdcf169b405f81a4af6d9380dfa57120a50f41eb7218a6ac8eb8f6663d"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/stringAllowEmpty.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/stringAllowEmpty.md"
       ]
     },
     "source:site/api/zod/variables/stringEmpty.md": {
-      "fingerprint": "3279e2e1189dc73a0d100e024093b884602b3eb648e9d9a81feb586947ac5a16",
+      "fingerprint": "43c565e48ff1949342bf244f407cbc8b683e4ba2f29e42485286b39d1060612e",
       "snapshot": {
-        "site/api/zod/variables/stringEmpty.md": "5959bded9dbd019b5eaefdfbab75e1d876a26f9013a99aad7880ba8069cd8ccc"
+        "site/api/zod/variables/stringEmpty.md": "059ded025e0f11f34334beebbc29c86196aba3fe43c70fede5f055aa3257f9fe"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/stringEmpty.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/stringEmpty.md"
       ]
     },
     "source:site/api/zod/variables/stringNoEmpty.md": {
-      "fingerprint": "e763bddd0fa20f27b999edac153f187ddca4b05016ac4ab77ae9d9fb3b9dd810",
+      "fingerprint": "60068877ec489afadd5415ab7b7f800f56cb44a343b76a8f4fd932c54dd33a99",
       "snapshot": {
-        "site/api/zod/variables/stringNoEmpty.md": "d35c8a7ff45698d04406df1ff8cf61e22ec29e520d52f6481c7c6d4bdba74702"
+        "site/api/zod/variables/stringNoEmpty.md": "544e5df422faecedf1d94cdd03bdccd8930df2c89edb1651c2912fb5f518a9fb"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/stringNoEmpty.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/stringNoEmpty.md"
       ]
     },
     "source:site/api/zod/variables/symbol.md": {
-      "fingerprint": "ecf7a96958d40410f76ba39bd01148508b6a24409a14f8c2a6866c146a7c9d3c",
+      "fingerprint": "4d7510f2d6cb0311978389516f7840fc8e71326fc8242c04973b22bb5adfc28e",
       "snapshot": {
-        "site/api/zod/variables/symbol.md": "f57cc89bcfe7ee02e85012179198a33a8330a4b4f478d9a61be4d969ab5c5d06"
+        "site/api/zod/variables/symbol.md": "349378f9f9df521539f773ae3ffb6ba461ada80bde890510d1b526d6ef09c8c7"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/symbol.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/symbol.md"
       ]
     },
     "source:site/api/zod/variables/unknown.md": {
-      "fingerprint": "ab64ced7c523a2265126376d2ff2bafd545fa2ad41bdecb940a0130137e90361",
+      "fingerprint": "c976338f5c970529bc5835695fabcd4c18d46ba46302114df680dcad92851e2a",
       "snapshot": {
-        "site/api/zod/variables/unknown.md": "3e000c1eab0b6040138accf4e49b4e81ab5950c0d25091639eb0790d21a937c9"
+        "site/api/zod/variables/unknown.md": "1f60f7b9071bfc0ddd559ef24572977a278068f5fff1566d1c9d22716df23c25"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/unknown.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/unknown.md"
       ]
     },
     "source:test/unit/eslint-rules/eslintRules.test.ts": {
-      "fingerprint": "eee6b95ab0fe5a971453fce20aa4b017be276e05725ce022a7b9b775eab5bcfe",
+      "fingerprint": "fed8d4a9fd0d6e6905b02dfe0ce9e2d4934b856d4e5dee1ecc81ea6fb3a62032",
       "snapshot": {
-        "test/unit/eslint-rules/eslintRules.test.ts": "935e6fe7a448276394eb650be2400cc000917d8022d6fbbde4060320472a8d36"
+        "test/unit/eslint-rules/eslintRules.test.ts": "a86e6cb10b0e6581ec6c9e0ba39bda9ff347eaf30b61612ff7bcc358ea508297"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
       "evidence": [
         "test/unit/eslint-rules/eslintRules.test.ts"
       ]
@@ -1782,13 +1707,13 @@
       ]
     },
     "source:site/api/eslint-rules/index.md": {
-      "fingerprint": "db0b993ad83293fd463afab82166cee2a8d715e1e8020555f1229f3225422d53",
+      "fingerprint": "91d9feb9f3310db4eddca1622fb8f0d677c53803ab6af8e2348620a15d844d3f",
       "snapshot": {
-        "site/api/eslint-rules/index.md": "63700b04337a10ac330426a96768d3c6572f96492df49be9f7dae8f857c386c4"
+        "site/api/eslint-rules/index.md": "deb9c17e6e95daee6acec2a7f37853cabd2edd2484b7a7dd54a7c9ad451aa530"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/index.md"
       ]
@@ -2517,13 +2442,13 @@
       ]
     },
     "source:test/types/eslint-rules/eslintRulesApi.test.type.ts": {
-      "fingerprint": "0c9291bccce0cada8297513fec526f3908585369e58bdec20c80ee71cd725a8d",
+      "fingerprint": "ccf1e5fed46482c3d99a3b3c11bbcdfff26586621f6035b3029e7c83310c0b79",
       "snapshot": {
-        "test/types/eslint-rules/eslintRulesApi.test.type.ts": "bcaeabe364489ac60bf6d62d4cfcc191d93a839bf5053061eac39bb6363cbead"
+        "test/types/eslint-rules/eslintRulesApi.test.type.ts": "052f0e12f9575334cae968b73ea9ed55e9f3433801f486ed65c0479ea75ab0c8"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
       "evidence": [
         "test/types/eslint-rules/eslintRulesApi.test.type.ts"
       ]
@@ -2541,16 +2466,15 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "6e926db0e7f623330246583d40e4dcc62e55093b74802f170d2e5c6d7bf68bc4",
+      "fingerprint": "d06a12cd2c6bb6c3efe6cfd2ca46108cb71433d5e48454738ef5768477043213",
       "snapshot": {
-        "README.md": "18f21544b230762a52d831bba7706a63d9877f24a1a0af1b994a38f3f76be1d3"
+        "README.md": "f3d663a7a6eb87df1f036e5a3318e239829850331540a1c977fc6dff5ed50e0d"
       },
-      "head": "b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-      "outcome": "out-of-scope",
-      "reason": "并发会话改动，非本任务流 T1；本会话未修改该文件、不对其语义作结论，留待该改动归属会话按其任务流记录。",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "文档同步发布包清单与 Extension Rules 口径；不改变技能中的示例或操作步骤。",
       "evidence": [
-        "Changed: README.md at b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-        "工作区未提交改动；内容为 vite-plugins 包清单，但该文件不在 V5 文档清单与本任务流基线内，属并发/外部会话产出"
+        "README.md"
       ]
     },
     "source:site/guide/contributing.md": {
@@ -3012,93 +2936,75 @@
       ]
     },
     "source:site/api/zod/variables/int.md": {
-      "fingerprint": "1eb5e9959e7cf2cd851bb2ff8a95d6ea81462c72357247f65b4e4c810fa3421b",
+      "fingerprint": "57a4c2b91f2279a81da744ea7aed28a224c6e343fe7f1f59e7f56b493df8a6f3",
       "snapshot": {
-        "site/api/zod/variables/int.md": "5f1c3cc340ef7279198e6c06d77007889529f33d31e7273128598cf9ca7ad123"
+        "site/api/zod/variables/int.md": "36c9e50967bbe79b78e43f4be6ef9eb5cb28db0f978184d474929c743b6b1016"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/int.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/int.md"
       ]
     },
     "source:site/api/zod/variables/intAllowEmpty.md": {
-      "fingerprint": "89857e1343c030adcd11eafdc2865b6de5b171c46cf5c72e1c96c012715aa8b8",
+      "fingerprint": "323ced0b22a872e0ebc00e80169b6837a32ad07db04f7b8abf63412604279c8e",
       "snapshot": {
-        "site/api/zod/variables/intAllowEmpty.md": "9e9bdce3fa5b4b34f94d07e4c235521e75fecd4713ab6bc42975bc505d17913f"
+        "site/api/zod/variables/intAllowEmpty.md": "b52a43b1e2f42bddca443012f85ab5e56bafe2c196c69d316bfb381f93002e6a"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/intAllowEmpty.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/intAllowEmpty.md"
       ]
     },
     "source:site/api/zod/variables/intNegative.md": {
-      "fingerprint": "791bf07b96e53efba10727cf17cab97d5ee8cf67e13267052a27a6e687df9ee8",
+      "fingerprint": "7caef50e94816ee127ab69c9bddbddf3c8fd2d398286a199ee8750abdf1d30a1",
       "snapshot": {
-        "site/api/zod/variables/intNegative.md": "61abe37bdd406eb3579fb58b999429287a3ac301b9492920af032b4f1c8d3924"
+        "site/api/zod/variables/intNegative.md": "a5bdaa0a8e950c94bc25abafeb517f4158847971ab3bc7704f60c56beac0e2e8"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/intNegative.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/intNegative.md"
       ]
     },
     "source:site/api/zod/variables/intNegativeAllowEmpty.md": {
-      "fingerprint": "a1831cf6c3ea63881572c575369cb4368df6aae0b0ea6ccc9fbf8ccaf1c7dcc6",
+      "fingerprint": "7905b0c3bdee131913e9cf7faabc6d83762f7ab424b6b6162f7055f1f2e2b71e",
       "snapshot": {
-        "site/api/zod/variables/intNegativeAllowEmpty.md": "1018b1b0c5c8e78e6c669a11aac1e4aa8dad8a8da25ba6cdee4907ae0feb94df"
+        "site/api/zod/variables/intNegativeAllowEmpty.md": "7a45616c757ec4e972a579fa3410db8409b4ce298ce27379bc72dd156d5370e0"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/intNegativeAllowEmpty.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/intNegativeAllowEmpty.md"
       ]
     },
     "source:site/api/zod/variables/intPositive.md": {
-      "fingerprint": "4d6cdcad3599b66d15972b25460b26d35d1e8d5e7a1def544f835967fda3cfdb",
+      "fingerprint": "0b4604838be3d31d39624aa8207b651e3b100d8b60e25821452609835793d535",
       "snapshot": {
-        "site/api/zod/variables/intPositive.md": "66feabace7165f719ccb05c149c84e0256a1ff253edac1898703e02068719c43"
+        "site/api/zod/variables/intPositive.md": "6a8431586e37f077af6efb91cab8ac9e62233b5071c9e357fe2477a21bcae5ed"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/intPositive.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/intPositive.md"
       ]
     },
     "source:site/api/zod/variables/intPositiveAllowEmpty.md": {
-      "fingerprint": "0d84a281c967d790b6bc9fbeff667f247efb9caa96d29ba73e0021b76a0b78b1",
+      "fingerprint": "d3f5ebe9233da61b18b4fd6bec6cff492198701892c336be762b42c9e14539e4",
       "snapshot": {
-        "site/api/zod/variables/intPositiveAllowEmpty.md": "8b474e086cc9a881fc613dd30ae78d8680e2650c49f2538d80ba4bca20f77395"
+        "site/api/zod/variables/intPositiveAllowEmpty.md": "e5ec3f39e109353d17b5d07ee7ec6afa564b2a6b6fba4a33810ec50e780a6963"
       },
-      "head": "0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "Regenerated after commit 0a69d87: only the source-link commit hash changed. No semantic or guidance change, so no skill or planning update is required.",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "git diff -U0 -- site/api/zod: 60 changed lines across 30 files; all contain blob/ source links; non-hash changed lines = 0",
-        "site/api/zod/intPositiveAllowEmpty.md: source link now points to 0a69d87c91e5dcb5b23d6a8cd13a0272775a88ef",
-        "page headings, types and JSDoc descriptions unchanged from the recorded snapshot",
-        "Generated by pnpm docs:gen on the committed HEAD; no manual edits in this round"
+        "site/api/zod/variables/intPositiveAllowEmpty.md"
       ]
     },
     "source:test/types/zod/zodApi.test.type.ts": {
@@ -3256,16 +3162,15 @@
       ]
     },
     "source:.changeset/vite-plugins-scaffold.md": {
-      "fingerprint": "db77cbdb8df7faf5710d06902b02c8d4dc90a87b598ab43a4187621b06bc9528",
+      "fingerprint": "f02457472a40ff53e012cf91021d9895d604b3771f387c7f07e20a25d35431b0",
       "snapshot": {
-        ".changeset/vite-plugins-scaffold.md": "1b6b8d3d03407275b5b5dab45e8fa1f6105b458414715d2a0ea357c183ebd1e8"
+        ".changeset/vite-plugins-scaffold.md": "c7cadb15cf2338f43c64ae30705d17010de5ea7d0e551e811457a6b66bf43469"
       },
-      "head": "b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "changeset 说明与本次新增包的双入口、根子路径一致；新增包没有对应 skill，发布说明不改变任何已注册 skill 的指引结论。",
+      "reason": "变更说明与架构记录，不承载技能操作指引。",
       "evidence": [
-        ".changeset/vite-plugins-scaffold.md:2 frontmatter 仅 @pawover/kit-vite-plugins: minor",
-        "package.json:177-196 子路径与 changeset 正文描述一致"
+        ".changeset/vite-plugins-scaffold.md"
       ]
     },
     "source:CONTEXT-MAP.md": {
@@ -3293,16 +3198,15 @@
       ]
     },
     "source:README.en.md": {
-      "fingerprint": "18caee67761d7dda94607a53fa2be5db7ac837d7bf0087c7d3c0d7b7d2ed2db9",
+      "fingerprint": "f2e8f3b33c56ec7a5ccafae880920cb27ba2025e916933df5211b83b55e51eeb",
       "snapshot": {
-        "README.en.md": "f9903d86f25271ddf8666ba633d4b3f88f889bdd3c9501519fe20e9cec48e6ad"
+        "README.en.md": "266efca7f2b3184a363810394fbf0a6335eccc9d4714217c554a694be3164421"
       },
-      "head": "b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-      "outcome": "out-of-scope",
-      "reason": "并发会话改动，非本任务流 T1；本会话未修改该文件、不对其语义作结论，留待该改动归属会话按其任务流记录。",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "文档同步发布包清单与 Extension Rules 口径；不改变技能中的示例或操作步骤。",
       "evidence": [
-        "Changed: README.en.md at b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-        "工作区未提交改动；内容为 vite-plugins 包清单，但该文件不在 V5 文档清单与本任务流基线内，属并发/外部会话产出"
+        "README.en.md"
       ]
     },
     "source:entry/eslint-rules.d.ts": {
@@ -3510,13 +3414,13 @@
       ]
     },
     "source:packages/oxlint-rules/src/config.ts": {
-      "fingerprint": "de5a377d622f5f5913c4131f6c3ba9f483da2fecab5ba34d58b34edd6804d805",
+      "fingerprint": "78c3e9980f7c8574b2fbbe3951703652df830d3f3bcf8c246666ba48f70b750e",
       "snapshot": {
-        "packages/oxlint-rules/src/config.ts": "a04fd4979477a998b2b0f06b35605bf7bba198ad42bd71d5a96c47eb656414cf"
+        "packages/oxlint-rules/src/config.ts": "09652f860901cc8a64993906d4f481e1d94e3ff0faec8ec1c04746c459c3aa2c"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
       "evidence": [
         "packages/oxlint-rules/src/config.ts"
       ]
@@ -3666,13 +3570,13 @@
       ]
     },
     "source:packages/vite-plugins/src/index.ts": {
-      "fingerprint": "267b573c5238314fe67427d7d76869912e1221d33250939361a751880350b8b1",
+      "fingerprint": "42223af938b990afe2f604abbb857c230e4025bc3f4d4572c45255283a4114c6",
       "snapshot": {
-        "packages/vite-plugins/src/index.ts": "7dd2e7ede87134bb1ef3f3e6c0e2684b8a1a5672b08be5228cda04967707bbc2"
+        "packages/vite-plugins/src/index.ts": "3846bccd994b13b94c96cd0b614a458f86ebd3128b8ccdfde02bb750159c536d"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
-      "outcome": "out-of-scope",
-      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
       "evidence": [
         "packages/vite-plugins/src/index.ts"
       ]
@@ -3690,16 +3594,15 @@
       ]
     },
     "source:packages/vite-plugins/src/naive-ui-css-layer/index.ts": {
-      "fingerprint": "3e98c4690952445c5ee1a2b128f03952d132982637569d493ffc118a250a7540",
+      "fingerprint": "b4e9efd8c0b3d495337da2b86777d7e007d7b554037bbbe4fadfbeb878835964",
       "snapshot": {
-        "packages/vite-plugins/src/naive-ui-css-layer/index.ts": "8485d1d31ecad835f48bdf61e76e1f67ab513a2edbb1e031f5c59f5812258d00"
+        "packages/vite-plugins/src/naive-ui-css-layer/index.ts": "3fedb29ac56cfc8d6b8c3d446420de6db460cfabf33cf1e650f64d39a8ed0308"
       },
-      "head": "b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "子入口按 Spec #87 §4 已确认 API 实现（dev 默认 false、非 DOM 环境 install no-op、幂等安装、模块顶层不访问 DOM），未新增或改变已注册 skill 的公开指引；行为由 test/unit/vite-plugins 用例覆盖。",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
       "evidence": [
-        "packages/vite-plugins/src/naive-ui-css-layer/index.ts 与 Spec #87 §4 的 API 与默认值一致",
-        "V6 首轮 pnpm test:ci 通过（43 文件 / 1326 用例，含该入口的 node 与 jsdom 用例）"
+        "packages/vite-plugins/src/naive-ui-css-layer/index.ts"
       ]
     },
     "source:packages/vite-plugins/tsconfig.json": {
@@ -3751,231 +3654,229 @@
       ]
     },
     "source:site/api/eslint-rules/functions/pawoverESLint.md": {
-      "fingerprint": "feff47e604ef64c9937c28e88ee1c98cd68d8be1e0ed2d535a9fc40dd6b9fd63",
+      "fingerprint": "03a1d1a28c3943b465a194fc4e7fdb7a57cc3cd5c87b7f8096acabcbdfd55c14",
       "snapshot": {
-        "site/api/eslint-rules/functions/pawoverESLint.md": "1bf204c1226244d8f57770c7989240f0da3d1ce858436f2e2abc684d1c5d378d"
+        "site/api/eslint-rules/functions/pawoverESLint.md": "d0f384044729e3abf3888d9966dd9ed1da54833d851aeab380cc99c48ad75085"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/functions/pawoverESLint.md"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintOptions.md": {
-      "fingerprint": "30247d989db375c5afb5d49a2e5a32a23f5758ae136519ef39699b4a05f8f8fb",
+      "fingerprint": "19c2fec45f9865186ce928fa9c8dd2c9d136b5c9f495f8682c6c8ec096fc0bb3",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintOptions.md": "2a7c43bdacf917b0eb8b4875d0eb2b44dcbc3fe95c42925613db6feca6c762c9"
+        "site/api/eslint-rules/interfaces/PawoverESLintOptions.md": "87c715d99ba577f84884c1c4790c67dfb8ea0de08d3621d6cdae137b86e2d0e5"
       },
-      "head": "b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-      "outcome": "out-of-scope",
-      "reason": "并发会话改动，非本任务流 T1；本会话未修改该文件、不对其语义作结论，留待该改动归属会话按其任务流记录。",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintOptions.md at b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-        "git log -1 指向 f15135e docs(kit-eslint-rules)（并发会话提交）"
+        "site/api/eslint-rules/interfaces/PawoverESLintOptions.md"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md": {
-      "fingerprint": "af86b5ae4b6794335f5e411f1b737558f87db437ab29b1e6c72ef921e9aee67d",
+      "fingerprint": "cdc81ec1f4192f8cb1cb42c29be7ea8d18f007ee3670a09c7a1acac6c49ec8df",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md": "d45dc61f78526f552c41ce1101ea33a33bd99a0e9ea2b1a1ce7e8b28b294bf4f"
+        "site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md": "a11d052462072757237ba88da48ef524e0d26738998d6c886be6b2464be3f622"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md": {
-      "fingerprint": "02d9f383d1c4d5cef10db7c25fd4d08877ff1db0b9d517e6c7bc5b5507625fd7",
+      "fingerprint": "00c5590a46f3dc86c3f816ece38f7c237c805da1b8874c9b304c1b47862b7c94",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md": "976e4498a5ab8f877c57100a45d541a3aa253346643405ce0b8de46ed45564ab"
+        "site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md": "232e8107d635db5b90c9c26740aa2a97944b8ffbc9634785fdfa269ce12deccf"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md": {
-      "fingerprint": "512a182b09db163a7353052d097ed82a0bfc3c6490b6746bcb72276e9c0e6d21",
+      "fingerprint": "51a900cbf58e74d5fee9109310692624457ae10b0e27071b9a4db7642896c48c",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md": "ec75d0a9b87a1e379f278928851e4fafb7c458abb4cd60d744003a494c8e240a"
+        "site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md": "ee2294c30fb43e5f9a5659aaf937d7b6d671558ab88039bf51cfc0f9dad964d1"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md": {
-      "fingerprint": "a96e59b34f1cd4afeaf21a794bd96c824abf6caa1290b0930e9ca69685557b1c",
+      "fingerprint": "f1d1a6c9bc21df52525d124fde598dd874c52bd2d70a99c7e3c3d749f02cfa0a",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md": "8e9feb593e5d02e32420825a966b99cc0a37a159eff891feb101da0384c8c0ae"
+        "site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md": "7b0e23f0e140608b9424d7745b3ed4b2ce5fb32681e037c72dabbfb967d878c1"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md": {
-      "fingerprint": "a52e8898342bf586e2cd274e36a5ff1ccf6807289a5ad4be5905c55bdebef156",
+      "fingerprint": "b5f7e2db566eed55316c5dcaae66fb2234a44890e8d4dfeaf923a0fc8db3737e",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md": "5c4c56e549382def4f6bcb715833981113bf4449ea1852dbeb7ebbdbe7a95829"
+        "site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md": "523389cb70affee6a0d00e73acb45e8bc1f40889d3e96c7b03951efa6a5d68fc"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md": {
-      "fingerprint": "bd34e3623236170605488379090779e770f3261044f80dd7d38f8e6c6ebdc741",
+      "fingerprint": "316672a9d781c07bacefe8363826f29e859f4e661a058b52df87eed29ea11565",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md": "51e5858ab1ef13de6a7e95fcbfdc6893582ec6bf3a7023fca3e6b00fc4b83439"
+        "site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md": "889e3248a6b932b182080acb883142fc0d7a0a7c372d571844bc4fd8c98a54e0"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md": {
-      "fingerprint": "9f8b4d629b8a8d50f506bd5ea697ea7a2ec30b2c92396f53e8e8caf5b85dde14",
+      "fingerprint": "43cc99a1172032a73e429950b7c69085f494a68de6ef2ecb1e3bd07b651ba393",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md": "376fc31912315944051300da9d8b22bf9499bc7beff84b4bc1076763e77a6527"
+        "site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md": "998a8af3f049174551b40ed4ec7afcdf02d8d812fab5863f5e5ce578498eb6c0"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md": {
-      "fingerprint": "f2960640050d71d9dfd46ad9c73a48616681720b46741d6888977a978f727bab",
+      "fingerprint": "019049ee455bc8ede1c804f6b1227b96a0a6511cf83954f556674a88408d60ad",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md": "62a2d62a0db9e9676341afee31ed81615cc8be6bb8c01685efc8d55c9bbc677a"
+        "site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md": "426afb05a712868269f98c04ecb4a1f4c7bf08736402fca503c168b4bcbe10a2"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md": {
-      "fingerprint": "2fbfe657ba5511356161d71b8f88f85fa30b245422507926489fb3e291aa5122",
+      "fingerprint": "b60d8e0dec8aa5c2686bd86388c5a863e1dae9be354565eb6b122d4581213450",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md": "9fc02e98f24a0b6b97293d032a44a80f9f1ba199b90fcdece8dd963f0626e1e4"
+        "site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md": "00c19b01f9969c29d4d2c7968801460e36a57553700709e270c575dcaf737ab0"
       },
-      "head": "b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-      "outcome": "out-of-scope",
-      "reason": "并发会话改动，非本任务流 T1；本会话未修改该文件、不对其语义作结论，留待该改动归属会话按其任务流记录。",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md at b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-        "git log -1 指向 f15135e docs(kit-eslint-rules)（并发会话提交）"
+        "site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md": {
-      "fingerprint": "5f641f6a07d1a86e296ed7d6de6eab3524c1335eef337de9a6b99e9b3b2eeedc",
+      "fingerprint": "427e8d8d8bf449ea3e161bd766bddd7c8623e7428278e6a238c32dd39aaf71e0",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md": "c288b3c893deb7a717abdfc4c51e14ee286c4fcd3c7161ab9baaa7fbd703b4a2"
+        "site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md": "f17e05fa927a808f64a5f6fda46115984f75ab6ec8916e31e109f1d14acd185b"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md": {
-      "fingerprint": "eaf8b8ad6b6281fe65628658fe37b8a2bd6555276fe15c4395ec8340256d03b7",
+      "fingerprint": "9fb033e48483b6c7b5ced0b0a5a3ec4a13338ab99fed770c367eee1221de8ec9",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md": "6e44b80adb26dd811cbfaed09d952711d7903aec3f2e58c1a0f7b45430936d42"
+        "site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md": "f8f8f4259320187a350d4673dad10dd9ae49f247609b50dd991274a63e8f2ce0"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md": {
-      "fingerprint": "d4b457de83151efd33a94d8ddd4cfb3ef68ebdc6c4dae18304599bf7e3aae564",
+      "fingerprint": "324e722ace9658b4928cfc1fffd55bde042760bf2c0c120dc5df93738750a522",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md": "73dae86ef0a6e8fd6c410cafa565e1ecd6710c40bbb1762a9d7fa528db94b7cf"
+        "site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md": "7a2e6f5434ab626b10be5366661ee05e7a4026d44c4a6039c5f1f3c95f16e93c"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md": {
-      "fingerprint": "0cd154ecd2106c8269cb625b556d50cb98ccde789999edf5022c40a2a365e8dd",
+      "fingerprint": "35cb2bde84eae7411a71c2202edf33e3f383654f9fe71483f67f810d77a62793",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md": "e5cba2ab0cee367004bc49e8c34ff5aee1a8bca3e1b6335e1348e1a5d540d5e3"
+        "site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md": "bb334d3707cc80df45abe5b335e139a309da60c9017469d1903e6b01adf1ce9e"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md": {
-      "fingerprint": "ee1df237360e9ced48d6fb5949d9ac02ebde77898c10ce8a62330bc64b8cef68",
+      "fingerprint": "35dd1393eda7c38200e036709b3ca52b68e3de758b20b59e7295271b79528380",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md": "64e3053745008fafe1e1a215587c91a2dcf810c50de3c0d1a7f8c1822a468a40"
+        "site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md": "2215ed726607b6ab88dcee67a96c4c0e35e91c6d27e800b28b0797c8fce5800f"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md": {
-      "fingerprint": "8b7575ee8b6fc62f5eaf265cb1fc2a58de15c4398f873f44b5c2e75f2ac4ea08",
+      "fingerprint": "3247643c0f46fd23d6e733288ed8c3095fc4dac17bf918ff7783a2768ff17640",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md": "3ea9c6f13a9ef0ae11093d50026e10f5a8c093c5c8bf392c2e9da1ceeb2bce74"
+        "site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md": "2f6e597515619ab090da1bfced9ad1b69aea355be9f07bfc51ea768b09e2a9fb"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md": {
-      "fingerprint": "f8a6527ef89c0783173794ab77affa00d1ad0393e66526b7dd6d05f5f0163d11",
+      "fingerprint": "bfb40915ae463bf692fccdf6a1788186fadb1c96aaa0e44bca5a7ab85ee4363b",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md": "7efdcb3450d7cee47382161029a3030813da5da0e2bb385b8784e884172239ef"
+        "site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md": "c801ac524db9ccc858f9471f67d472fe3e4e3a7698273a813e89bc71a7606256"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md"
       ]
     },
     "source:site/api/import-map.md": {
-      "fingerprint": "d70131cd33c5bfb21f129ec85a09ac526d6fd2359c2439de1c956dfcc2d59d02",
+      "fingerprint": "4578ccb858710efe670e577f4374ef1e1ed39c9ab9866840e54c02861619465e",
       "snapshot": {
-        "site/api/import-map.md": "1b58a2b7c645fb22c0eafdd8ea26b615fa08d627ad28eb292c3385a1e9d6acdf"
+        "site/api/import-map.md": "5a07ef41082f629d8ccdc0ebb4e00acfcf0aabc6f91dbdef03efaf1f6d03477d"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/import-map.md"
       ]
@@ -4007,13 +3908,13 @@
       ]
     },
     "source:test/integration/exports/rootExports.test.ts": {
-      "fingerprint": "506efe0b2b991e9977e6e827ebd23da99e5439a2336a49109ef14d31d82d2552",
+      "fingerprint": "0047a7d5606f43463082a6aa92ec9827f29d79e93494ee2cad1ebe123185652e",
       "snapshot": {
-        "test/integration/exports/rootExports.test.ts": "c9be3a24b57925eb523797301d06a6aa2f35d86a263519be3c5f944b9e6cf31f"
+        "test/integration/exports/rootExports.test.ts": "5a27b2007b52139a780be71c75e4e2a940ac21a06181cf9d3328cf1a8aa57369"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
       "evidence": [
         "test/integration/exports/rootExports.test.ts"
       ]
@@ -4043,38 +3944,37 @@
       ]
     },
     "source:test/types/oxlint-rules/oxlintRulesApi.test.type.ts": {
-      "fingerprint": "620a5b6b70b8a196fd1f5133b7e92ad45b209de029c2f802d9a7632b1a659b74",
+      "fingerprint": "0bfedc96702c7adaa4049e0b6e30f390cfa36d86583c4763284f30f504a9d29f",
       "snapshot": {
-        "test/types/oxlint-rules/oxlintRulesApi.test.type.ts": "d572913d6eb23493bc16b9f45f37226d79fd29db30e1790889cf854ca2b47eda"
+        "test/types/oxlint-rules/oxlintRulesApi.test.type.ts": "2e475769d0e328feb2169dbb2749685a66dff5a2d07c890e2becacc25354b5c4"
       },
-      "head": "b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-      "outcome": "out-of-scope",
-      "reason": "并发会话改动，非本任务流 T1；本会话未修改该文件、不对其语义作结论，留待该改动归属会话按其任务流记录。",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
       "evidence": [
-        "Changed: test/types/oxlint-rules/oxlintRulesApi.test.type.ts at b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-        "git log -1 指向 a60c99f test(kit-oxlint-rules)（并发会话提交；派单点名并发项）"
+        "test/types/oxlint-rules/oxlintRulesApi.test.type.ts"
       ]
     },
     "source:test/types/vite-plugins/vitePluginsApi.test.type.ts": {
-      "fingerprint": "edbf55b5c4af45996051783d8961fddd9927afec69edc74c9fa6151c0c349f9d",
+      "fingerprint": "4605375c44bc9f2c9e72043d71ee38d1b73d372a953acb60a429c7d4057e38ee",
       "snapshot": {
-        "test/types/vite-plugins/vitePluginsApi.test.type.ts": "0f09042ab7973816fb83a341f4062579a9be8e64cc6ff0af0f525f6140144a6a"
+        "test/types/vite-plugins/vitePluginsApi.test.type.ts": "35efed794c46474f0f61f2ef3a0a0dea385d34acf9e817c77ad919429ac13866"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
-      "outcome": "out-of-scope",
-      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
       "evidence": [
         "test/types/vite-plugins/vitePluginsApi.test.type.ts"
       ]
     },
     "source:test/unit/oxlint-rules/alignment.ts": {
-      "fingerprint": "ef3e6c2d055e8427e311c67adcec5db1c6e46fa4c1f8f7f391f91aebcbe725fa",
+      "fingerprint": "5ff2decd5555b091f28f488b609523419573e85a24300a8fde0b9b5b7ba22c84",
       "snapshot": {
-        "test/unit/oxlint-rules/alignment.ts": "3be07c8ec020eccc49c47361bc9e5307aadff91afa1b337cdf79db057f950437"
+        "test/unit/oxlint-rules/alignment.ts": "61e14fac704bb54da3a232f7a681e2f70236ddbef935be6be4e66f0aab2fb11c"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
       "evidence": [
         "test/unit/oxlint-rules/alignment.ts"
       ]
@@ -4092,16 +3992,15 @@
       ]
     },
     "source:test/unit/oxlint-rules/oxlintRules.test.ts": {
-      "fingerprint": "ee3b5324e396b27a952c64c9eabdc6651245338e3efc3902a8eb9fcdc5bd0f2d",
+      "fingerprint": "b9844e45db0ed6c16f4572755484ec0d93bb0a8afac0e77e0e6e1e4d9f011791",
       "snapshot": {
-        "test/unit/oxlint-rules/oxlintRules.test.ts": "e9395db1dcbe3c7a1e1954c678ad3b132ebecb554c4e33b45dc44ad58f37edec"
+        "test/unit/oxlint-rules/oxlintRules.test.ts": "78168c9eb4a9a719b0cf544e9407df9067a74d34ad6542ac36ef377b679e7bc9"
       },
-      "head": "b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-      "outcome": "out-of-scope",
-      "reason": "并发会话改动，非本任务流 T1；本会话未修改该文件、不对其语义作结论，留待该改动归属会话按其任务流记录。",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
       "evidence": [
-        "Changed: test/unit/oxlint-rules/oxlintRules.test.ts at b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-        "git log -1 指向 a60c99f test(kit-oxlint-rules)（并发会话提交；派单点名并发项）"
+        "test/unit/oxlint-rules/oxlintRules.test.ts"
       ]
     },
     "source:test/unit/vite-plugins/autoAssets.test.ts": {
@@ -4131,16 +4030,15 @@
       ]
     },
     "source:test/unit/vite-plugins/naiveUiCssLayer.dom.test.ts": {
-      "fingerprint": "b13a60c592a8e0a1cfc4498b46c5c5ecc3c6d861a1016d3aef712f7639aa773e",
+      "fingerprint": "6caba82786ba348f4e8579b5a572c7b7dbf99e0d50d480c32f4b745ec1461b8f",
       "snapshot": {
-        "test/unit/vite-plugins/naiveUiCssLayer.dom.test.ts": "5e2edcc831292bb4cf1a1a49af51c3d0e2f98b1d20fe28c6ba96b8e82d467d92"
+        "test/unit/vite-plugins/naiveUiCssLayer.dom.test.ts": "b91098d56da3a3c67f4d9482fbc99d771c4afeb16eee36fa55ec93282b980cea"
       },
-      "head": "b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
       "outcome": "no-change",
-      "reason": "tester 补测覆盖既有 DOM 运行时行为（包裹幂等、原型还原、dev 自检），不改变公开契约，skill 指引无需更新。",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
       "evidence": [
-        "test/unit/vite-plugins/naiveUiCssLayer.dom.test.ts 新增用例引用既有导出，对应源码本轮未改",
-        "V6 首轮 pnpm test 通过（43 文件 / 1326 用例）"
+        "test/unit/vite-plugins/naiveUiCssLayer.dom.test.ts"
       ]
     },
     "source:test/unit/vite-plugins/naiveUiCssLayer.node.test.ts": {
@@ -4168,25 +4066,25 @@
       ]
     },
     "source:packages/vite-plugins/CONTEXT.md": {
-      "fingerprint": "70314d2ab5dd8599d6cc3bf11f553b6e00fa804962a49417bb1bc54ce615c650",
+      "fingerprint": "7167ee9dbc5cd1ed9d1d00960e303abf5bebe203405fd0afa28cfd5f5b4277fe",
       "snapshot": {
-        "packages/vite-plugins/CONTEXT.md": "1c1a64908ef106018644ca03ec227eaa9265c21f29f5a503931a8efa13d9c8ea"
+        "packages/vite-plugins/CONTEXT.md": "872c308447fc0a1e898d4deac0ac5270a7d12c3e57d06e034373f79ffeae6e61"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
-      "outcome": "out-of-scope",
-      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
       "evidence": [
         "packages/vite-plugins/CONTEXT.md"
       ]
     },
     "source:docs/adr/0010-vite-plugins-package-boundary.md": {
-      "fingerprint": "dc17de1c43c4a41bf64d8d9757d412b8a9d29f2d10d2ce6e18af1a9282b4ff1c",
+      "fingerprint": "f5e218935abb010a1a2932ceb7f24955e599ae3c29ae61eaa1ff5595c2a72781",
       "snapshot": {
-        "docs/adr/0010-vite-plugins-package-boundary.md": "4040f974be76aae481832dc21a91b35444e94b84941e09cf98fff9c116e58102"
+        "docs/adr/0010-vite-plugins-package-boundary.md": "27f6599e7957170fe0e6ef0f1207c0e4daed1afd0b98fd5c6b25159b32185fda"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
-      "outcome": "out-of-scope",
-      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "变更说明与架构记录，不承载技能操作指引。",
       "evidence": [
         "docs/adr/0010-vite-plugins-package-boundary.md"
       ]
@@ -4204,15 +4102,519 @@
       ]
     },
     "source:site/api/vite-plugins.md": {
-      "fingerprint": "c32fe4bbf146894218283fcdef35d250126c39161975391c52cde7a6558ced34",
+      "fingerprint": "2adeeebdfe4ea14fe3a2acaa0e66b407b33dc299716abf9abf8785cd993bb090",
       "snapshot": {
-        "site/api/vite-plugins.md": "2429cc0fd83fef7500085367d3c07c6614da03d66aee6f5842b4995312586849"
+        "site/api/vite-plugins.md": "04405f5ce66f044cfeecdead1d7dac175254ed3518c53ca5d459cc48bf1e1a43"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
-      "outcome": "out-of-scope",
-      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
       "evidence": [
         "site/api/vite-plugins.md"
+      ]
+    },
+    "source:packages/vite-plugins/src/auto-assets/constants.ts": {
+      "fingerprint": "5e0ca530050d5cd5e086cd14a2de468f2a067fe29778513e43e946654a099653",
+      "snapshot": {
+        "packages/vite-plugins/src/auto-assets/constants.ts": "1580805f6b7c79f6e1abba8494ca308a26bea51a6585c5fe1440a1e3b03b901a"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
+      "evidence": [
+        "packages/vite-plugins/src/auto-assets/constants.ts"
+      ]
+    },
+    "source:packages/vite-plugins/src/auto-assets/index.ts": {
+      "fingerprint": "8df1c9e683fe28ccc9ac63bbf43930b4f161b87ee935642816903d7a7104726b",
+      "snapshot": {
+        "packages/vite-plugins/src/auto-assets/index.ts": "9527761b26797943c9339011d7cc4bf9e71f6886a2840b361cd453012c550f1e"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
+      "evidence": [
+        "packages/vite-plugins/src/auto-assets/index.ts"
+      ]
+    },
+    "source:packages/vite-plugins/src/css-layer-order/constants.ts": {
+      "fingerprint": "01d4d06e2b6dd92894d7f129697a824d4800bc22481b80cb6bb153ddd73b37e2",
+      "snapshot": {
+        "packages/vite-plugins/src/css-layer-order/constants.ts": "3d0e127e114bb5b69cae97ccd0975b06750cf67882dde987debaba3ff2974b5b"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
+      "evidence": [
+        "packages/vite-plugins/src/css-layer-order/constants.ts"
+      ]
+    },
+    "source:packages/vite-plugins/src/css-layer-order/index.ts": {
+      "fingerprint": "1637e336de7959beae52638dc1a800e63d5abaf064947048d875c60e22e54236",
+      "snapshot": {
+        "packages/vite-plugins/src/css-layer-order/index.ts": "9f03f8f127c8e42ec15e93a8d3097afe45fbbb2e98bf9101d438ce18695b25b0"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
+      "evidence": [
+        "packages/vite-plugins/src/css-layer-order/index.ts"
+      ]
+    },
+    "source:site/api/utils/index/index.md": {
+      "fingerprint": "8eca292865f46f499aae1d4a86e34fdebf959604ddc318632ae4c96d236e00bb",
+      "snapshot": {
+        "site/api/utils/index/index.md": "417858850d89f03461a9049de5e9516cf9ff4b46030a6a0d6c076f28201ac164"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/utils/index/index.md"
+      ]
+    },
+    "source:site/api/utils/index/interfaces/IntegerFormatOptions.md": {
+      "fingerprint": "cbfad8e7b95460356b754c356008dc90de5ec784f86aa64d325033546240ff4c",
+      "snapshot": {
+        "site/api/utils/index/interfaces/IntegerFormatOptions.md": "4e1c1b393fc65e6e59758e558e75a883baa9306db22f996823007a4670ca468b"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/utils/index/interfaces/IntegerFormatOptions.md"
+      ]
+    },
+    "source:site/api/utils/index/interfaces/MoneyFormatOptions.md": {
+      "fingerprint": "274ad08ba86a4be11adaf689090f3d2a91823afa72a67d79f47dcf72df2ffd14",
+      "snapshot": {
+        "site/api/utils/index/interfaces/MoneyFormatOptions.md": "aaf355a1f53788680fc09809ead843f6a7eba6a5d6bb924017ae0fa98349bc3b"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/utils/index/interfaces/MoneyFormatOptions.md"
+      ]
+    },
+    "source:site/api/utils/index/interfaces/NumberFormatOptions.md": {
+      "fingerprint": "3dbf6b22db6b3987bdffd9c2ea3a7f5449e7e976a13a8087fa9ad8ff16f0e220",
+      "snapshot": {
+        "site/api/utils/index/interfaces/NumberFormatOptions.md": "2c79b648844457b4b71dfea15686eb4ef2d49f6687fb1c78b56e04eb7c3f0ef6"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/utils/index/interfaces/NumberFormatOptions.md"
+      ]
+    },
+    "source:site/api/utils/index/interfaces/PercentFormatOptions.md": {
+      "fingerprint": "d413f71581230aae1cb5c19c36fac5cf7475d1d6724591637141422f883af851",
+      "snapshot": {
+        "site/api/utils/index/interfaces/PercentFormatOptions.md": "121d783f6368c6a90b9e5f0da4cf3d22d70aa5bcb87943e6c21e0423eaeb3137"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/utils/index/interfaces/PercentFormatOptions.md"
+      ]
+    },
+    "source:site/api/utils/index/interfaces/PercentTextOptions.md": {
+      "fingerprint": "0460d5bb32e69e2d39da5dbcd6e267564dd9dbbd0c433fd0a9067c8b0bc73278",
+      "snapshot": {
+        "site/api/utils/index/interfaces/PercentTextOptions.md": "be51cab1f1893972ed6179ea6c5d779274cf292a78b77a4bd0a7e972299fdc51"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/utils/index/interfaces/PercentTextOptions.md"
+      ]
+    },
+    "source:site/api/utils/index/interfaces/ResolveSymbolOptions.md": {
+      "fingerprint": "193228a7851498eaaddee4d1533ed2324437db530f80e79fa6ab24d52afa2511",
+      "snapshot": {
+        "site/api/utils/index/interfaces/ResolveSymbolOptions.md": "c15f62b714f531b03d8409de137a8cc2935de7b28fdf92079bf3d3e2cddcb2e0"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/utils/index/interfaces/ResolveSymbolOptions.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index.md": {
+      "fingerprint": "4b362732574f3d5c3ec886e57f851c440383496677afc2312ecc83f8da422eb0",
+      "snapshot": {
+        "site/api/vite-plugins/index.md": "d09989ff33640b1cc02b231e9a30b4578f5ec85c7cb64bc26088e77041ceec73"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/functions/createPluginAutoAssets.md": {
+      "fingerprint": "45a6d815871d64ce168435e6eaa8687c21760ce4a4f4b516b5732939d9d03490",
+      "snapshot": {
+        "site/api/vite-plugins/index/functions/createPluginAutoAssets.md": "fa581223b9fae049de40f2898a23f6aa4b9d255abfd1edb176c4b3b0f2038770"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/functions/createPluginAutoAssets.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/functions/createPluginCssLayerOrder.md": {
+      "fingerprint": "0bf31a49716b5b964f0e53187e5c4dca2de38886ae80f20ae0b83015d114b0f7",
+      "snapshot": {
+        "site/api/vite-plugins/index/functions/createPluginCssLayerOrder.md": "1a8467d8e4904843a3e01d4e722add4adb2b88806961294d12420cfd92fbee1b"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/functions/createPluginCssLayerOrder.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/functions/generateAssetTypes.md": {
+      "fingerprint": "1d6dadb9b1bd0c44324d72ec8bc96c77be7245c58bb36361e311c159e1629b66",
+      "snapshot": {
+        "site/api/vite-plugins/index/functions/generateAssetTypes.md": "bd1b12d577c1f4334faf955b454a18032f7bcc7d85000694f46fa46fc7c896d2"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/functions/generateAssetTypes.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/functions/isSupportedAssetFile.md": {
+      "fingerprint": "e41e0b8003cf0a43631d7106714e96fa9fbc08ad5ffbc3b2c145b720a3fa26d0",
+      "snapshot": {
+        "site/api/vite-plugins/index/functions/isSupportedAssetFile.md": "a49230193302c8f0e1932a1f3254c30be1b04897155a74991e1064a76aa2ac64"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/functions/isSupportedAssetFile.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/functions/isUsableAssetPath.md": {
+      "fingerprint": "eaa02dce241b887ec4c9b9fbc6d46193a622edb36cc1ab80853b6f9a556e69ca",
+      "snapshot": {
+        "site/api/vite-plugins/index/functions/isUsableAssetPath.md": "e8c6fefd5214d1d7484556506dfc041385b63b830030bd33a54f0344014f2d57"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/functions/isUsableAssetPath.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/functions/readCssLayerStatement.md": {
+      "fingerprint": "9a2e424ae495e288447d792e9a0f8581e2c7dc94bf8818d24bc383173f0e8a5e",
+      "snapshot": {
+        "site/api/vite-plugins/index/functions/readCssLayerStatement.md": "e32aafd68ed221489d73e59ed2144daf2d7f647970fd1335043a8c1842d048fa"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/functions/readCssLayerStatement.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/functions/scanAssetFiles.md": {
+      "fingerprint": "f132fbb371a68750451ada3ab49b3ba382442aeab7d9c9acda7c06ad46d36418",
+      "snapshot": {
+        "site/api/vite-plugins/index/functions/scanAssetFiles.md": "1c2a13c168c0420a261e48d919459bb76803e05c31edf13585598db11a21a3f2"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/functions/scanAssetFiles.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/functions/syncAssetsTypes.md": {
+      "fingerprint": "3b1de2806e5ae2a8dcc5ddc4c5cfb3d8bc084207ed1e27bf72342e1045dd8aa5",
+      "snapshot": {
+        "site/api/vite-plugins/index/functions/syncAssetsTypes.md": "c08fc85af54d159abdb7cd5a524ddf7b38ee3e33b2b043bd570ce882b7ebbdac"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/functions/syncAssetsTypes.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/functions/validateCssLayerStatement.md": {
+      "fingerprint": "85d58f014a617aa8101a5f426f96396058035a948e86be4c21b3ba7798b23484",
+      "snapshot": {
+        "site/api/vite-plugins/index/functions/validateCssLayerStatement.md": "2e68442202b252cc46f4a7470e88eff1c396bcb59bcbfef5b2da932cf77a87bb"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/functions/validateCssLayerStatement.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/functions/writeFileIfChanged.md": {
+      "fingerprint": "3cdd0169cff8f56f8c373a1f982ebc5b90744b33d1f5b2d3f1db9f1f1518a049",
+      "snapshot": {
+        "site/api/vite-plugins/index/functions/writeFileIfChanged.md": "444d7686ba8bb8db106b1c905b80f2cc6f961dda185102530550d6ce146ce44a"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/functions/writeFileIfChanged.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/index.md": {
+      "fingerprint": "70ac32de15dbec8ad3cca2cffae703967d7f6d175c095ffe8bc671d0c3c35bff",
+      "snapshot": {
+        "site/api/vite-plugins/index/index.md": "b6f0444e7a0ac7ac7e845c84497e4f9484e8a5469ccc46cba27273527371371f"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/index.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/interfaces/AssetScanResult.md": {
+      "fingerprint": "8f59d988b16a9f7443925e15f57c278897a48bef8fe7d4c29a9df1c67c2d5a44",
+      "snapshot": {
+        "site/api/vite-plugins/index/interfaces/AssetScanResult.md": "03f0dd0547b69efc8e579a47d936d41ff02f909dd361a25d9682b57815facb37"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/interfaces/AssetScanResult.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/interfaces/AssetSyncResult.md": {
+      "fingerprint": "6bd3530e274f8c49e980b4245ef33cad5284d965ca59ba4c25f33725a8020b73",
+      "snapshot": {
+        "site/api/vite-plugins/index/interfaces/AssetSyncResult.md": "c94b61d80e5700fa9f04c7b5a1a543f5b0316e47ad4f2915e5676035326a2356"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/interfaces/AssetSyncResult.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/interfaces/AutoAssetsOptions.md": {
+      "fingerprint": "e6bf8297631af11c54f413b563b28751d09ee460257fd05f9ad9125fddce82b1",
+      "snapshot": {
+        "site/api/vite-plugins/index/interfaces/AutoAssetsOptions.md": "fe9d2dcdaf113bfcaf5c35be3f5207c6ad64dc85f28cc0baae05345e98d81efb"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/interfaces/AutoAssetsOptions.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/interfaces/CssLayerOrderOptions.md": {
+      "fingerprint": "f7751890981588ba7b27d0ee9050af4b4921f010f76e30d938a93e399f361c4e",
+      "snapshot": {
+        "site/api/vite-plugins/index/interfaces/CssLayerOrderOptions.md": "3a62743da89b32d8fa6496438870a9bb9e68e4c94e8044e5cac2ca0b59393acc"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/interfaces/CssLayerOrderOptions.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/interfaces/SyncAssetsTypesOptions.md": {
+      "fingerprint": "86296b13cb32d14118c1591230787e4e458ecbac9797ad4b20fbac4e1a374d2d",
+      "snapshot": {
+        "site/api/vite-plugins/index/interfaces/SyncAssetsTypesOptions.md": "9a10031102b614e686a4eb321de0bc71aabd35e458bca69275981b33b66646cf"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/interfaces/SyncAssetsTypesOptions.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/variables/DEFAULT_ASSET_EXTENSIONS.md": {
+      "fingerprint": "86ab4edbb11742bda469361b44664bb621e2b0aeaa15c2192c5878bdf75673bb",
+      "snapshot": {
+        "site/api/vite-plugins/index/variables/DEFAULT_ASSET_EXTENSIONS.md": "4518fd6f060278ddf46c1c9a9fd5850850330815f8149569bf34712c37837426"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/variables/DEFAULT_ASSET_EXTENSIONS.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/variables/DEFAULT_ASSET_TYPE_NAME.md": {
+      "fingerprint": "fa68f8b35352bed7f2c52424022ed30e14eb92470125847a2996d58c97bfbc28",
+      "snapshot": {
+        "site/api/vite-plugins/index/variables/DEFAULT_ASSET_TYPE_NAME.md": "cb0f77f7c26923ac4c3c22f68c387fa5b00bb52dd227524f71d3f404c8b54e5e"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/variables/DEFAULT_ASSET_TYPE_NAME.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/variables/DEFAULT_AUTO_ASSETS_DIR.md": {
+      "fingerprint": "374cc69f3c38c083d4ae48d8221626e8221c002ef4a39a99418b200e7e1f2b1d",
+      "snapshot": {
+        "site/api/vite-plugins/index/variables/DEFAULT_AUTO_ASSETS_DIR.md": "cd2bdf2703b0efba99f1e39ada275504b56f36e9c125b8b4aed82e9204bc278e"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/variables/DEFAULT_AUTO_ASSETS_DIR.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/variables/DEFAULT_AUTO_ASSETS_DTS.md": {
+      "fingerprint": "aff39c675a21c79e4e3c3323ab9c68c0565ab56739b805970a3f059f05031646",
+      "snapshot": {
+        "site/api/vite-plugins/index/variables/DEFAULT_AUTO_ASSETS_DTS.md": "ca32b865e150f0cce00435fef51568fb29fa582a7f69fb832faee16fba82e710"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/variables/DEFAULT_AUTO_ASSETS_DTS.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/variables/DEFAULT_AUTO_ASSETS_VIRTUAL_ID.md": {
+      "fingerprint": "d154a1f753587e50efe4c53834a2aca57be7af7718bff9b790bd3abdcc7d95f1",
+      "snapshot": {
+        "site/api/vite-plugins/index/variables/DEFAULT_AUTO_ASSETS_VIRTUAL_ID.md": "2bf52e44394b209af89ef2ab731105acc52aaea088052135c5eff15aa11ba8e3"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/variables/DEFAULT_AUTO_ASSETS_VIRTUAL_ID.md"
+      ]
+    },
+    "source:site/api/vite-plugins/index/variables/DEFAULT_CSS_LAYER_ORDER_ATTRIBUTE.md": {
+      "fingerprint": "6b785e7caca933367ab77f6fa025d51e87a44a515c9cbf11bcc4fc9c00d2ced9",
+      "snapshot": {
+        "site/api/vite-plugins/index/variables/DEFAULT_CSS_LAYER_ORDER_ATTRIBUTE.md": "20b9856db89914ccf79d1d0ecffec7aff5614e8a18d0a02d8e9df30bfd3e976f"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/index/variables/DEFAULT_CSS_LAYER_ORDER_ATTRIBUTE.md"
+      ]
+    },
+    "source:site/api/vite-plugins/naive-ui-css-layer/functions/createNaiveUiCssLayerPlugin.md": {
+      "fingerprint": "6a924e86ecb071f4cbb9695431b0505623b38d500c9ffb8cc3d9af48ce56bef2",
+      "snapshot": {
+        "site/api/vite-plugins/naive-ui-css-layer/functions/createNaiveUiCssLayerPlugin.md": "26d13fc0bde933f17d935bf204c94fb28729c0d27cfdd06c974b71c619df399e"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/naive-ui-css-layer/functions/createNaiveUiCssLayerPlugin.md"
+      ]
+    },
+    "source:site/api/vite-plugins/naive-ui-css-layer/functions/installNaiveUiCssLayer.md": {
+      "fingerprint": "2aa5cc636959d35dfc70e38ffb7a419a917ad483dc061ac956aa39e9d2939afe",
+      "snapshot": {
+        "site/api/vite-plugins/naive-ui-css-layer/functions/installNaiveUiCssLayer.md": "35eb78307de2899c7e408079145facfcfcf52c9a69d17602ed55c9bc77f8a64b"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/naive-ui-css-layer/functions/installNaiveUiCssLayer.md"
+      ]
+    },
+    "source:site/api/vite-plugins/naive-ui-css-layer/index.md": {
+      "fingerprint": "a2c8210673a952c08e5aa8768e08cf10bb5b330818a259cf9bf1482a88cdc1cf",
+      "snapshot": {
+        "site/api/vite-plugins/naive-ui-css-layer/index.md": "77e928884c00038c73f8841b8844c58444edbd67168d84af7b6a25f80cd45b36"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/naive-ui-css-layer/index.md"
+      ]
+    },
+    "source:site/api/vite-plugins/naive-ui-css-layer/interfaces/NaiveUiCssLayerOptions.md": {
+      "fingerprint": "cc38f7fda62a402cd0d3595284a112dd95ee8ec2eb88574effcd72a8f71d2637",
+      "snapshot": {
+        "site/api/vite-plugins/naive-ui-css-layer/interfaces/NaiveUiCssLayerOptions.md": "a30434b9dd45bb3587edc416c401ed7ac1f947283a037182243856ae0c988946"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/naive-ui-css-layer/interfaces/NaiveUiCssLayerOptions.md"
+      ]
+    },
+    "source:site/api/vite-plugins/naive-ui-css-layer/interfaces/NaiveUiCssLayerPlugin.md": {
+      "fingerprint": "2d6150ba17ec8b0d0876d69f9a4c0b5f521d792ce35837cdbd956dcc9202c9e7",
+      "snapshot": {
+        "site/api/vite-plugins/naive-ui-css-layer/interfaces/NaiveUiCssLayerPlugin.md": "ae2b5ccbf7a6f11e733fa4ffd8ec0d2bfe412406d06c3c0c463bad17c7bfef21"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/naive-ui-css-layer/interfaces/NaiveUiCssLayerPlugin.md"
+      ]
+    },
+    "source:site/api/vite-plugins/naive-ui-css-layer/interfaces/UserPluginLike.md": {
+      "fingerprint": "fde67b7a13004a9a14bb11b835fb81f398997a4f62da37d0571a72fe87e8825c",
+      "snapshot": {
+        "site/api/vite-plugins/naive-ui-css-layer/interfaces/UserPluginLike.md": "e1b5ab6ca8c2726c135b9d946ea2decaf6c75a4a03160a42a5917853cbb192bc"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "evidence": [
+        "site/api/vite-plugins/naive-ui-css-layer/interfaces/UserPluginLike.md"
+      ]
+    },
+    "source:test/unit/eslint-rules/__snapshots__/eslintRules.test.ts.snap": {
+      "fingerprint": "c8e587d068172fbac390c3efd5797623c6fa82ff5dc59dc1bb307491333396f1",
+      "snapshot": {
+        "test/unit/eslint-rules/__snapshots__/eslintRules.test.ts.snap": "8b65e8a37481eb9469a6c29b3de1578d2f88816c12b9ebd9435dec61fa6f1b43"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
+      "evidence": [
+        "test/unit/eslint-rules/__snapshots__/eslintRules.test.ts.snap"
+      ]
+    },
+    "source:test/unit/vite-plugins/cssLayerOrder.test.ts": {
+      "fingerprint": "9e174b1123ff9ed6cd6f3628ec119394c73c94f99d4c2a91ba29841dc9f375e4",
+      "snapshot": {
+        "test/unit/vite-plugins/cssLayerOrder.test.ts": "f614deb5f0060d5a5e778bae5b317e9f530cfd49887ec617f9e89d23f1fca7d4"
+      },
+      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "outcome": "no-change",
+      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
+      "evidence": [
+        "test/unit/vite-plugins/cssLayerOrder.test.ts"
       ]
     }
   }

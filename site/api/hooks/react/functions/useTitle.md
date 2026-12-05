@@ -8,7 +8,7 @@
 
 > **useTitle**(`title`, `options?`): `void`
 
-Defined in: [react/useTitle.ts:19](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/hooks/src/react/useTitle.ts#L19)
+Defined in: [react/useTitle.ts:19](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/hooks/src/react/useTitle.ts#L19)
 
 设置页面标题
 - 轻量级，适用于无路由库时设置页面标题
