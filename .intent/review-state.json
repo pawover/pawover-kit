@@ -3115,16 +3115,15 @@
       ]
     },
     "source:.prettierignore": {
-      "fingerprint": "ff05ef30d60b8fb15a65e9b5efd19df19ccaf79ab4c94fc0f72ae27225784eeb",
+      "fingerprint": "a4840bb23824913ca4d756461308e382451605c081b36cf92aa5ae76f9c2f6b3",
       "snapshot": {
-        ".prettierignore": "bbe6a6a62086e3ab5bc8b606918bb437d0480913e409ff6c4b86eabe8902aaa1"
+        ".prettierignore": "b3892ccde32f1a1ee7308f7a6959aedf2bc7c78a64f00583fbe55373bb769312"
       },
-      "head": "351b08665e3e9a914cbe02ab8d774d82f3748f77",
+      "head": "0fda7ddeb9396d9983fa7e4d20d8dc7ae6842b1d",
       "outcome": "no-change",
-      "reason": ".prettierignore only excludes .intent/review-state.json from Prettier formatting; it changes no skill guidance, examples, exports, or runtime behavior.",
+      "reason": "发布准备：.prettierignore 收尾忽略 .intent 与 _artifacts，已核对，无技能指导变更",
       "evidence": [
-        "Changed: .prettierignore at 351b08665e3e9a914cbe02ab8d774d82f3748f77",
-        "The ignore entry only affects formatting of the intent review-state file"
+        "Changed: .prettierignore at 0fda7ddeb9396d9983fa7e4d20d8dc7ae6842b1d"
       ]
     },
     "source:test/unit/utils/scripts/bumpRoot.test.ts": {

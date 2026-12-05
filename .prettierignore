@@ -1,2 +1,2 @@
-# intent 工具以 JSON.stringify(obj, null, 2) 写出，经 prettier 重排会导致每次写入后行号抖动与多分支合并冲突
-.intent/review-state.json
+.intent
+_artifacts
