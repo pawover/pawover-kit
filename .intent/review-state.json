@@ -131,31 +131,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "8c85e198b3a4ce98fb895702a4628f64ce08f6f1ca4d4c5908e8899b53d284ed",
+      "fingerprint": "dfbff1c6ba05bc7ab9a86c14459289dfd60ee1d2c04aab0d0001aba07b9b58c2",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "b8035f90028401b4e91ba541a84bb726e92d7b17b157d43560f1f8208ffc6f8a",
+        "package.json": "a3a380e0bace32b30ffb045e8d81e00c2f49d02b0a401c8be825e348efab147f",
         "site/guide/import-paths.md": "1dd7257129de6bf0a59f71408292dc1a04d5a62e227ecdadd2a9c259364973c2",
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
         "skills/kit/SKILL.md": "83ed8cf5b107832bc87c65894a734471fdfd89b0735983c9df28f319b20506e1"
       },
-      "head": "3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b",
+      "head": "c18e389beb11fb4191650cfa0a769a71059b9350",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at 3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b"
+        "Changed: package.json at c18e389beb11fb4191650cfa0a769a71059b9350"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e8e9da5948805b01268e8873110ca06c9b81294e791bf863712c11fc0ec91215",
+      "fingerprint": "4010c392606de0cad1a203dc17057ffb3488fbba3bda08f39b2022693be1ed1c",
       "snapshot": {
         "_artifacts/domain_map.yaml": "daaab233c44aa75f8296a47b24a0e0724e2925c972d584475873d48d9aa9e16a",
         "_artifacts/skill_spec.md": "b757ffd91b38120758534bdf39a5b6c268a8a61393a9ff6ee9bc92ef4333707e",
         "_artifacts/skill_tree.yaml": "be730e3c64e47b6d284a5d137b564af997f7487bc5f9637890118ea134aaa135",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "b8035f90028401b4e91ba541a84bb726e92d7b17b157d43560f1f8208ffc6f8a",
+        "package.json": "a3a380e0bace32b30ffb045e8d81e00c2f49d02b0a401c8be825e348efab147f",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b5af9750d59bcb9d1c05872271c8b3c342f0ef2c4013a4d7a2299fc17abfc431",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "60aaaaa4a6c8f72424b96f6006d83d40e5d8c94220a1fd13973ae98548c3589d",
         "packages/eslint-rules/src/config.ts": "1792a2a1afa1213c32e0c5269932019f1eb803e5a75d7a631db45fd5eafa0620",
@@ -218,11 +218,11 @@
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
         "skills/kit/SKILL.md": "83ed8cf5b107832bc87c65894a734471fdfd89b0735983c9df28f319b20506e1"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "c18e389beb11fb4191650cfa0a769a71059b9350",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: _artifacts/skill_tree.yaml, packages/eslint-rules/skills/eslint-preset/SKILL.md, packages/eslint-rules/skills/eslint-preset/references/options.md, packages/eslint-rules/src/config.ts, packages/eslint-rules/src/core.typescript.ts, packages/eslint-rules/src/globs.ts, packages/utils/src/validate/validateUtil.ts at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: package.json at c18e389beb11fb4191650cfa0a769a71059b9350"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -262,15 +262,15 @@
       ]
     },
     "source:packages/eslint-rules/CHANGELOG.md": {
-      "fingerprint": "47f8d4a4267951ddd3f4f12e50c17edc16884825a73daff4b78b25d8ab920140",
+      "fingerprint": "945ff4cc414e4ae21c3278568f32fdfdaf7606ba16a25e87323944c266566b2c",
       "snapshot": {
-        "packages/eslint-rules/CHANGELOG.md": "5aab7348257017dc349becc3521bcfe748f41d21711e014d06f7a11f8c06dbb2"
+        "packages/eslint-rules/CHANGELOG.md": "3efe8d363d916483d66d50e0ab9d51253350d77f7392f8fbe67ed4f5749fec00"
       },
-      "head": "461e00d9ca367871ff075be3d4564616f69bdac2",
+      "head": "c18e389beb11fb4191650cfa0a769a71059b9350",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/eslint-rules/CHANGELOG.md at 461e00d9ca367871ff075be3d4564616f69bdac2"
+        "Changed: packages/eslint-rules/CHANGELOG.md at c18e389beb11fb4191650cfa0a769a71059b9350"
       ]
     },
     "source:packages/hooks/CHANGELOG.md": {
@@ -4659,15 +4659,15 @@
       ]
     },
     "source:packages/oxlint-rules/CHANGELOG.md": {
-      "fingerprint": "c6cf8ecdb7a11900569f9ae8fc1d4c0a1a3fb3cf934f7787d4266fb16d13f2f0",
+      "fingerprint": "f4bc7cee4479eea8586ec11ffb141f4fd03d2cc38650ce23baa30dbce521b5f6",
       "snapshot": {
-        "packages/oxlint-rules/CHANGELOG.md": "116da3114f600d6fb8383a704a5e92fc1851e5610090e2161c60055999bdea2e"
+        "packages/oxlint-rules/CHANGELOG.md": "e11d83a204aab55e8c6f5887500db66ceaea9cd1fcb358ee164169aa21520284"
       },
-      "head": "3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b",
+      "head": "c18e389beb11fb4191650cfa0a769a71059b9350",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/oxlint-rules/CHANGELOG.md at 3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b"
+        "Changed: packages/oxlint-rules/CHANGELOG.md at c18e389beb11fb4191650cfa0a769a71059b9350"
       ]
     },
     "source:packages/vite-plugins/CHANGELOG.md": {
@@ -4707,27 +4707,27 @@
       ]
     },
     "source:.changeset/eslint-rules-namespace.md": {
-      "fingerprint": "b150700869ca17bc55105d57fd92e97fc596314b6af438734323be7bc6c75d0d",
+      "fingerprint": "0f97257eaf74b802075712beaa1f06e923b6ef8a85cfb4683b67b1fcb7478134",
       "snapshot": {
-        ".changeset/eslint-rules-namespace.md": "fcf60aa318329ef7c23aec00f0361e92bbe789f03affcec96656cee554e31dca"
+        ".changeset/eslint-rules-namespace.md": null
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "c18e389beb11fb4191650cfa0a769a71059b9350",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/eslint-rules-namespace.md at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: .changeset/eslint-rules-namespace.md at c18e389beb11fb4191650cfa0a769a71059b9350"
       ]
     },
     "source:.changeset/oxlint-rules-unsupported-namespace.md": {
-      "fingerprint": "73bcb2ac8ef0af5a2edfc9d79b52d7e798fdd14950950d44d004d6aa58906a63",
+      "fingerprint": "7a8881426f906c6e114ddc1b5bd8f7caabfc77f5b1b9c5f4f5f27973f5ec4a0f",
       "snapshot": {
-        ".changeset/oxlint-rules-unsupported-namespace.md": "e6ad8c27aa8835f8af56cff5a8ef84771dd97b3efb58daedbac39a237440ab19"
+        ".changeset/oxlint-rules-unsupported-namespace.md": null
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "c18e389beb11fb4191650cfa0a769a71059b9350",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/oxlint-rules-unsupported-namespace.md at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: .changeset/oxlint-rules-unsupported-namespace.md at c18e389beb11fb4191650cfa0a769a71059b9350"
       ]
     },
     "source:packages/eslint-rules/src/core.importsSort.ts": {
@@ -4740,6 +4740,30 @@
       "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
       "evidence": [
         "Changed: packages/eslint-rules/src/core.importsSort.ts at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+      ]
+    },
+    "source:.changeset/pre/eslint-rules-namespace.md": {
+      "fingerprint": "bbba68a1ba95cf75ebdbd8c1bc093306fa6248cc549478c7e7f8ad0d14e5c4be",
+      "snapshot": {
+        ".changeset/pre/eslint-rules-namespace.md": "fcf60aa318329ef7c23aec00f0361e92bbe789f03affcec96656cee554e31dca"
+      },
+      "head": "c18e389beb11fb4191650cfa0a769a71059b9350",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/eslint-rules-namespace.md at c18e389beb11fb4191650cfa0a769a71059b9350"
+      ]
+    },
+    "source:.changeset/pre/oxlint-rules-unsupported-namespace.md": {
+      "fingerprint": "63e674a06f1fee219f663fde46c0ff88f58af340b7ac8642dbf2cd5b9ae31070",
+      "snapshot": {
+        ".changeset/pre/oxlint-rules-unsupported-namespace.md": "e6ad8c27aa8835f8af56cff5a8ef84771dd97b3efb58daedbac39a237440ab19"
+      },
+      "head": "c18e389beb11fb4191650cfa0a769a71059b9350",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/oxlint-rules-unsupported-namespace.md at c18e389beb11fb4191650cfa0a769a71059b9350"
       ]
     }
   }
