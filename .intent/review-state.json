@@ -133,33 +133,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "94ef93acee5d48b54a026c8e7a7e1e66e95079d54122dd7c897bce268928d652",
+      "fingerprint": "6e47f3257c16336e998cea369a26fe48612fb123fdbfaf86922401b2bb28cffb",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "666ea34abbe3a8c2bdfb5399928a6767d735ff8210e47fdffeb0443beeaadd01",
+        "package.json": "5f37e6280eb120f332061d1e5b16d801593569f4a6e006806b8445e780f4fde6",
         "site/guide/import-paths.md": "4ed78d2b7eb8ac31ff7deee06bc2c314a51bef5476d1e9a8a103638dd8c88342",
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
         "skills/kit/SKILL.md": "ed3b3ada3c14ead962d017944bd223991b4ebb907a759677aae558566c8f0669"
       },
-      "head": "6d0ed61bb1759bf4232032affbe1d587d6f8e27f",
-      "outcome": "updated",
-      "reason": "SKILL.md 同步 V8 后的包事实：description 与正文列举补入 @pawover/kit/vite-plugins 两个子路径，包计数由 6 改为 7，peer 表补 vite 行；导入路径表与根包 exports、新 API 名（createPluginCssLayerOrder 等）一致。",
+      "head": "461e00d9ca367871ff075be3d4564616f69bdac2",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "skills/kit/SKILL.md:8、:29-30、:56、:92-93 与 package.json:177-196 的子路径及 packages/vite-plugins/src/index.ts 导出一致",
-        "pnpm exec intent maintainer sync 输出：Synchronized _artifacts/skill_tree.yaml（description 同步）",
-        "pnpm exec intent validate skills/kit：✅ Validated 1 skill files — all passed"
+        "Changed: package.json at 461e00d9ca367871ff075be3d4564616f69bdac2"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "321dd176123c402e525e77072cc75be48dd4ead6558239371cb2f40eb6a59290",
+      "fingerprint": "0e05e269768935c0ad0308513f23d49142acdc00e60198a979f94603a4e4441b",
       "snapshot": {
         "_artifacts/domain_map.yaml": "daaab233c44aa75f8296a47b24a0e0724e2925c972d584475873d48d9aa9e16a",
         "_artifacts/skill_spec.md": "b757ffd91b38120758534bdf39a5b6c268a8a61393a9ff6ee9bc92ef4333707e",
         "_artifacts/skill_tree.yaml": "acdbeca08bc4477cd480fdc572855579b0461ab05a0caea87aa6eaffedc9e349",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "666ea34abbe3a8c2bdfb5399928a6767d735ff8210e47fdffeb0443beeaadd01",
+        "package.json": "5f37e6280eb120f332061d1e5b16d801593569f4a6e006806b8445e780f4fde6",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b1ac7c96c05f82d582411ad98b1efdc31836f027d1929d00b01c80993318dcd4",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "ca2e78222683b63519e3f3678836e0240e04ae111824953572dbd9f0eb51a6fb",
         "packages/eslint-rules/src/config.ts": "242375a84d7d146bef4e2112de91f32247c57cff9456f4ced25e94a536bcb1d0",
@@ -222,12 +220,11 @@
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
         "skills/kit/SKILL.md": "ed3b3ada3c14ead962d017944bd223991b4ebb907a759677aae558566c8f0669"
       },
-      "head": "6d0ed61bb1759bf4232032affbe1d587d6f8e27f",
-      "outcome": "updated",
-      "reason": "skills/kit/SKILL.md 的 description 变更后由 maintainer sync 重写 _artifacts/skill_tree.yaml 中 kit 条目的 description；domain_map 与 skill_spec 复核后无需改动，kit 的任务边界仍为「选择包与子路径」。",
+      "head": "461e00d9ca367871ff075be3d4564616f69bdac2",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "_artifacts/skill_tree.yaml 仅 kit description 三行变更（git diff 3 insertions / 2 deletions）",
-        "_artifacts/domain_map.yaml 与 skill_spec.md 本轮无变更，kit 条目任务与决策仍准确"
+        "Changed: package.json at 461e00d9ca367871ff075be3d4564616f69bdac2"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -267,15 +264,15 @@
       ]
     },
     "source:packages/eslint-rules/CHANGELOG.md": {
-      "fingerprint": "38db785195f01b622bdc016148430b5ebc6e77f7f4521db15d30e9a0af6afffe",
+      "fingerprint": "47f8d4a4267951ddd3f4f12e50c17edc16884825a73daff4b78b25d8ab920140",
       "snapshot": {
-        "packages/eslint-rules/CHANGELOG.md": "e23d67bf15ba68c9603e793ba894f9a237240b5fc0b32b5cdde3c851f744b997"
+        "packages/eslint-rules/CHANGELOG.md": "5aab7348257017dc349becc3521bcfe748f41d21711e014d06f7a11f8c06dbb2"
       },
-      "head": "6083c717ee9b822e3c17643fb6f34d2d3a3200f6",
+      "head": "461e00d9ca367871ff075be3d4564616f69bdac2",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/eslint-rules/CHANGELOG.md at 6083c717ee9b822e3c17643fb6f34d2d3a3200f6"
+        "Changed: packages/eslint-rules/CHANGELOG.md at 461e00d9ca367871ff075be3d4564616f69bdac2"
       ]
     },
     "source:packages/hooks/CHANGELOG.md": {
@@ -3140,39 +3137,39 @@
       ]
     },
     "source:.changeset/eslint-rules-named-export.md": {
-      "fingerprint": "2db8e42a4b1f3d79d1c0eca94e8c5e07c3e84049095d431fde8975b030825ca4",
+      "fingerprint": "a6f7246660c2a93d5604cbefb130da54c550ed5a510f331a289f74a0b57fa4d0",
       "snapshot": {
-        ".changeset/eslint-rules-named-export.md": "65331ff6c8739b969709e70a84418cfc6a392be9a42d0a2f26a4e78a4cb8b34d"
+        ".changeset/eslint-rules-named-export.md": null
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "461e00d9ca367871ff075be3d4564616f69bdac2",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        ".changeset/eslint-rules-named-export.md"
+        "Changed: .changeset/eslint-rules-named-export.md at 461e00d9ca367871ff075be3d4564616f69bdac2"
       ]
     },
     "source:.changeset/oxlint-rules-scaffold.md": {
-      "fingerprint": "fa830c20000337422662361dc91e7a6d02eb1e1c54a66ed794e44cff77d31c72",
+      "fingerprint": "1e0788f47590d0f51631372b5fd5b708b4e1dd7ff21826a9d2df6fb14c2df200",
       "snapshot": {
-        ".changeset/oxlint-rules-scaffold.md": "97900b624bb2e8b2192ef08368b4339f8a9a4cbccd3209e79e1f409cd60208fb"
+        ".changeset/oxlint-rules-scaffold.md": null
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "461e00d9ca367871ff075be3d4564616f69bdac2",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        ".changeset/oxlint-rules-scaffold.md"
+        "Changed: .changeset/oxlint-rules-scaffold.md at 461e00d9ca367871ff075be3d4564616f69bdac2"
       ]
     },
     "source:.changeset/vite-plugins-scaffold.md": {
-      "fingerprint": "f02457472a40ff53e012cf91021d9895d604b3771f387c7f07e20a25d35431b0",
+      "fingerprint": "34a27898ef6aa2e11b9219a252a7e281671051452f76cf3709c1d591ac616977",
       "snapshot": {
-        ".changeset/vite-plugins-scaffold.md": "c7cadb15cf2338f43c64ae30705d17010de5ea7d0e551e811457a6b66bf43469"
+        ".changeset/vite-plugins-scaffold.md": null
       },
-      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "head": "461e00d9ca367871ff075be3d4564616f69bdac2",
       "outcome": "no-change",
-      "reason": "变更说明与架构记录，不承载技能操作指引。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        ".changeset/vite-plugins-scaffold.md"
+        "Changed: .changeset/vite-plugins-scaffold.md at 461e00d9ca367871ff075be3d4564616f69bdac2"
       ]
     },
     "source:CONTEXT-MAP.md": {
@@ -4632,6 +4629,66 @@
       "reason": "仅中文数字写法统一（6 个方法 → 六个方法），不改变技术结论或 API 描述。",
       "evidence": [
         "site/examples/tree.md:3 文案变更，无 API 或示例调整"
+      ]
+    },
+    "source:.changeset/pre/eslint-rules-named-export.md": {
+      "fingerprint": "284568e17f8bc05e6fef5ca5fa03f1e1f8f94c5e23dd0d7379341e5878f46715",
+      "snapshot": {
+        ".changeset/pre/eslint-rules-named-export.md": "65331ff6c8739b969709e70a84418cfc6a392be9a42d0a2f26a4e78a4cb8b34d"
+      },
+      "head": "461e00d9ca367871ff075be3d4564616f69bdac2",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/eslint-rules-named-export.md at 461e00d9ca367871ff075be3d4564616f69bdac2"
+      ]
+    },
+    "source:.changeset/pre/oxlint-rules-scaffold.md": {
+      "fingerprint": "52b27e18591acf07489ab9a746976defbbb0f23f352b688ba565fb2ce01f475e",
+      "snapshot": {
+        ".changeset/pre/oxlint-rules-scaffold.md": "97900b624bb2e8b2192ef08368b4339f8a9a4cbccd3209e79e1f409cd60208fb"
+      },
+      "head": "461e00d9ca367871ff075be3d4564616f69bdac2",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/oxlint-rules-scaffold.md at 461e00d9ca367871ff075be3d4564616f69bdac2"
+      ]
+    },
+    "source:.changeset/pre/vite-plugins-scaffold.md": {
+      "fingerprint": "c46f147e8bc3c0898dcdc1f71b5815c0cc4a67f40c4d7a63811b0d0b80040efc",
+      "snapshot": {
+        ".changeset/pre/vite-plugins-scaffold.md": "c7cadb15cf2338f43c64ae30705d17010de5ea7d0e551e811457a6b66bf43469"
+      },
+      "head": "461e00d9ca367871ff075be3d4564616f69bdac2",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/vite-plugins-scaffold.md at 461e00d9ca367871ff075be3d4564616f69bdac2"
+      ]
+    },
+    "source:packages/oxlint-rules/CHANGELOG.md": {
+      "fingerprint": "f4e964a1f080c15e581223b15c490d0ab22415cc4f460391707b9e9a9cc167a5",
+      "snapshot": {
+        "packages/oxlint-rules/CHANGELOG.md": "0cd6cf1da484ae8989aa8da2294a26304575ca8cf8139b66f66bfef8197918c0"
+      },
+      "head": "461e00d9ca367871ff075be3d4564616f69bdac2",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "evidence": [
+        "Changed: packages/oxlint-rules/CHANGELOG.md at 461e00d9ca367871ff075be3d4564616f69bdac2"
+      ]
+    },
+    "source:packages/vite-plugins/CHANGELOG.md": {
+      "fingerprint": "da0ad6bd7c5e1bff44c2ed8148ddcc66d66bb548c496f2ac65f2652a7c6736e8",
+      "snapshot": {
+        "packages/vite-plugins/CHANGELOG.md": "d2bd738ad40431c1454a1e8e4728f64780fed50d1dbb731ee13c6e69d17a937b"
+      },
+      "head": "461e00d9ca367871ff075be3d4564616f69bdac2",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "evidence": [
+        "Changed: packages/vite-plugins/CHANGELOG.md at 461e00d9ca367871ff075be3d4564616f69bdac2"
       ]
     }
   }
