@@ -1,0 +1,23 @@
+[**@pawover/kit-eslint-rules**](../index.md)
+
+***
+
+[@pawover/kit-eslint-rules](../index.md) / PawoverESLintConfigNames
+
+# Type Alias: PawoverESLintConfigNames
+
+> **PawoverESLintConfigNames** = `DeepValue`\<*typeof* `LAYER_NAMES`\>
+
+Defined in: `packages/eslint-rules/src/config.ts`
+
+各配置层名称
+
+每层配置都带唯一 `name`，可配合 composer 的 `override(name, config)` 精确定位并覆盖。
+
+## Example
+
+```ts
+import type { PawoverESLintConfigNames } from "@pawover/kit-eslint-rules";
+
+const name: PawoverESLintConfigNames = "pawover/typescript/rules";
+```

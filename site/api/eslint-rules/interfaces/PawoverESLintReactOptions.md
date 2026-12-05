@@ -2,18 +2,18 @@
 
 ***
 
-[@pawover/kit-eslint-rules](../index.md) / ReactOptions
+[@pawover/kit-eslint-rules](../index.md) / PawoverESLintReactOptions
 
-# Interface: ReactOptions
+# Interface: PawoverESLintReactOptions
 
-Defined in: [config.ts:290](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/eslint-rules/src/config.ts#L290)
+Defined in: `packages/eslint-rules/src/config.ts`
 
 React 规则组选项
 
 ## Example
 
 ```ts
-const options: ReactOptions = {
+const options: PawoverESLintReactOptions = {
   compiler: "latest",
   overrides: { "react/no-implicit-key": "warn" },
   overridesTypeAware: { "react/no-unused-props": "off" },
@@ -22,15 +22,15 @@ const options: ReactOptions = {
 
 ## Extends
 
-- [`RulesOverrideOptions`](RulesOverrideOptions.md)
+- [`PawoverESLintRulesOverrideOptions`](PawoverESLintRulesOverrideOptions.md)
 
 ## Properties
 
 ### compiler?
 
-> `optional` **compiler?**: `boolean` \| [`ReactCompilerPreset`](../type-aliases/ReactCompilerPreset.md)
+> `optional` **compiler?**: `boolean` \| [`PawoverESLintReactCompilerPreset`](../type-aliases/PawoverESLintReactCompilerPreset.md)
 
-Defined in: [config.ts:310](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/eslint-rules/src/config.ts#L310)
+Defined in: `packages/eslint-rules/src/config.ts`
 
 React Compiler 规则切换
 
@@ -51,30 +51,30 @@ true
 #### Example
 
 ```ts
-const options: ReactOptions = { compiler: "latest" };
-const legacy: ReactOptions = { compiler: false };
+const options: PawoverESLintReactOptions = { compiler: "latest" };
+const legacy: PawoverESLintReactOptions = { compiler: false };
 ```
 
 ***
 
 ### overrides?
 
-> `optional` **overrides?**: `Partial`\<`RulesConfig`\>
+> `optional` **overrides?**: [`PawoverESLintRuleMap`](../type-aliases/PawoverESLintRuleMap.md)
 
-Defined in: [config.ts:212](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/eslint-rules/src/config.ts#L212)
+Defined in: `packages/eslint-rules/src/config.ts`
 
 覆盖该规则组的规则（与预设规则表浅合并，同名规则以本参数为准）
 
 #### Inherited from
 
-[`RulesOverrideOptions`](RulesOverrideOptions.md).[`overrides`](RulesOverrideOptions.md#overrides)
+[`PawoverESLintRulesOverrideOptions`](PawoverESLintRulesOverrideOptions.md).[`overrides`](PawoverESLintRulesOverrideOptions.md#overrides)
 
 ***
 
 ### overridesTypeAware?
 
-> `optional` **overridesTypeAware?**: `Partial`\<`RulesConfig`\>
+> `optional` **overridesTypeAware?**: [`PawoverESLintRuleMap`](../type-aliases/PawoverESLintRuleMap.md)
 
-Defined in: [config.ts:312](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/eslint-rules/src/config.ts#L312)
+Defined in: `packages/eslint-rules/src/config.ts`
 
 仅覆盖依赖类型信息的 react 规则（仅在开启 `typescript` 时生效）

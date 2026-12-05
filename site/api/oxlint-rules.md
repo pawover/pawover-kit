@@ -1,0 +1,103 @@
+# @pawover/kit-oxlint-rules
+
+纯原生 Oxlint 预设：只启用 Oxlint 内置规则与原生插件，不加载任何 ESLint JS 插件。规则值在编写期参考 `@pawover/kit-eslint-rules`，未覆盖项在本文声明；用户通过各组 `overrides` 覆盖预设值。两个包各自维护规则预设，不承诺跨版本行为一致。
+
+实测基准：oxlint `1.96.0`、tsrs `7.1.0-beta.tsrs9`。
+
+## 导出
+
+| 导出 | 说明 |
+| :--- | :--- |
+| `pawoverOxlint(options?)` | 返回纯 JSON 可序列化的 `PawoverOxlintConfig`，供 `oxlint.config.ts` 的 `extends` 使用；无默认导出 |
+| `generateOxlintConfig(options?)` | 返回带 `$schema` 的 JSON 文本，可写入 `.oxlintrc.json` |
+| `PawoverOxlintOptions` 等类型 | 全部公共类型使用 `PawoverOxlint*` 前缀 |
+| CLI `pawover-oxlint` | `--out <path>` 写入文件、`--check` 校验生成的配置、`-h` / `--help` |
+
+## 选项与六组
+
+```ts
+import { pawoverOxlint } from "@pawover/kit-oxlint-rules";
+
+export default {
+  extends: [
+    pawoverOxlint({
+      typescript: { typeAware: true },
+      imports: { overrides: { "import/no-cycle": "error" } },
+      react: true,
+      vue: true,
+    }),
+  ],
+};
+```
+
+| 组 | 规则数 | 启用方式 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `javascript` | 117 | 常开 | 只接受 `{ overrides }` |
+| `typescript` | 44 | `typescript: true` | 默认 `typeAware: true` |
+| `stylistic` | 0 | `stylistic: true` | 原生无 stylistic 插件，空表；保留组开关是为了参数形状对齐 |
+| `imports` | 6 | `imports: true` | `import/*` 原生插件 |
+| `react` | 38 | `react: true` | 含 hooks 规则；`react-hooks/*` 诊断 |
+| `vue` | 42 | `vue: true` | 仅 `<script>`，不含模板规则 |
+
+每组只接受 `{ overrides }`（`PawoverOxlintRulesOverrideOptions`）。优先级：分组 `overrides` > 预设值 > Oxlint 默认（`categories`）。severity 直接使用 `0 | 1 | 2`（Oxlint schema 同时接受 `"off" | "warn" | "error"`）。
+
+不提供：`mode`、`native`、顶层 `rules`、`jsPlugins`、`react.tier`、`react.compiler`、`vue.naming`、`antfu`、`importsSort`。
+
+## 纯原生边界
+
+- 不加载 ESLint JS 插件，不生成、不解析 `jsPlugins`；返回值是纯数据，不注册插件对象。
+- 不迁移 eslint-rules 的 `.override(name, config)` 链式能力。
+- 与 eslint-rules 无运行时依赖：不 import 对方、不共享数据模块、不读其构建产物。
+- Oxlint 独有规则的额外诊断属预期，不算与 ESLint 不一致。
+
+## 未覆盖项
+
+eslint-rules 中启用、但 Oxlint 无原生实现的规则记录在 `src/unsupported.ts`，只用于人工复核，不参与配置生成。
+
+| 组 | 未覆盖数 | 代表项 |
+| :--- | :--- | :--- |
+| `javascript` | 5 | `no-dupe-args`、`require-atomic-updates`、`no-octal`、`no-undef-init`、`strict` |
+| `typescript` | 2 | `ts/member-ordering`、`ts/typedef` |
+| `stylistic` | 63 | 原生无 stylistic 插件；全部 `stylistic/*` 启用项无对应 |
+| `imports` | 0 | 全部对齐 |
+| `vue` | 32 | script 中无原生对应的 Vue 规则（如 `vue/order-in-components`、`vue/define-macros-order`） |
+| `react` | 50 | 46 条无原生对应 + 4 条 type-aware |
+
+react 的 4 条 type-aware 启用项不写入配置：`no-implicit-key`、`no-implicit-ref`、`no-leaked-conditional-rendering`、`no-unused-props`。
+
+## TypeScript / tsrs
+
+`typescript: true` 默认写入 `options.typeAware: true`，实际检查依赖 `tsrs` 可执行文件（`dependencies` 固定 `7.1.0-beta.tsrs9`）。不需要类型信息时用逃生阀关闭：
+
+```ts
+pawoverOxlint({ typescript: { typeAware: false } });
+```
+
+## react 差异
+
+- hooks 诊断的 scope 是 `react-hooks/*`，而配置键是 `react/*`；升级 oxlint 时需复核该映射。
+- 5 条同名规则的选项不兼容，按 Oxlint 的选项能力写入，未传 ESLint 侧选项：`exhaustive-deps`、`rules-of-hooks`、`jsx-no-useless-fragment`、`dom-no-unknown-property`、`dom-no-unsafe-target-blank`。
+- 改名同义示例：`dom-no-dangerously-set-innerhtml` → `react/no-danger`、`dom-no-void-elements-with-children` → `react/void-dom-elements-no-children`。
+
+## vue 边界
+
+本包只覆盖 `<script>`，不检查模板（Oxlint 尚无模板 linting）。需要模板规则时自行组合 `@pawover/kit-eslint-rules` + ESLint；本包不做运行时联动。
+
+## 生成器与 CLI
+
+```bash
+pnpm exec pawover-oxlint --out .oxlintrc.json
+pnpm exec pawover-oxlint --check
+```
+
+- 输出仅原生字段：`$schema`、`plugins`、`categories`、`rules`、`options.typeAware`；不输出 `jsPlugins`。
+- `$schema` 固定为相对路径 `./node_modules/oxlint/configuration_schema.json`；`--out` 写入子目录时，该路径可能不指向实际 schema。
+- `--check` 调用 PATH 中的 `oxlint -c <path> --print-config`，需要已安装 `oxlint`。
+- CommonJS 项目仅警告不拒绝：写入 `.ts` / `.mts` / `.cts` 目标后提示 `oxlint.config.ts` 需要 ESM；不改变退出码，`.ts` 内容仍是 JSON 文本而非 `export default`。
+- 不改写用户 `oxlint.config.ts`，只打印或写出片段。
+
+## 抽样验证记录
+
+- 对齐抽样表：`test/unit/oxlint-rules/alignment.ts`（每组 1–3 条代表规则，回看 eslint-rules 原始值）。
+- 抽样双跑：`test/integration/oxlint-rules/sampleParity.test.ts`（javascript / typescript / imports / react / vue 各取代表规则，断言诊断存在性一致）。
+- 版本记录以 `node_modules/oxlint/package.json` 的 `1.96.0` 与 `tsrs` 固定版本为准；升级 oxlint 后需人工抽样复核，不设自动漂移守卫。

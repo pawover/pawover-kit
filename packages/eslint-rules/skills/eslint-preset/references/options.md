@@ -26,7 +26,8 @@ The factory emits layers in this order when the corresponding group is enabled:
 | `pawover/react/type-aware`             | React type-aware rules and `react.overridesTypeAware`.                                                                                                                                                                                |
 | `pawover/vue/setup`                    | Registers the `vue` plugin.                                                                                                                                                                                                           |
 | `pawover/vue/parser`                   | `vue-eslint-parser` with the `vue/vue` processor (consumes `vue/comment-directive` `clear` messages; without it each `clear` surfaces as an error), optionally delegating `<script>` to the TypeScript parser.                        |
-| `pawover/vue/rules`                    | Vue rule map and `vue.overrides`. Style shortcut keys (`naming` / `templateNaming` / `attributeNaming` / `eventNaming`) compile into rule overrides between the rule map default and `overrides`.                                     |
+| `pawover/vue/rules`                    | Vue script rule map and `vue.overrides`. Style shortcut keys (`naming` / `templateNaming` / `attributeNaming` / `eventNaming`) compile into rule overrides between the rule map default and `overrides`; they need the template layer, so `vueTemplate: false` produces none. |
+| `pawover/vue/template-rules`           | Vue template rule map and `vueTemplate.overrides` (not filtered by rule ownership; pass template rules only). The layer exists only when `vueTemplate` is enabled.                                                                   |
 
 Group names in layer names use kebab-case: `importsSort` becomes
 `imports-sort`.
@@ -34,9 +35,9 @@ Group names in layer names use kebab-case: `importsSort` becomes
 ## Option shapes
 
 ```ts
-import type { PawoverOptions } from "@pawover/kit-eslint-rules";
+import type { PawoverESLintOptions } from "@pawover/kit-eslint-rules";
 
-const options: PawoverOptions = {
+const options: PawoverESLintOptions = {
   javascript: { overrides: { "no-console": "error" } },
   typescript: {
     overrides: { "ts/consistent-type-definitions": ["error", "interface"] },
@@ -58,12 +59,16 @@ const options: PawoverOptions = {
     templateNaming: "PascalCase",
     overrides: { "vue/multi-word-component-names": "off" },
   },
+  vueTemplate: {
+    overrides: { "vue/html-self-closing": "error" },
+  },
 };
 ```
 
 `javascript` is always enabled; its option only accepts overrides. All other
 groups accept `true` or an options object. Each group's `overrides` is merged
-into that group's rule map at generation time.
+into that group's rule map at generation time. `vueTemplate` follows `vue` when
+omitted; `vue: false, vueTemplate: true` checks templates only.
 
 ## Style quick switches
 
@@ -132,9 +137,9 @@ The returned value is a `FlatConfigComposer` and inherits `Promise`. Useful
 methods:
 
 ```ts
-import pawover from "@pawover/kit-eslint-rules";
+import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
-const config = pawover({ typescript: true })
+const config = pawoverESLint({ typescript: true })
   .append({ rules: { "no-console": "error" } })
   .prepend({ files: ["**/*.ts"], rules: { "no-console": "warn" } })
   .override("pawover/typescript/rules", {

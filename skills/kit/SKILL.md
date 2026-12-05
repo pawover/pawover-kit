@@ -4,7 +4,7 @@ description: >-
   Use when installing @pawover/kit or choosing between the root package, a
   standalone subpackage, and a subpath such as @pawover/kit/utils,
   @pawover/kit/hooks/react, @pawover/kit/types/global,
-  @pawover/kit/eslint-rules, or @pawover/kit/zod; also use when an import fails
+  @pawover/kit/eslint-rules, @pawover/kit/oxlint-rules, or @pawover/kit/zod; also use when an import fails
   because the root entry only re-exports @pawover/kit-utils, the hooks root
   export is empty, or an optional peer dependency is missing.
 metadata:
@@ -24,9 +24,9 @@ sources:
 # Choose a `@pawover/kit` entry point
 
 `@pawover/kit` is a thin re-export package. Its root `.` entry only re-exports
-`@pawover/kit-utils`; types, hooks, the ESLint preset, and Zod schemas are
-published through subpaths. The five standalone subpackages are also published
-separately.
+`@pawover/kit-utils`; types, hooks, the ESLint / Oxlint presets, and Zod schemas
+are published through subpaths. The six standalone subpackages are also
+published separately.
 
 ## Setup
 
@@ -84,7 +84,8 @@ pnpm add zod
 | `@pawover/kit/types/react/global` | Type-only React ambient entry; configure it in `tsconfig.types` |
 | `@pawover/kit/hooks/react` | React hooks |
 | `@pawover/kit/hooks/alova` | Alova hooks |
-| `@pawover/kit/eslint-rules` | ESLint flat config preset |
+| `@pawover/kit/eslint-rules` | ESLint flat config preset (named export `pawoverESLint`) |
+| `@pawover/kit/oxlint-rules` | Pure-native Oxlint preset (named exports `pawoverOxlint` / `generateOxlintConfig`) |
 | `@pawover/kit/zod` | Prebuilt Zod v4 schemas |
 
 ```ts
@@ -92,7 +93,8 @@ import { TypeUtil, TreeUtil } from "@pawover/kit/utils";
 import { useMount } from "@pawover/kit/hooks/react";
 import { useAlovaRequest } from "@pawover/kit/hooks/alova";
 import type { AnyObject } from "@pawover/kit/types";
-import pawover from "@pawover/kit/eslint-rules";
+import { pawoverESLint } from "@pawover/kit/eslint-rules";
+import { pawoverOxlint } from "@pawover/kit/oxlint-rules";
 import { id } from "@pawover/kit/zod";
 
 const value: AnyObject = { enabled: true };
@@ -133,9 +135,11 @@ project.
 
 ### ESM and CJS
 
-Most packages publish both ESM and CJS. `@pawover/kit-eslint-rules` is ESM-only;
-CommonJS consumers load it through Node's `require(esm)` support. Use `import`
-in new code unless the surrounding tool requires `require`.
+Most packages publish both ESM and CJS. `@pawover/kit-eslint-rules` and
+`@pawover/kit-oxlint-rules` are ESM-only; CommonJS consumers load them through
+Node's `require(esm)` support and read the named exports, for example
+`require("@pawover/kit/eslint-rules").pawoverESLint`. Use `import` in new code
+unless the surrounding tool requires `require`.
 
 ## Common mistakes
 
@@ -157,18 +161,18 @@ import { useAlovaRequest } from "@pawover/kit/hooks/alova";
 
 ### Expecting the root `.` entry to export everything
 
-The root entry only re-exports `@pawover/kit-utils`. `id`, `pawover`, `useMount`,
-and `AnyObject` must come from their subpaths:
+The root entry only re-exports `@pawover/kit-utils`. `id`, `pawoverESLint`,
+`useMount`, and `AnyObject` must come from their subpaths:
 
 ```ts no-check
-import { id, pawover, useMount } from "@pawover/kit";
+import { id, pawoverESLint, useMount } from "@pawover/kit";
 ```
 
 Use:
 
 ```ts
 import { id } from "@pawover/kit/zod";
-import pawover from "@pawover/kit/eslint-rules";
+import { pawoverESLint } from "@pawover/kit/eslint-rules";
 import { useMount } from "@pawover/kit/hooks/react";
 ```
 

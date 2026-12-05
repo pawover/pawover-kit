@@ -3,26 +3,26 @@
   "baseline": "948686cbd56793d76e9585d18b4c63fe33073070",
   "items": {
     "skill:packages/eslint-rules/skills/eslint-preset/SKILL.md": {
-      "fingerprint": "22be8e2b4d62ea878fefb7b5f7aa5c4e812f9fcb4c36679923c3bbfe41113c36",
+      "fingerprint": "59246453e45079ce32388ca63f5322534bb09fb5b66d7850592ae6776e91ffde",
       "snapshot": {
-        "packages/eslint-rules/skills/eslint-preset/SKILL.md": "bfbd5781f94ef3de3afded601d9d4831b9f006843f4ce8745793a736106f44b5",
-        "packages/eslint-rules/skills/eslint-preset/references/options.md": "ff9cfa4be8a2af15fc8b71c4b7d5e7c7d231c624b975d7a7b1d05f9251efbd02",
-        "packages/eslint-rules/src/config.ts": "18ffcedf629e4e1c9b8508a267cf33579b213cb25ec4557f8bb7e7417c7d237d",
+        "packages/eslint-rules/skills/eslint-preset/SKILL.md": "3245a0453aa0892f6ecda976f6c281f95e1abf1050427a53241aa060a46e02b7",
+        "packages/eslint-rules/skills/eslint-preset/references/options.md": "d6e9b33530c9dfe370bb839997b6420190ac43d9d4cc9f60be00a7765f9a6c61",
+        "packages/eslint-rules/src/config.ts": "242375a84d7d146bef4e2112de91f32247c57cff9456f4ced25e94a536bcb1d0",
         "packages/eslint-rules/src/core.javascript.ts": "3d7dfe2587a87745424aa8164b00de8d34f6c6453c1840f528225a5e2d11c408",
         "packages/eslint-rules/src/core.react.ts": "2b9cf7c1c8bec0befd530dad2b082d0042f56453e9ce61961ff679d56a5f7666",
         "packages/eslint-rules/src/core.stylistic.ts": "4efe4a8576d0b37f2e7276dbe4fb6e1920f891f6e370f89ab0c9a664f9632026",
         "packages/eslint-rules/src/core.typescript.ts": "f8a757a8e9191ae9466673f06d72f1729619061b984f4a0be78d4cf64743cb1e",
-        "packages/eslint-rules/src/core.vue.ts": "94681cad2ee9c8158428059b2f98e6ed5970e0b09d848a7a975f48008bf8a4d4",
+        "packages/eslint-rules/src/core.vue.ts": "069bb54421974870f710f368cee10d731439b05ad959d30e487e6ae097639d18",
         "packages/eslint-rules/src/globExclude.ts": "eb3f70c085e2ca04c89eabf5bfb3395fb098c07602de9d0edebaeba1ba4da92e",
         "packages/eslint-rules/src/globs.ts": "29738d6a5b3e58d1dc6b689d70608f312bc9cab2f1f65f837c01acc61e1fb5ac",
-        "packages/eslint-rules/src/index.ts": "856e5680836f469aead5410094746eea2e5369f42176603d3026f955cc5c446b",
-        "packages/eslint-rules/src/reactCompiler.ts": "92461558842e11be529aa21d1f8d279b02ffd3b0eebbcf385eee4a320113461a"
+        "packages/eslint-rules/src/index.ts": "d73d3d6fc8d490992fbf6ed75647e116e7dc2f9b03a01c299e71273bc07b0f18",
+        "packages/eslint-rules/src/reactCompiler.ts": "23393647f7d13bb291748f24a4e3243422eda61ed1aa33b43229dedb9290f48e"
       },
-      "head": "bbad71c0ed2df7da7ccb91acbabe2d7f4d0d3aa8",
-      "outcome": "no-change",
-      "reason": "SKILL.md 与 references/options.md 只描述分组、层名与快捷开关，未声明 vue 规则默认值或宏变量命名；规则选项改动不影响任何已写指引。",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "updated",
+      "reason": "同步命名导出 pawoverESLint、vue/vueTemplate 拆分、PawoverESLint* 类型前缀与 oxlint-rules 子路径；示例统一命名导入。",
       "evidence": [
-        "packages/eslint-rules/src/core.vue.ts:1259；packages/eslint-rules/skills/eslint-preset/SKILL.md 全文；packages/eslint-rules/skills/eslint-preset/references/options.md 全文（grep macro|defineEmits 仅命中无关单词 emits）"
+        "packages/eslint-rules/skills/eslint-preset/SKILL.md"
       ]
     },
     "skill:packages/hooks/skills/alova-hooks/SKILL.md": {
@@ -132,43 +132,43 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "f27edab647064ed0eb0911ee5dabe056f20db8a49c70a7adf000042ecc3714a0",
+      "fingerprint": "1d3ef5c990c11e9ba64928a00259ee0b33f296408ae40ee9a4efd038cf37d9c7",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "e362a4e45befddc3ecb7ffa971fb06378c902760ed631f90cb55444318be4338",
-        "site/guide/import-paths.md": "4328a8580b56abcedf33e0ee66c76a7c746ca84e6e49fde19984999fc60ac0c2",
-        "site/guide/installation.md": "b602a655c99affcd239443ef1bddf462630fd6d0a05a2a1f57b4c9554ff7e435",
-        "skills/kit/SKILL.md": "36a8af5a863ea15f42b0de249c594a0e4f1e34cac08a8ea6e1e7ac0e35efd664"
+        "package.json": "666ea34abbe3a8c2bdfb5399928a6767d735ff8210e47fdffeb0443beeaadd01",
+        "site/guide/import-paths.md": "4090d125723b17a63e783c31e63409cd2e73b960e9f5cefaed05b6b17b7bd26a",
+        "site/guide/installation.md": "7d1c2841c251a6d69c22709dcfb2b4d8963174e04b6afe56189e8462a3152934",
+        "skills/kit/SKILL.md": "4215ad430a408f5e776b7fbc0fee3fb92c0c70c268a6da559c14b4560e27db97"
       },
-      "head": "afe1f476d975dc27833e358f0d96fba8f37fac01",
-      "outcome": "no-change",
-      "reason": "Post-release baseline sync: package.json version fields updated to the published stable versions and .changeset/pre archive removed; no exports, source, or guidance content changed.",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "updated",
+      "reason": "同步命名导出 pawoverESLint、vue/vueTemplate 拆分、PawoverESLint* 类型前缀与 oxlint-rules 子路径；示例统一命名导入。",
       "evidence": [
-        "Changed: package.json at afe1f476d975dc27833e358f0d96fba8f37fac01"
+        "skills/kit/SKILL.md"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "424a8f35881a0f496650cfd3156e4191bcbd1f55af6fc66c5e41f24ee2e360d0",
+      "fingerprint": "e9f77097b3f6665c86fda0ae3af119f9ebd2db432fd0f7517aac11dd54e5d39b",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "2eafeb2a0f71c7993bb4b6d576a18fd5373ba0939c29aeafc18dbfb3308b916c",
+        "_artifacts/domain_map.yaml": "daaab233c44aa75f8296a47b24a0e0724e2925c972d584475873d48d9aa9e16a",
         "_artifacts/skill_spec.md": "b757ffd91b38120758534bdf39a5b6c268a8a61393a9ff6ee9bc92ef4333707e",
-        "_artifacts/skill_tree.yaml": "a5fe5f242193fce6bfe388024b9256022376dca0075bab69e27c8cf99a215ffc",
+        "_artifacts/skill_tree.yaml": "f33a304d2571f069c34dd6d963b5584a247d5f4e12a9cbe95bd2673e8c896bf3",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "e362a4e45befddc3ecb7ffa971fb06378c902760ed631f90cb55444318be4338",
-        "packages/eslint-rules/skills/eslint-preset/SKILL.md": "bfbd5781f94ef3de3afded601d9d4831b9f006843f4ce8745793a736106f44b5",
-        "packages/eslint-rules/skills/eslint-preset/references/options.md": "ff9cfa4be8a2af15fc8b71c4b7d5e7c7d231c624b975d7a7b1d05f9251efbd02",
-        "packages/eslint-rules/src/config.ts": "18ffcedf629e4e1c9b8508a267cf33579b213cb25ec4557f8bb7e7417c7d237d",
+        "package.json": "666ea34abbe3a8c2bdfb5399928a6767d735ff8210e47fdffeb0443beeaadd01",
+        "packages/eslint-rules/skills/eslint-preset/SKILL.md": "3245a0453aa0892f6ecda976f6c281f95e1abf1050427a53241aa060a46e02b7",
+        "packages/eslint-rules/skills/eslint-preset/references/options.md": "d6e9b33530c9dfe370bb839997b6420190ac43d9d4cc9f60be00a7765f9a6c61",
+        "packages/eslint-rules/src/config.ts": "242375a84d7d146bef4e2112de91f32247c57cff9456f4ced25e94a536bcb1d0",
         "packages/eslint-rules/src/core.javascript.ts": "3d7dfe2587a87745424aa8164b00de8d34f6c6453c1840f528225a5e2d11c408",
         "packages/eslint-rules/src/core.react.ts": "2b9cf7c1c8bec0befd530dad2b082d0042f56453e9ce61961ff679d56a5f7666",
         "packages/eslint-rules/src/core.stylistic.ts": "4efe4a8576d0b37f2e7276dbe4fb6e1920f891f6e370f89ab0c9a664f9632026",
         "packages/eslint-rules/src/core.typescript.ts": "f8a757a8e9191ae9466673f06d72f1729619061b984f4a0be78d4cf64743cb1e",
-        "packages/eslint-rules/src/core.vue.ts": "94681cad2ee9c8158428059b2f98e6ed5970e0b09d848a7a975f48008bf8a4d4",
+        "packages/eslint-rules/src/core.vue.ts": "069bb54421974870f710f368cee10d731439b05ad959d30e487e6ae097639d18",
         "packages/eslint-rules/src/globExclude.ts": "eb3f70c085e2ca04c89eabf5bfb3395fb098c07602de9d0edebaeba1ba4da92e",
         "packages/eslint-rules/src/globs.ts": "29738d6a5b3e58d1dc6b689d70608f312bc9cab2f1f65f837c01acc61e1fb5ac",
-        "packages/eslint-rules/src/index.ts": "856e5680836f469aead5410094746eea2e5369f42176603d3026f955cc5c446b",
-        "packages/eslint-rules/src/reactCompiler.ts": "92461558842e11be529aa21d1f8d279b02ffd3b0eebbcf385eee4a320113461a",
+        "packages/eslint-rules/src/index.ts": "d73d3d6fc8d490992fbf6ed75647e116e7dc2f9b03a01c299e71273bc07b0f18",
+        "packages/eslint-rules/src/reactCompiler.ts": "23393647f7d13bb291748f24a4e3243422eda61ed1aa33b43229dedb9290f48e",
         "packages/hooks/skills/alova-hooks/SKILL.md": "69f66a5e53b02b5c2e7a303aa144689a2ad470b5247f72e76d15a7c767a565ae",
         "packages/hooks/skills/react-hooks/SKILL.md": "a14741e9e8a617cfbad0edab42858f3e96aa7659aed683f4b5c04f11472a9477",
         "packages/hooks/src/alova/createBeforeRequestMiddleware.ts": "ce926b2ec582ca2c0a7b44ad97281801331413cb22f857816b9fe9f62aa695e5",
@@ -215,15 +215,15 @@
         "packages/zod/src/index.ts": "8754f6ec4cf4e7256101b0df9b78816339947dd7e20414ec30a1a122f7e55071",
         "packages/zod/src/server.ts": "c48d780e73198f778237bbfefc0dd1fc23d8f88779f546f26a17c055142339f8",
         "packages/zod/src/type.ts": "fc3c9ddb656dfcabc9515d6f725329f048c2bc932e0306cf639772b672a72e52",
-        "site/guide/import-paths.md": "4328a8580b56abcedf33e0ee66c76a7c746ca84e6e49fde19984999fc60ac0c2",
-        "site/guide/installation.md": "b602a655c99affcd239443ef1bddf462630fd6d0a05a2a1f57b4c9554ff7e435",
-        "skills/kit/SKILL.md": "36a8af5a863ea15f42b0de249c594a0e4f1e34cac08a8ea6e1e7ac0e35efd664"
+        "site/guide/import-paths.md": "4090d125723b17a63e783c31e63409cd2e73b960e9f5cefaed05b6b17b7bd26a",
+        "site/guide/installation.md": "7d1c2841c251a6d69c22709dcfb2b4d8963174e04b6afe56189e8462a3152934",
+        "skills/kit/SKILL.md": "4215ad430a408f5e776b7fbc0fee3fb92c0c70c268a6da559c14b4560e27db97"
       },
-      "head": "afe1f476d975dc27833e358f0d96fba8f37fac01",
-      "outcome": "no-change",
-      "reason": "Post-release baseline sync: package.json version fields updated to the published stable versions and .changeset/pre archive removed; no exports, source, or guidance content changed.",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "updated",
+      "reason": "同步 _artifacts/skill_tree.yaml 以匹配更新后的 eslint-preset 与 kit skill（命名导出、vueTemplate、oxlint-rules 子路径）。",
       "evidence": [
-        "Changed: package.json at afe1f476d975dc27833e358f0d96fba8f37fac01"
+        "Changed: _artifacts/skill_tree.yaml at b9bcbb4ead55058858133aad79e68bbb590f775d"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -335,231 +335,231 @@
       ]
     },
     "source:site/api/eslint-rules/functions/default.md": {
-      "fingerprint": "254d29680f14d0c9c5e616cca5a6b97ca27fed109c1bb7098562bfd27bdc5af7",
+      "fingerprint": "71b234554c21a8264ddcd1184e796eb72ec6e728c8ee081ef322687d0e3bd506",
       "snapshot": {
-        "site/api/eslint-rules/functions/default.md": "0f6041f9a28bec891ff915b95b14b347dbdca09f0f36fffe27a10a6f81e488fe"
+        "site/api/eslint-rules/functions/default.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; reflects updated source types, no skill guidance impact.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "site/api/eslint-rules/functions/default.md regenerated from updated source"
+        "site/api/eslint-rules/functions/default.md"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverOptions.md": {
-      "fingerprint": "328cf07402a2757e4b7de0fab5f35102da491d016b6e0b8b0de16befb89e335f",
+      "fingerprint": "6084dd8c428a04b7fbb32d24b5500a7df28599b2a441b20ae845f716c58f3257",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverOptions.md": "76704c8f855a21bb84e2cfd5a4fe6c8eefacaa81c290aa0607e40f3fdf9dfb7d"
+        "site/api/eslint-rules/interfaces/PawoverOptions.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; no skill guidance impact.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "regenerated from updated source"
+        "site/api/eslint-rules/interfaces/PawoverOptions.md"
       ]
     },
     "source:site/api/eslint-rules/interfaces/ReactOptions.md": {
-      "fingerprint": "17be22f54b4d1e21339a0adc8e8ce0cc92100101be3819b85e62714ec3fe846d",
+      "fingerprint": "e8beeef0463022abf6f0bf2aa24b0a34fc13f017ee9b8e7e4cd45243e24d1fc6",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/ReactOptions.md": "82b4174ad7911a4f7d0fd3a5f06aa7aeadc44571c0a917dad7cc06842e9d7a0c"
+        "site/api/eslint-rules/interfaces/ReactOptions.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; no skill guidance impact.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "regenerated from updated source"
+        "site/api/eslint-rules/interfaces/ReactOptions.md"
       ]
     },
     "source:site/api/eslint-rules/interfaces/RulesOverrideOptions.md": {
-      "fingerprint": "dacd7b08ab13fbd2083e225f967201a412d06153a631efd80faf037be68fb169",
+      "fingerprint": "62cd38f0845e1beb0d099121c3c62fc87abbdab868b17765b762a6a0f9c2cbf3",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/RulesOverrideOptions.md": "eb518ce2251611593c03774941deec27f239e97eb2db8e6eb8138a2c983db029"
+        "site/api/eslint-rules/interfaces/RulesOverrideOptions.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; no skill guidance impact.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "regenerated from updated source"
+        "site/api/eslint-rules/interfaces/RulesOverrideOptions.md"
       ]
     },
     "source:site/api/eslint-rules/interfaces/TypeScriptOptions.md": {
-      "fingerprint": "9fd9fce3b91615a365cc56c2994891e42b13818400b7cf50c0d602185d04f499",
+      "fingerprint": "f944cf1159e678896ab7269da0e9a88a131adf093a763aa3f521311fda0b5196",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/TypeScriptOptions.md": "4c395c73a5e7689c80667d4445fe6c62cb390f7e8b2defa61bf57c4d32786650"
+        "site/api/eslint-rules/interfaces/TypeScriptOptions.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; no skill guidance impact.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "regenerated from updated source"
+        "site/api/eslint-rules/interfaces/TypeScriptOptions.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/ConfigLayer.md": {
-      "fingerprint": "3e4b1de2a208c272dcf8c154bc1ba9a4e7ecacc7cbc03faa754f72209dabf202",
+      "fingerprint": "ccba8b98faf2a2c544b2d6944b48d436834806096eaa5fa1625e80a3d83269e2",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/ConfigLayer.md": "abc92f8dc92115db52c47efb70a0b2dd24e9e2b8c3e20fb5bb53e09ab9442619"
+        "site/api/eslint-rules/type-aliases/ConfigLayer.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; no skill guidance impact.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "regenerated from updated source"
+        "site/api/eslint-rules/type-aliases/ConfigLayer.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/ConfigNames.md": {
-      "fingerprint": "ffe49ec84a1c2242d3c8aa818c4110402dc16ed5954b25622bc2ed0fcf311414",
+      "fingerprint": "d5f256d7ad14adb9d9e0811ba3c5fd0cef31b1f8f058bd0dd4f360a4908a4c96",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/ConfigNames.md": "ab98f0762a0fb11df8a192994ab54b50032cad23856c152f112616fd1f744e62"
+        "site/api/eslint-rules/type-aliases/ConfigNames.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; no skill guidance impact.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "regenerated from updated source"
+        "site/api/eslint-rules/type-aliases/ConfigNames.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverUserConfig.md": {
-      "fingerprint": "fd2816282a3e1a0d3a2c0e2cdec3cbde9f039084044b97bb1d249474e4528ed4",
+      "fingerprint": "3e4f04091cff03113f079f9bb204742a230d1b6c4b665b8e434376aae30ddd2e",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverUserConfig.md": "69d00e2e05ec4caf17074811945f284c5367145fafea3c3a8f8889437367f9db"
+        "site/api/eslint-rules/type-aliases/PawoverUserConfig.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; no skill guidance impact.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "regenerated from updated source"
+        "site/api/eslint-rules/type-aliases/PawoverUserConfig.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/ReactCompilerPreset.md": {
-      "fingerprint": "c166e34fc9c73c474d36e4caee9fddadd1df19f4bcfe68c3d7ad7ead2d0c7307",
+      "fingerprint": "83f987587b360ccf28fc95b79da26f1e348fd6b9c92da7f4f05bb5e9ed3923a9",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/ReactCompilerPreset.md": "b83bc91caf33234e2210a6fc1d4a47acd5ed4a22f61237ed551232ef4441653d"
+        "site/api/eslint-rules/type-aliases/ReactCompilerPreset.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/ReactCompilerPreset.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/eslint-rules/type-aliases/ReactCompilerPreset.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/RuleConfig.md": {
-      "fingerprint": "be50095d18a0626d56d1f718cafe6ae4af97dac1aef7e8af9e7ab95502d00b6e",
+      "fingerprint": "b25a8dbb93e1ab4ccec2664de28a4ada1dc5e523e8a0b3278643e18e46d9863b",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/RuleConfig.md": "0ea8af03783fecea0b718cb2c8d0ad4f66fbfbcaf064788c2aab08d7435b4753"
+        "site/api/eslint-rules/type-aliases/RuleConfig.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; no skill guidance impact.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "regenerated from updated source"
+        "site/api/eslint-rules/type-aliases/RuleConfig.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/RuleMap.md": {
-      "fingerprint": "fb9219e039c30173c3c4bf940f746a718d77759ab930f9362e96a70fed469f2d",
+      "fingerprint": "28e0abbdef1a78d3d022270289addccb98cca21277ce8a9b172f15db7b387459",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/RuleMap.md": "d5b80fb770d4e77383a8c36fa68ff910c56d2dc2d4b806474d3b6ab20ba5d9b3"
+        "site/api/eslint-rules/type-aliases/RuleMap.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; no skill guidance impact.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "regenerated from updated source"
+        "site/api/eslint-rules/type-aliases/RuleMap.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/Severity.md": {
-      "fingerprint": "8efe6c2dbff0e67c90aabea8f2bfca96a400c6d9587b9ac358db5509be72c5f3",
+      "fingerprint": "e16774643ef8f0c58893c9840742d3fab7ef37e80c276a56c337436c6002ffa0",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/Severity.md": "853384c53cf0eb7002c2ef707f037f3b4dc0aea9eeead3992bab9e0e9e3a1554"
+        "site/api/eslint-rules/type-aliases/Severity.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; no skill guidance impact.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "regenerated from updated source"
+        "site/api/eslint-rules/type-aliases/Severity.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/SeverityLevel.md": {
-      "fingerprint": "70d0ae411f361220542ff1b269c9d53320a24d7d441349cd8be5cb854ba3a61d",
+      "fingerprint": "c39651f836bd6b32a89c9af919d33f490d1b4200f03cf84998c2b9a193fc31fe",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/SeverityLevel.md": "6e14f30b2e9ec44bb363a459f5facdc6e0bba94909e3e1a7f2cf5d7ee567e067"
+        "site/api/eslint-rules/type-aliases/SeverityLevel.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; no skill guidance impact.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "regenerated from updated source"
+        "site/api/eslint-rules/type-aliases/SeverityLevel.md"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/SeverityName.md": {
-      "fingerprint": "1f6f07313a1560e2ac0b96aac1c084dc47422ee5f416e8b3c65f714c004dad7c",
+      "fingerprint": "9879477c818438e2ad24783415d523be04801a60fef8aab86c6f49e3a0f2b0ba",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/SeverityName.md": "208e7ae8aee737bf34339f516639a7d0c0927dd187cd1a42a1ee47ac0c214b3a"
+        "site/api/eslint-rules/type-aliases/SeverityName.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; no skill guidance impact.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "regenerated from updated source"
+        "site/api/eslint-rules/type-aliases/SeverityName.md"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_EXCLUDE.md": {
-      "fingerprint": "95692ce686a2104ca2d3732a14fe9f451a270402e51409b2d2c87ca9947f09b8",
+      "fingerprint": "9f630bf6180323ec0ed72ba469c288b202fd35f469ea1a195200b56ef099bfab",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_EXCLUDE.md": "31e6461e7b84247956ed6195a107f4c377d1ee1d15ea4bb416e109fc94a920a7"
+        "site/api/eslint-rules/variables/GLOB_EXCLUDE.md": "23498f3907418e2d0026d98a6440437df8c59d142a8e09f39b1c10cf519da815"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_EXCLUDE.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/eslint-rules/variables/GLOB_EXCLUDE.md"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_JSX.md": {
-      "fingerprint": "1f2a7de4e290c2d3eb6073b17921123acafc5c40d2b0f2822fd8759bf3742e37",
+      "fingerprint": "b9445efb9f184aaa717342db22043eeea3284cd15a194456874dc1b40ead34e2",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_JSX.md": "8dfb3b3c979cff1b5c452cd1808291c15854c7303dd63860b399626e869f0abc"
+        "site/api/eslint-rules/variables/GLOB_JSX.md": "b2e85101773d957b686efa3801732be6b5923ffde9b294c13edf0454f3027a7e"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_JSX.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/eslint-rules/variables/GLOB_JSX.md"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_SOURCE.md": {
-      "fingerprint": "5467de05debe12f22af9e8207d973845642660c7699c3e04d9b2701f0ced9134",
+      "fingerprint": "e6dafd50b419ebcfedcde1aeab80ac94dc17075dbd9c926e2ea6e3ec7faa90d3",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_SOURCE.md": "19196b8e99fa58b393de5e7dcad9bbf23b7838a2275ea3ce81941028d1acaa18"
+        "site/api/eslint-rules/variables/GLOB_SOURCE.md": "bf5e79101e427d287ec1bf781807709ecfbca5636a8345e2e8252fb33cbaa85a"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_SOURCE.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/eslint-rules/variables/GLOB_SOURCE.md"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md": {
-      "fingerprint": "fa781a81e7dc791e245e0477960fee9d7c1e8f6537d92a153438c952b9417cbc",
+      "fingerprint": "6bf45c57bd2ee1be9dfdc9d937706edd66e735e451dc6c631eb06cc81b78c35e",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md": "9ca146fcd1cd4a7972575f267573fd808f354cfaa4cd61e4db0bfeb75a74cb3e"
+        "site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md": "9887bfd0a8aea7041116d9e46591cb512ebd7772536863db44665159ed53699b"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_VUE.md": {
-      "fingerprint": "d97e134b9181bbc7a91ae15fe9a211a78e6ff548826fdbfc17b8207939422a1e",
+      "fingerprint": "60a49c3df7142414189bd54e05a8ce110bebc0a37d438d5aab78ac87f5c7140b",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_VUE.md": "59c9217609c63b31afe8e97db79be38ea76f655788db7885b41eb1dec692633a"
+        "site/api/eslint-rules/variables/GLOB_VUE.md": "0db09eab43bd93cd9642c864f3f71ce8ba43f1aa9edcfe37842ab2760c725bbe"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_VUE.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "site/api/eslint-rules/variables/GLOB_VUE.md"
       ]
     },
     "source:site/api/hooks/alova/functions/useAlovaPagination.md": {
@@ -1715,16 +1715,15 @@
       ]
     },
     "source:test/unit/eslint-rules/eslintRules.test.ts": {
-      "fingerprint": "cf3d283b68ade104c28564bfae6e293e9b367d8a4d96424c41531fe98a8a7b6b",
+      "fingerprint": "eee6b95ab0fe5a971453fce20aa4b017be276e05725ce022a7b9b775eab5bcfe",
       "snapshot": {
-        "test/unit/eslint-rules/eslintRules.test.ts": "6419ea04af99dd03d1488ebd8c786b89a37b445b541da9a99c9857edb4091887"
+        "test/unit/eslint-rules/eslintRules.test.ts": "935e6fe7a448276394eb650be2400cc000917d8022d6fbbde4060320472a8d36"
       },
-      "head": "641da3c675de7fe88c224f95639755d1a10ae506",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "The updated test is the executable evidence cited by skill_spec.md, not guidance. It asserts the new severities (prefer-use-template-ref 1, require-explicit-slots 1, require-typed-ref 0), the 0 defaults for the six bridge rules, and the operator-linebreak before/ignore overrides.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "test/unit/eslint-rules/eslintRules.test.ts:673-707 asserts the new defaults",
-        "test/unit/eslint-rules/eslintRules.test.ts is listed as eslint-preset evidence in _artifacts/skill_spec.md"
+        "test/unit/eslint-rules/eslintRules.test.ts"
       ]
     },
     "source:.changeset/bump-eslint-plugins.md": {
@@ -1752,16 +1751,15 @@
       ]
     },
     "source:packages/eslint-rules/CONTEXT.md": {
-      "fingerprint": "4cf8a5af8743c27e420b9bc82df80f28cc6a08d342fb0717a8a795757c6a3e76",
+      "fingerprint": "2a6a652aa9ab335b8ac7f5229b2e74345cf8348b25c5d5f4e1d42a93a77a774b",
       "snapshot": {
-        "packages/eslint-rules/CONTEXT.md": "c0922b3e73404a4ff96c727cb206252b763bbebb14a5144662bcf21aabe2ff8a"
+        "packages/eslint-rules/CONTEXT.md": "d1abb8f6f1341ba9a4ec8fa15de283730793077e4ec4388370151650a0cb7637"
       },
-      "head": "641da3c675de7fe88c224f95639755d1a10ae506",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Adds the Shared Runtime Dependency, Style Quick Switches, and Deprecated Bridge Rule Off entries. Each agrees with the skill (kit-utils dependency and merge semantics, shortcut precedence, bridge rules off) and no skill text contradicts them, so the domain document now carries decisions the skill intentionally leaves out.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "packages/eslint-rules/CONTEXT.md new sections match SKILL.md and references/options.md",
-        "no conflicting statement found in the skill or references"
+        "packages/eslint-rules/CONTEXT.md"
       ]
     },
     "source:pnpm-workspace.yaml": {
@@ -1778,15 +1776,15 @@
       ]
     },
     "source:site/api/eslint-rules/index.md": {
-      "fingerprint": "87017d2836336d46485635871182027826edbe8ad75558ea81043c71524d5d99",
+      "fingerprint": "db0b993ad83293fd463afab82166cee2a8d715e1e8020555f1229f3225422d53",
       "snapshot": {
-        "site/api/eslint-rules/index.md": "ced18bfad25df86c6a2595c24bb0ae73f035d1f6a9e744b2f130e1c531869dd2"
+        "site/api/eslint-rules/index.md": "63700b04337a10ac330426a96768d3c6572f96492df49be9f7dae8f857c386c4"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc index; no skill guidance impact.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "site/api/eslint-rules/index.md regenerated"
+        "site/api/eslint-rules/index.md"
       ]
     },
     "source:site/api/eslint-rules/interfaces/StylisticOptions.md": {
@@ -1838,27 +1836,27 @@
       ]
     },
     "source:site/examples/eslint-config.md": {
-      "fingerprint": "1b9fd4d9ce034506d4f3ca4b17bb6f5f9fe82e40e56c98fd9059e6b3b607ed3d",
+      "fingerprint": "4d4d177c9555e43df873486231de9ba92570bd8de6e15f95e82af416a031f30b",
       "snapshot": {
-        "site/examples/eslint-config.md": "82dde4f3a8e603ebcda65c624b0fe74a62f95d93f22c39217fd93a899dd24d17"
+        "site/examples/eslint-config.md": "884d0def2e1a1f6c808db60059a0131402cc1721d713007f6c2d2e9c8e2a5f83"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Example doc regenerated from updated source; the skill already covers the same patterns.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "site/examples/eslint-config.md regenerated"
+        "site/examples/eslint-config.md"
       ]
     },
     "source:site/guide/introduction.md": {
-      "fingerprint": "a396e7fa0e77e0a6c15d2682db1be607ec0a00178621d78d766b8eea2b8c1d48",
+      "fingerprint": "048972602747dccf1d14cb30cb99d62441b2086460bda8c4c30576a46141eafa",
       "snapshot": {
-        "site/guide/introduction.md": "75479ee2d4eb4b475ad6b639aa7551b0d5f55381a3c4f450ec672afb3f6dd6fd"
+        "site/guide/introduction.md": "69e9bdba575f8c6e2ff0341b3a35212c869846c0ca1fc78deeef2c6b98127505"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "Guide regenerated; no skill guidance impact.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "site/guide/introduction.md regenerated"
+        "site/guide/introduction.md"
       ]
     },
     "source:.changeset/pre/bump-eslint-plugins.md": {
@@ -2255,27 +2253,27 @@
       ]
     },
     "source:docs/agents/architecture.md": {
-      "fingerprint": "2b2e2f0bf6e8c5b07f1cde5944dcf83f3e8f009ca531c49930817031803d57e8",
+      "fingerprint": "ec0c323bf008c08960bf52995a0a32e96efeb310f56a6659942bedf34927966d",
       "snapshot": {
-        "docs/agents/architecture.md": "f117051939063f1e6dd33f7d7238e6829aeceff9cf57487e5c44942cd9162d9b"
+        "docs/agents/architecture.md": "c0814bb2ebcfc10aee9170f38217f2597ff6dc8527ef0a8e5f1326e0a4cf4e6e"
       },
-      "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "Changed: docs/agents/architecture.md at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
+        "docs/agents/architecture.md"
       ]
     },
     "source:eslint.config.js": {
-      "fingerprint": "e778c057bf4bfb6d587f1727893b0bd4f72f325bcf93d7815d0c790ad974f24b",
+      "fingerprint": "7c68ba1014289cbdd7cf08d6010814f4494073c0cb324ba332de7651f247ff6d",
       "snapshot": {
-        "eslint.config.js": "aae1edfff06890351f2e267ef6a6a10001a52964af99fafd94ca506e09ed81ab"
+        "eslint.config.js": "7519efee9b8556f3a535e28a8bfd9dc35c743f45b6bc84a422d59a1e20e769bb"
       },
-      "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "Changed: eslint.config.js at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
+        "eslint.config.js"
       ]
     },
     "source:packages/eslint-rules/src/core.antfu.ts": {
@@ -2424,15 +2422,15 @@
       ]
     },
     "source:scripts/checkPack.ts": {
-      "fingerprint": "b473dac8452a678e42d1c633456e826e81580ea5fbaa738ce2f42c4e0d5117d0",
+      "fingerprint": "7e8121882edc45a367276cf173b7228a5b249832dae14922fc82c15b935efd4e",
       "snapshot": {
-        "scripts/checkPack.ts": "861dc22f5fddcb723cf643367dca0859ac588abc511ba19038a975cbb3790d7d"
+        "scripts/checkPack.ts": "36e988e191c9aa724bf4daa408492e5042fe5303c34e98fdb3d7c811b8fa132f"
       },
-      "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "Changed: scripts/checkPack.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
+        "scripts/checkPack.ts"
       ]
     },
     "source:scripts/checkPackageTypes.ts": {
@@ -2448,15 +2446,15 @@
       ]
     },
     "source:scripts/packages.ts": {
-      "fingerprint": "8453faaa703ebc8e9fdf87d09b97c323a25f5e0ff005ba639be160579cc48534",
+      "fingerprint": "bd10db13bd364dfe9981a73902dfb54b9bb11499bdf4494cdba4e887ded3f635",
       "snapshot": {
-        "scripts/packages.ts": "7c887c3b6a34a9352c14d9081bc481f9494af35bc859212cfd8b29185382e614"
+        "scripts/packages.ts": "220cfb6609e8d5e174b466476e63d5ac67ccef5f069b172bc312b591bf924869"
       },
-      "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
-      "outcome": "no-change",
-      "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
       "evidence": [
-        "Changed: scripts/packages.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
+        "scripts/packages.ts"
       ]
     },
     "source:scripts/syncBaseline.ts": {
@@ -2473,15 +2471,15 @@
       ]
     },
     "source:site/api/eslint-rules.md": {
-      "fingerprint": "5727e50171735f7c9330f7c5362b2b73d8afc9ca85b200d8b613ac845b63e792",
+      "fingerprint": "f683a7c6796cd7de5c176c07cc9000cacd448b53d313c0c8207baf0cd5c19ae0",
       "snapshot": {
-        "site/api/eslint-rules.md": "2336eebdf2a6521de07f9ca0980a3edd0effb79c4b946b43c4bcd691e1a2728b"
+        "site/api/eslint-rules.md": "86420f79f9de44cc9487f8f35a9ae9d76cf5ee7d704bb330bb2f27534fc7383e"
       },
-      "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "Changed: site/api/eslint-rules.md at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
+        "site/api/eslint-rules.md"
       ]
     },
     "source:test/scripts/globalTypes.ts": {
@@ -2497,51 +2495,51 @@
       ]
     },
     "source:test/scripts/smoke.ts": {
-      "fingerprint": "7e17d8480e184af58cc99f71b52f08cd6105d663a209b872b2a514492930721e",
+      "fingerprint": "918524e0da087f130b253cd92d95d5a4cbc08ed072725b01593da6d2e014ece1",
       "snapshot": {
-        "test/scripts/smoke.ts": "a0e40d99ef66a0cc8c31f91da0d3cf1d7a223fc1e489b1df3b8ea04f2537640f"
+        "test/scripts/smoke.ts": "a5c22e27f28564335cf0454b060eb0b9c403a01bc2ff0486af7786265313f7ed"
       },
-      "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "Changed: test/scripts/smoke.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
+        "test/scripts/smoke.ts"
       ]
     },
     "source:test/types/eslint-rules/eslintRulesApi.test.type.ts": {
-      "fingerprint": "74881e6c18c02925a0575446c13bce677ab31f169d86e7b0b79e51b14bd14283",
+      "fingerprint": "0c9291bccce0cada8297513fec526f3908585369e58bdec20c80ee71cd725a8d",
       "snapshot": {
-        "test/types/eslint-rules/eslintRulesApi.test.type.ts": "481d00498c4533797e99340e8a0c9df1985e11331e192bde883d7586b75ebf48"
+        "test/types/eslint-rules/eslintRulesApi.test.type.ts": "bcaeabe364489ac60bf6d62d4cfcc191d93a839bf5053061eac39bb6363cbead"
       },
-      "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "Changed: test/types/eslint-rules/eslintRulesApi.test.type.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
+        "test/types/eslint-rules/eslintRulesApi.test.type.ts"
       ]
     },
     "source:vitest.config.ts": {
-      "fingerprint": "1dcc36aebe7214fea328daee3236ba80eb1d309a691d81bbbe3ed99674e6b814",
+      "fingerprint": "bbf565a4e4e3f458126d40ac4b964ff1f1fef79e5e4a1a8eb3590d2467985ba6",
       "snapshot": {
-        "vitest.config.ts": "5b506d5789ae50103abdd5027a521babc699379e662891845e508c75297a667a"
+        "vitest.config.ts": "103937b93601ceb1a5d2efb98091853c8c473921a134f71237a449737e23eba2"
       },
-      "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "Changed: vitest.config.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
+        "vitest.config.ts"
       ]
     },
     "source:README.md": {
-      "fingerprint": "c6859f381d5b4b4ca12d3d1eb7a52e6e4e01999f41eb38cf6d6bb25affcc97f5",
+      "fingerprint": "7456872625e9c620474b3583e7fda23377ce34f09fbd33662ec3235d07104f4c",
       "snapshot": {
-        "README.md": "fdde444285ed1dbe07456140c4197ddd0b2ff6f7d9176824e019d87a44f9aacc"
+        "README.md": "d2d2d4dfaa6f5db513c023dc49d3280f8928808773083abc276e55932f2ad1e5"
       },
-      "head": "0a77e9603dc312fed104dbce2942744f7c5f4134",
-      "outcome": "updated",
-      "reason": "The stable-baseline row now points to re-running scripts/syncBaseline.ts (version-only patch plus .changeset/pre/ removal) instead of merging origin/main, matching the implemented script.",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "README.md command table stable-baseline row"
+        "README.md"
       ]
     },
     "source:site/guide/contributing.md": {
@@ -3135,16 +3133,15 @@
       ]
     },
     "source:docs/agents/project-facts.md": {
-      "fingerprint": "778a853bd144a00ca39bcdb9e14c7d570c66b826542a2ba7908e4bfc9e71dac6",
+      "fingerprint": "60aa2cc303bfa16099fb077a5e81129592efbe863e7db2674672c943eb67395b",
       "snapshot": {
-        "docs/agents/project-facts.md": "d2d5936405e02acbabcacb79895a6ecd79d4222311fdfe368659f790d277edba"
+        "docs/agents/project-facts.md": "2d104da6fbc29a18a39933bb78ee24a7a4e2efb11df384502709d6ba424e1816"
       },
-      "head": "19fa00916f44b8c15baff3386301b038e06446f3",
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
       "outcome": "no-change",
-      "reason": "docs/agents/project-facts.md is the pawover suite project-facts document added by this task; it records commands, directories, thresholds and artifact locations, and does not change any skill's guidance, examples, or runtime behavior.",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
       "evidence": [
-        "Changed: docs/agents/project-facts.md at 19fa00916f44b8c15baff3386301b038e06446f3",
-        "Content is repository facts only; no skill file or source behavior is described differently"
+        "docs/agents/project-facts.md"
       ]
     },
     "source:site/api/zod.md": {
@@ -3221,6 +3218,978 @@
       "evidence": [
         "Changed: test/unit/utils/scripts/bumpRoot.test.ts at e594b261a8f9a662f43da88ffc099c2150a6bbe8",
         "Scoped to scripts/bumpRoot.ts and its unit tests"
+      ]
+    },
+    "source:.changeset/eslint-rules-named-export.md": {
+      "fingerprint": "2db8e42a4b1f3d79d1c0eca94e8c5e07c3e84049095d431fde8975b030825ca4",
+      "snapshot": {
+        ".changeset/eslint-rules-named-export.md": "65331ff6c8739b969709e70a84418cfc6a392be9a42d0a2f26a4e78a4cb8b34d"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        ".changeset/eslint-rules-named-export.md"
+      ]
+    },
+    "source:.changeset/oxlint-rules-scaffold.md": {
+      "fingerprint": "fa830c20000337422662361dc91e7a6d02eb1e1c54a66ed794e44cff77d31c72",
+      "snapshot": {
+        ".changeset/oxlint-rules-scaffold.md": "97900b624bb2e8b2192ef08368b4339f8a9a4cbccd3209e79e1f409cd60208fb"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        ".changeset/oxlint-rules-scaffold.md"
+      ]
+    },
+    "source:.changeset/vite-plugins-scaffold.md": {
+      "fingerprint": "adecc460a129bc9861f19b1a8fc1a9a0459c319c250f23f1b14a5b82024711fb",
+      "snapshot": {
+        ".changeset/vite-plugins-scaffold.md": "aa258e34904237e03a263143caeee6d805ff2de0c1db0037f636569cc0eb992b"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        ".changeset/vite-plugins-scaffold.md"
+      ]
+    },
+    "source:CONTEXT-MAP.md": {
+      "fingerprint": "b2b3212c21bf32fd054302d461422c4177cf4622f96698b285425c4a3a11c8e2",
+      "snapshot": {
+        "CONTEXT-MAP.md": "1d72b9f63478459d1d80e4817738423b2b4a742dfc1924458e16880e6a8c647e"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "CONTEXT-MAP.md"
+      ]
+    },
+    "source:CONTEXT.md": {
+      "fingerprint": "1e7a2918a0f4ce2e3b5764328be324b2f1d51ec54a4d320786904764af1796f3",
+      "snapshot": {
+        "CONTEXT.md": "b8973d79e9808a5e3a3d44b011a89b5899cc5beeee7c4a1d004ddd44a2fb2ad1"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "CONTEXT.md"
+      ]
+    },
+    "source:README.en.md": {
+      "fingerprint": "cc90a46abe76f901f050c335e137efd89c72b938f33b44181c461a6f46db949c",
+      "snapshot": {
+        "README.en.md": "81b6e3f46d2cb70a291ff4c81b05859147244762e7dd6ff9b1b743c5fcf36d98"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "README.en.md"
+      ]
+    },
+    "source:entry/eslint-rules.d.ts": {
+      "fingerprint": "b8a45301884b37450fca361fced4cb18f73c8734a354d272391db980f8e3e959",
+      "snapshot": {
+        "entry/eslint-rules.d.ts": "af68417a4a17280a8fd8c76254833d3cec231b5667373805431c29e13418b1a0"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "entry/eslint-rules.d.ts"
+      ]
+    },
+    "source:entry/eslint-rules.js": {
+      "fingerprint": "7ddabf9dfe667dfcb4b1d3c2280e1a3ac8e59bebbeac3e80bcc487ecbee0306f",
+      "snapshot": {
+        "entry/eslint-rules.js": "af68417a4a17280a8fd8c76254833d3cec231b5667373805431c29e13418b1a0"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "entry/eslint-rules.js"
+      ]
+    },
+    "source:entry/oxlint-rules.cjs": {
+      "fingerprint": "5e71efcdfb4f6ae5c24635e39fd2e47448d8f39ecf481c3aa63036b456ab75bf",
+      "snapshot": {
+        "entry/oxlint-rules.cjs": "5614ea2a936bc4ea903505d484450344b1b969b0134b1ebdf42562a7ae90a23d"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "entry/oxlint-rules.cjs"
+      ]
+    },
+    "source:entry/oxlint-rules.d.cts": {
+      "fingerprint": "4895d9abfbe4a607904b26107295dc09fa9779ab94d02bc6b297dd68a4ab3f9e",
+      "snapshot": {
+        "entry/oxlint-rules.d.cts": "8ee73747a3c25ff84432ce95c9903af49838954783f85289921babcfcaa91a10"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "entry/oxlint-rules.d.cts"
+      ]
+    },
+    "source:entry/oxlint-rules.d.ts": {
+      "fingerprint": "f4be77e436e92006f8d336515ecfe3c3e568ba870b05e9c21e3102bbd34037f8",
+      "snapshot": {
+        "entry/oxlint-rules.d.ts": "2451603444f6743327c318c80cabf9b393035dd5f2761a7af0ab201f82cc2939"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "entry/oxlint-rules.d.ts"
+      ]
+    },
+    "source:entry/oxlint-rules.js": {
+      "fingerprint": "876e72efeb01ec7a83fc8ee2c933f9a2b098ac95cfbb2875c298035ae6e43ab7",
+      "snapshot": {
+        "entry/oxlint-rules.js": "2451603444f6743327c318c80cabf9b393035dd5f2761a7af0ab201f82cc2939"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "entry/oxlint-rules.js"
+      ]
+    },
+    "source:entry/vite-plugins-naive-ui-css-layer.cjs": {
+      "fingerprint": "28b048da81a0ec0a92daa301ba1a7bc872a1f682f6211327f4eb87ebe7a459dc",
+      "snapshot": {
+        "entry/vite-plugins-naive-ui-css-layer.cjs": "69c1c058ae276df491e10f8afd11bff45974fe9b7e6892dca90580a1de5c1f4e"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "entry/vite-plugins-naive-ui-css-layer.cjs"
+      ]
+    },
+    "source:entry/vite-plugins-naive-ui-css-layer.d.cts": {
+      "fingerprint": "4835ce951ceaa33387ed9ebf4739ac93274d6cc58a784f10200d585be9735014",
+      "snapshot": {
+        "entry/vite-plugins-naive-ui-css-layer.d.cts": "a8bbb4f7d0ebfbbff254ff02cba171c16db6a403ef340ee002ff5d5beb36d840"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "entry/vite-plugins-naive-ui-css-layer.d.cts"
+      ]
+    },
+    "source:entry/vite-plugins-naive-ui-css-layer.d.ts": {
+      "fingerprint": "7cbaaf1fba8b4041f47260f3dde806d070cbbf4c71a2bb1f640e57c7cbc0e0b0",
+      "snapshot": {
+        "entry/vite-plugins-naive-ui-css-layer.d.ts": "070b8523a17b2ed2930411d19146b0222b7e5254d060058e290a917bc1b23ed8"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "entry/vite-plugins-naive-ui-css-layer.d.ts"
+      ]
+    },
+    "source:entry/vite-plugins-naive-ui-css-layer.js": {
+      "fingerprint": "043d407d824ff7eda715858444e1bd81b1e41745544d9c51fd68cb0d28537593",
+      "snapshot": {
+        "entry/vite-plugins-naive-ui-css-layer.js": "070b8523a17b2ed2930411d19146b0222b7e5254d060058e290a917bc1b23ed8"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "entry/vite-plugins-naive-ui-css-layer.js"
+      ]
+    },
+    "source:entry/vite-plugins.cjs": {
+      "fingerprint": "6451560d8959a7a61efb2e3492d0f05f1db94945130310c8efe61cee6053e10a",
+      "snapshot": {
+        "entry/vite-plugins.cjs": "4a8497d219405579d6393f7463022a1e34624204402c06e909ded29e70d439bc"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "entry/vite-plugins.cjs"
+      ]
+    },
+    "source:entry/vite-plugins.d.cts": {
+      "fingerprint": "7bdfa6322aaed029698f972aabd242c96676cedad3f2fc37c910f9df88357f68",
+      "snapshot": {
+        "entry/vite-plugins.d.cts": "d63437fe06677fcc15201879d3bdb436124fcb7d212a52481f62f05ed4bcbba1"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "entry/vite-plugins.d.cts"
+      ]
+    },
+    "source:entry/vite-plugins.d.ts": {
+      "fingerprint": "75846fb85be25f1177dfd1a736fe9563af2571d1dc4f1014bb160923293f4c5f",
+      "snapshot": {
+        "entry/vite-plugins.d.ts": "e70297cdca73e4386ad46823fb1d069b74c044cf1b0090b7c36c1e03a9b0cbbd"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "entry/vite-plugins.d.ts"
+      ]
+    },
+    "source:entry/vite-plugins.js": {
+      "fingerprint": "c58fb7a2bfdee420e04e07fc8cbe54aae88f2312baff24875971721a24466566",
+      "snapshot": {
+        "entry/vite-plugins.js": "e70297cdca73e4386ad46823fb1d069b74c044cf1b0090b7c36c1e03a9b0cbbd"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "entry/vite-plugins.js"
+      ]
+    },
+    "source:packages/eslint-rules/src/core.vueTemplate.ts": {
+      "fingerprint": "d5b02700cab67ffcbf0831ae9045a0e8e9c8589227ef20a006f0d3dc62247d71",
+      "snapshot": {
+        "packages/eslint-rules/src/core.vueTemplate.ts": "e385baf34ed6cafbd337c87fb3138a3eba4746c0c9ee68198a533dd01b2ba45c"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "packages/eslint-rules/src/core.vueTemplate.ts"
+      ]
+    },
+    "source:packages/oxlint-rules/CONTEXT.md": {
+      "fingerprint": "94e29be5be0debe41f5b0f6f01461181cc14a1a525daee6dba8157d05e5a1ce3",
+      "snapshot": {
+        "packages/oxlint-rules/CONTEXT.md": "2608fdf4b13ade58cf2f3a6bc4adf1cb561d3bd460ba8bcaa3702fb045e3148d"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "packages/oxlint-rules/CONTEXT.md"
+      ]
+    },
+    "source:packages/oxlint-rules/src/cli.ts": {
+      "fingerprint": "d36b4a9a45ab2d8ef51710e8ce8124a52a671bf50bb2e4ec29f46086a7ca132c",
+      "snapshot": {
+        "packages/oxlint-rules/src/cli.ts": "fa0a6a8f06712cacec862b7aefe91fe73b35dd581308b031f87f267e79715456"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "packages/oxlint-rules/src/cli.ts"
+      ]
+    },
+    "source:packages/oxlint-rules/src/config.ts": {
+      "fingerprint": "de5a377d622f5f5913c4131f6c3ba9f483da2fecab5ba34d58b34edd6804d805",
+      "snapshot": {
+        "packages/oxlint-rules/src/config.ts": "a04fd4979477a998b2b0f06b35605bf7bba198ad42bd71d5a96c47eb656414cf"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "packages/oxlint-rules/src/config.ts"
+      ]
+    },
+    "source:packages/oxlint-rules/src/core.imports.ts": {
+      "fingerprint": "e8e3a64824825dae640dc467b1f52a18793530a009264f92357fcac50895c226",
+      "snapshot": {
+        "packages/oxlint-rules/src/core.imports.ts": "42e8f02b0682f1f649ec14134d3c721c19cd91f290fc6a10bb2f86f48055491d"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "packages/oxlint-rules/src/core.imports.ts"
+      ]
+    },
+    "source:packages/oxlint-rules/src/core.javascript.ts": {
+      "fingerprint": "35dfcf9b4004c235856449b58a9e2dcbf69013ba6a39d25e61e24f2fdb75f20f",
+      "snapshot": {
+        "packages/oxlint-rules/src/core.javascript.ts": "a933c5c1f06daac6b13fcdf0c7a138070377b497e91f19279ed199a2fee6f216"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "packages/oxlint-rules/src/core.javascript.ts"
+      ]
+    },
+    "source:packages/oxlint-rules/src/core.react.ts": {
+      "fingerprint": "87f0ac7ad8a10a8f00963404b5726dd8e21f322ae70f90e7c64fe8ce3fcf8c39",
+      "snapshot": {
+        "packages/oxlint-rules/src/core.react.ts": "eed6a72a9ef2496293c41deb14470bacdd768f08f8edc3e75ea797a9cc7c64fa"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "packages/oxlint-rules/src/core.react.ts"
+      ]
+    },
+    "source:packages/oxlint-rules/src/core.stylistic.ts": {
+      "fingerprint": "0e091dca3fb83a6edbcee2ae42e54c9b6b69732aac2194278f521d6d9b1e0487",
+      "snapshot": {
+        "packages/oxlint-rules/src/core.stylistic.ts": "05faa63e736b0e24a8bc7c7e1e662fed47e9948fcd9ea0909cb12e08bac4cbbe"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "packages/oxlint-rules/src/core.stylistic.ts"
+      ]
+    },
+    "source:packages/oxlint-rules/src/core.typescript.ts": {
+      "fingerprint": "2aa48b6faf68b06ea1225ca3e44f7f43f5ae0a4840e0738c472954927a6ff531",
+      "snapshot": {
+        "packages/oxlint-rules/src/core.typescript.ts": "2f7731b3aece9ef73af45cb5cae3e5f0e03a03c653b65004d9c207a6242273a3"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "packages/oxlint-rules/src/core.typescript.ts"
+      ]
+    },
+    "source:packages/oxlint-rules/src/core.vue.ts": {
+      "fingerprint": "8a4cd2fd83f9be20f0f47624517c0d4e2eaec8adcb05d090baa8db21c1d8d7e0",
+      "snapshot": {
+        "packages/oxlint-rules/src/core.vue.ts": "40f2e829ae8afdc9531e3ae04ac569962ba20412aa3cdc46ceffe906250304b3"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "packages/oxlint-rules/src/core.vue.ts"
+      ]
+    },
+    "source:packages/oxlint-rules/src/index.ts": {
+      "fingerprint": "af51ee6fa92ce5747fc3789e26045afaee3dc846400a04257835dd7de83dd1f6",
+      "snapshot": {
+        "packages/oxlint-rules/src/index.ts": "fcd0fbb2f4e250641827850ddfb59adc46f4805aa33fe49c229779f6aaccfa48"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "packages/oxlint-rules/src/index.ts"
+      ]
+    },
+    "source:packages/oxlint-rules/src/unsupported.ts": {
+      "fingerprint": "f16e063cb98c2301748c424ef3257eb54df21e32bde802c237f9395e4dade52c",
+      "snapshot": {
+        "packages/oxlint-rules/src/unsupported.ts": "b506dd49c390a3b16049d0d68726a5ad069a47b795a4c8e8d77efa383fa38755"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "packages/oxlint-rules/src/unsupported.ts"
+      ]
+    },
+    "source:packages/oxlint-rules/tsconfig.json": {
+      "fingerprint": "4659a2a890a89659d0adb9239c2ebacc928921aa584b90049f5c54c6a753d4c7",
+      "snapshot": {
+        "packages/oxlint-rules/tsconfig.json": "df025b8ecee8c4087800c45d33a39961d454a7a04d9bffa3fe54fe71cd1e20e0"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "packages/oxlint-rules/tsconfig.json"
+      ]
+    },
+    "source:packages/oxlint-rules/tsdown.config.ts": {
+      "fingerprint": "a4737744cea86ff1f593df61ce9f9d3c1e2683bb6c4d91086edce3e2533937f9",
+      "snapshot": {
+        "packages/oxlint-rules/tsdown.config.ts": "57e7f94f8c45c0651adbbbd7c84cfe6316b9e4770358b63856f91f8db3e0d1a2"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "packages/oxlint-rules/tsdown.config.ts"
+      ]
+    },
+    "source:packages/vite-plugins/src/autoAssets.ts": {
+      "fingerprint": "57856e86027b611d3b2458d44ffdb2f57bd2a8c12662e36b55d1a8e72e135df6",
+      "snapshot": {
+        "packages/vite-plugins/src/autoAssets.ts": "42e0a3c9f56fa80a1b70bba74d1608f5c7bc95ecb39136342cbff35b56cf0974"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "packages/vite-plugins/src/autoAssets.ts"
+      ]
+    },
+    "source:packages/vite-plugins/src/constants.ts": {
+      "fingerprint": "626f5b2c441d62b5aec8ce33557d3517ad3c7088003ff654fc0a3d4ab171b822",
+      "snapshot": {
+        "packages/vite-plugins/src/constants.ts": "b0c1b340d4977a9ec57f541d866404f8c5753d20296cdf0aec4dafd7141a32cf"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "packages/vite-plugins/src/constants.ts"
+      ]
+    },
+    "source:packages/vite-plugins/src/index.ts": {
+      "fingerprint": "267b573c5238314fe67427d7d76869912e1221d33250939361a751880350b8b1",
+      "snapshot": {
+        "packages/vite-plugins/src/index.ts": "7dd2e7ede87134bb1ef3f3e6c0e2684b8a1a5672b08be5228cda04967707bbc2"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "packages/vite-plugins/src/index.ts"
+      ]
+    },
+    "source:packages/vite-plugins/src/layerOrder.ts": {
+      "fingerprint": "f5602fc01b2864bfa9bbc6f1af288ddd165bc5b89f83ea3ac05afa1d3102c16b",
+      "snapshot": {
+        "packages/vite-plugins/src/layerOrder.ts": "c5de710a52148600078f10a96968b7f5ad0da05060bb0ca8ae20315d857fa595"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "packages/vite-plugins/src/layerOrder.ts"
+      ]
+    },
+    "source:packages/vite-plugins/src/naive-ui-css-layer/index.ts": {
+      "fingerprint": "1e44a88fb41bb0998a69c197506522f7969e354f8334e89e2c2cb5de8cddea85",
+      "snapshot": {
+        "packages/vite-plugins/src/naive-ui-css-layer/index.ts": "926913f3fa82cfc0df923370cf79a436a432bf7abbf9e21f6e7d87c4e9ba6650"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "packages/vite-plugins/src/naive-ui-css-layer/index.ts"
+      ]
+    },
+    "source:packages/vite-plugins/tsconfig.json": {
+      "fingerprint": "8c3f8440d8a0f94fe8098cf52819d094e879e00f8c15866eb040f50a1416fbb7",
+      "snapshot": {
+        "packages/vite-plugins/tsconfig.json": "df025b8ecee8c4087800c45d33a39961d454a7a04d9bffa3fe54fe71cd1e20e0"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "packages/vite-plugins/tsconfig.json"
+      ]
+    },
+    "source:packages/vite-plugins/tsdown.config.ts": {
+      "fingerprint": "a8bf330bb652cae42cbf340d8304527d110ddcf08b73cc284afd5e984562c0c2",
+      "snapshot": {
+        "packages/vite-plugins/tsdown.config.ts": "f9649fed20eb238f47c0e1d0fc5176e7ec766c52f581e121c0b6cdf7f1d9d982"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "packages/vite-plugins/tsdown.config.ts"
+      ]
+    },
+    "source:site/.vitepress/config.ts": {
+      "fingerprint": "79847b238ab7538ea606df86054b2aa14983fac2c5300abbc9db933a18255e81",
+      "snapshot": {
+        "site/.vitepress/config.ts": "79d3a799525e9ca9d0a5ec45c9e98221d9e9cf32c9eb9acb7f03239c9dfe2a43"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/.vitepress/config.ts"
+      ]
+    },
+    "source:site/.vitepress/theme/HomePage.vue": {
+      "fingerprint": "e2433f2f93a170a8704c24cab157f5cee31f72c4ea1c3aecf6871bb3acc6e5f3",
+      "snapshot": {
+        "site/.vitepress/theme/HomePage.vue": "24fa4e8a87b85163bce17ac558fc913058aec7826ecc12d983861e6771de5565"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/.vitepress/theme/HomePage.vue"
+      ]
+    },
+    "source:site/api/eslint-rules/functions/pawoverESLint.md": {
+      "fingerprint": "feff47e604ef64c9937c28e88ee1c98cd68d8be1e0ed2d535a9fc40dd6b9fd63",
+      "snapshot": {
+        "site/api/eslint-rules/functions/pawoverESLint.md": "1bf204c1226244d8f57770c7989240f0da3d1ce858436f2e2abc684d1c5d378d"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/functions/pawoverESLint.md"
+      ]
+    },
+    "source:site/api/eslint-rules/interfaces/PawoverESLintOptions.md": {
+      "fingerprint": "9a2d843ab33838a26589bb54c08fafdf074e45e73cdf1d5098be98523deb201e",
+      "snapshot": {
+        "site/api/eslint-rules/interfaces/PawoverESLintOptions.md": "33cc72b3ed008c83b12199fe1efc6b905f6ef4be2b3384ce5885a8c131c5bd5d"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/interfaces/PawoverESLintOptions.md"
+      ]
+    },
+    "source:site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md": {
+      "fingerprint": "af86b5ae4b6794335f5e411f1b737558f87db437ab29b1e6c72ef921e9aee67d",
+      "snapshot": {
+        "site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md": "d45dc61f78526f552c41ce1101ea33a33bd99a0e9ea2b1a1ce7e8b28b294bf4f"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md"
+      ]
+    },
+    "source:site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md": {
+      "fingerprint": "02d9f383d1c4d5cef10db7c25fd4d08877ff1db0b9d517e6c7bc5b5507625fd7",
+      "snapshot": {
+        "site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md": "976e4498a5ab8f877c57100a45d541a3aa253346643405ce0b8de46ed45564ab"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md"
+      ]
+    },
+    "source:site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md": {
+      "fingerprint": "512a182b09db163a7353052d097ed82a0bfc3c6490b6746bcb72276e9c0e6d21",
+      "snapshot": {
+        "site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md": "ec75d0a9b87a1e379f278928851e4fafb7c458abb4cd60d744003a494c8e240a"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md"
+      ]
+    },
+    "source:site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md": {
+      "fingerprint": "a96e59b34f1cd4afeaf21a794bd96c824abf6caa1290b0930e9ca69685557b1c",
+      "snapshot": {
+        "site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md": "8e9feb593e5d02e32420825a966b99cc0a37a159eff891feb101da0384c8c0ae"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md"
+      ]
+    },
+    "source:site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md": {
+      "fingerprint": "a52e8898342bf586e2cd274e36a5ff1ccf6807289a5ad4be5905c55bdebef156",
+      "snapshot": {
+        "site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md": "5c4c56e549382def4f6bcb715833981113bf4449ea1852dbeb7ebbdbe7a95829"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md"
+      ]
+    },
+    "source:site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md": {
+      "fingerprint": "bd34e3623236170605488379090779e770f3261044f80dd7d38f8e6c6ebdc741",
+      "snapshot": {
+        "site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md": "51e5858ab1ef13de6a7e95fcbfdc6893582ec6bf3a7023fca3e6b00fc4b83439"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md"
+      ]
+    },
+    "source:site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md": {
+      "fingerprint": "9f8b4d629b8a8d50f506bd5ea697ea7a2ec30b2c92396f53e8e8caf5b85dde14",
+      "snapshot": {
+        "site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md": "376fc31912315944051300da9d8b22bf9499bc7beff84b4bc1076763e77a6527"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md"
+      ]
+    },
+    "source:site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md": {
+      "fingerprint": "f2960640050d71d9dfd46ad9c73a48616681720b46741d6888977a978f727bab",
+      "snapshot": {
+        "site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md": "62a2d62a0db9e9676341afee31ed81615cc8be6bb8c01685efc8d55c9bbc677a"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md"
+      ]
+    },
+    "source:site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md": {
+      "fingerprint": "1f52e0a129f680f2b9e3de63c8190faf026552b73c92dd2cd646bb1ee34c6f9a",
+      "snapshot": {
+        "site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md": "d9c2f2cdba2e3c3ff6b0985dc7833a011b6860db6c32d95ae558e3909cce31fc"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md"
+      ]
+    },
+    "source:site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md": {
+      "fingerprint": "5f641f6a07d1a86e296ed7d6de6eab3524c1335eef337de9a6b99e9b3b2eeedc",
+      "snapshot": {
+        "site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md": "c288b3c893deb7a717abdfc4c51e14ee286c4fcd3c7161ab9baaa7fbd703b4a2"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md"
+      ]
+    },
+    "source:site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md": {
+      "fingerprint": "eaf8b8ad6b6281fe65628658fe37b8a2bd6555276fe15c4395ec8340256d03b7",
+      "snapshot": {
+        "site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md": "6e44b80adb26dd811cbfaed09d952711d7903aec3f2e58c1a0f7b45430936d42"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md"
+      ]
+    },
+    "source:site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md": {
+      "fingerprint": "d4b457de83151efd33a94d8ddd4cfb3ef68ebdc6c4dae18304599bf7e3aae564",
+      "snapshot": {
+        "site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md": "73dae86ef0a6e8fd6c410cafa565e1ecd6710c40bbb1762a9d7fa528db94b7cf"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md"
+      ]
+    },
+    "source:site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md": {
+      "fingerprint": "0cd154ecd2106c8269cb625b556d50cb98ccde789999edf5022c40a2a365e8dd",
+      "snapshot": {
+        "site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md": "e5cba2ab0cee367004bc49e8c34ff5aee1a8bca3e1b6335e1348e1a5d540d5e3"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md"
+      ]
+    },
+    "source:site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md": {
+      "fingerprint": "ee1df237360e9ced48d6fb5949d9ac02ebde77898c10ce8a62330bc64b8cef68",
+      "snapshot": {
+        "site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md": "64e3053745008fafe1e1a215587c91a2dcf810c50de3c0d1a7f8c1822a468a40"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md"
+      ]
+    },
+    "source:site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md": {
+      "fingerprint": "8b7575ee8b6fc62f5eaf265cb1fc2a58de15c4398f873f44b5c2e75f2ac4ea08",
+      "snapshot": {
+        "site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md": "3ea9c6f13a9ef0ae11093d50026e10f5a8c093c5c8bf392c2e9da1ceeb2bce74"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md"
+      ]
+    },
+    "source:site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md": {
+      "fingerprint": "f8a6527ef89c0783173794ab77affa00d1ad0393e66526b7dd6d05f5f0163d11",
+      "snapshot": {
+        "site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md": "7efdcb3450d7cee47382161029a3030813da5da0e2bb385b8784e884172239ef"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md"
+      ]
+    },
+    "source:site/api/import-map.md": {
+      "fingerprint": "d70131cd33c5bfb21f129ec85a09ac526d6fd2359c2439de1c956dfcc2d59d02",
+      "snapshot": {
+        "site/api/import-map.md": "1b58a2b7c645fb22c0eafdd8ea26b615fa08d627ad28eb292c3385a1e9d6acdf"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/import-map.md"
+      ]
+    },
+    "source:site/api/oxlint-rules.md": {
+      "fingerprint": "bf47ce49c8ab87396b0bc6b39c2ac266867dabe8a0e4fe0312016c7ae8c28b35",
+      "snapshot": {
+        "site/api/oxlint-rules.md": "5e349cef6b55ab7b47e69a73c807abbf1a99a7718d630dde5c104e10184b9535"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/api/oxlint-rules.md"
+      ]
+    },
+    "source:site/guide/quick-start.md": {
+      "fingerprint": "963a6f03288c06639ef17d700f9b93c3b9c02f2471851663346edb198fbf8e67",
+      "snapshot": {
+        "site/guide/quick-start.md": "6b16785b0bab62fcba645e5ac636213aab1abdac58f6c35e73dac615e7b68c48"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "site/guide/quick-start.md"
+      ]
+    },
+    "source:test/integration/exports/rootExports.test.ts": {
+      "fingerprint": "506efe0b2b991e9977e6e827ebd23da99e5439a2336a49109ef14d31d82d2552",
+      "snapshot": {
+        "test/integration/exports/rootExports.test.ts": "c9be3a24b57925eb523797301d06a6aa2f35d86a263519be3c5f944b9e6cf31f"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "test/integration/exports/rootExports.test.ts"
+      ]
+    },
+    "source:test/integration/oxlint-rules/sampleParity.test.ts": {
+      "fingerprint": "e297d129d817de8ce1f2099721fbcda3f400e12f0fcf6b59d0972a3788fe217d",
+      "snapshot": {
+        "test/integration/oxlint-rules/sampleParity.test.ts": "efdd0358547ea7edaf49bc83f0183df17392ecdc04ea712bd6e539584b1106f4"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "test/integration/oxlint-rules/sampleParity.test.ts"
+      ]
+    },
+    "source:test/tsconfig.json": {
+      "fingerprint": "fabb8fce26da96ccabf005919ca153eb393141c43bd8d3cda350fe58b53ad11e",
+      "snapshot": {
+        "test/tsconfig.json": "715cc1bd1b48d0862f7036b4f9e74c131c3f92afaaa2f3f3efa103b24f372fcc"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "test/tsconfig.json"
+      ]
+    },
+    "source:test/types/oxlint-rules/oxlintRulesApi.test.type.ts": {
+      "fingerprint": "d3ff189d423ca8ac8d7d36ca014c06010294f0c9da93aae022ac36b0999c5415",
+      "snapshot": {
+        "test/types/oxlint-rules/oxlintRulesApi.test.type.ts": "d83d7359e562e6bfeb52e40e8b632dcbde3d17922a34ed91b31c556bcfaf28ab"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "test/types/oxlint-rules/oxlintRulesApi.test.type.ts"
+      ]
+    },
+    "source:test/types/vite-plugins/vitePluginsApi.test.type.ts": {
+      "fingerprint": "edbf55b5c4af45996051783d8961fddd9927afec69edc74c9fa6151c0c349f9d",
+      "snapshot": {
+        "test/types/vite-plugins/vitePluginsApi.test.type.ts": "0f09042ab7973816fb83a341f4062579a9be8e64cc6ff0af0f525f6140144a6a"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "test/types/vite-plugins/vitePluginsApi.test.type.ts"
+      ]
+    },
+    "source:test/unit/oxlint-rules/alignment.ts": {
+      "fingerprint": "ef3e6c2d055e8427e311c67adcec5db1c6e46fa4c1f8f7f391f91aebcbe725fa",
+      "snapshot": {
+        "test/unit/oxlint-rules/alignment.ts": "3be07c8ec020eccc49c47361bc9e5307aadff91afa1b337cdf79db057f950437"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "test/unit/oxlint-rules/alignment.ts"
+      ]
+    },
+    "source:test/unit/oxlint-rules/generateCli.test.ts": {
+      "fingerprint": "9d878f71cfce6e85c4b1864781b8cbca5d806d8277e13565f4095393f63504dc",
+      "snapshot": {
+        "test/unit/oxlint-rules/generateCli.test.ts": "0d9a735cef0dad0d2c86eafa169892f31fc148b873e00857bbed6f2d82cfb938"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "test/unit/oxlint-rules/generateCli.test.ts"
+      ]
+    },
+    "source:test/unit/oxlint-rules/oxlintRules.test.ts": {
+      "fingerprint": "8d27b2f095d9a726e7f73fd5754cba0f72583825f1992c713c49b43377f9a4a5",
+      "snapshot": {
+        "test/unit/oxlint-rules/oxlintRules.test.ts": "8c515ef9a85b09f80a68421f40073e87feffbfa840ada829f65b5be7e203a251"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "test/unit/oxlint-rules/oxlintRules.test.ts"
+      ]
+    },
+    "source:test/unit/vite-plugins/autoAssets.test.ts": {
+      "fingerprint": "64b44fdf496827bdad34e63f3d07a076f975a376e8555b51e2856518c14e4dfa",
+      "snapshot": {
+        "test/unit/vite-plugins/autoAssets.test.ts": "8a2911e5d8f2e79050486e366b7d6d57deb706dfe1a5f3f0d1ebbf1a27230536"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "test/unit/vite-plugins/autoAssets.test.ts"
+      ]
+    },
+    "source:test/unit/vite-plugins/layerOrder.test.ts": {
+      "fingerprint": "592331603330c704e1b5e02667ab855381b12eed45d832a6cc4c1305e38bb0f6",
+      "snapshot": {
+        "test/unit/vite-plugins/layerOrder.test.ts": "689bf99e9f9180e5fb904429820afe399ae04c30dae41585d131416a5e5b81fd"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "test/unit/vite-plugins/layerOrder.test.ts"
+      ]
+    },
+    "source:test/unit/vite-plugins/naiveUiCssLayer.dom.test.ts": {
+      "fingerprint": "26d74ffd0d5e94e0ae6bfc34c5dbabdb1f9a56abcb01ff9c2a395de9beed8792",
+      "snapshot": {
+        "test/unit/vite-plugins/naiveUiCssLayer.dom.test.ts": "74bcdba9d8e872a9803f6c4943f6cb7019a92810f9369ddb9b4d084fd9bd6af2"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "test/unit/vite-plugins/naiveUiCssLayer.dom.test.ts"
+      ]
+    },
+    "source:test/unit/vite-plugins/naiveUiCssLayer.node.test.ts": {
+      "fingerprint": "35c5783c0f8c079574899c40ff84bce8d4f1edf007b8dfe51ea18cc20d31784a",
+      "snapshot": {
+        "test/unit/vite-plugins/naiveUiCssLayer.node.test.ts": "27b7466b9842c8d6948b790e8143c6e41ef884529293054a47e71979bb37a6de"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "test/unit/vite-plugins/naiveUiCssLayer.node.test.ts"
+      ]
+    },
+    "source:tsconfig.json": {
+      "fingerprint": "ed9f341f7dfebb8ccf30dd37410760b9a4977a2b30dcf2895f5f6031c58971b2",
+      "snapshot": {
+        "tsconfig.json": "9abf09245b713f0a617bee5b34d181cb74133c15adda6e9175a349207dd02f87"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "tsconfig.json"
+      ]
+    },
+    "source:packages/vite-plugins/CONTEXT.md": {
+      "fingerprint": "70314d2ab5dd8599d6cc3bf11f553b6e00fa804962a49417bb1bc54ce615c650",
+      "snapshot": {
+        "packages/vite-plugins/CONTEXT.md": "1c1a64908ef106018644ca03ec227eaa9265c21f29f5a503931a8efa13d9c8ea"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "packages/vite-plugins/CONTEXT.md"
+      ]
+    },
+    "source:docs/adr/0010-vite-plugins-package-boundary.md": {
+      "fingerprint": "dc17de1c43c4a41bf64d8d9757d412b8a9d29f2d10d2ce6e18af1a9282b4ff1c",
+      "snapshot": {
+        "docs/adr/0010-vite-plugins-package-boundary.md": "4040f974be76aae481832dc21a91b35444e94b84941e09cf98fff9c116e58102"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "docs/adr/0010-vite-plugins-package-boundary.md"
+      ]
+    },
+    "source:scripts/generateDocs.ts": {
+      "fingerprint": "f4d49f94e2592fdc298a2bc9c1a652e897f10fe3d3935e3df676b7915af08b9a",
+      "snapshot": {
+        "scripts/generateDocs.ts": "e240bd3a6e95226e81881576f707f030592f3d023a40ecfa62c445ac7b11a9bb"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "no-change",
+      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "evidence": [
+        "scripts/generateDocs.ts"
+      ]
+    },
+    "source:site/api/vite-plugins.md": {
+      "fingerprint": "c32fe4bbf146894218283fcdef35d250126c39161975391c52cde7a6558ced34",
+      "snapshot": {
+        "site/api/vite-plugins.md": "2429cc0fd83fef7500085367d3c07c6614da03d66aee6f5842b4995312586849"
+      },
+      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "outcome": "out-of-scope",
+      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "evidence": [
+        "site/api/vite-plugins.md"
       ]
     }
   }

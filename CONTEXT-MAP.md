@@ -11,6 +11,8 @@
 | utils             | `@pawover/kit-utils`              | 静态类工具集（已收录 I18n 国际化词汇） | [packages/utils/CONTEXT.md](packages/utils/CONTEXT.md)             |
 | hooks             | `@pawover/kit-hooks`              | React / Alova hooks（根导出为空）      | [packages/hooks/CONTEXT.md](packages/hooks/CONTEXT.md)             |
 | eslint-rules      | `@pawover/kit-eslint-rules`       | ESLint 规则集                          | [packages/eslint-rules/CONTEXT.md](packages/eslint-rules/CONTEXT.md) |
+| oxlint-rules      | `@pawover/kit-oxlint-rules`       | Oxlint 纯原生预设                      | [packages/oxlint-rules/CONTEXT.md](packages/oxlint-rules/CONTEXT.md) |
+| vite-plugins      | `@pawover/kit-vite-plugins`       | Vite 插件：层序注入 / 资源类型生成 / 样式分层运行时 | [packages/vite-plugins/CONTEXT.md](packages/vite-plugins/CONTEXT.md) |
 | zod               | `@pawover/kit-zod`                | Zod v4 schema                          | [packages/zod/CONTEXT.md](packages/zod/CONTEXT.md)                 |
 | internal          | `@pawover/kit-internal` (private) | 内部工具包（仅构建期使用，不发布）     | [packages/internal/CONTEXT.md](packages/internal/CONTEXT.md)       |
 

@@ -9,9 +9,9 @@
   [![Docs](https://img.shields.io/badge/docs-pawover--kit--docs-3B82F6.svg)](https://pawover.github.io/pawover-kit/)
 </div>
 
-> An open-source TypeScript toolkit: type utilities, static utility classes, React / Alova hooks, ESLint rulesets and Zod schemas, ready to use with complete type definitions.
+> An open-source TypeScript toolkit: type utilities, static utility classes, React / Alova hooks, ESLint / Oxlint rulesets and Zod schemas, ready to use with complete type definitions.
 
-pawover-kit is a pnpm monorepo made of 5 independently publishable packages. The root package `@pawover/kit` re-exports every subpackage, while each subpackage can also be installed and used on its own.
+pawover-kit is a pnpm monorepo made of 6 independently publishable packages. The root package `@pawover/kit` re-exports every subpackage, while each subpackage can also be installed and used on its own.
 
 > 📚 **Documentation**: [https://pawover.github.io/pawover-kit/](https://pawover.github.io/pawover-kit/) — full API reference, guides and practical examples live on the docs site; this file keeps only the essentials.
 
@@ -29,6 +29,7 @@ pawover-kit is a pnpm monorepo made of 5 independently publishable packages. The
 | `@pawover/kit-utils` | 15+ static utility classes | [![npm version](https://img.shields.io/npm/v/@pawover/kit-utils.svg)](https://www.npmjs.com/package/@pawover/kit-utils) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-utils.svg)](https://www.npmjs.com/package/@pawover/kit-utils) |
 | `@pawover/kit-hooks` | React + Alova hooks | [![npm version](https://img.shields.io/npm/v/@pawover/kit-hooks.svg)](https://www.npmjs.com/package/@pawover/kit-hooks) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-hooks.svg)](https://www.npmjs.com/package/@pawover/kit-hooks) |
 | `@pawover/kit-eslint-rules` | ESLint rulesets (flat config) | [![npm version](https://img.shields.io/npm/v/@pawover/kit-eslint-rules.svg)](https://www.npmjs.com/package/@pawover/kit-eslint-rules) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-eslint-rules.svg)](https://www.npmjs.com/package/@pawover/kit-eslint-rules) |
+| `@pawover/kit-oxlint-rules` | Pure-native Oxlint preset (no ESLint JS plugins) | [![npm version](https://img.shields.io/npm/v/@pawover/kit-oxlint-rules.svg)](https://www.npmjs.com/package/@pawover/kit-oxlint-rules) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-oxlint-rules.svg)](https://www.npmjs.com/package/@pawover/kit-oxlint-rules) |
 | `@pawover/kit-zod` | Zod v4 validators | [![npm version](https://img.shields.io/npm/v/@pawover/kit-zod.svg)](https://www.npmjs.com/package/@pawover/kit-zod) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-zod.svg)](https://www.npmjs.com/package/@pawover/kit-zod) |
 
 <blockquote style="background: rgba(9, 105, 218, 0.05); border-left: 4px solid #0969da; border-radius: 6px; padding: 12px 16px;">
@@ -50,6 +51,7 @@ pnpm add @pawover/kit-types
 pnpm add @pawover/kit-utils
 pnpm add @pawover/kit-hooks
 pnpm add @pawover/kit-eslint-rules
+pnpm add @pawover/kit-oxlint-rules
 pnpm add @pawover/kit-zod
 ```
 
@@ -64,7 +66,8 @@ import { TypeUtil } from "@pawover/kit/utils";
 import { useMount } from "@pawover/kit/hooks/react";
 import { useAlovaRequest } from "@pawover/kit/hooks/alova";
 import type { AnyObject } from "@pawover/kit/types";
-import pawover from "@pawover/kit/eslint-rules";
+import { pawoverESLint } from "@pawover/kit/eslint-rules";
+import { generateOxlintConfig } from "@pawover/kit/oxlint-rules";
 import { id } from "@pawover/kit/zod";
 
 // Type utilities
@@ -79,7 +82,10 @@ useMount(() => {
 });
 
 // ESLint flat config preset (self-contained)
-export default pawover({ typescript: true });
+export default pawoverESLint({ typescript: true });
+
+// Oxlint pure-native preset (generates .oxlintrc.json with $schema)
+generateOxlintConfig({ typescript: true });
 
 // Zod schemas
 id.parse("abc"); // "abc"

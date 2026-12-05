@@ -9,9 +9,9 @@
   [![Docs](https://img.shields.io/badge/docs-pawover--kit--docs-3B82F6.svg)](https://pawover.github.io/pawover-kit/)
 </div>
 
-> 一个基于 TypeScript 的开源工具包合集：类型工具、静态工具类、React / Alova Hooks、ESLint 规则集与 Zod Schema，开箱即用、类型完备。
+> 一个基于 TypeScript 的开源工具包合集：类型工具、静态工具类、React / Alova Hooks、ESLint / Oxlint 规则集与 Zod Schema，开箱即用、类型完备。
 
-pawover-kit 是一个 pnpm 单体仓库（monorepo），由 5 个独立可发布的子包组成。根包 `@pawover/kit` 聚合重新导出所有子包，也可以按需单独安装使用。
+pawover-kit 是一个 pnpm 单体仓库（monorepo），由 6 个独立可发布的子包组成。根包 `@pawover/kit` 聚合重新导出所有子包，也可以按需单独安装使用。
 
 > 📚 **技术文档**：[https://pawover.github.io/pawover-kit/](https://pawover.github.io/pawover-kit/) —— 完整的 API 参考、指南与实战示例见文档站；本文档只保留最简介绍。
 
@@ -29,6 +29,7 @@ pawover-kit 是一个 pnpm 单体仓库（monorepo），由 5 个独立可发布
 | `@pawover/kit-utils` | 15+ 个静态工具类 | [![npm version](https://img.shields.io/npm/v/@pawover/kit-utils.svg)](https://www.npmjs.com/package/@pawover/kit-utils) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-utils.svg)](https://www.npmjs.com/package/@pawover/kit-utils) |
 | `@pawover/kit-hooks` | React + Alova Hooks | [![npm version](https://img.shields.io/npm/v/@pawover/kit-hooks.svg)](https://www.npmjs.com/package/@pawover/kit-hooks) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-hooks.svg)](https://www.npmjs.com/package/@pawover/kit-hooks) |
 | `@pawover/kit-eslint-rules` | ESLint 规则集（flat config） | [![npm version](https://img.shields.io/npm/v/@pawover/kit-eslint-rules.svg)](https://www.npmjs.com/package/@pawover/kit-eslint-rules) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-eslint-rules.svg)](https://www.npmjs.com/package/@pawover/kit-eslint-rules) |
+| `@pawover/kit-oxlint-rules` | Oxlint 纯原生预设（不加载 ESLint JS 插件） | [![npm version](https://img.shields.io/npm/v/@pawover/kit-oxlint-rules.svg)](https://www.npmjs.com/package/@pawover/kit-oxlint-rules) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-oxlint-rules.svg)](https://www.npmjs.com/package/@pawover/kit-oxlint-rules) |
 | `@pawover/kit-zod` | Zod v4 校验器 | [![npm version](https://img.shields.io/npm/v/@pawover/kit-zod.svg)](https://www.npmjs.com/package/@pawover/kit-zod) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-zod.svg)](https://www.npmjs.com/package/@pawover/kit-zod) |
 
 <blockquote style="background: rgba(9, 105, 218, 0.05); border-left: 4px solid #0969da; border-radius: 6px; padding: 12px 16px;">
@@ -50,6 +51,7 @@ pnpm add @pawover/kit-types
 pnpm add @pawover/kit-utils
 pnpm add @pawover/kit-hooks
 pnpm add @pawover/kit-eslint-rules
+pnpm add @pawover/kit-oxlint-rules
 pnpm add @pawover/kit-zod
 ```
 
@@ -64,7 +66,8 @@ import { TypeUtil } from "@pawover/kit/utils";
 import { useMount } from "@pawover/kit/hooks/react";
 import { useAlovaRequest } from "@pawover/kit/hooks/alova";
 import type { AnyObject } from "@pawover/kit/types";
-import pawover from "@pawover/kit/eslint-rules";
+import { pawoverESLint } from "@pawover/kit/eslint-rules";
+import { generateOxlintConfig } from "@pawover/kit/oxlint-rules";
 import { id } from "@pawover/kit/zod";
 
 // 类型工具
@@ -79,7 +82,10 @@ useMount(() => {
 });
 
 // ESLint flat config 预设（自包含）
-export default pawover({ typescript: true });
+export default pawoverESLint({ typescript: true });
+
+// Oxlint 纯原生预设（生成带 $schema 的 .oxlintrc.json）
+generateOxlintConfig({ typescript: true });
 
 // Zod Schema
 id.parse("abc"); // "abc"

@@ -8,7 +8,7 @@
 | :--- | :--- | :--- |
 | 仓库形态 | pnpm 单体仓库，`packageManager` 为 `pnpm@12.16.1`；Turborepo 构建 | `package.json:11`、`turbo.json`、`AGENTS.md:16` |
 | Node 基准 | 24.22.2；`engines.node` 为 `>=24.22.2`，`devEngines.runtime` 为 `24.22.2`，CI 的 setup-node 为 `24.22.2` | `package.json:12-20`、`.github/workflows/ci.yml:37-41`、`AGENTS.md:86` |
-| 包数 | 5 个发布包 + 1 个内部包，位于 `packages/*`；根包 `@pawover/kit` 重新导出各子包 | `AGENTS.md:16,46-53`、`package.json:217-223` |
+| 包数 | 7 个发布包 + 1 个内部包，位于 `packages/*`；根包 `@pawover/kit` 重新导出各子包 | `AGENTS.md:16,46-55`、`package.json:247-255`、`scripts/packages.ts:13-20` |
 | 发布模型 | Changesets v3 + GitHub Actions 双通道：feature = alpha 预发布，main = 正式版（人工闸门）；流程以 `AGENTS.md` 命令表与 `.changeset/config.json` 为准 | `AGENTS.md:40-42`、`package.json:190-195`、`.changeset/config.json`；manager 裁定（第 2 轮） |
 
 包清单与职责：
@@ -18,9 +18,11 @@
 | `@pawover/kit-types` | `packages/types/` | 纯类型工具包（无运行时代码），含 `AnyObject` / `PlainObject` / `TreeLike` 等与全局类型入口 | `AGENTS.md:46` |
 | `@pawover/kit-utils` | `packages/utils/` | 静态类工具集：`ArrayUtil` / `StringUtil` / `TypeUtil` / `ObjectUtil` 等 | `AGENTS.md:47` |
 | `@pawover/kit-hooks` | `packages/hooks/` | React hooks（`src/react/`）与 Alova hooks（`src/alova/`）；根导出为空 | `AGENTS.md:48` |
-| `@pawover/kit-eslint-rules` | `packages/eslint-rules/` | 自包含 ESLint flat config 预设工厂 `pawover(...)` | `AGENTS.md:49` |
+| `@pawover/kit-eslint-rules` | `packages/eslint-rules/` | 自包含 ESLint flat config 预设工厂 `pawoverESLint(...)`（命名导出） | `AGENTS.md:49` |
+| `@pawover/kit-oxlint-rules` | `packages/oxlint-rules/` | 纯原生 Oxlint 预设：`pawoverOxlint` / `generateOxlintConfig` + `pawover-oxlint` CLI | `AGENTS.md:51` |
 | `@pawover/kit-zod` | `packages/zod/` | Zod v4 schema：id / string / number / boolean / bigint 等 | `AGENTS.md:50` |
-| `@pawover/kit-internal` | `packages/internal/` | 内部工具包（private，不发布，仅构建期使用），供各包 `tsdown.config.ts` 导入 | `AGENTS.md:51` |
+| `@pawover/kit-vite-plugins` | `packages/vite-plugins/` | Vite 插件双入口：主入口层序注入 / 资源类型生成，子路径 `./naive-ui-css-layer` 样式分层运行时 | `AGENTS.md:52`、`packages/vite-plugins/package.json:31-51` |
+| `@pawover/kit-internal` | `packages/internal/` | 内部工具包（private，不发布，仅构建期使用），供各包 `tsdown.config.ts` 导入 | `AGENTS.md:53` |
 
 ## 2. 常用命令
 
@@ -38,6 +40,7 @@
 | 构建 | `pnpm build` | `package.json:183`、`AGENTS.md:27`；流水线见 `AGENTS.md:59-65` | 终验 / 需要产物时 |
 | 格式化（仅 HTML/JSON） | `pnpm check:format` | `package.json:204`、`AGENTS.md:32` | manager 验收后统一执行 |
 | 带修正的 lint | `pnpm check:eslint` | `package.json:203`、`AGENTS.md:31` | manager 验收后统一执行 |
+| 生成 Oxlint 配置 | `pnpm exec pawover-oxlint --out .oxlintrc.json`（`--check` 用 PATH 中的 `oxlint` 校验） | `packages/oxlint-rules/src/cli.ts`、`node_modules/.bin/pawover-oxlint` | 需要时 |
 | 生成变更说明 | `pnpm changeset` | `package.json:190`、`AGENTS.md:34` | 发布变更时 |
 
 manager 验收后统一执行的两项：`pnpm check:format` 与带 `--fix` 的 `pnpm check:eslint`；子 agent 只跑上表「只读 lint」，不因此要求返工（`conventions.md` accept 分支）。子 agent 中间轮自验限本轮改动范围，不跑全量（同上 verify 分支）；只读 lint 只传本票文件路径，不传全仓 glob（manager 裁定，第 2 轮）。
@@ -46,15 +49,15 @@ manager 验收后统一执行的两项：`pnpm check:format` 与带 `--fix` 的 
 
 | 类别 | 位置 | 来源 |
 | :--- | :--- | :--- |
-| 源码 | `packages/*/src/`；各包入口 `packages/*/src/index.ts`（6 个均已核对存在） | `AGENTS.md:46-51`、`package.json:39-168` |
-| 源码子路径 | `packages/utils/src/math/`、`packages/utils/src/vite/`、`packages/hooks/src/react/`、`packages/hooks/src/alova/`、`packages/types/src/react.ts` 等 | `package.json:60-156`、`vitest.config.ts:12-75` |
+| 源码 | `packages/*/src/`；各包入口 `packages/*/src/index.ts`（7 个均已核对存在） | `AGENTS.md:46-52`、`package.json:39-168` |
+| 源码子路径 | `packages/utils/src/math/`、`packages/utils/src/vite/`、`packages/hooks/src/react/`、`packages/hooks/src/alova/`、`packages/types/src/react.ts`、`packages/vite-plugins/src/naive-ui-css-layer/` 等 | `package.json:60-156`、`vitest.config.ts:12-75` |
 | 测试 | `test/`（普通目录，非 workspace 包），按 `test/unit/` + `test/integration/` 组织 | `AGENTS.md:69`、`vitest.config.ts:93-115` |
 | 类型测试位置 | `test/types/**`（全反向断言约定，见第 8 节）；参考 `test/types/utils/utilsApi.test.type.ts`、`test/types/types/typesApi.test.type.ts` | `AGENTS.md:77`、`docs/agents/type-tests.md:3` |
 | 测试脚本与初始化 | `test/scripts/smoke.ts`、`test/scripts/globalTypes.ts`、`test/setup/vitest.setup.ts` | `package.json:179-180`、`vitest.config.ts:80` |
 | 文档 | `docs/agents/*.md`、`docs/adr/*.md`、根 `CONTEXT-MAP.md` 与各 `packages/*/CONTEXT.md`、`site/`（VitePress） | `AGENTS.md:55,109-121`、`package.json:196-198` |
 | 构建产物 | 各包 `dist/`（tsdown 产物，含声明文件） | `turbo.json:4-18`、`AGENTS.md:63-65` |
 | 已提交 metadata | `entry/metadata.json`（数组形状）、`entry/hooks-metadata.json`（`{alova, react}` 形状），gitignore 例外，干净检出可直接 pack | `AGENTS.md:65`、`package.json:120,167` |
-| entry 目录 | `entry/index.*`、`entry/math.*`、`entry/vite.*`、`entry/types.*`、`entry/types-react.*`、`entry/types-global.d.ts`、`entry/types-react-global.d.ts`、`entry/hooks-react.*`、`entry/hooks-alova.*`、`entry/eslint-rules.*`、`entry/zod.*` | `entry/` 目录、`package.json:39-168` |
+| entry 目录 | `entry/index.*`、`entry/math.*`、`entry/vite.*`、`entry/types.*`、`entry/types-react.*`、`entry/types-global.d.ts`、`entry/types-react-global.d.ts`、`entry/hooks-react.*`、`entry/hooks-alova.*`、`entry/eslint-rules.*`、`entry/oxlint-rules.*`、`entry/vite-plugins.*`、`entry/vite-plugins-naive-ui-css-layer.*`、`entry/zod.*` | `entry/` 目录、`package.json:39-168` |
 | 构建流水线 | `tsdown (build:source) → turbo build → postbuild scripts/syncEntry.ts` | `package.json:182-183`、`turbo.json:4-18`、`AGENTS.md:57-65` |
 
 ## 4. 任务产物位置
@@ -94,10 +97,10 @@ manager 验收后统一执行的两项：`pnpm check:format` 与带 `--fix` 的 
 
 | 类别 | 路径 | 来源 |
 | :--- | :--- | :--- |
-| entry 产物 | `entry/*`（含 `entry/index.*`、`entry/types.*`、`entry/hooks-*.*`、`entry/eslint-rules.*`、`entry/zod.*`、`entry/metadata.json`、`entry/hooks-metadata.json` 等） | `entry/` 目录、`package.json:35-38,39-168`、`AGENTS.md:65` |
-| 根包导出契约 | 根 `package.json` 的 `exports` | `package.json:39-168`、`AGENTS.md:53` |
-| 包入口契约 | `packages/*/src/index.ts`（types / utils / hooks / eslint-rules / zod / internal，6 个均已核对存在） | `packages/*/src/index.ts`、`AGENTS.md:46-51` |
-| 依赖清单 | 根 `package.json` 的 `dependencies` / `devDependencies` / `peerDependencies`；`pnpm-lock.yaml` | `package.json:217-283`、`pnpm-lock.yaml`、`.github/workflows/ci.yml:47,52` |
+| entry 产物 | `entry/*`（含 `entry/index.*`、`entry/types.*`、`entry/hooks-*.*`、`entry/eslint-rules.*`、`entry/oxlint-rules.*`、`entry/vite-plugins.*`、`entry/vite-plugins-naive-ui-css-layer.*`、`entry/zod.*`、`entry/metadata.json`、`entry/hooks-metadata.json` 等） | `entry/` 目录、`package.json:35-38,39-168`、`AGENTS.md:67` |
+| 根包导出契约 | 根 `package.json` 的 `exports` | `package.json:39-168`、`AGENTS.md:55` |
+| 包入口契约 | `packages/*/src/index.ts`（types / utils / hooks / eslint-rules / oxlint-rules / vite-plugins / zod / internal，8 个均已核对存在） | `packages/*/src/index.ts`、`AGENTS.md:46-53` |
+| 依赖清单 | 根 `package.json` 的 `dependencies` / `devDependencies` / `peerDependencies`；`pnpm-lock.yaml` | `package.json:247-324`、`pnpm-lock.yaml`、`.github/workflows/ci.yml:47,52` |
 | tsconfig 配置 | 根 `tsconfig.json`、`test/tsconfig.json`、`packages/*/tsconfig.json`、`packages/internal/tsconfig.base.json`（`AGENTS.md:73,82` 为陈旧引用，实际严格项在 `packages/internal/tsconfig.base.json`；待单独修订 `AGENTS.md`，不阻塞派单，见「已知问题」1） | `tsconfig.json`、`test/tsconfig.json`、`packages/internal/tsconfig.base.json`、`AGENTS.md:73,78,82,86`；manager 裁定（第 2 轮） |
 | ESLint 配置 | `eslint.config.js`（仓库自身由 Node 直跑 eslint-rules 包源码） | `eslint.config.js`、`AGENTS.md:49,88` |
 | 构建配置 | `turbo.json`、`vitest.config.ts` | `turbo.json`、`vitest.config.ts` |
@@ -120,7 +123,7 @@ manager 验收后统一执行的两项：`pnpm check:format` 与带 `--fix` 的 
 | 维度 | 本仓库对照 | 来源 |
 | :--- | :--- | :--- |
 | 共享层 | `packages/internal/`（内部包，仅构建期使用）、`entry/*`、根配置 `tsconfig.json` / `eslint.config.js` / `turbo.json` / `vitest.config.ts` / 根 `package.json`、`scripts/` | `AGENTS.md:51,57-65`、`turbo.json`、`scripts/` |
-| 跨模块 | `packages/*` 之间的引用；根包经 `workspace:*` 依赖 5 个发布包 | `package.json:217-223`、`AGENTS.md:53` |
+| 跨模块 | `packages/*` 之间的引用；根包经 `workspace:*` 依赖 7 个发布包 | `package.json:247-255`、`AGENTS.md:55` |
 | 契约 | 根 `package.json#exports`、`packages/*/src/index.ts`、`entry/*.d.ts` / `entry/*.d.cts` | `package.json:39-168`、`AGENTS.md:53` |
 | 共享类型与生成物 | `packages/types/`、`packages/types/src/global.d.ts` 与 `react-global.d.ts`、`entry/types*.d.ts`、`entry/metadata.json`、`entry/hooks-metadata.json`（构建生成物） | `AGENTS.md:46,65`、`package.json:151-156,167` |
 | i18n | 不适用：本仓库为库项目，`AGENTS.md` 与 `vitest.config.ts` 均无 i18n 文案 / 资源目录或检查项；若后续引入，须同步补写本维度 | `AGENTS.md:14-132`、`vitest.config.ts` |

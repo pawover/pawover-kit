@@ -20,6 +20,7 @@ npm install @pawover/kit-types
 npm install @pawover/kit-utils
 npm install @pawover/kit-hooks
 npm install @pawover/kit-eslint-rules
+npm install @pawover/kit-oxlint-rules
 npm install @pawover/kit-zod
 ```
 

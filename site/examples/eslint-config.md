@@ -8,9 +8,9 @@
 
 ```ts
 // eslint.config.js
-import pawover from "@pawover/kit-eslint-rules";
+import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
-export default pawover();
+export default pawoverESLint();
 ```
 
 默认返回三层：全局忽略（`GLOB_EXCLUDE`）、`javascript` parser 层与 `javascript` 规则层。其余规则组通过选项显式开启：
@@ -23,15 +23,16 @@ export default pawover();
 | `imports`     | `imports` 规则组（eslint-plugin-import-lite）                          | 全部源文件                                   |
 | `importsSort` | `importsSort` 规则组（eslint-plugin-simple-import-sort）               | 全部源文件                                   |
 | `react`       | `react` + `react-hooks` 两个插件与规则组（默认开启 Compiler 规则切换） | `**/*.{js,cjs,mjs,jsx,ts,tsx}`               |
-| `vue`         | `vue` 规则组 + vue-eslint-parser                                       | `**/*.vue`                                   |
+| `vue`         | `vue` script 规则组 + vue-eslint-parser                               | `**/*.vue`                                   |
+| `vueTemplate` | `vue` 模板规则组（默认跟随 `vue`，可独立开关）                        | `**/*.vue`                                   |
 
 ## TypeScript 项目
 
 ```ts
 // eslint.config.js
-import pawover from "@pawover/kit-eslint-rules";
+import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
-export default pawover({
+export default pawoverESLint({
   typescript: {
     parserOptions: { tsconfigRootDir: import.meta.dirname },
   },
@@ -43,7 +44,7 @@ export default pawover({
 ## React 项目
 
 ```ts
-export default pawover({
+export default pawoverESLint({
   typescript: true,
   stylistic: true,
   antfu: true,
@@ -57,7 +58,7 @@ export default pawover({
 `react` 组默认开启 React Compiler 规则切换（`react.compiler: true`）：10 条与 `@eslint-react` 重叠的 Compiler 规则改用 `eslint-plugin-react-hooks` 官方实现，并关闭 `@eslint-react` 等价规则，避免重复诊断；同时关闭 `react/no-unstable-context-value`（React Compiler 会自动记忆化 Context value）；这 10 条规则的严重级别与官方 `recommended` 预设一致（如 `react-hooks/unsupported-syntax` 为 `warn`）。需要回退到 `@eslint-react` 实现时传 `compiler: false`，此时只回退这 10 条重叠规则（含 `react-hooks/globals`），官方独有的 `config` / `gating` / `incompatible-library` / `preserve-manual-memoization` 仍由 `react-hooks` 提供；`compiler: "latest"` 额外启用实验规则 `react-hooks/void-use-memo`：
 
 ```ts
-export default pawover({
+export default pawoverESLint({
   typescript: true,
   react: { compiler: "latest" },
 });
@@ -68,23 +69,37 @@ export default pawover({
 ## Vue 项目
 
 ```ts
-export default pawover({ typescript: true, vue: true });
+export default pawoverESLint({ typescript: true, vue: true });
 ```
 
 单文件组件内 `<script lang="ts">` 自动交由 TypeScript parser 解析。
+
+`vue` 与 `vueTemplate` 分别控制 script 与模板规则：`vueTemplate` 未显式传入时跟随 `vue`（`vue: true` 默认两层都启用），也可独立开启（`vue: false, vueTemplate: true` 只检查模板）或只检查 script（`vue: true, vueTemplate: false`）。
+
+```ts
+export default pawoverESLint({
+  typescript: true,
+  vue: { overrides: { "vue/multi-word-component-names": "off" } },
+  vueTemplate: { overrides: { "vue/html-self-closing": "error" } },
+});
+```
+
+- `vue.overrides` 按规则归属分区：模板规则键路由到模板层，`vueTemplate: false` 时不生效。
+- `vueTemplate.overrides` 不做规则归属过滤，应只传模板规则。
+- 38 条 Extension Rules 保留在 script 层，`vueTemplate: false` 时仍可能处理模板表达式。
 
 ## 换行规则与 Prettier 对齐
 
 `antfu` 组启用 `antfu/reasonable-newline`，发布包默认行宽阈值为 120，与常规 `printWidth` 对齐：
 
 ```ts
-export default pawover({ antfu: true });
+export default pawoverESLint({ antfu: true });
 ```
 
 更宽的行宽属于消费端个性化配置。例如本仓库在根 `eslint.config.js` 中把 `*.type.ts` / `*.test.ts` 提高到 240，与 `prettier.config.js` 的 overrides 对齐：
 
 ```ts
-export default pawover({ antfu: true }).append({
+export default pawoverESLint({ antfu: true }).append({
   files: ["**/*.type.ts", "**/*.test.ts"],
   rules: {
     "antfu/reasonable-newline": [
@@ -109,7 +124,7 @@ export default pawover({ antfu: true }).append({
 每个规则组都接受 `{ overrides }`，覆盖在预设内部合并，自动获得正确的文件范围与插件：
 
 ```ts
-export default pawover({
+export default pawoverESLint({
   typescript: {
     overrides: {
       "ts/consistent-type-definitions": ["error", "interface"],
@@ -128,7 +143,7 @@ export default pawover({
 `stylistic` 组提供 `quotes` / `semi` 两个常用风格快捷项，`vue` 组提供 `naming` / `templateNaming` / `attributeNaming` / `eventNaming` 命名快捷项——它们在装配阶段被编译为对应的规则覆写，省去手写规则元组：
 
 ```ts
-export default pawover({
+export default pawoverESLint({
   stylistic: { quotes: "single", semi: false },
   vue: { naming: "kebab-case" },
 });
@@ -136,14 +151,14 @@ export default pawover({
 
 - `stylistic.quotes` 同时切换 `stylistic/quotes` 与 `stylistic/jsx-quotes`（`"single"` → `prefer-single`，`"double"` → `prefer-double`），不注入 `allowTemplateLiterals`。
 - `stylistic.semi: false` 除关闭 `stylistic/semi` 外，还会联动 `stylistic/member-delimiter-style`（多行 `delimiter: "none"` + `requireLast: false`、单行 `delimiter: "comma"`）。
-- `vue.naming` 一次设定模板标签 / 属性 / 事件三条规则；`templateNaming` / `attributeNaming` / `eventNaming` 可单独覆盖某一项。
+- `vue.naming` 一次设定模板标签 / 属性 / 事件三条规则；`templateNaming` / `attributeNaming` / `eventNaming` 可单独覆盖某一项。命名快捷项依赖模板层，`vueTemplate: false` 时不产生覆写。
 
 优先级（高到低）：`overrides` > 单项 > 总开关 > 预设默认值。显式不联动：`stylistic/semi-spacing`、`semi-style`、`no-extra-semi`、`quote-props`、`vue/html-quotes`（HTML 属性引号恒为 double）。
 
 快捷项也可与 `{ overrides }` 共存——同一规则在两边都出现时，`overrides` 优先：
 
 ```ts
-export default pawover({
+export default pawoverESLint({
   stylistic: {
     quotes: "single",
     overrides: { "stylistic/quotes": 0 }, // 最终关闭 stylistic/quotes
@@ -158,9 +173,9 @@ export default pawover({
 类型感知规则使用 `overridesTypeAware`，它只作用于 `filesTypeAware` 限定的文件（默认 `GLOB_TYPESCRIPT`）；react 的 type-aware 层会在该范围上额外并入 `GLOB_JSX`：
 
 ```ts
-import pawover, { GLOB_TYPESCRIPT } from "@pawover/kit-eslint-rules";
+import { GLOB_TYPESCRIPT, pawoverESLint } from "@pawover/kit-eslint-rules";
 
-export default pawover({
+export default pawoverESLint({
   typescript: {
     filesTypeAware: GLOB_TYPESCRIPT,
     overridesTypeAware: {
@@ -175,7 +190,7 @@ export default pawover({
 工厂第二个参数起是任意 flat config（单个对象、数组、composer 或 Promise）：
 
 ```ts
-export default pawover({ typescript: true }, { rules: { "no-console": "error" } });
+export default pawoverESLint({ typescript: true }, { rules: { "no-console": "error" } });
 ```
 
 ### 按层名称覆盖
@@ -183,7 +198,7 @@ export default pawover({ typescript: true }, { rules: { "no-console": "error" } 
 每层配置都有唯一 `name`（`pawover/<规则组>/<setup|parser|rules|type-aware>`，组名使用 kebab-case，如 `importsSort` → `imports-sort`；全局忽略层为 `pawover/ignores`），可用 composer 的 `override` 精确定位：
 
 ```ts
-export default pawover({ typescript: true }).override("pawover/typescript/rules", {
+export default pawoverESLint({ typescript: true }).override("pawover/typescript/rules", {
   rules: {
     "ts/consistent-type-definitions": ["error", "interface"],
   },
@@ -204,7 +219,7 @@ export default pawover({ typescript: true }).override("pawover/typescript/rules"
 ```ts
 import reactRefresh from "eslint-plugin-react-refresh";
 
-export default pawover(
+export default pawoverESLint(
   { typescript: true, react: true },
   {
     files: ["**/*.tsx"],
@@ -227,16 +242,16 @@ import { GLOB_EXCLUDE, GLOB_JSX, GLOB_SOURCE, GLOB_TYPESCRIPT, GLOB_VUE } from "
 ## 严重级别类型
 
 ```ts
-import type { RuleConfig, Severity, SeverityLevel, SeverityName } from "@pawover/kit-eslint-rules";
+import type { PawoverESLintRuleConfig, PawoverESLintSeverity, PawoverESLintSeverityLevel, PawoverESLintSeverityName } from "@pawover/kit-eslint-rules";
 
-const level: SeverityLevel = 2; // 数字形式
-const name: SeverityName = "error"; // 名称形式
-const severity: Severity = "warn"; // 两者皆可
+const level: PawoverESLintSeverityLevel = 2; // 数字形式
+const name: PawoverESLintSeverityName = "error"; // 名称形式
+const severity: PawoverESLintSeverity = "warn"; // 两者皆可
 
-const config: RuleConfig<[boolean]> = [2, { allowProperties: true }];
-const plain: RuleConfig = "off";
+const config: PawoverESLintRuleConfig<[boolean]> = [2, { allowProperties: true }];
+const plain: PawoverESLintRuleConfig = "off";
 ```
 
 ## 在 monorepo 中复用
 
-根包 `@pawover/kit` 已把预设聚合，`import pawover from "@pawover/kit/eslint-rules"` 与直引 `@pawover/kit-eslint-rules` 等价。本仓库自身的 `eslint.config.js` 即为其真实使用案例。
+根包 `@pawover/kit` 已把预设聚合，`import { pawoverESLint } from "@pawover/kit/eslint-rules"` 与直引 `@pawover/kit-eslint-rules` 等价。本仓库自身的 `eslint.config.js` 即为其真实使用案例。

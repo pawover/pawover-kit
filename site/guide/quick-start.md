@@ -1,13 +1,14 @@
 # 快速开始
 
-五个包各取一个典型用法，一分钟看完全部能力。
+六个包各取一个典型用法，一分钟看完全部能力。
 
 ```ts
 import { TypeUtil } from "@pawover/kit/utils";
 import { useMount } from "@pawover/kit/hooks/react";
 import { useAlovaRequest } from "@pawover/kit/hooks/alova";
 import type { AnyObject } from "@pawover/kit/types";
-import eslintRules from "@pawover/kit/eslint-rules";
+import { pawoverESLint } from "@pawover/kit/eslint-rules";
+import { generateOxlintConfig } from "@pawover/kit/oxlint-rules";
 import { id } from "@pawover/kit/zod";
 ```
 
@@ -39,9 +40,26 @@ useMount(() => {
 
 ```ts
 // eslint.config.js
-import pawover from "@pawover/kit/eslint-rules";
+import { pawoverESLint } from "@pawover/kit/eslint-rules";
 
-export default pawover({ typescript: true });
+export default pawoverESLint({ typescript: true });
+```
+
+## Oxlint 纯原生预设
+
+```ts
+// oxlint.config.ts
+import { pawoverOxlint } from "@pawover/kit/oxlint-rules";
+
+export default {
+  extends: [pawoverOxlint({ typescript: true, react: true })],
+};
+```
+
+也可以生成带 `$schema` 的 `.oxlintrc.json`：
+
+```bash
+pnpm exec pawover-oxlint --out .oxlintrc.json
 ```
 
 ## Zod Schema
