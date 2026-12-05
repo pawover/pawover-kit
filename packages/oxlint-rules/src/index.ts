@@ -2,6 +2,7 @@ export type {
   PawoverOxlintCategories,
   PawoverOxlintCategory,
   PawoverOxlintConfig,
+  PawoverOxlintGeneratedConfig,
   PawoverOxlintNativeOptions,
   PawoverOxlintOptions,
   PawoverOxlintPluginName,
@@ -11,4 +12,4 @@ export type {
   PawoverOxlintSeverity,
   PawoverOxlintTypeScriptOptions,
 } from "./config.ts";
-export { pawoverOxlint } from "./config.ts";
+export { generateOxlintConfig, pawoverOxlint } from "./config.ts";

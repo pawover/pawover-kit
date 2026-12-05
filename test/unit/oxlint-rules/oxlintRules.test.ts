@@ -238,9 +238,10 @@ describe("pawover-oxlint cli", () => {
     expect(result.stdout).toContain("pawover-oxlint");
   });
 
-  it("exits with 1 when no action is given", () => {
+  it("prints the generated config when no action is given", () => {
     const result = spawnSync(process.execPath, [cli], { encoding: "utf8" });
 
-    expect(result.status).toBe(1);
+    expect(result.status).toBe(0);
+    expect(() => JSON.parse(result.stdout)).not.toThrow();
   });
 });

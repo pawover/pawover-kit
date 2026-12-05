@@ -1,4 +1,4 @@
-import { pawoverOxlint } from "@pawover/kit/oxlint-rules";
+import { generateOxlintConfig, pawoverOxlint } from "@pawover/kit/oxlint-rules";
 import type { PawoverOxlintConfig, PawoverOxlintOptions, PawoverOxlintRuleMap } from "@pawover/kit/oxlint-rules";
 
 pawoverOxlint();
@@ -50,3 +50,9 @@ pawoverOxlint({ react: { tier: "native" } });
 
 // @ts-expect-error — 配置类型无 jsPlugins 字段
 type JsPlugins = PawoverOxlintConfig["jsPlugins"];
+
+// @ts-expect-error — 生成器返回 JSON 字符串，不是配置对象
+const generatedConfig: PawoverOxlintConfig = generateOxlintConfig();
+
+// @ts-expect-error — 生成器无 mode 选项
+generateOxlintConfig({ mode: "native" });

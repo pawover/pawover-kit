@@ -10,6 +10,9 @@ export default defineConfig({
   dts: true,
   target: "es2022",
   platform: "neutral",
+  deps: {
+    neverBundle: [/^node:/],
+  },
   tsconfig: true,
   plugins: tsdownVisualizerPlugins(),
 });

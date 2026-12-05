@@ -206,6 +206,24 @@ export interface PawoverOxlintConfig {
 }
 
 /**
+ * 带 `$schema` 的纯原生 Oxlint 配置对象
+ *
+ * @example
+ * ```ts
+ * import type { PawoverOxlintGeneratedConfig } from "@pawover/kit-oxlint-rules";
+ *
+ * const config: PawoverOxlintGeneratedConfig = {
+ *   $schema: "./node_modules/oxlint/configuration_schema.json",
+ *   plugins: ["eslint", "oxc"],
+ * };
+ * ```
+ */
+export interface PawoverOxlintGeneratedConfig extends PawoverOxlintConfig {
+  /** 指向安装包内 `configuration_schema.json` 的配置 schema 路径 */
+  $schema: string;
+}
+
+/**
  * 生成纯原生 Oxlint 预设配置
  *
  * javascript 组常开，其余组按选项启用对应内置插件；不加载 ESLint JS 插件，不生成 `jsPlugins`。
@@ -262,6 +280,30 @@ export function pawoverOxlint (options: PawoverOxlintOptions = {}): PawoverOxlin
   }
 
   return config;
+}
+
+/**
+ * 生成带 `$schema` 的纯原生 Oxlint 配置文本
+ *
+ * 输出可直接写入 `.oxlintrc.json`；只包含 Oxlint 原生字段，不生成 `jsPlugins`。
+ *
+ * @param options 六组分组开关与各组规则覆盖
+ * @returns 两空格缩进、可直接写入 `.oxlintrc.json` 的 JSON 文本
+ *
+ * @example
+ * ```ts
+ * import { generateOxlintConfig } from "@pawover/kit-oxlint-rules";
+ *
+ * const text = generateOxlintConfig({ typescript: true, react: true });
+ * ```
+ */
+export function generateOxlintConfig (options: PawoverOxlintOptions = {}): string {
+  const config: PawoverOxlintGeneratedConfig = {
+    $schema: "./node_modules/oxlint/configuration_schema.json",
+    ...pawoverOxlint(options),
+  };
+
+  return JSON.stringify(config, null, 2);
 }
 
 function resolveGroupOverrides (
