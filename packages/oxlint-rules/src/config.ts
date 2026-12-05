@@ -104,19 +104,44 @@ export type PawoverOxlintCategories = Partial<Record<PawoverOxlintCategory, Pawo
 /**
  * 分组规则覆盖
  *
+ * 与 ESLint 预设的 `PawoverESLintRulesOverrideOptions` 同名同义：`rules: false` 只跳过该组规则合并，插件注册保留。
+ *
  * @example
  * ```ts
  * import type { PawoverOxlintRulesOverrideOptions } from "@pawover/kit-oxlint-rules";
  *
  * const options: PawoverOxlintRulesOverrideOptions = {
+ *   rules: true,
  *   overrides: { "eslint/no-console": "warn" },
  * };
  * ```
  */
 export interface PawoverOxlintRulesOverrideOptions {
+  /**
+   * 是否写入该组的预设规则与 `overrides`，默认 `true`
+   *
+   * 传 `false` 时只跳过规则合并，该组的原生插件仍会注册；javascript 组同时不写 `categories`。
+   *
+   * @default true
+   */
+  rules?: boolean;
   /** 用户覆盖的规则映射，最终合并优先级高于预设值 */
   overrides?: PawoverOxlintRuleMap;
 }
+
+/**
+ * javascript 组选项
+ *
+ * `rules: false` 时不写 `javascriptRules` 与 `overrides`，也不写 `categories`。
+ *
+ * @example
+ * ```ts
+ * import type { PawoverOxlintJavaScriptOptions } from "@pawover/kit-oxlint-rules";
+ *
+ * const options: PawoverOxlintJavaScriptOptions = { rules: false };
+ * ```
+ */
+export type PawoverOxlintJavaScriptOptions = PawoverOxlintRulesOverrideOptions;
 
 /**
  * typescript 组选项
@@ -153,8 +178,15 @@ export interface PawoverOxlintTypeScriptOptions extends PawoverOxlintRulesOverri
  * ```
  */
 export interface PawoverOxlintOptions {
-  /** javascript 组常开，只接受规则覆盖 */
-  javascript?: PawoverOxlintRulesOverrideOptions;
+  /**
+   * javascript 组开关或选项，默认 `false`
+   *
+   * `javascript: true` 写 `javascriptRules` 与 `categories: { correctness: "error" }`；
+   * `{ rules: false }` 两者都不写。
+   *
+   * @default false
+   */
+  javascript?: boolean | PawoverOxlintJavaScriptOptions;
   /** typescript 组开关或选项 */
   typescript?: boolean | PawoverOxlintTypeScriptOptions;
   /** stylistic 组开关或规则覆盖 */
@@ -178,7 +210,11 @@ export interface PawoverOxlintOptions {
  * ```
  */
 export interface PawoverOxlintNativeOptions {
-  /** 是否启用依赖类型信息的规则 */
+  /**
+   * 是否启用依赖类型信息的规则
+   *
+   * 需消费端自行安装 `tsrs` 或 `oxlint-tsgolint` 之一；本包不捆绑后端。
+   */
   typeAware?: boolean;
 }
 
@@ -226,7 +262,7 @@ export interface PawoverOxlintGeneratedConfig extends PawoverOxlintConfig {
 /**
  * 生成纯原生 Oxlint 预设配置
  *
- * javascript 组常开，其余组按选项启用对应内置插件；不加载 ESLint JS 插件，不生成 `jsPlugins`。
+ * javascript 组默认关闭，其余组按选项启用对应内置插件；不加载 ESLint JS 插件，不生成 `jsPlugins`。
  * 合并优先级为分组 `overrides` > 预设值 > Oxlint 默认。
  *
  * @param options 六组分组开关与各组规则覆盖
@@ -236,46 +272,66 @@ export interface PawoverOxlintGeneratedConfig extends PawoverOxlintConfig {
  * ```ts
  * import { pawoverOxlint } from "@pawover/kit-oxlint-rules";
  *
- * const config = pawoverOxlint({ typescript: true, react: true });
+ * const config = pawoverOxlint({ javascript: true, typescript: true, react: true });
  * ```
  */
 export function pawoverOxlint (options: PawoverOxlintOptions = {}): PawoverOxlintConfig {
   const plugins: PawoverOxlintPluginName[] = ["eslint", "oxc"];
-  const presetRules: PawoverOxlintRuleMap = { ...javascriptRules };
-  const overrides: PawoverOxlintRuleMap[] = [options.javascript?.overrides ?? {}];
+  const presetRules: PawoverOxlintRuleMap = {};
+  const overrides: PawoverOxlintRuleMap[] = [];
+  const javascriptOptions = resolveJavascriptOptions(options.javascript);
+  const enableJavascriptRules = Boolean(options.javascript) && (javascriptOptions.rules ?? true);
+
+  if (enableJavascriptRules) {
+    Object.assign(presetRules, javascriptRules);
+    overrides.push(javascriptOptions.overrides ?? {});
+  }
 
   if (options.typescript) {
     plugins.push("typescript");
-    Object.assign(presetRules, typescriptRules);
-    overrides.push(resolveGroupOverrides(options.typescript));
+    if (isGroupRulesEnabled(options.typescript)) {
+      Object.assign(presetRules, typescriptRules);
+      overrides.push(resolveGroupOverrides(options.typescript));
+    }
   }
   if (options.stylistic) {
-    Object.assign(presetRules, stylisticRules);
-    overrides.push(resolveGroupOverrides(options.stylistic));
+    if (isGroupRulesEnabled(options.stylistic)) {
+      Object.assign(presetRules, stylisticRules);
+      overrides.push(resolveGroupOverrides(options.stylistic));
+    }
   }
   if (options.import) {
     plugins.push("import");
-    Object.assign(presetRules, importRules);
-    overrides.push(resolveGroupOverrides(options.import));
+    if (isGroupRulesEnabled(options.import)) {
+      Object.assign(presetRules, importRules);
+      overrides.push(resolveGroupOverrides(options.import));
+    }
   }
   if (options.react) {
     plugins.push("react");
-    Object.assign(presetRules, reactRules);
-    overrides.push(resolveGroupOverrides(options.react));
+    if (isGroupRulesEnabled(options.react)) {
+      Object.assign(presetRules, reactRules);
+      overrides.push(resolveGroupOverrides(options.react));
+    }
   }
   if (options.vue) {
     plugins.push("vue");
-    Object.assign(presetRules, vueRules);
-    overrides.push(resolveGroupOverrides(options.vue));
+    if (isGroupRulesEnabled(options.vue)) {
+      Object.assign(presetRules, vueRules);
+      overrides.push(resolveGroupOverrides(options.vue));
+    }
   }
 
   const config: PawoverOxlintConfig = {
     plugins,
-    categories: { correctness: "error" },
     rules: Object.assign(presetRules, ...overrides),
   };
 
-  if (options.typescript && isTypeAwareEnabled(options.typescript)) {
+  if (enableJavascriptRules) {
+    config.categories = { correctness: "error" };
+  }
+
+  if (options.typescript && isGroupRulesEnabled(options.typescript) && isTypeAwareEnabled(options.typescript)) {
     config.options = { typeAware: true };
   }
 
@@ -314,6 +370,18 @@ function resolveGroupOverrides (
   }
 
   return value.overrides ?? {};
+}
+
+function isGroupRulesEnabled (value: boolean | PawoverOxlintRulesOverrideOptions): boolean {
+  return typeof value === "object" && value !== null
+    ? (value.rules ?? true)
+    : true;
+}
+
+function resolveJavascriptOptions (value: boolean | PawoverOxlintJavaScriptOptions | undefined): Partial<PawoverOxlintJavaScriptOptions> {
+  return typeof value === "object" && value !== null
+    ? value
+    : {};
 }
 
 function isTypeAwareEnabled (value: boolean | PawoverOxlintTypeScriptOptions): boolean {

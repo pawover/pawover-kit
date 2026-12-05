@@ -1,8 +1,24 @@
 import { generateOxlintConfig, pawoverOxlint } from "@pawover/kit/oxlint-rules";
-import type { PawoverOxlintConfig, PawoverOxlintRuleMap } from "@pawover/kit/oxlint-rules";
+import type {
+  PawoverOxlintConfig,
+  PawoverOxlintJavaScriptOptions,
+  PawoverOxlintRuleMap,
+  PawoverOxlintRulesOverrideOptions,
+} from "@pawover/kit/oxlint-rules";
 
 pawoverOxlint();
+pawoverOxlint({ javascript: true });
+pawoverOxlint({ javascript: false });
+pawoverOxlint({ javascript: { rules: false } });
+pawoverOxlint({ javascript: { rules: true, overrides: { "eslint/no-console": "warn" } } });
 pawoverOxlint({ typescript: true, react: true });
+pawoverOxlint({
+  typescript: { rules: false },
+  stylistic: { rules: false },
+  import: { rules: false },
+  react: { rules: false },
+  vue: { rules: false },
+});
 pawoverOxlint({
   javascript: { overrides: { "eslint/no-console": "warn" } },
   typescript: { typeAware: false, overrides: { "typescript/no-explicit-any": "warn" } },
@@ -29,8 +45,20 @@ const badPlugins: number[] = pawoverOxlint().plugins;
 // @ts-expect-error — 规则映射的值必须是严重级别或元组
 const badRules: PawoverOxlintRuleMap = { "eslint/no-console": "verbose" };
 
-// @ts-expect-error — javascript 组常开，不是开关
-pawoverOxlint({ javascript: true });
+// @ts-expect-error — javascript 开关必须是 boolean 或选项对象，不是字符串
+pawoverOxlint({ javascript: "yes" });
+
+// @ts-expect-error — javascript.rules 只接受 boolean
+pawoverOxlint({ javascript: { rules: "yes" } });
+
+// @ts-expect-error — PawoverOxlintJavaScriptOptions.rules 只接受 boolean
+const badJavaScriptRules: PawoverOxlintJavaScriptOptions = { rules: "yes" };
+
+// @ts-expect-error — PawoverOxlintRulesOverrideOptions.rules 只接受 boolean
+const badGroupRules: PawoverOxlintRulesOverrideOptions = { rules: "yes" };
+
+// @ts-expect-error — javascript 组不接受 parser 字段
+pawoverOxlint({ javascript: { parser: false } });
 
 // @ts-expect-error — 无 mode 选项
 pawoverOxlint({ mode: "native" });

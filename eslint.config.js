@@ -2,6 +2,7 @@
 import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
 const preset = pawoverESLint({
+  javascript: true,
   typescript: {
     parserOptions: {
       tsconfigRootDir: import.meta.dirname,

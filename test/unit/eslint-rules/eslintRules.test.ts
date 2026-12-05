@@ -28,6 +28,7 @@ const VUE_DEFAULTS: Record<string, unknown> = {
 };
 
 const ALL_OPTIONS: PawoverESLintOptions = {
+  javascript: true,
   typescript: true,
   stylistic: true,
   antfu: true,
@@ -102,14 +103,17 @@ describe("pawoverESLint", () => {
     expect(GLOB_EXCLUDE.length).toBeGreaterThan(10);
   });
 
-  it("should return only ignores and javascript layers for the default call", async () => {
+  it("should return only ignores and the resident javascript parser layers for the default call", async () => {
     const configs = await resolvePreset();
 
-    expect(configs).toHaveLength(3);
+    expect(configs).toHaveLength(2);
     expect(configs[0]?.ignores).toEqual(GLOB_EXCLUDE);
-    expect(findLayer(configs, "pawover/javascript/parser")?.rules).toBeUndefined();
-    expect(Object.keys(findLayer(configs, "pawover/javascript/rules")?.rules ?? {}).length).toBeGreaterThan(100);
-    expect(findLayer(configs, "pawover/javascript/rules")?.plugins).toBeUndefined();
+    expect(findLayer(configs, "pawover/javascript/parser")?.languageOptions).toMatchObject({
+      ecmaVersion: "latest",
+      sourceType: "module",
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    });
+    expect(findLayer(configs, "pawover/javascript/rules")).toBeUndefined();
   });
 
   it("should register every enabled group plugin with the same name as its rule prefix", async () => {
@@ -134,15 +138,169 @@ describe("pawoverESLint", () => {
   });
 });
 
+describe("javascript group", () => {
+  it("should keep the parser and rules layers apart", async () => {
+    const enabled = await resolvePreset({ javascript: true });
+    const javascriptRulesConfig = findLayer(enabled, "pawover/javascript/rules");
+
+    expect(findLayer(enabled, "pawover/javascript/parser")).toBeDefined();
+    expect(Object.keys(javascriptRulesConfig?.rules ?? {}).length).toBeGreaterThan(100);
+    expect(javascriptRulesConfig?.plugins).toBeUndefined();
+  });
+
+  it("should merge javascript overrides into the rules layer", async () => {
+    const configs = await resolvePreset({ javascript: { overrides: { "no-console": "error" } } });
+
+    expect(findLayer(configs, "pawover/javascript/rules")?.rules?.["no-console"]).toBe("error");
+  });
+
+  it("should keep only the parser layer for rules: false", async () => {
+    const configs = await resolvePreset({ javascript: { rules: false } });
+
+    expect(findLayer(configs, "pawover/javascript/parser")).toBeDefined();
+    expect(findLayer(configs, "pawover/javascript/rules")).toBeUndefined();
+  });
+
+  it("should drop the parser layer for parser: false while keeping rules", async () => {
+    const configs = await resolvePreset({ javascript: { parser: false } });
+
+    expect(findLayer(configs, "pawover/javascript/parser")).toBeUndefined();
+    expect(findLayer(configs, "pawover/javascript/rules")).toBeDefined();
+  });
+
+  it("should allow closing both layers", async () => {
+    const configs = await resolvePreset({ javascript: { parser: false, rules: false } });
+
+    expect(configs).toHaveLength(1);
+    expect(findLayer(configs, "pawover/javascript/parser")).toBeUndefined();
+    expect(findLayer(configs, "pawover/javascript/rules")).toBeUndefined();
+  });
+
+  it("should treat javascript: false as the default", async () => {
+    expect(await resolvePreset({ javascript: false })).toEqual(await resolvePreset());
+  });
+
+  it("should shallow-merge parserOptions over the defaults", async () => {
+    const configs = await resolvePreset({
+      javascript: { parserOptions: { ecmaFeatures: { jsx: false } } },
+    });
+
+    expect(findLayer(configs, "pawover/javascript/parser")?.languageOptions?.parserOptions).toEqual({
+      ecmaFeatures: { jsx: false },
+    });
+  });
+});
+
+describe("group rules switch", () => {
+  it("should keep the typescript parser and setup without rules or type-aware layers", async () => {
+    const configs = await resolvePreset({
+      typescript: {
+        rules: false,
+        overridesTypeAware: { "typescript/no-explicit-any": "warn" },
+      },
+    });
+
+    expect(findLayer(configs, "pawover/typescript/setup")).toBeDefined();
+    expect(findLayer(configs, "pawover/typescript/parser")).toBeDefined();
+    expect(findLayer(configs, "pawover/typescript/rules")).toBeUndefined();
+    expect(findLayer(configs, "pawover/typescript/type-aware")).toBeUndefined();
+  });
+
+  it("should keep the react setup without rules or type-aware layers", async () => {
+    const configs = await resolvePreset({
+      typescript: true,
+      react: {
+        rules: false,
+        overridesTypeAware: { "react/no-unused-props": "off" },
+      },
+    });
+
+    expect(findLayer(configs, "pawover/react/setup")).toBeDefined();
+    expect(findLayer(configs, "pawover/react/rules")).toBeUndefined();
+    expect(findLayer(configs, "pawover/react/type-aware")).toBeUndefined();
+  });
+
+  it("should keep the vue setup and parser while closing each rule layer independently", async () => {
+    const scriptOnly = await resolvePreset({ vue: { rules: false } });
+    const bothOff = await resolvePreset({ vue: { rules: false }, vueTemplate: { rules: false } });
+
+    expect(findLayer(scriptOnly, "pawover/vue/setup")).toBeDefined();
+    expect(findLayer(scriptOnly, "pawover/vue/parser")?.processor).toBe("vue/vue");
+    expect(findLayer(scriptOnly, "pawover/vue/rules")).toBeUndefined();
+    expect(findLayer(scriptOnly, "pawover/vue/template-rules")).toBeDefined();
+    expect(findLayer(bothOff, "pawover/vue/setup")).toBeDefined();
+    expect(findLayer(bothOff, "pawover/vue/template-rules")).toBeUndefined();
+  });
+
+  it("should skip the template layer for vueTemplate rules: false", async () => {
+    const configs = await resolvePreset({ vue: true, vueTemplate: { rules: false } });
+
+    expect(findLayer(configs, "pawover/vue/rules")).toBeDefined();
+    expect(findLayer(configs, "pawover/vue/template-rules")).toBeUndefined();
+  });
+
+  it("should keep setup and skip rules for every override-only group", async () => {
+    const groups = [
+      { name: "pawover/stylistic", options: { stylistic: { rules: false } } },
+      { name: "pawover/antfu", options: { antfu: { rules: false } } },
+      { name: "pawover/import", options: { import: { rules: false } } },
+      { name: "pawover/import-sort", options: { importSort: { rules: false } } },
+    ] as const satisfies readonly { name: string; options: PawoverESLintOptions }[];
+
+    for (const group of groups) {
+      const configs = await resolvePreset(group.options);
+
+      expect(findLayer(configs, `${group.name}/setup` as PawoverESLintConfigNames), group.name).toBeDefined();
+      expect(findLayer(configs, `${group.name}/rules` as PawoverESLintConfigNames), group.name).toBeUndefined();
+    }
+  });
+});
+
+describe("vue parser switch", () => {
+  it("should keep the parser and processor when only rules are disabled", async () => {
+    const configs = await resolvePreset({ vue: { rules: false } });
+
+    expect(findLayer(configs, "pawover/vue/setup")).toBeDefined();
+    expect(findLayer(configs, "pawover/vue/parser")?.processor).toBe("vue/vue");
+    expect(findLayer(configs, "pawover/vue/rules")).toBeUndefined();
+    expect(findLayer(configs, "pawover/vue/template-rules")).toBeDefined();
+  });
+
+  it("should drop the parser, processor and .vue coverage for parser: false", async () => {
+    const configs = await resolvePreset({
+      javascript: true,
+      typescript: true,
+      vue: { parser: false },
+      vueTemplate: true,
+    });
+
+    expect(findLayer(configs, "pawover/vue/setup")).toBeUndefined();
+    expect(findLayer(configs, "pawover/vue/parser")).toBeUndefined();
+    expect(findLayer(configs, "pawover/vue/rules")).toBeUndefined();
+    expect(findLayer(configs, "pawover/vue/template-rules")).toBeUndefined();
+    expect(findLayer(configs, "pawover/javascript/rules")?.files).not.toContain("**/*.vue");
+    expect(findLayer(configs, "pawover/typescript/rules")?.files).not.toContain("**/*.vue");
+    expect(findLayer(configs, "pawover/typescript/parser")?.languageOptions?.parserOptions).not.toHaveProperty("extraFileExtensions");
+  });
+
+  it("should auto-enable the parser for template-only checks", async () => {
+    const configs = await resolvePreset({ vue: false, vueTemplate: true });
+
+    expect(findLayer(configs, "pawover/vue/setup")).toBeDefined();
+    expect(findLayer(configs, "pawover/vue/parser")?.processor).toBe("vue/vue");
+    expect(findLayer(configs, "pawover/vue/template-rules")?.rules).toEqual(VUE_TEMPLATE_DEFAULTS);
+  });
+});
+
 describe("file patterns", () => {
   it("should include vue files in shared layers when vue is enabled", async () => {
-    const configs = await resolvePreset({ vue: true });
+    const configs = await resolvePreset({ javascript: true, vue: true });
 
     expect(findLayer(configs, "pawover/javascript/rules")?.files).toContain("**/*.vue");
   });
 
   it("should exclude vue files from shared layers by default", async () => {
-    const configs = await resolvePreset();
+    const configs = await resolvePreset({ javascript: true });
 
     expect(findLayer(configs, "pawover/javascript/rules")?.files).not.toContain("**/*.vue");
   });
@@ -344,13 +502,13 @@ describe("layer composition", () => {
     expect(ruleIds.some((ruleId) => ruleId.startsWith("react-hooks/"))).toBe(true);
   });
 
-  it("should add one ignores layer, one javascript parser/rules pair and setup/rules layers per enabled group", async () => {
+  it("should add one ignores layer, a javascript parser layer and setup/rules layers per enabled group", async () => {
     const defaultLayers = (await resolvePreset()).length;
     const fullLayers = (await resolvePreset(ALL_OPTIONS)).length;
     const typescriptOnlyLayers = (await resolvePreset({ typescript: true })).length;
 
-    expect(defaultLayers).toBe(3);
-    expect(typescriptOnlyLayers).toBe(6);
+    expect(defaultLayers).toBe(2);
+    expect(typescriptOnlyLayers).toBe(5);
     expect(fullLayers).toBe(21);
   });
 

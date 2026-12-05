@@ -31,7 +31,7 @@ function runCli (args: string[], options: { cwd?: string; pathValue?: string } =
 
 describe("generateOxlintConfig", () => {
   it("returns JSON text with the schema and native fields only", () => {
-    const text = generateOxlintConfig({ typescript: true, import: true, react: true, vue: true });
+    const text = generateOxlintConfig({ javascript: true, typescript: true, import: true, react: true, vue: true });
     const config = JSON.parse(text) as Record<string, unknown>;
 
     expect(config.$schema).toBe(schema);
@@ -40,6 +40,13 @@ describe("generateOxlintConfig", () => {
     expect(config.plugins).toEqual(["eslint", "oxc", "typescript", "import", "react", "vue"]);
     expect(config.categories).toEqual({ correctness: "error" });
     expect(config.options).toEqual({ typeAware: true });
+  });
+
+  it("omits categories and javascript rules by default", () => {
+    const config = JSON.parse(generateOxlintConfig()) as Record<string, unknown>;
+
+    expect(config.categories).toBeUndefined();
+    expect(config.rules).toEqual({});
   });
 
   it("embeds the object preset returned by pawoverOxlint", () => {
@@ -84,7 +91,24 @@ describe("pawover-oxlint cli generation", () => {
     expect(result.status).toBe(0);
     expect(config.$schema).toBe(schema);
     expect(config).not.toHaveProperty("jsPlugins");
+    expect(config.categories).toBeUndefined();
     expect(result.stderr).toBe("");
+  });
+
+  it("enables javascript rules with --javascript", () => {
+    const result = runCli(["--javascript"]);
+    const config = JSON.parse(result.stdout) as Record<string, unknown>;
+
+    expect(result.status).toBe(0);
+    expect(config.categories).toEqual({ correctness: "error" });
+    expect(config.rules).toMatchObject({ "eslint/no-debugger": 2 });
+  });
+
+  it("mentions --javascript in --help", () => {
+    const result = runCli(["--help"]);
+
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain("--javascript");
   });
 
   it("writes the generated JSON with --out", () => {
@@ -117,6 +141,7 @@ describe("pawover-oxlint cli generation", () => {
   it("loads the fully enabled config through oxlint --print-config", () => {
     const configPath = join(workDir, "full.oxlintrc.json");
     writeFileSync(configPath, generateOxlintConfig({
+      javascript: true,
       typescript: true,
       stylistic: true,
       import: true,

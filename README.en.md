@@ -86,10 +86,10 @@ useMount(() => {
 });
 
 // ESLint flat config preset (self-contained)
-export default pawoverESLint({ typescript: true });
+export default pawoverESLint({ javascript: true, typescript: true });
 
 // Oxlint pure-native preset (generates .oxlintrc.json with $schema)
-generateOxlintConfig({ typescript: true });
+generateOxlintConfig({ javascript: true, typescript: true });
 
 // Vite plugins: inline the @layer statement into the HTML head
 createPluginCssLayerOrder({ cssFile: "src/styles/index.css", requiredLayers: ["vendor", "utilities"] });
@@ -101,7 +101,7 @@ installNaiveUiCssLayer({ layerName: "vendor" });
 id.parse("abc"); // "abc"
 ```
 
-> The Oxlint preset differences, the exported unsupported list `pawoverOxlintUnsupportedRules` and `tsrs` notes are documented in [site/api/oxlint-rules.md](site/api/oxlint-rules.md).
+> Oxlint preset differences and the exported unsupported list `pawoverOxlintUnsupportedRules` are documented in [site/api/oxlint-rules.md](site/api/oxlint-rules.md); type-aware checks require `tsrs` or `oxlint-tsgolint`, see [type-aware backend notes](site/api/oxlint-rules.md).
 
 ## Requirements
 

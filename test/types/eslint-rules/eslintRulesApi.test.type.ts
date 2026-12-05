@@ -2,10 +2,12 @@ import { pawoverESLint, GLOB_EXCLUDE, GLOB_TYPESCRIPT } from "@pawover/kit/eslin
 import type {
   PawoverESLintConfigLayer,
   PawoverESLintConfigNames,
+  PawoverESLintJavaScriptOptions,
   PawoverESLintOptions,
   PawoverESLintReactCompilerPreset,
   PawoverESLintRuleConfig,
   PawoverESLintRuleMap,
+  PawoverESLintRulesOverrideOptions,
   PawoverESLintSeverity,
   PawoverESLintSeverityLevel,
   PawoverESLintSeverityName,
@@ -24,6 +26,12 @@ export type LegacySeverity = import("@pawover/kit-eslint-rules").Severity;
 
 // 工厂：合法调用不产生类型错误
 pawoverESLint();
+pawoverESLint({ javascript: true });
+pawoverESLint({ javascript: false });
+pawoverESLint({ javascript: { rules: false } });
+pawoverESLint({ javascript: { parser: false } });
+pawoverESLint({ javascript: { parserOptions: { ecmaFeatures: { jsx: true } } } });
+pawoverESLint({ javascript: { overrides: { "no-console": "error" } } });
 pawoverESLint({ typescript: true, vue: true });
 pawoverESLint({
   typescript: {
@@ -46,8 +54,20 @@ pawoverESLint({ react: { compiler: "latest" } });
 pawoverESLint({ react: { compiler: false } });
 pawoverESLint({ import: true, importSort: true });
 
+pawoverESLint({ typescript: { rules: false } });
+pawoverESLint({ stylistic: { rules: false } });
+pawoverESLint({ antfu: { rules: false } });
+pawoverESLint({ import: { rules: false } });
+pawoverESLint({ importSort: { rules: false } });
+pawoverESLint({ react: { rules: false } });
+pawoverESLint({ vue: { rules: false } });
+pawoverESLint({ vueTemplate: { rules: false } });
+
 pawoverESLint({ vue: true, vueTemplate: false });
 pawoverESLint({ vue: false, vueTemplate: true });
+pawoverESLint({ vue: { parser: false } });
+pawoverESLint({ vue: { rules: false } });
+pawoverESLint({ vue: { parser: false }, vueTemplate: true });
 pawoverESLint({ vueTemplate: { overrides: { "vue/no-v-html": "off" } } });
 
 pawoverESLint({
@@ -71,8 +91,20 @@ const badOptions: PawoverESLintOptions = { unknown: true };
 // @ts-expect-error — PawoverESLintUserConfig 的 rules 必须是规则表
 const badUserConfig: PawoverESLintUserConfig = { rules: "error" };
 
-// @ts-expect-error — javascript 组常开，不是开关
-pawoverESLint({ javascript: true });
+// @ts-expect-error — javascript 开关必须是 boolean 或选项对象，不是字符串
+pawoverESLint({ javascript: "yes" });
+
+// @ts-expect-error — javascript.parser 只接受 boolean
+pawoverESLint({ javascript: { parser: "yes" } });
+
+// @ts-expect-error — javascript.rules 只接受 boolean
+pawoverESLint({ javascript: { rules: "yes" } });
+
+// @ts-expect-error — PawoverESLintJavaScriptOptions.parser 只接受 boolean
+const badJavaScriptParser: PawoverESLintJavaScriptOptions = { parser: "yes" };
+
+// @ts-expect-error — PawoverESLintRulesOverrideOptions.rules 只接受 boolean
+const badRulesSwitch: PawoverESLintRulesOverrideOptions = { rules: "yes" };
 
 // @ts-expect-error — 未知选项不受支持
 pawoverESLint({ unknown: true });
@@ -85,6 +117,9 @@ pawoverESLint({ vue: 1 });
 
 // @ts-expect-error — vueTemplate 开关必须是 boolean 或 { overrides }，不是字符串
 pawoverESLint({ vueTemplate: "yes" });
+
+// @ts-expect-error — vue.parser 只接受 boolean
+pawoverESLint({ vue: { parser: "yes" } });
 
 // @ts-expect-error — vueTemplate 是顶层开关，不属于 PawoverESLintVueOptions
 pawoverESLint({ vue: { vueTemplate: true } });

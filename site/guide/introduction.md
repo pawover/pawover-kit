@@ -11,6 +11,7 @@ pawover-kit 是一个 pnpm 单体仓库（monorepo），由 7 个独立可发布
 - **React / Alova Hooks** `@pawover/kit-hooks`：`useMount`、`useUnmount`、`useLatest`、`useResponsive`、`useTitle` 与 Alova 请求系列 Hooks
 - **ESLint flat config 预设** `@pawover/kit-eslint-rules`：自包含（上游插件随包精确锁定并自动注册，同时依赖同仓库 `@pawover/kit-utils` 作为装配期共享工具），8 大规则组（javascript / typescript / react / vue / stylistic / antfu / import / importSort；`reactHooks` 已并入 `react`）按开关启用，`vue` 与 `vueTemplate` 分 script / 模板两层，`stylistic` / `vue` 组额外提供风格与命名快捷开关
 - **Oxlint 纯原生预设** `@pawover/kit-oxlint-rules`：只启用 Oxlint 内置规则与原生插件，零 ESLint JS 插件；六组（javascript / typescript / stylistic / import / react / vue script）按开关启用，`typescript` 默认开启 type-aware 检查，需消费端显式安装 `tsrs` 或 `oxlint-tsgolint` 之一；同时提供 `pawover-oxlint` 生成器输出带 `$schema` 的 `.oxlintrc.json`
+- 两套 lint 预设的 `javascript` 规则均默认关闭，需要时显式开启；ESLint 的基础 parser 层默认常驻，可用 `javascript: { parser: false }` 关闭
 - **Vite 插件** `@pawover/kit-vite-plugins`：层序注入与资源类型生成，`./naive-ui-css-layer` 子路径提供 Naive UI 样式分层运行时
 - **Zod v4 Schema** `@pawover/kit-zod`：id、string、number、boolean、bigint 等 30 个常用校验器
 - 附带完整类型声明；除 eslint-rules、oxlint-rules（单 ESM，CJS 经 `require(esm)` 可达）外的包均为 ESM / CJS 双格式产物

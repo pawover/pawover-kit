@@ -3,26 +3,26 @@
   "baseline": "948686cbd56793d76e9585d18b4c63fe33073070",
   "items": {
     "skill:packages/eslint-rules/skills/eslint-preset/SKILL.md": {
-      "fingerprint": "e4d1f1ddc651052cec61cae7dc2d7cbfd3f98ccac2443bd066038f413acd5ea7",
+      "fingerprint": "031d25f3e4337af6528d0f2936556770246ab4bbfd98c694549448c5c888c48f",
       "snapshot": {
-        "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b5af9750d59bcb9d1c05872271c8b3c342f0ef2c4013a4d7a2299fc17abfc431",
-        "packages/eslint-rules/skills/eslint-preset/references/options.md": "60aaaaa4a6c8f72424b96f6006d83d40e5d8c94220a1fd13973ae98548c3589d",
-        "packages/eslint-rules/src/config.ts": "1792a2a1afa1213c32e0c5269932019f1eb803e5a75d7a631db45fd5eafa0620",
-        "packages/eslint-rules/src/core.javascript.ts": "3d7dfe2587a87745424aa8164b00de8d34f6c6453c1840f528225a5e2d11c408",
+        "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
+        "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
+        "packages/eslint-rules/src/config.ts": "0cff3b3bbf1c18528e843092224ab9916005e9014c1bec89664a03fee4539d58",
+        "packages/eslint-rules/src/core.javascript.ts": "63f0ffb6f4800e40b6283f902694dfce3d0254fa83af31db6e5fe39b439b161e",
         "packages/eslint-rules/src/core.react.ts": "2b9cf7c1c8bec0befd530dad2b082d0042f56453e9ce61961ff679d56a5f7666",
         "packages/eslint-rules/src/core.stylistic.ts": "4efe4a8576d0b37f2e7276dbe4fb6e1920f891f6e370f89ab0c9a664f9632026",
         "packages/eslint-rules/src/core.typescript.ts": "29d3826fe0b4f223b1c37fba11ef9fee5a8769234b9e1935af502645df820e7c",
         "packages/eslint-rules/src/core.vue.ts": "069bb54421974870f710f368cee10d731439b05ad959d30e487e6ae097639d18",
         "packages/eslint-rules/src/globExclude.ts": "eb3f70c085e2ca04c89eabf5bfb3395fb098c07602de9d0edebaeba1ba4da92e",
         "packages/eslint-rules/src/globs.ts": "bc51effa11c7c90fb1a94976438cf20efa5d3cf0ac8b4d66bbb59e1c8be20c65",
-        "packages/eslint-rules/src/index.ts": "a8f2f6a50192216effc3e634695c8191702e2978f6d71eca6e04f9e460ed4cda",
+        "packages/eslint-rules/src/index.ts": "b8b96d0d899e02e716783f7d2f4de67ef5d922f6846a2e79689a065dc267991a",
         "packages/eslint-rules/src/reactCompiler.ts": "23393647f7d13bb291748f24a4e3243422eda61ed1aa33b43229dedb9290f48e"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: packages/eslint-rules/skills/eslint-preset/SKILL.md, packages/eslint-rules/skills/eslint-preset/references/options.md, packages/eslint-rules/src/config.ts, packages/eslint-rules/src/core.typescript.ts, packages/eslint-rules/src/globs.ts at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: packages/eslint-rules/skills/eslint-preset/SKILL.md, packages/eslint-rules/skills/eslint-preset/references/options.md, packages/eslint-rules/src/config.ts, packages/eslint-rules/src/core.javascript.ts, packages/eslint-rules/src/index.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "skill:packages/hooks/skills/alova-hooks/SKILL.md": {
@@ -148,25 +148,25 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "4010c392606de0cad1a203dc17057ffb3488fbba3bda08f39b2022693be1ed1c",
+      "fingerprint": "c6b097122d6deab81d60906c684b4cc851283086a6193770e91363debcfd1cdf",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "daaab233c44aa75f8296a47b24a0e0724e2925c972d584475873d48d9aa9e16a",
-        "_artifacts/skill_spec.md": "b757ffd91b38120758534bdf39a5b6c268a8a61393a9ff6ee9bc92ef4333707e",
-        "_artifacts/skill_tree.yaml": "be730e3c64e47b6d284a5d137b564af997f7487bc5f9637890118ea134aaa135",
+        "_artifacts/domain_map.yaml": "1cf9eb09ff3a4df848fafa2134f8a3858870236f242a03a6cbc1a58544949295",
+        "_artifacts/skill_spec.md": "844506a60242c86adef69171fd19882805cd3ce9d6d101cda0907017c9ec80fb",
+        "_artifacts/skill_tree.yaml": "2d2c30a772ec787da395f1d241b70cb8d41c80f0cc23e7b7e48ffae51051fbc1",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
         "package.json": "a3a380e0bace32b30ffb045e8d81e00c2f49d02b0a401c8be825e348efab147f",
-        "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b5af9750d59bcb9d1c05872271c8b3c342f0ef2c4013a4d7a2299fc17abfc431",
-        "packages/eslint-rules/skills/eslint-preset/references/options.md": "60aaaaa4a6c8f72424b96f6006d83d40e5d8c94220a1fd13973ae98548c3589d",
-        "packages/eslint-rules/src/config.ts": "1792a2a1afa1213c32e0c5269932019f1eb803e5a75d7a631db45fd5eafa0620",
-        "packages/eslint-rules/src/core.javascript.ts": "3d7dfe2587a87745424aa8164b00de8d34f6c6453c1840f528225a5e2d11c408",
+        "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
+        "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
+        "packages/eslint-rules/src/config.ts": "0cff3b3bbf1c18528e843092224ab9916005e9014c1bec89664a03fee4539d58",
+        "packages/eslint-rules/src/core.javascript.ts": "63f0ffb6f4800e40b6283f902694dfce3d0254fa83af31db6e5fe39b439b161e",
         "packages/eslint-rules/src/core.react.ts": "2b9cf7c1c8bec0befd530dad2b082d0042f56453e9ce61961ff679d56a5f7666",
         "packages/eslint-rules/src/core.stylistic.ts": "4efe4a8576d0b37f2e7276dbe4fb6e1920f891f6e370f89ab0c9a664f9632026",
         "packages/eslint-rules/src/core.typescript.ts": "29d3826fe0b4f223b1c37fba11ef9fee5a8769234b9e1935af502645df820e7c",
         "packages/eslint-rules/src/core.vue.ts": "069bb54421974870f710f368cee10d731439b05ad959d30e487e6ae097639d18",
         "packages/eslint-rules/src/globExclude.ts": "eb3f70c085e2ca04c89eabf5bfb3395fb098c07602de9d0edebaeba1ba4da92e",
         "packages/eslint-rules/src/globs.ts": "bc51effa11c7c90fb1a94976438cf20efa5d3cf0ac8b4d66bbb59e1c8be20c65",
-        "packages/eslint-rules/src/index.ts": "a8f2f6a50192216effc3e634695c8191702e2978f6d71eca6e04f9e460ed4cda",
+        "packages/eslint-rules/src/index.ts": "b8b96d0d899e02e716783f7d2f4de67ef5d922f6846a2e79689a065dc267991a",
         "packages/eslint-rules/src/reactCompiler.ts": "23393647f7d13bb291748f24a4e3243422eda61ed1aa33b43229dedb9290f48e",
         "packages/hooks/skills/alova-hooks/SKILL.md": "69f66a5e53b02b5c2e7a303aa144689a2ad470b5247f72e76d15a7c767a565ae",
         "packages/hooks/skills/react-hooks/SKILL.md": "a14741e9e8a617cfbad0edab42858f3e96aa7659aed683f4b5c04f11472a9477",
@@ -218,11 +218,11 @@
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
         "skills/kit/SKILL.md": "83ed8cf5b107832bc87c65894a734471fdfd89b0735983c9df28f319b20506e1"
       },
-      "head": "c18e389beb11fb4191650cfa0a769a71059b9350",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: package.json at c18e389beb11fb4191650cfa0a769a71059b9350"
+        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, packages/eslint-rules/skills/eslint-preset/SKILL.md, packages/eslint-rules/skills/eslint-preset/references/options.md, packages/eslint-rules/src/config.ts, packages/eslint-rules/src/core.javascript.ts, packages/eslint-rules/src/index.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -1642,15 +1642,15 @@
       ]
     },
     "source:test/unit/eslint-rules/eslintRules.test.ts": {
-      "fingerprint": "6058775606f1dc337a22ba019c11d2a5d993a7c07d4d93afddbcd4e48df65cc5",
+      "fingerprint": "6e5f4368b323467a5fc68b9d26de5f6d4cf97ce71a3af34dfa10af1f1344c616",
       "snapshot": {
-        "test/unit/eslint-rules/eslintRules.test.ts": "93f1f4398d21db527f282780d29435c57ec24384d111a007a04f021e69dd30cd"
+        "test/unit/eslint-rules/eslintRules.test.ts": "e6a7b990324b0b0fccad18c9fdb684506e5bf7f3d8048e643dae252c46740c96"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: test/unit/eslint-rules/eslintRules.test.ts at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: test/unit/eslint-rules/eslintRules.test.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:.changeset/bump-eslint-plugins.md": {
@@ -1678,15 +1678,15 @@
       ]
     },
     "source:packages/eslint-rules/CONTEXT.md": {
-      "fingerprint": "928c1b359097b9bd6e3cc0ba8ce9941c397989ad060da5ed19326a7c2cd1133a",
+      "fingerprint": "67c61c5833c6e27196d8c1fc948f8bff89a4a5a56943557b513a51c090ff7013",
       "snapshot": {
-        "packages/eslint-rules/CONTEXT.md": "684040482a3485922235ee538625404c0843b5d3c357df08c25c151f2702fdfd"
+        "packages/eslint-rules/CONTEXT.md": "08a31e25d965a89698d6ef94dbb0193f7a1af4b7e1ca4392a0a66c3a469a6a51"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: packages/eslint-rules/CONTEXT.md at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: packages/eslint-rules/CONTEXT.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:pnpm-workspace.yaml": {
@@ -1703,15 +1703,15 @@
       ]
     },
     "source:site/api/eslint-rules/index.md": {
-      "fingerprint": "91d9feb9f3310db4eddca1622fb8f0d677c53803ab6af8e2348620a15d844d3f",
+      "fingerprint": "9619c71186abba8a9610f6b55e1841dcdc54ff9f4225c480ed992c597e1682f5",
       "snapshot": {
-        "site/api/eslint-rules/index.md": "deb9c17e6e95daee6acec2a7f37853cabd2edd2484b7a7dd54a7c9ad451aa530"
+        "site/api/eslint-rules/index.md": "0826fece539758f259a65a523c944bffec697eddd31ab88b97c5256246957e28"
       },
-      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "site/api/eslint-rules/index.md"
+        "Changed: site/api/eslint-rules/index.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:site/api/eslint-rules/interfaces/StylisticOptions.md": {
@@ -1763,27 +1763,27 @@
       ]
     },
     "source:site/examples/eslint-config.md": {
-      "fingerprint": "ba9ccfbf72297393be586369c456f0a15fdfb2feffd8fad22228292b8cec0716",
+      "fingerprint": "1c8f5803ffc702bf1d9793f07c8cbc001e8fb5e6a2b6ca64852b7cda538ac658",
       "snapshot": {
-        "site/examples/eslint-config.md": "edc577d99ad50f41a83712a0521a5638e86dd9b3ef848a229f21bd1e1cc9ad14"
+        "site/examples/eslint-config.md": "9960f31e81acaf13cb4f03975fb2df4e6f107fa4b3b2cf5efbbaac58f2d55a08"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: site/examples/eslint-config.md at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: site/examples/eslint-config.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:site/guide/introduction.md": {
-      "fingerprint": "4b3328d5ba306c8bd4669fa83a20e855a97789fd5828c02c3adbde824aae9cda",
+      "fingerprint": "89196160883536ac572bb0ffda077bd3b515df32aec25d59a944e87c8b8cf937",
       "snapshot": {
-        "site/guide/introduction.md": "cb5346310c37cea26902748c8a8a5e94cab5d340f7caf7cde95f18ec927ff706"
+        "site/guide/introduction.md": "5bfa64160de7622a898034074b1c708881d97ff7922d1bf2040e567d4d4c7b0f"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: site/guide/introduction.md at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: site/guide/introduction.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:.changeset/pre/bump-eslint-plugins.md": {
@@ -2192,15 +2192,15 @@
       ]
     },
     "source:eslint.config.js": {
-      "fingerprint": "f853fefefad2656faca58e5a7de68382947c5332e6b749703ca5d705a474572d",
+      "fingerprint": "6328ba4f773cbb4bbe485cd3cb97df01605debab4bd0cd1f1f9c0c9e29629ee4",
       "snapshot": {
-        "eslint.config.js": "4d8c0da4d45542262fa810927b52f46d3c348bb66fca1454c145131f8d614d38"
+        "eslint.config.js": "7bebd50a3d1b586382373ec3db18431cba7c31687700d34153cb1fb8418f54b0"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: eslint.config.js at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: eslint.config.js at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:packages/eslint-rules/src/core.antfu.ts": {
@@ -2399,15 +2399,15 @@
       ]
     },
     "source:site/api/eslint-rules.md": {
-      "fingerprint": "41439f704120133ddfd451ea2493153cb73d8720827c8313be9d31b9aed56037",
+      "fingerprint": "13e93d3943a2edd2fa414a339209f3b0d61645a5db3b33a53e8e81c4a961a373",
       "snapshot": {
-        "site/api/eslint-rules.md": "2da0d54e3362d2a3b851a466cbdfe593a5ce7a09dcf8c5aa9f637e471dbe9ec4"
+        "site/api/eslint-rules.md": "f2e9f892638522ed7486264d179d7d8ee4d883df92bf21ca973dd5ba660d7a70"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: site/api/eslint-rules.md at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: site/api/eslint-rules.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:test/scripts/globalTypes.ts": {
@@ -2435,15 +2435,15 @@
       ]
     },
     "source:test/types/eslint-rules/eslintRulesApi.test.type.ts": {
-      "fingerprint": "86f4e11bccbe8f2ece785ab78b1b07eeea2a4d9c8de2b5b0dd8adc83034a08e9",
+      "fingerprint": "2809702c035d1c12e0d23c3c943ef594c49dc10fb538b862f4c5b02acb9b709e",
       "snapshot": {
-        "test/types/eslint-rules/eslintRulesApi.test.type.ts": "bce180fbc32a3f2c6d1c7cc809bc8db5a9ffb87627621e4dd2c7a280ff0cafa3"
+        "test/types/eslint-rules/eslintRulesApi.test.type.ts": "50fcbe54de7e98d3ad2d9388dc060acc8e6b14d26ce85a033a190f92950cbe21"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: test/types/eslint-rules/eslintRulesApi.test.type.ts at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: test/types/eslint-rules/eslintRulesApi.test.type.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:vitest.config.ts": {
@@ -2459,15 +2459,15 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "cccc4d340f7c3726d2b9641993d88c793b45ceb1a4bae1e79a1c54c4a2676277",
+      "fingerprint": "18f9a57cae233f7b56211bfcab6ae6450c7e1c2d2e315ccab5709ab9b4a21b00",
       "snapshot": {
-        "README.md": "0df879c33bf3adddae623bdf5bd5a5a12d81a4c52f9454f78556f0d7d01bc4cf"
+        "README.md": "c548d61186b9e6f278fe98c1dc4d7fb42896b845fd98417f9280dca90eb03378"
       },
-      "head": "577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "导出未覆盖规则清单，skill 指导内容未变",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: README.md at 577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3"
+        "Changed: README.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:site/guide/contributing.md": {
@@ -3190,15 +3190,15 @@
       ]
     },
     "source:README.en.md": {
-      "fingerprint": "cfe05d7c4fbc273732f7d9e34d7fb7853f91eae9733cb33ad318fcdd4464b7eb",
+      "fingerprint": "1eb0cfc29cad275eff7bca14dea9897eaf1d2e562f908446b8378df107fddbd8",
       "snapshot": {
-        "README.en.md": "869ee0319a3a637ce485da1b7ea790ebc4d9bc897e52aa47bc53b8e27ae87302"
+        "README.en.md": "da663077dcc37a10540191d72132d01303cde85b1c8c5bebdd0b1b667757f3be"
       },
-      "head": "577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "导出未覆盖规则清单，skill 指导内容未变",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: README.en.md at 577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3"
+        "Changed: README.en.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:entry/eslint-rules.d.ts": {
@@ -3382,39 +3382,39 @@
       ]
     },
     "source:packages/oxlint-rules/CONTEXT.md": {
-      "fingerprint": "18214eee00fca569b2834b76e59dfca25fe76a8452121a96daaf825d367f951d",
+      "fingerprint": "bd04bbf8f2438ba984bf79f1ce45b3cda5f5174cd7a87501c9ad47504e611337",
       "snapshot": {
-        "packages/oxlint-rules/CONTEXT.md": "ed0c55cb4854c12940d9a01e697de6090645306888772214f99ffff8e48627c5"
+        "packages/oxlint-rules/CONTEXT.md": "c6af0aead7c82a52e5e47b580f6b8fd8c538ed6b665769ca7fb3fc16769fec05"
       },
-      "head": "577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "导出未覆盖规则清单，skill 指导内容未变",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: packages/oxlint-rules/CONTEXT.md at 577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3"
+        "Changed: packages/oxlint-rules/CONTEXT.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:packages/oxlint-rules/src/cli.ts": {
-      "fingerprint": "d36b4a9a45ab2d8ef51710e8ce8124a52a671bf50bb2e4ec29f46086a7ca132c",
+      "fingerprint": "e983f65786479e5d95cbc11215dddd801ee40d769a5713e16aa608c80bada74a",
       "snapshot": {
-        "packages/oxlint-rules/src/cli.ts": "fa0a6a8f06712cacec862b7aefe91fe73b35dd581308b031f87f267e79715456"
+        "packages/oxlint-rules/src/cli.ts": "de9340cecd3dc55141093050bde8d14d9e5943526a3d864d6574cb91d41d28ec"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "packages/oxlint-rules/src/cli.ts"
+        "Changed: packages/oxlint-rules/src/cli.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:packages/oxlint-rules/src/config.ts": {
-      "fingerprint": "4d67131cc2f71901cede00db2325efc19297548261657b5849d4946486109c92",
+      "fingerprint": "a8dae828afc83bc456777cea87d9982bf26d787ede52454763c8bce204e13529",
       "snapshot": {
-        "packages/oxlint-rules/src/config.ts": "d7e4db8f4ae7ea8c544fdb007d5a48fbb0b50e5e26c34f8327c6a3d38f98b227"
+        "packages/oxlint-rules/src/config.ts": "095f83ce5907b1bcb45f700f2b6139752bff567a7be2a1c7e3b0cb698b213730"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: packages/oxlint-rules/src/config.ts at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: packages/oxlint-rules/src/config.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:packages/oxlint-rules/src/core.imports.ts": {
@@ -3490,15 +3490,15 @@
       ]
     },
     "source:packages/oxlint-rules/src/index.ts": {
-      "fingerprint": "d96f2128c80702473f239efd4e7fb28ca2699f8091874094a7148003e571f625",
+      "fingerprint": "b5c371d6f1802c31e4d528ee3470a579f9d143fdcd2ef4e2c718caa47c7e0498",
       "snapshot": {
-        "packages/oxlint-rules/src/index.ts": "2ff2973db1223b2ad57c3ae929d9a43559adc663d317ecc8a89408cee10dd1ca"
+        "packages/oxlint-rules/src/index.ts": "c2bb1046921bedd23ebceff74dd18a6941349ac7f3028c4e6b85d01b2f0a3ec7"
       },
-      "head": "577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "导出未覆盖规则清单，skill 指导内容未变",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: packages/oxlint-rules/src/index.ts at 577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3"
+        "Changed: packages/oxlint-rules/src/index.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:packages/oxlint-rules/src/unsupported.ts": {
@@ -3647,87 +3647,87 @@
       ]
     },
     "source:site/api/eslint-rules/functions/pawoverESLint.md": {
-      "fingerprint": "d5c3498c09440c7bc666c55319b18714f74eae868034d796a13109995b27b6ad",
+      "fingerprint": "0566070ead26d3681fae71f117ef252723077f76a9bf6b540b440f7487819afe",
       "snapshot": {
-        "site/api/eslint-rules/functions/pawoverESLint.md": "ac15d42d6d9211d7164333b5ff4c507fc461477e7b7d4a864b52e23d17c1b69a"
+        "site/api/eslint-rules/functions/pawoverESLint.md": "a972f60803e8465b60c1cc8c4185d8869b3e7fe4b602a3d507768986f2ffe525"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: site/api/eslint-rules/functions/pawoverESLint.md at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: site/api/eslint-rules/functions/pawoverESLint.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintOptions.md": {
-      "fingerprint": "51a49a83f6a838657f73beb3cf884288e143fa5ae6013ea439670a8388798bc0",
+      "fingerprint": "b03df9afc744087c258a67926e195c7baf5d7b85de4cd29761510640aaf2fef7",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintOptions.md": "a681536e192fdd48c5dfb28980e556d7e84ae466ad78154c97957783fab1de81"
+        "site/api/eslint-rules/interfaces/PawoverESLintOptions.md": "214a479b1d603af18d15722263df3361489861070bb2cc9f5a0b659b8cff6396"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintOptions.md at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: site/api/eslint-rules/interfaces/PawoverESLintOptions.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md": {
-      "fingerprint": "cdc81ec1f4192f8cb1cb42c29be7ea8d18f007ee3670a09c7a1acac6c49ec8df",
+      "fingerprint": "bcb864a8e1394d7ce1e86f35e99cd5b0b3da2f85c3d01193fe0e060d60d005e6",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md": "a11d052462072757237ba88da48ef524e0d26738998d6c886be6b2464be3f622"
+        "site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md": "e360a6fffa529aaeffd57205d5b3db001ca768f600e129b61b70f8f2c89251ab"
       },
-      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md"
+        "Changed: site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md": {
-      "fingerprint": "1d101a74bca74ffde9aae39e2f53422e0ad779905920cc6c8ef3438589c4142a",
+      "fingerprint": "ad0a34a0268244248828371c9d17e868220db5e48742497f8f5b576523d76d59",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md": "cb626f7229abc7ca2d0ef6a8e4109957468bccee39861b6b7fc57e4438a2d6a1"
+        "site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md": "b1f003454bcda04036a3a0361e28d2048d747795d3c83013dc4cdce41201f266"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md": {
-      "fingerprint": "51a900cbf58e74d5fee9109310692624457ae10b0e27071b9a4db7642896c48c",
+      "fingerprint": "b00239a07f909f736905a822bb919fc6acb18b3230c429a00b0faab67b511806",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md": "ee2294c30fb43e5f9a5659aaf937d7b6d671558ab88039bf51cfc0f9dad964d1"
+        "site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md": "9341e9b2b619f924bb4d99d85adfdee6238454b14c1af49a6428e46a6a8bd19c"
       },
-      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md"
+        "Changed: site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md": {
-      "fingerprint": "7465668ff3b05d536dfb480f5e86c745743fd7fcfac0ab345131e709b8a9f0e8",
+      "fingerprint": "d120b0325abc941326f37d6f7ee210555c8c25f5721b71a3ecef10a62c289540",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md": "f1805276689f381614df2493d8dc481d703ef27661acabcb4988ffe347e40b29"
+        "site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md": "fbd1ae97073dd655c0c99ba7540b29622146e044b0e81e3a4fab42cf81c1540a"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md": {
-      "fingerprint": "b5f7e2db566eed55316c5dcaae66fb2234a44890e8d4dfeaf923a0fc8db3737e",
+      "fingerprint": "06b291003399186fe41102129949e8fb1f6ec3d1d3a269889e9853cb71b674d3",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md": "523389cb70affee6a0d00e73acb45e8bc1f40889d3e96c7b03951efa6a5d68fc"
+        "site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md": "738affa60cf65b8b9e0f67969bd6cb3bc471381b2e5420f5b6f0477c533fdd95"
       },
-      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "typedoc 生成页由 pnpm docs:gen 重新生成（Defined in 链接指向当前提交、源码 JSDoc 同步）；API 用法已在 kit / eslint-preset 技能中覆盖，不改变技能指导。",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md"
+        "Changed: site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md": {
@@ -3875,28 +3875,27 @@
       ]
     },
     "source:site/api/oxlint-rules.md": {
-      "fingerprint": "b68ea9a64e5b4a0c6bb15f4984e746712c8f158ddb222e036c886615c3859760",
+      "fingerprint": "4c72e6965d6c09025a2b56e67565592307f3f86416e6513f4e18da59e0a50002",
       "snapshot": {
-        "site/api/oxlint-rules.md": "1592035342a0ef9557741515f418a32ba0098df4c5e4c71d4dcb0d8aaa22d754"
+        "site/api/oxlint-rules.md": "fd2bf1b9261330c9c944c205fad14e3a179a8a26290f003f006e40a1052f32eb"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: site/api/oxlint-rules.md at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: site/api/oxlint-rules.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:site/guide/quick-start.md": {
-      "fingerprint": "b11c0abb7cf2b589d9f648897516ae1378e4be1c723ccf71a16f56eff3fb229a",
+      "fingerprint": "f968f98be29d72bdf9e5ae6e4ecdbe7c8e0208fa2b969a70421ab4cc40872959",
       "snapshot": {
-        "site/guide/quick-start.md": "31994912982d68d993593007773875369275254da63a47c55c0c38a123f8118e"
+        "site/guide/quick-start.md": "8d8b70d5801bc161a7f3217582d131e5437be7fcc6084c28727b1b1ae2039a7d"
       },
-      "head": "6d0ed61bb1759bf4232032affbe1d587d6f8e27f",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "补齐 Vite 插件入门段与 import 示例（新 API 名 createPluginCssLayerOrder），与包公开入口一致；不改变既有 skill 的结论。",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "site/guide/quick-start.md:12-13、:67 起新增 Vite 插件段与 import 示例",
-        "示例 API 名与 packages/vite-plugins/src/css-layer-order 的导出一致"
+        "Changed: site/guide/quick-start.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:test/integration/exports/rootExports.test.ts": {
@@ -3912,15 +3911,15 @@
       ]
     },
     "source:test/integration/oxlint-rules/sampleParity.test.ts": {
-      "fingerprint": "1f0e897c653babcba73f3b8b078a39e8efd4a6c4e5861584660e2045a8005f11",
+      "fingerprint": "81419d70fb5e724952b3859c0d68615f01e0b9a69bf0c5eb4f1321fa64365fce",
       "snapshot": {
-        "test/integration/oxlint-rules/sampleParity.test.ts": "93f661a8f59854f388daae0860d264334eaedb46e8f0e370105d2ba88f56ec63"
+        "test/integration/oxlint-rules/sampleParity.test.ts": "1cecda44d0d62ae4d1677b6e2299371298e2b06da328cf4fd4bdcd6c3260ded8"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: test/integration/oxlint-rules/sampleParity.test.ts at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: test/integration/oxlint-rules/sampleParity.test.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:test/tsconfig.json": {
@@ -3936,15 +3935,15 @@
       ]
     },
     "source:test/types/oxlint-rules/oxlintRulesApi.test.type.ts": {
-      "fingerprint": "cd98f859632926f9dac77d37bf914dac45d49036964b1ab174d9af052a4c015c",
+      "fingerprint": "6f325c08264eac8e22c5e0de75a029079d1c2abae352eb5710f935fb93774aed",
       "snapshot": {
-        "test/types/oxlint-rules/oxlintRulesApi.test.type.ts": "e855bf1f2be0cab58bf11cbe82789f8628e99784c976771cebe35029eff0c3f9"
+        "test/types/oxlint-rules/oxlintRulesApi.test.type.ts": "b9e8914cf4da5846db33024f95c6577a133b98feb19d485f990f8edad6e09e28"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: test/types/oxlint-rules/oxlintRulesApi.test.type.ts at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: test/types/oxlint-rules/oxlintRulesApi.test.type.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:test/types/vite-plugins/vitePluginsApi.test.type.ts": {
@@ -3972,27 +3971,27 @@
       ]
     },
     "source:test/unit/oxlint-rules/generateCli.test.ts": {
-      "fingerprint": "7b0e609d45d5b982ecfc13502fa1c8b69e9ba46a7d9f98dd776ceb40e7b9f7cd",
+      "fingerprint": "89b43ed5e1b0323a24b897aa7dcc83095e12fee4bc5ea8ada8acd8d35643eeb6",
       "snapshot": {
-        "test/unit/oxlint-rules/generateCli.test.ts": "12b6ace7e92c76e1d511ac97fb5c69dca51123452d54e6d1e60166f853423898"
+        "test/unit/oxlint-rules/generateCli.test.ts": "79c2327499540055a27cd84291a9c1df7ff70549470ff4bc6ccc18cfbcc55500"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: test/unit/oxlint-rules/generateCli.test.ts at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: test/unit/oxlint-rules/generateCli.test.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:test/unit/oxlint-rules/oxlintRules.test.ts": {
-      "fingerprint": "666f93e7c204ec5ef9212dcb1818b27ce0b322664299e5139ca61e5a4b7e3542",
+      "fingerprint": "5f502dd6c10739d6148908d7a3e1163d147c2d86fd08107bae38653f7684d54f",
       "snapshot": {
-        "test/unit/oxlint-rules/oxlintRules.test.ts": "dc5acf1c6795383820c8e423300a77bb4d282c60be01b8a7c76fad14eeeab6ca"
+        "test/unit/oxlint-rules/oxlintRules.test.ts": "e1393c8b02d5d8300273646ebcdc9e934266fd5a68ebeed4c78381b8dcab3154"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
       "evidence": [
-        "Changed: test/unit/oxlint-rules/oxlintRules.test.ts at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: test/unit/oxlint-rules/oxlintRules.test.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     },
     "source:test/unit/vite-plugins/autoAssets.test.ts": {
@@ -4764,6 +4763,54 @@
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
         "Changed: .changeset/pre/oxlint-rules-unsupported-namespace.md at c18e389beb11fb4191650cfa0a769a71059b9350"
+      ]
+    },
+    "source:.changeset/eslint-rules-javascript-default.md": {
+      "fingerprint": "0d63b3c45a3c96cb776d01b2c66d1b5e1565051d0e37a7ca0838f1f692a1d147",
+      "snapshot": {
+        ".changeset/eslint-rules-javascript-default.md": "33028909d34b1a0b43c423386a48c76d7d2f4204dd392e5059d65302222f9ecc"
+      },
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "outcome": "no-change",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "evidence": [
+        "Changed: .changeset/eslint-rules-javascript-default.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+      ]
+    },
+    "source:.changeset/oxlint-rules-javascript-default.md": {
+      "fingerprint": "c0ee72a122f1cada80f0ad5de439bca6b14e8ef101fba66d98925f0537dff82d",
+      "snapshot": {
+        ".changeset/oxlint-rules-javascript-default.md": "146ae283dd3c21934348eda76d865e0c12ec2dabc7509b6108cf12bb497a91aa"
+      },
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "outcome": "no-change",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "evidence": [
+        "Changed: .changeset/oxlint-rules-javascript-default.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+      ]
+    },
+    "source:.changeset/oxlint-rules-type-aware-backends.md": {
+      "fingerprint": "761eb8d0d3edd8556df4e86f66a3d43a3863c3e5c2337d2d43e116210fba4995",
+      "snapshot": {
+        ".changeset/oxlint-rules-type-aware-backends.md": "20a72a3e0e2e0e9c20d094f7b57a1a6fadb11286972c8f703193995fd025164f"
+      },
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "outcome": "no-change",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "evidence": [
+        "Changed: .changeset/oxlint-rules-type-aware-backends.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+      ]
+    },
+    "source:site/api/eslint-rules/interfaces/PawoverESLintJavaScriptOptions.md": {
+      "fingerprint": "cddfe64ea2dfd5bae5e5a04327f81b08d23c2ce043295fb6a13c108fc8add398",
+      "snapshot": {
+        "site/api/eslint-rules/interfaces/PawoverESLintJavaScriptOptions.md": "6b1600771d986dbb265386b97f460fbc2f77d2ba58e4a87035267ae2851ac513"
+      },
+      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "outcome": "no-change",
+      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "evidence": [
+        "Changed: site/api/eslint-rules/interfaces/PawoverESLintJavaScriptOptions.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
       ]
     }
   }

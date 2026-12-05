@@ -26,7 +26,7 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | `utils`         | core      | `@pawover/kit-utils`        | `ArrayUtil`, `StringUtil`, `ObjectUtil`, `TreeUtil`, `TypeUtil`, `ValidateUtil`, specialized classes                                                                                                                 | 6             |
 | `react-hooks`   | framework | `@pawover/kit-hooks`        | `useMount`, `useUnmount`, `useLatest`, `useResponsive`, `useTitle`                                                                                                                                                   | 4             |
 | `alova-hooks`   | framework | `@pawover/kit-hooks`        | `useAlovaRequest`, `useAlovaPagination`, `useAlovaWatcher`, lifecycle callbacks, `immediate` defaults                                                                                                                | 3             |
-| `eslint-preset` | core      | `@pawover/kit-eslint-rules` | Factory, group options, group/layer overrides, React Compiler switch, Vue parser, globs, style quick switches (`resolveStylisticShortcuts` / `resolveVueNamingShortcuts` / `mergeGroupOverrides` in `src/config.ts`) | 5             |
+| `eslint-preset` | core      | `@pawover/kit-eslint-rules` | Factory, group options, `rules: false` switches, Vue parser switch, group/layer overrides, React Compiler switch, globs, style quick switches (`resolveStylisticShortcuts` / `resolveVueNamingShortcuts` / `mergeGroupOverrides` in `src/config.ts`) | 7             |
 | `zod-schemas`   | core      | `@pawover/kit-zod`          | Ids, scalar schemas, safe-int `int*` schemas, nullable variants, object records                                                                                                                                        | 4             |
 
 ## Failure mode inventory
@@ -38,7 +38,7 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | `utils`         | 6     | `merge` matcher append assumption; rejected tree parent; `find` mutation; `isChineseID` checksum assumption; `MathUtil` subpath; static class instantiation  |
 | `react-hooks`   | 4     | Async `useMount` cleanup; SSR `useResponsive`; `useLatest` re-render assumption; multiple `useTitle` instances                                               |
 | `alova-hooks`   | 3     | Watcher `immediate`; pagination `onPageChange`; missing `alova` peer or `statesHook`                                                                         |
-| `eslint-preset` | 5     | `javascript` switch; factory `ignores`/`renamePlugins`; manual upstream plugins; React type-aware without TypeScript; quick switch precedence vs `overrides` |
+| `eslint-preset` | 7     | JavaScript rules default off; `rules: false` does not remove parsers; factory `ignores`/`renamePlugins`; manual upstream plugins; React type-aware without TypeScript; quick switch precedence vs `overrides` |
 | `zod-schemas`   | 4     | `AllowEmpty` naming; `id` domain; `empty` meaning; safe-int bound (`int*`)                                                                                   |
 
 ## Tensions and cross-references

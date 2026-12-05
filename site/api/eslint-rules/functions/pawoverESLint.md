@@ -8,7 +8,7 @@
 
 > **pawoverESLint**(`options?`, ...`userConfigs`): `FlatConfigComposer`\<[`PawoverESLintConfigLayer`](../type-aliases/PawoverESLintConfigLayer.md), `"pawover/ignores"` \| `"pawover/javascript/parser"` \| `"pawover/javascript/rules"` \| `"pawover/typescript/setup"` \| `"pawover/typescript/parser"` \| `"pawover/typescript/rules"` \| `"pawover/typescript/type-aware"` \| `"pawover/stylistic/setup"` \| `"pawover/stylistic/rules"` \| `"pawover/antfu/setup"` \| `"pawover/antfu/rules"` \| `"pawover/import/setup"` \| `"pawover/import/rules"` \| `"pawover/import-sort/setup"` \| `"pawover/import-sort/rules"` \| `"pawover/react/setup"` \| `"pawover/react/rules"` \| `"pawover/react/type-aware"` \| `"pawover/vue/setup"` \| `"pawover/vue/parser"` \| `"pawover/vue/rules"` \| `"pawover/vue/template-rules"`\>
 
-Defined in: [config.ts:630](https://github.com/pawover/pawover-kit/blob/3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b/packages/eslint-rules/src/config.ts#L630)
+Defined in: [config.ts:694](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L694)
 
 创建 ESLint flat config 预设
 
@@ -25,7 +25,7 @@ Defined in: [config.ts:630](https://github.com/pawover/pawover-kit/blob/3cf47e10
 
 [`PawoverESLintOptions`](../interfaces/PawoverESLintOptions.md) = `{}`
 
-预设选项；缺省时返回忽略层与 `javascript` parser/rules 层
+预设选项；缺省时返回忽略层与常驻的 javascript parser 层，规则组均需显式开启
 
 ### userConfigs
 
@@ -46,6 +46,7 @@ Defined in: [config.ts:630](https://github.com/pawover/pawover-kit/blob/3cf47e10
 import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
 export default pawoverESLint({
+  javascript: true,
   typescript: {
     overrides: { "typescript/strict-void-return": [1, { allowReturnAny: true }] },
   },

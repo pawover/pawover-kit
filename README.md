@@ -86,10 +86,10 @@ useMount(() => {
 });
 
 // ESLint flat config 预设（自包含）
-export default pawoverESLint({ typescript: true });
+export default pawoverESLint({ javascript: true, typescript: true });
 
 // Oxlint 纯原生预设（生成带 $schema 的 .oxlintrc.json）
-generateOxlintConfig({ typescript: true });
+generateOxlintConfig({ javascript: true, typescript: true });
 
 // Vite 插件：把层序声明内联进 HTML head
 createPluginCssLayerOrder({ cssFile: "src/styles/index.css", requiredLayers: ["vendor", "utilities"] });
@@ -101,7 +101,7 @@ installNaiveUiCssLayer({ layerName: "vendor" });
 id.parse("abc"); // "abc"
 ```
 
-> Oxlint 预设与 ESLint 预设的差异、导出的未覆盖清单 `pawoverOxlintUnsupportedRules` 与 `tsrs` 说明见 [site/api/oxlint-rules.md](site/api/oxlint-rules.md)。
+> Oxlint 预设与 ESLint 预设的差异、导出的未覆盖清单 `pawoverOxlintUnsupportedRules` 见 [site/api/oxlint-rules.md](site/api/oxlint-rules.md)；type-aware 检查需安装 `tsrs` 或 `oxlint-tsgolint`，见 [type-aware 后端说明](site/api/oxlint-rules.md)。
 
 ## 环境要求
 

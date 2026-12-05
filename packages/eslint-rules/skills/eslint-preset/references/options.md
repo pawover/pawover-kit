@@ -11,12 +11,12 @@ The factory emits layers in this order when the corresponding group is enabled:
 | Layer name                             | Contents                                                                                                                                                                                                                              |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pawover/ignores`                      | The `GLOB_EXCLUDE` ignore list.                                                                                                                                                                                                       |
-| `pawover/javascript/parser`            | JavaScript parser settings (`ecmaVersion: "latest"`, `sourceType: "module"`, JSX enabled).                                                                                                                                            |
-| `pawover/javascript/rules`             | JavaScript rule map and `javascript.overrides`.                                                                                                                                                                                       |
+| `pawover/javascript/parser`            | JavaScript parser settings (`ecmaVersion: "latest"`, `sourceType: "module"`, JSX enabled); exists unless `javascript.parser: false`.                                                                                                  |
+| `pawover/javascript/rules`             | JavaScript rule map and `javascript.overrides`; exists only when `javascript: true` or an options object with `rules` not `false`.                                                                                                    |
 | `pawover/typescript/setup`             | Registers the `typescript` plugin.                                                                                                                                                                                                    |
-| `pawover/typescript/parser`            | TypeScript parser with `projectService: true`, `typescript.parserOptions`, and the preset-merged `extraFileExtensions` (`.vue` appended and de-duplicated only when `vue` is enabled; user value passed through unchanged otherwise). |
-| `pawover/typescript/rules`             | TypeScript rule map and `typescript.overrides`.                                                                                                                                                                                       |
-| `pawover/typescript/type-aware`        | `typescript.overridesTypeAware` on `filesTypeAware`.                                                                                                                                                                                  |
+| `pawover/typescript/parser`            | TypeScript parser with `projectService: true`, `typescript.parserOptions`, and the preset-merged `extraFileExtensions` (`.vue` appended and de-duplicated only when the Vue parser is enabled; user value passed through unchanged otherwise). |
+| `pawover/typescript/rules`             | TypeScript rule map and `typescript.overrides`; omitted when `typescript.rules: false`.                                                                                                                                                |
+| `pawover/typescript/type-aware`        | `typescript.overridesTypeAware` on `filesTypeAware`; omitted when `typescript.rules: false`.                                                                                                                                          |
 | `pawover/stylistic/setup` / `rules`    | Registers the `stylistic` plugin and applies its rules. `stylistic.overrides` is merged last; style shortcut keys (`quotes` / `semi`) compile into rule overrides between the rule map default and `overrides`.                       |
 | `pawover/antfu/setup` / `rules`        | Registers the `antfu` plugin and applies its rules.                                                                                                                                                                                   |
 | `pawover/import/setup` / `rules`       | Registers the `import` plugin and applies its rules.                                                                                                                                                                                  |
@@ -24,13 +24,14 @@ The factory emits layers in this order when the corresponding group is enabled:
 | `pawover/react/setup`                  | Registers `react` and `react-hooks` (or the no-op `react` implementation without TypeScript).                                                                                                                                         |
 | `pawover/react/rules`                  | React base rules, hooks rules, compiler switch, and `react.overrides`.                                                                                                                                                                |
 | `pawover/react/type-aware`             | React type-aware rules and `react.overridesTypeAware`.                                                                                                                                                                                |
-| `pawover/vue/setup`                    | Registers the `vue` plugin.                                                                                                                                                                                                           |
-| `pawover/vue/parser`                   | `vue-eslint-parser` with the `vue/vue` processor (consumes `vue/comment-directive` `clear` messages; without it each `clear` surfaces as an error), optionally delegating `<script>` to the TypeScript parser.                        |
-| `pawover/vue/rules`                    | Vue script rule map and `vue.overrides`. Style shortcut keys (`naming` / `templateNaming` / `attributeNaming` / `eventNaming`) compile into rule overrides between the rule map default and `overrides`; they need the template layer, so `vueTemplate: false` produces none. |
-| `pawover/vue/template-rules`           | Vue template rule map and `vueTemplate.overrides` (not filtered by rule ownership; pass template rules only). The layer exists only when `vueTemplate` is enabled.                                                                   |
+| `pawover/vue/setup`                    | Registers the `vue` plugin; exists only when the Vue parser is enabled.                                                                                                                                                              |
+| `pawover/vue/parser`                   | `vue-eslint-parser` with the `vue/vue` processor (consumes `vue/comment-directive` `clear` messages; without it each `clear` surfaces as an error), optionally delegating `<script>` to the TypeScript parser; skipped when `vue.parser: false`. |
+| `pawover/vue/rules`                    | Vue script rule map and `vue.overrides`; omitted when `vue.rules: false`. Style shortcut keys (`naming` / `templateNaming` / `attributeNaming` / `eventNaming`) compile into rule overrides between the rule map default and `overrides`; they need the template layer, so `vueTemplate: false` produces none. |
+| `pawover/vue/template-rules`           | Vue template rule map and `vueTemplate.overrides` (not filtered by rule ownership; pass template rules only). The layer exists only when `vueTemplate` is enabled, its `rules` is not `false`, and the Vue parser is enabled.        |
 
 Group names in layer names use kebab-case: `importSort` becomes
-`import-sort`.
+`import-sort`. Every `rules` / `type-aware` layer is skipped when that group's
+`rules: false`; setup and parser layers remain.
 
 ## Option shapes
 
@@ -38,37 +39,49 @@ Group names in layer names use kebab-case: `importSort` becomes
 import type { PawoverESLintOptions } from "@pawover/kit-eslint-rules";
 
 const options: PawoverESLintOptions = {
-  javascript: { overrides: { "no-console": "error" } },
+  javascript: {
+    rules: true,
+    parser: true,
+    parserOptions: { ecmaFeatures: { jsx: true } },
+    overrides: { "no-console": "error" },
+  },
   typescript: {
+    rules: true,
     overrides: { "typescript/consistent-type-definitions": ["error", "interface"] },
     overridesTypeAware: { "typescript/no-unsafe-assignment": "warn" },
     filesTypeAware: ["**/*.{ts,tsx}"],
     parserOptions: { tsconfigRootDir: "/repo" },
   },
-  stylistic: { quotes: "single", semi: false },
+  stylistic: { rules: true, quotes: "single", semi: false },
   antfu: true,
   import: true,
   importSort: true,
   react: {
+    rules: true,
     compiler: "latest",
     overrides: { "react/no-implicit-key": "warn" },
     overridesTypeAware: { "react/no-unused-props": "off" },
   },
   vue: {
+    rules: true,
+    parser: true,
     naming: "kebab-case",
     templateNaming: "PascalCase",
     overrides: { "vue/multi-word-component-names": "off" },
   },
   vueTemplate: {
+    rules: true,
     overrides: { "vue/html-self-closing": "error" },
   },
 };
 ```
 
-`javascript` is always enabled; its option only accepts overrides. All other
-groups accept `true` or an options object. Each group's `overrides` is merged
-into that group's rule map at generation time. `vueTemplate` follows `vue` when
-omitted; `vue: false, vueTemplate: true` checks templates only.
+`javascript` rules are opt-in; its parser layer is on by default and can be
+disabled with `parser: false`. Every group accepts `rules: false` to skip only
+its rules layer (and `typescript` / `react` type-aware layers), keeping setup and
+parser layers. Each group's `overrides` is merged into that group's rule map at
+generation time. `vueTemplate` follows `vue` when omitted;
+`vue: false, vueTemplate: true` checks templates only.
 
 ## Style quick switches
 
@@ -155,7 +168,9 @@ composer.
 
 ## Common option mistakes
 
-- `javascript` is not a boolean switch; passing `true` is not meaningful.
+- JavaScript rules are not on by default; pass `javascript: true`. Use
+  `javascript: { rules: false }` to keep the parser without rules, and
+  `vue: { parser: false }` to remove `.vue` parsing entirely.
 - `filesTypeAware` only accepts `string[]`; a single glob string is invalid.
 - `parserOptions` is shallow-merged, so nested objects are replaced rather than
   deep-merged — except `extraFileExtensions`, which is de-duplicated and merged

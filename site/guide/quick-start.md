@@ -44,8 +44,10 @@ useMount(() => {
 // eslint.config.js
 import { pawoverESLint } from "@pawover/kit/eslint-rules";
 
-export default pawoverESLint({ typescript: true });
+export default pawoverESLint({ javascript: true, typescript: true });
 ```
+
+`javascript` 默认关闭；基础 parser 层常驻，传入 `javascript: true` 才启用核心 JS 规则。
 
 ## Oxlint 纯原生预设
 
@@ -54,9 +56,11 @@ export default pawoverESLint({ typescript: true });
 import { pawoverOxlint } from "@pawover/kit/oxlint-rules";
 
 export default {
-  extends: [pawoverOxlint({ typescript: true, react: true })],
+  extends: [pawoverOxlint({ javascript: true, typescript: true, react: true })],
 };
 ```
+
+`javascript` 默认关闭，`javascript: true` 同时启用规则与 `categories`。`typescript` 默认开启 type-aware，需安装 `tsrs` 或 `oxlint-tsgolint` 之一，详见 [type-aware 后端说明](/api/oxlint-rules)。
 
 也可以生成带 `$schema` 的 `.oxlintrc.json`：
 

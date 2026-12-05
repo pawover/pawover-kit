@@ -13,10 +13,11 @@ import { pawoverESLint } from "@pawover/kit-eslint-rules";
 export default pawoverESLint();
 ```
 
-默认返回三层：全局忽略（`GLOB_EXCLUDE`）、`javascript` parser 层与 `javascript` 规则层。其余规则组通过选项显式开启：
+默认返回两层：全局忽略（`GLOB_EXCLUDE`）与常驻的 `javascript` parser 层；所有规则组（含 `javascript`）通过选项显式开启：
 
 | 选项          | 启用内容                                                               | 适用文件                                     |
 | :------------ | :--------------------------------------------------------------------- | :------------------------------------------- |
+| `javascript`  | `javascript` 规则组（基础 parser 层默认常驻，`{ parser: false }` 关闭） | 全部源文件                                   |
 | `typescript`  | `typescript` 规则组 + TypeScript parser（默认 `projectService`）       | `**/*.{ts,tsx}`（开启 `vue` 时并入 `*.vue`） |
 | `stylistic`   | `stylistic` 规则组                                                     | 全部源文件                                   |
 | `antfu`       | `antfu` 规则组                                                         | 全部源文件                                   |
@@ -25,6 +26,27 @@ export default pawoverESLint();
 | `react`       | `react` + `react-hooks` 两个插件与规则组（默认开启 Compiler 规则切换） | `**/*.{js,cjs,mjs,jsx,ts,tsx}`               |
 | `vue`         | `vue` script 规则组 + vue-eslint-parser                               | `**/*.vue`                                   |
 | `vueTemplate` | `vue` 模板规则组（默认跟随 `vue`，可独立开关）                        | `**/*.vue`                                   |
+
+## javascript 与 rules 开关
+
+`javascript` 默认关闭，基础 parser 层不受影响；需要核心 JS 规则时显式开启：
+
+```ts
+export default pawoverESLint({ javascript: true });
+```
+
+- `javascript: { rules: false }`：保留 parser，关闭规则层。
+- `javascript: { parser: false }`：关闭 parser 层，规则层仍按 `rules` 默认开启。
+- `javascript: { parserOptions }`：与默认 `{ ecmaFeatures: { jsx: true } }` 浅合并。
+- 所有规则组都接受 `rules: false`：只跳过对应规则层（typescript / react 的 type-aware 层一并跳过），parser / setup 保留。
+
+```ts
+export default pawoverESLint({
+  javascript: { parser: false },
+  typescript: { rules: false },
+  react: { rules: false },
+});
+```
 
 ## TypeScript 项目
 
@@ -45,6 +67,7 @@ export default pawoverESLint({
 
 ```ts
 export default pawoverESLint({
+  javascript: true,
   typescript: true,
   stylistic: true,
   antfu: true,
@@ -75,6 +98,8 @@ export default pawoverESLint({ typescript: true, vue: true });
 单文件组件内 `<script lang="ts">` 自动交由 TypeScript parser 解析。
 
 `vue` 与 `vueTemplate` 分别控制 script 与模板规则：`vueTemplate` 未显式传入时跟随 `vue`（`vue: true` 默认两层都启用），也可独立开启（`vue: false, vueTemplate: true` 只检查模板）或只检查 script（`vue: true, vueTemplate: false`）。
+
+`vue.parser`（默认 `true`）独立控制 `vue-eslint-parser` 与 `vue/vue` processor。`vue: { rules: false }` 保留 parser / processor；`vue: { parser: false }` 时 `.vue` 不进入文件范围与 `extraFileExtensions`，script 与 template 规则都不生效（即使 `vueTemplate: true`）。`vue: false, vueTemplate: true` 会自动启用 parser。
 
 ```ts
 export default pawoverESLint({

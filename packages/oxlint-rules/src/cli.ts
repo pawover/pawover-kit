@@ -11,6 +11,7 @@ const USAGE = `用法：pawover-oxlint [选项]
 生成 pawover 纯原生 Oxlint 预设配置并输出 JSON。
 
 选项：
+  --javascript   启用 javascript 规则组并写入 categories（默认不启用）
   --out <path>   将生成的配置写入指定路径（默认输出到标准输出）
   --check        用 oxlint -c <path> --print-config 校验生成的配置
   -h, --help     显示本帮助
@@ -22,6 +23,7 @@ const TYPESCRIPT_EXTENSIONS = new Set([".ts", ".mts", ".cts"]);
 interface CliOptions {
   help: boolean;
   check: boolean;
+  javascript: boolean;
   out?: string;
 }
 
@@ -30,7 +32,8 @@ type ParseResult = { ok: true; options: CliOptions } | { ok: false; error: strin
 /**
  * CLI 入口
  *
- * 默认把生成的 JSON 打印到标准输出；`--out` 写入文件，`--check` 调用 oxlint 校验。
+ * 默认把生成的 JSON 打印到标准输出；`--out` 写入文件，`--check` 调用 oxlint 校验，
+ * `--javascript` 启用 javascript 规则组。
  *
  * @param argv 命令行参数（不含 node 可执行文件与脚本路径）
  * @returns 进程退出码，`0` 表示成功
@@ -52,7 +55,7 @@ export function main (argv: readonly string[] = process.argv.slice(2)): number {
     return 1;
   }
 
-  const { help, check, out } = parsed.options;
+  const { help, check, javascript, out } = parsed.options;
 
   if (help) {
     console.log(USAGE);
@@ -60,7 +63,7 @@ export function main (argv: readonly string[] = process.argv.slice(2)): number {
     return 0;
   }
 
-  const config = generateOxlintConfig();
+  const config = generateOxlintConfig({ javascript });
 
   if (check && checkConfig(config) !== 0) {
     return 1;
@@ -94,7 +97,7 @@ export function main (argv: readonly string[] = process.argv.slice(2)): number {
 }
 
 function parseArgs (argv: readonly string[]): ParseResult {
-  const options: CliOptions = { check: false, help: false };
+  const options: CliOptions = { check: false, help: false, javascript: false };
   let index = 0;
 
   while (index < argv.length) {
@@ -108,6 +111,8 @@ function parseArgs (argv: readonly string[]): ParseResult {
       options.help = true;
     } else if (arg === "--check") {
       options.check = true;
+    } else if (arg === "--javascript") {
+      options.javascript = true;
     } else if (arg === "--out") {
       const value = argv[index + 1];
 

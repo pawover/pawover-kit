@@ -1,7 +1,7 @@
 /**
  * `javascript` 规则组配置
  *
- * 规则名 → 严重级别/配置的映射：`javascript` 组随预设工厂（`src/config.ts`）常开，直接作用于全部源文件（ESLint 核心规则，无需插件注册）。
+ * 规则名 → 严重级别/配置的映射：`javascript` 组默认关闭，仅在传入 `javascript: true`（或选项对象）时由预设工厂装配到全部源文件（ESLint 核心规则，无需插件注册）。
  */
 const rules = {
   // Possible Problems

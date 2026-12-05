@@ -13,7 +13,7 @@ _Avoid_: 规则集、rules 对象
 
 #### 预设工厂（Preset Factory）
 
-包以命名导出提供 `pawoverESLint(options?, ...userConfigs)`（无默认导出）：把规则映射与内嵌插件装配为 `FlatConfigComposer`（继承 Promise，可直接作为 `eslint.config.js` 默认导出，也可链式 `append` / `prepend` / `override` / `renamePlugins`）。`javascript` 组常开，其余组按选项显式开启。
+包以命名导出提供 `pawoverESLint(options?, ...userConfigs)`（无默认导出）：把规则映射与内嵌插件装配为 `FlatConfigComposer`（继承 Promise，可直接作为 `eslint.config.js` 默认导出，也可链式 `append` / `prepend` / `override` / `renamePlugins`）。所有规则组默认关闭；`javascript` 的基础 parser 层常驻，`javascript: true` 启用规则，各组 `{ rules: false }` 只关闭规则层并保留 parser / setup。
 _Avoid_: 配置生成器、defineConfig（那是 ESLint 官方 API）
 
 #### 配置层（Config Layer）
@@ -30,6 +30,11 @@ _Avoid_: 插件层、注册层
 
 每个规则组选项的 `{ overrides }` 字段：规则与预设规则表在**生成阶段**浅合并，自动继承该组的文件范围与插件，避免后置配置层的插件作用域问题。
 _Avoid_: 后置覆盖（那是用户自己追加配置层的行为）
+
+#### 规则开关（Rules Toggle）
+
+每个规则组选项的 `rules`（默认 `true`）：传 `false` 时跳过该组规则层，setup / parser 保留；typescript / react 的 type-aware 层一并跳过。`javascript` 另有 `parser` 开关控制常驻的基础 parser 层。
+_Avoid_: 组开关（组开关控制整组是否装配，`rules` 只裁剪规则层）
 
 #### 类型感知覆盖（Type-aware Overrides）
 
@@ -54,7 +59,7 @@ _Avoid_: 插件别名（口语可用）
 
 #### 模板规则层（Vue Template Layer）
 
-`vueTemplate` 选项对应的模板规则层（`pawover/vue/template-rules`）。`vueTemplate` 默认跟随 `vue`；`vue: false, vueTemplate: true` 只检查模板，`vueTemplate: false` 只检查 script。命名快捷项依赖该层，关闭时无落点。`vue.overrides` 按规则归属分区（模板键路由到模板层），`vueTemplate.overrides` 不做规则归属过滤，调用方应只传模板规则。
+`vueTemplate` 选项对应的模板规则层（`pawover/vue/template-rules`）。`vueTemplate` 默认跟随 `vue`；`vue: false, vueTemplate: true` 只检查模板，`vueTemplate: false` 只检查 script。命名快捷项依赖该层，关闭时无落点。`vue.overrides` 按规则归属分区（模板键路由到模板层），`vueTemplate.overrides` 不做规则归属过滤，调用方应只传模板规则。`vue.parser: false` 时 `vue-eslint-parser` 与 `vue/vue` processor 不挂载，`.vue` 不进入文件范围与 `extraFileExtensions`，script / template 规则均不生效；`vue: { rules: false }` 只关闭 script 规则层，parser / processor 保留。
 _Avoid_: 第二个 vue 组（二者是同一规则组的 script / template 两层）
 
 #### Extension Rules（扩展规则）

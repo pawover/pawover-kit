@@ -5,6 +5,7 @@ import { GLOB_JSX, GLOB_SOURCE, GLOB_TYPESCRIPT, GLOB_VUE } from "./globs.ts";
 export type {
   PawoverESLintConfigLayer,
   PawoverESLintConfigNames,
+  PawoverESLintJavaScriptOptions,
   PawoverESLintOptions,
   PawoverESLintReactOptions,
   PawoverESLintRuleMap,

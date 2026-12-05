@@ -13,17 +13,17 @@ _Avoid_: compat 档、JS 插件档（已取消）
 
 #### 预设工厂（Preset Factory）
 
-命名导出 `pawoverOxlint(options?)`：按六组开关装配 `plugins`、`categories`、`rules` 与 `options.typeAware`，返回 `PawoverOxlintConfig`。javascript 组常开；返回值不注册插件对象，也不迁移 `.override(name, config)`。
+命名导出 `pawoverOxlint(options?)`：按六组开关装配 `plugins`、`categories`、`rules` 与 `options.typeAware`，返回 `PawoverOxlintConfig`。javascript 组默认关闭；`javascript: true` 才写入 `javascriptRules` 与 `categories`，`{ rules: false }` 两者都不写。返回值不注册插件对象，也不迁移 `.override(name, config)`。
 _Avoid_: 配置生成器（那是 `generateOxlintConfig` 的职责）
 
 #### 分组覆盖（Group Overrides）
 
-每组选项的 `{ overrides }` 字段：与预设规则表在生成阶段合并，优先级为分组 `overrides` > 预设值 > Oxlint 默认（`categories`）。severity 直接使用 `0|1|2`（Oxlint schema 同时接受 `"off"|"warn"|"error"`）。
+每组选项的 `{ rules?, overrides? }` 字段：`rules: false` 时只跳过该组规则合并与 `overrides`，原生插件注册保留；默认与预设规则表在生成阶段合并，优先级为分组 `overrides` > 预设值 > Oxlint 默认（`categories`）。severity 直接使用 `0|1|2`（Oxlint schema 同时接受 `"off"|"warn"|"error"`）。`javascript` 关闭规则时连同 `categories` 一起跳过。
 _Avoid_: 顶层 `rules`（本包不提供）
 
 #### 类型感知后端（Type-aware Backend）
 
-`typescript` 组默认 `typeAware: true`，在配置中写入 `options.typeAware: true`，实际检查交给消费端显式安装的后端（`tsrs` 或 `oxlint-tsgolint` 二选一）；本包不捆绑后端，pnpm 不会把传递依赖的 bin 暴露到消费端根 `node_modules/.bin`。`typescript: { typeAware: false }` 是关闭依赖类型信息规则的逃生阀。
+`typescript` 组默认 `typeAware: true`，在规则启用时写入 `options.typeAware: true`；实际检查交给消费端显式安装的后端（`tsrs` 或 `oxlint-tsgolint` 二选一）；本包不捆绑后端，pnpm 不会把传递依赖的 bin 暴露到消费端根 `node_modules/.bin`。`typescript: { typeAware: false }` 是关闭依赖类型信息规则的逃生阀；`typescript: { rules: false }` 只保留插件，不写 `options.typeAware`。
 _Avoid_: ESLint type-aware（那是 eslint-rules 的 typescript-eslint 方案）
 
 ### 规则对齐
@@ -52,7 +52,7 @@ _Avoid_: 改写用户 `oxlint.config.ts`（本包只输出片段）
 
 #### CLI
 
-`bin: pawover-oxlint`，支持 `--out <path>` 与 `--check`。`--check` 调用 PATH 中的 `oxlint -c <path> --print-config` 校验生成的配置；CJS 项目仅警告不拒绝，写入 `.ts` / `.mts` / `.cts` 目标后提示 ESM，且 `.ts` 内容仍是 JSON 文本。
+`bin: pawover-oxlint`，支持 `--out <path>`、`--check` 与 `--javascript`。`--check` 调用 PATH 中的 `oxlint -c <path> --print-config` 校验生成的配置；CJS 项目仅警告不拒绝，写入 `.ts` / `.mts` / `.cts` 目标后提示 ESM，且 `.ts` 内容仍是 JSON 文本。
 
 #### vue 仅 script
 

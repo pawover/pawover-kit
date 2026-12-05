@@ -6,7 +6,7 @@
 
 # Interface: PawoverESLintVueOptions
 
-Defined in: [config.ts:345](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L345)
+Defined in: [config.ts:384](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L384)
 
 vue 规则组选项
 
@@ -37,7 +37,7 @@ const legacy: PawoverESLintVueOptions = { overrides: { "vue/attribute-hyphenatio
 
 > `optional` **attributeNaming?**: [`PawoverESLintVueNamingCasing`](../type-aliases/PawoverESLintVueNamingCasing.md)
 
-Defined in: [config.ts:351](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L351)
+Defined in: [config.ts:399](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L399)
 
 组件属性命名（`vue/attribute-hyphenation`），优先于 `naming`
 
@@ -47,7 +47,7 @@ Defined in: [config.ts:351](https://github.com/pawover/pawover-kit/blob/1778057b
 
 > `optional` **eventNaming?**: [`PawoverESLintVueNamingCasing`](../type-aliases/PawoverESLintVueNamingCasing.md)
 
-Defined in: [config.ts:353](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L353)
+Defined in: [config.ts:401](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L401)
 
 自定义事件命名（`vue/v-on-event-hyphenation`），优先于 `naming`
 
@@ -57,7 +57,7 @@ Defined in: [config.ts:353](https://github.com/pawover/pawover-kit/blob/1778057b
 
 > `optional` **naming?**: [`PawoverESLintVueNamingCasing`](../type-aliases/PawoverESLintVueNamingCasing.md)
 
-Defined in: [config.ts:347](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L347)
+Defined in: [config.ts:395](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L395)
 
 命名总开关：一次设定模板标签 / 组件属性 / 自定义事件三条规则
 
@@ -67,7 +67,7 @@ Defined in: [config.ts:347](https://github.com/pawover/pawover-kit/blob/1778057b
 
 > `optional` **overrides?**: `Partial`\<`RulesConfig`\>
 
-Defined in: [config.ts:210](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L210)
+Defined in: [config.ts:224](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L224)
 
 覆盖该规则组的规则（与预设规则表浅合并，同名规则以本参数为准）
 
@@ -77,10 +77,51 @@ Defined in: [config.ts:210](https://github.com/pawover/pawover-kit/blob/1778057b
 
 ***
 
+### parser?
+
+> `optional` **parser?**: `boolean`
+
+Defined in: [config.ts:393](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L393)
+
+是否启用 vue-eslint-parser 与 `vue/vue` processor，默认 `true`
+
+传 `false` 时 `.vue` 不进入文件范围与 `extraFileExtensions`，script / template 规则均不生效；
+即使 `vueTemplate: true` 也不挂载 parser。`rules: false` 只关闭 script 规则层，不影响本开关。
+
+#### Default
+
+```ts
+true
+```
+
+***
+
+### rules?
+
+> `optional` **rules?**: `boolean`
+
+Defined in: [config.ts:222](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L222)
+
+是否写入该规则组的规则层，默认 `true`
+
+传 `false` 时只保留 parser / setup 层；typescript / react 的 type-aware 层一并跳过。
+
+#### Default
+
+```ts
+true
+```
+
+#### Inherited from
+
+[`PawoverESLintRulesOverrideOptions`](PawoverESLintRulesOverrideOptions.md).[`rules`](PawoverESLintRulesOverrideOptions.md#rules)
+
+***
+
 ### templateNaming?
 
 > `optional` **templateNaming?**: [`PawoverESLintVueNamingCasing`](../type-aliases/PawoverESLintVueNamingCasing.md)
 
-Defined in: [config.ts:349](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L349)
+Defined in: [config.ts:397](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L397)
 
 模板标签命名（`vue/component-name-in-template-casing`），优先于 `naming`

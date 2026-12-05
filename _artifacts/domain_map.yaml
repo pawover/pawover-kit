@@ -396,34 +396,46 @@ skills:
   - name: "Configure ESLint flat config"
     slug: eslint-preset
     domain: eslint
-    description: "Use the self-contained pawoverESLint preset, enable groups, override rules, and handle React Compiler rules."
+    description: "Use the self-contained pawoverESLint preset, enable groups, toggle rules and parsers, override rules, and handle React Compiler rules."
     type: core
     packages:
       - "@pawover/kit-eslint-rules"
     covers:
       - "pawoverESLint factory"
       - "Group options"
+      - "rules: false switches"
       - "Group and layer overrides"
       - "React Compiler switch"
-      - "Vue parser"
+      - "Vue parser switch"
       - "Glob constants"
       - "Composer operations"
       - "Style quick switches (stylistic quotes/semi, vue naming/templateNaming/attributeNaming/eventNaming)"
       - "extraFileExtensions case-sensitive de-duplication"
     tasks:
       - "Create an ESLint flat config for TypeScript and React"
+      - "Keep parsers while turning off rule layers"
       - "Override rules per group or per layer"
       - "Configure React Compiler and Vue linting"
       - "Apply stylistic or vue naming shortcuts with the documented precedence"
     failure_modes:
-      - mistake: "Pass javascript: true as a switch"
-        mechanism: "The JavaScript group is always enabled and only accepts overrides."
+      - mistake: "Expect JavaScript rules without enabling javascript"
+        mechanism: "javascript rules are opt-in; only the parser layer exists by default."
         wrong_pattern: |
-          pawoverESLint({ javascript: true });
+          pawoverESLint();
         correct_pattern: |
-          pawoverESLint({ javascript: { overrides: { "no-console": "error" } } });
+          pawoverESLint({ javascript: true });
         source: "packages/eslint-rules/src/config.ts"
         priority: MEDIUM
+        status: active
+        skills: [eslint-preset]
+      - mistake: "Expect rules: false to remove a parser"
+        mechanism: "rules: false only skips the rules layer; use javascript.parser: false or vue.parser: false to remove parsing."
+        wrong_pattern: |
+          pawoverESLint({ typescript: { rules: false } }); // expecting no TS parser
+        correct_pattern: |
+          pawoverESLint({ javascript: { parser: false }, vue: { parser: false } });
+        source: "packages/eslint-rules/src/config.ts"
+        priority: HIGH
         status: active
         skills: [eslint-preset]
       - mistake: "Pass ignores or renamePlugins to the factory"

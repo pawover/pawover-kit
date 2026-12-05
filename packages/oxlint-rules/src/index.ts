@@ -3,6 +3,7 @@ export type {
   PawoverOxlintCategory,
   PawoverOxlintConfig,
   PawoverOxlintGeneratedConfig,
+  PawoverOxlintJavaScriptOptions,
   PawoverOxlintNativeOptions,
   PawoverOxlintOptions,
   PawoverOxlintPluginName,

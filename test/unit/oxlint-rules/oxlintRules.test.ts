@@ -49,9 +49,29 @@ describe("pawoverOxlint", () => {
     const config = pawoverOxlint();
 
     expect(config.plugins).toEqual(["eslint", "oxc"]);
-    expect(config.categories).toEqual({ correctness: "error" });
-    expect(Object.keys(config.rules ?? {}).length).toBeGreaterThan(0);
+    expect(config.categories).toBeUndefined();
+    expect(config.rules).toEqual({});
     expect(JSON.parse(JSON.stringify(config))).toEqual(config);
+  });
+
+  it("enables the javascript rules and categories only when asked", () => {
+    const enabled = pawoverOxlint({ javascript: true });
+
+    expect(enabled.categories).toEqual({ correctness: "error" });
+    expect(enabled.rules).toMatchObject({ "eslint/no-debugger": 2, "eslint/eqeqeq": 2 });
+    expect(pawoverOxlint({ javascript: { rules: false } }).categories).toBeUndefined();
+    expect(pawoverOxlint({ javascript: { rules: false } }).rules).not.toHaveProperty("eslint/no-debugger");
+    expect(pawoverOxlint({ typescript: true }).categories).toBeUndefined();
+  });
+
+  it("keeps javascript overrides behind the rules switch", () => {
+    const overridden = pawoverOxlint({ javascript: { overrides: { "eslint/no-debugger": 0 } } });
+    const closed = pawoverOxlint({ javascript: { rules: false, overrides: { "eslint/no-debugger": 0 } } });
+
+    expect(overridden.categories).toEqual({ correctness: "error" });
+    expect(overridden.rules?.["eslint/no-debugger"]).toBe(0);
+    expect(closed.categories).toBeUndefined();
+    expect(closed.rules).not.toHaveProperty("eslint/no-debugger");
   });
 
   it("does not generate jsPlugins", () => {
@@ -73,6 +93,7 @@ describe("pawoverOxlint", () => {
     expect(config.plugins).not.toContain("import");
     expect(config.plugins).not.toContain("react");
     expect(config.plugins).not.toContain("vue");
+    expect(config.rules).not.toHaveProperty("eslint/no-debugger");
     expect(config.rules).not.toHaveProperty("typescript/no-explicit-any");
     expect(config.rules).not.toHaveProperty("import/no-duplicates");
     expect(config.rules).not.toHaveProperty("react/no-danger");
@@ -113,7 +134,7 @@ describe("pawoverOxlint", () => {
   });
 
   it("enables group rules when the group is on", () => {
-    const config = pawoverOxlint({ typescript: true, import: true, react: true, vue: true });
+    const config = pawoverOxlint({ javascript: true, typescript: true, import: true, react: true, vue: true });
 
     expect(config.rules).toMatchObject({
       "eslint/no-debugger": 2,
@@ -180,6 +201,29 @@ describe("pawoverOxlint", () => {
     expect(pawoverOxlint({ typescript: { typeAware: false } }).options).toBeUndefined();
     expect(pawoverOxlint({ typescript: false }).options).toBeUndefined();
     expect(pawoverOxlint().options).toBeUndefined();
+  });
+
+  it("skips group rules but keeps plugin registration for rules: false", () => {
+    const config = pawoverOxlint({
+      typescript: { rules: false },
+      import: { rules: false },
+      react: { rules: false },
+      vue: { rules: false },
+    });
+
+    expect(config.plugins).toEqual(["eslint", "oxc", "typescript", "import", "react", "vue"]);
+    expect(config.rules).toEqual({});
+    expect(config.options).toBeUndefined();
+    expect(pawoverOxlint({ typescript: true }).options).toEqual({ typeAware: true });
+  });
+
+  it("skips stylistic overrides when stylistic rules are disabled", () => {
+    const config = pawoverOxlint({
+      stylistic: { rules: false, overrides: { "eslint/no-debugger": 0 } },
+    });
+
+    expect(config.plugins).toEqual(["eslint", "oxc"]);
+    expect(config.rules).toEqual({});
   });
 
   it("does not expose removed option fields", () => {

@@ -28,8 +28,8 @@ const samples: Sample[] = [
     filename: "debug.js",
     eslintRules: ["no-debugger"],
     oxlintRules: ["eslint/no-debugger"],
-    eslintOptions: {},
-    oxlintOptions: {},
+    eslintOptions: { javascript: true },
+    oxlintOptions: { javascript: true },
   },
   {
     group: "javascript",
@@ -37,8 +37,8 @@ const samples: Sample[] = [
     filename: "eqeqeq.js",
     eslintRules: ["eqeqeq"],
     oxlintRules: ["eslint/eqeqeq"],
-    eslintOptions: {},
-    oxlintOptions: {},
+    eslintOptions: { javascript: true },
+    oxlintOptions: { javascript: true },
   },
   {
     group: "typescript",

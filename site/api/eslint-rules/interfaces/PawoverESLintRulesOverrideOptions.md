@@ -6,7 +6,7 @@
 
 # Interface: PawoverESLintRulesOverrideOptions
 
-Defined in: [config.ts:208](https://github.com/pawover/pawover-kit/blob/3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b/packages/eslint-rules/src/config.ts#L208)
+Defined in: [config.ts:214](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L214)
 
 规则组覆盖选项
 
@@ -22,6 +22,7 @@ const options: PawoverESLintRulesOverrideOptions = {
 
 ## Extended by
 
+- [`PawoverESLintJavaScriptOptions`](PawoverESLintJavaScriptOptions.md)
 - [`PawoverESLintReactOptions`](PawoverESLintReactOptions.md)
 - [`PawoverESLintStylisticOptions`](PawoverESLintStylisticOptions.md)
 - [`PawoverESLintTypeScriptOptions`](PawoverESLintTypeScriptOptions.md)
@@ -33,6 +34,24 @@ const options: PawoverESLintRulesOverrideOptions = {
 
 > `optional` **overrides?**: `Partial`\<`RulesConfig`\>
 
-Defined in: [config.ts:210](https://github.com/pawover/pawover-kit/blob/3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b/packages/eslint-rules/src/config.ts#L210)
+Defined in: [config.ts:224](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L224)
 
 覆盖该规则组的规则（与预设规则表浅合并，同名规则以本参数为准）
+
+***
+
+### rules?
+
+> `optional` **rules?**: `boolean`
+
+Defined in: [config.ts:222](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L222)
+
+是否写入该规则组的规则层，默认 `true`
+
+传 `false` 时只保留 parser / setup 层；typescript / react 的 type-aware 层一并跳过。
+
+#### Default
+
+```ts
+true
+```

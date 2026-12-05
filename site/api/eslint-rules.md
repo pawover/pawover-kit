@@ -6,7 +6,7 @@
 
 | 规则组 | 规则数 | 启用方式 |
 | :--- | :--- | :--- |
-| `javascript` | 199 | 常开 |
+| `javascript` | 199 | `javascript: true`（基础 parser 层常驻） |
 | `typescript` | 155 | `typescript: true` |
 | `vue` | 252 | `vue: true`（script 113 + 模板 139；`vueTemplate` 单独控制模板层） |
 | `react` | 106 | `react: true`（含 `reactHooks`，默认开启 Compiler 规则切换） |
@@ -22,7 +22,7 @@
 | 命名导出 `pawoverESLint(options?, ...userConfigs)` | flat config 工厂：返回 `FlatConfigComposer`（继承 Promise，可直接导出，也可链式 `append` / `override` / `renamePlugins`）；每组建 `setup`（插件注册，无 `files`）/ `rules`（规则 + 文件范围）/ `parser` / `type-aware` 层（`javascript` 拆 `parser` + `rules`）。**不提供默认导出** |
 | `GLOB_EXCLUDE` | 全局忽略目录 glob 集合（`pawover/ignores` 层的 `ignores` 值） |
 | `GLOB_SOURCE` / `GLOB_TYPESCRIPT` / `GLOB_VUE` / `GLOB_JSX` | 各规则组使用的文件 glob 常量 |
-| 类型 | `PawoverESLintOptions` / `PawoverESLintConfigNames` / `PawoverESLintConfigLayer` / `PawoverESLintUserConfig` / `PawoverESLintRuleMap` / `PawoverESLintRulesOverrideOptions` / `PawoverESLintTypeScriptOptions` / `PawoverESLintReactOptions` / `PawoverESLintReactCompilerPreset` / `PawoverESLintVueOptions` / `PawoverESLintVueNamingCasing` / `PawoverESLintStylisticOptions` / `PawoverESLintStylisticQuotes` / `PawoverESLintSeverity` 族 / `PawoverESLintRuleConfig` |
+| 类型 | `PawoverESLintOptions` / `PawoverESLintJavaScriptOptions` / `PawoverESLintConfigNames` / `PawoverESLintConfigLayer` / `PawoverESLintUserConfig` / `PawoverESLintRuleMap` / `PawoverESLintRulesOverrideOptions` / `PawoverESLintTypeScriptOptions` / `PawoverESLintReactOptions` / `PawoverESLintReactCompilerPreset` / `PawoverESLintVueOptions` / `PawoverESLintVueNamingCasing` / `PawoverESLintStylisticOptions` / `PawoverESLintStylisticQuotes` / `PawoverESLintSeverity` 族 / `PawoverESLintRuleConfig` |
 
 旧类型名（`PawoverOptions`、`RuleMap`、`ConfigLayer` 等）已删除，不保留别名；CJS 侧使用 `require("@pawover/kit/eslint-rules").pawoverESLint`。
 
@@ -50,6 +50,7 @@ Oxlint 侧没有历史默认导出：`import { pawoverOxlint, generateOxlintConf
 import { pawoverESLint } from "@pawover/kit/eslint-rules";
 
 export default pawoverESLint({
+  javascript: true,
   typescript: {
     overrides: { "typescript/strict-void-return": [1, { allowReturnAny: true }] },
   },
@@ -66,18 +67,45 @@ export default pawoverESLint({ typescript: true })
   });
 ```
 
+## javascript 与 rules 开关
+
+所有规则组默认关闭。`javascript` 的基础 parser 层独立常驻，`javascript: true` 只启用规则层：
+
+```ts
+pawoverESLint(); // 忽略层 + javascript parser 层
+pawoverESLint({ javascript: true }); // 追加 javascript 规则层
+pawoverESLint({ javascript: { rules: false } }); // 保留 parser，关闭规则层
+pawoverESLint({ javascript: { parser: false } }); // 关闭 parser 层，规则层仍默认开启
+pawoverESLint({ javascript: { parserOptions: { ecmaFeatures: { jsx: false } } } });
+```
+
+`parserOptions` 与默认 `{ ecmaFeatures: { jsx: true } }` 浅合并，同名键以传入值为准。传入对象即视为启用 javascript（`{ overrides }` 同样会启用规则层）。
+
+各组都接受 `rules: false`：只跳过该组规则层，setup / parser 保留；typescript 与 react 的 type-aware 层一并跳过。`vue` 与 `vueTemplate` 分别控制 script 与模板规则层。Oxlint 侧同名同义（只跳过规则合并、保留插件注册），对照见 [oxlint-rules](oxlint-rules#与-eslint-组选项对照)。
+
+```ts
+pawoverESLint({
+  typescript: { rules: false },
+  react: { rules: false },
+  vue: { rules: false },
+  vueTemplate: { rules: false },
+});
+```
+
 ## vue / vueTemplate
 
 `vue` 控制 script 规则并挂载 `vue/vue` processor；`vueTemplate` 控制模板规则层（`pawover/vue/template-rules`）。`vueTemplate` 未显式传入时跟随 `vue`。
 
-- `vue: false, vueTemplate: true`：只检查模板。
+- `vue.parser`（默认 `true`）独立控制 `vue-eslint-parser` 与 `vue/vue` processor；`vue: { parser: false }` 时 `.vue` 不进入 `sourceFiles` / TypeScript files / `extraFileExtensions`，script 与 template 规则均不生效（即使 `vueTemplate: true` 也不挂载 parser，静默忽略）。
+- `vue: { rules: false }` 保留 parser / processor，只关闭 script 规则层。
+- `vue: false, vueTemplate: true`：只检查模板，并自动启用 parser（模板规则需要）。
 - `vue: true, vueTemplate: false`：只检查 script；Extension Rules 实测 34 条在 script 层、6 条在 template 层，script 层规则仍可能处理模板表达式。
 - `vue.overrides` 按规则归属分区：模板规则键路由到模板层，`vueTemplate: false` 时不生效。
 - `vueTemplate.overrides` 不做规则归属过滤，应只传模板规则。
 
 ## 与 Oxlint 预设的关系
 
-[@pawover/kit-oxlint-rules](oxlint-rules) 是独立维护的纯原生 Oxlint 预设，本包不被其运行时依赖；两者在编写期参考对齐，不承诺跨版本行为一致。
+[@pawover/kit-oxlint-rules](oxlint-rules) 是独立维护的纯原生 Oxlint 预设，本包不被其运行时依赖；两者在编写期参考对齐，不承诺跨版本行为一致。两者默认都不启用 javascript 规则，同时使用时无需显式关闭其中一方。
 
 ## 完整参考
 

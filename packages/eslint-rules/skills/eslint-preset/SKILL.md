@@ -3,9 +3,11 @@ name: eslint-preset
 description: >-
   Use when configuring ESLint flat config with @pawover/kit-eslint-rules,
   including enabling TypeScript, React, Vue, stylistic, antfu, import, or
-  importSort groups; overriding rules per group or per layer; handling React
-  Compiler rules; and applying stylistic (quotes / semi) or vue (naming /
-  templateNaming / attributeNaming / eventNaming) quick switches.
+  importSort groups; turning off a group's rules while keeping its parser
+  (rules: false), controlling the Vue parser, overriding rules per group or per
+  layer, handling React Compiler rules, and applying stylistic (quotes / semi)
+  or vue (naming / templateNaming / attributeNaming / eventNaming) quick
+  switches.
 metadata:
   purpose: >-
     Configure ESLint flat config with the self-contained
@@ -48,15 +50,17 @@ import { pawoverESLint } from "@pawover/kit-eslint-rules";
 export default pawoverESLint();
 ```
 
-With no options, the preset returns the global ignore layer, the JavaScript
-parser layer, and the JavaScript rules layer. `javascript` is always enabled.
-Every other group is opt-in.
+With no options, the preset returns the global ignore layer and the always-on
+JavaScript parser layer. Every rule group — including `javascript` — is opt-in.
+Pass `javascript: true` to add the JavaScript rule map; pass
+`javascript: { parser: false }` to drop the parser layer entirely.
 
 ```ts
 // eslint.config.js
 import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
 const fullConfig = pawoverESLint({
+  javascript: true,
   typescript: true,
   stylistic: true,
   antfu: true,
@@ -72,7 +76,8 @@ const fullConfig = pawoverESLint({
 
 | Option        | Enables                                       | Files                                                                                                                   |
 | ------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `typescript`  | TypeScript plugin, parser, and rules          | `**/*.{ts,tsx}`; adds `*.vue` when `vue` is enabled                                                                     |
+| `javascript`  | JavaScript core rules (parser is on by default) | source files; `{ parser: false }` removes the parser layer                                                              |
+| `typescript`  | TypeScript plugin, parser, and rules          | `**/*.{ts,tsx}`; adds `*.vue` when the Vue parser is enabled                                                            |
 | `stylistic`   | Stylistic rules                               | source files                                                                                                            |
 | `antfu`       | `eslint-plugin-antfu` rules                   | source files                                                                                                            |
 | `import`      | `eslint-plugin-import-lite` rules             | source files                                                                                                            |
@@ -102,6 +107,26 @@ overwritten. When `vue` is not enabled, the user's `extraFileExtensions` is
 passed through unchanged — the preset neither trims nor rewrites it.
 Use `filesTypeAware` to narrow the type-aware file range; the default is
 `GLOB_TYPESCRIPT` (`**/*.{ts,tsx}`).
+
+### Turn off rules without removing parsers
+
+Every group accepts `rules: false`. For ESLint that drops only the rules layer
+(and the `typescript` / `react` type-aware layer); setup and parser layers stay.
+For Vue, `vue: { rules: false }` keeps the parser/processor and the template
+layer.
+
+```ts
+pawoverESLint({
+  javascript: { rules: false }, // parser only
+  typescript: { rules: false }, // plugin + parser only
+  vue: { rules: false }, // parser + processor, template still follows vue
+  vueTemplate: { rules: false },
+});
+```
+
+`vue: { parser: false }` is stronger: `.vue` leaves `sourceFiles` and
+`extraFileExtensions`, the parser/processor is not mounted, and neither script
+nor template rules run even when `vueTemplate: true`.
 
 ### Override rules at the group level
 
@@ -193,6 +218,10 @@ pawoverESLint({ vue: false, vueTemplate: true }); // template only
 - `vue.overrides` is split by rule ownership: template rule keys route to the
   template layer and do nothing when `vueTemplate: false`.
 - `vueTemplate.overrides` is not filtered; pass template rules only.
+- `vue.parser` defaults to `true` and controls both `vue-eslint-parser` and the
+  `vue/vue` processor. `vue: { parser: false }` removes `.vue` from the shared
+  file ranges and disables script and template rules; `vue: false,
+  vueTemplate: true` turns the parser back on for template-only checks.
 - Extension Rules are measured at 34 script / 6 template; script-layer rules
   can still touch template expressions when `vueTemplate: false`.
 - The `naming` shortcuts need the template layer; `vueTemplate: false` produces no
@@ -287,17 +316,16 @@ appending a layer or overriding `pawover/ignores`; the factory does not accept a
 
 ## Common mistakes
 
-### Passing `javascript: true`
+### Expecting JavaScript rules by default
 
-The JavaScript group is always on and is not a switch. Use its option object only
-for overrides:
-
-```ts no-check
-pawoverESLint({ javascript: true }); // javascript is always enabled
-```
+`javascript` rules are opt-in. The parser layer exists without the option; pass
+`javascript: true` to add the rule map, or `{ rules: false }` to keep only the
+parser:
 
 ```ts
-pawoverESLint({ javascript: { overrides: { "no-console": "error" } } });
+pawoverESLint(); // ignores + javascript parser
+pawoverESLint({ javascript: true }); // rules enabled
+pawoverESLint({ javascript: { rules: false } }); // parser only
 ```
 
 ### Passing `ignores` or `renamePlugins` to the factory
@@ -344,7 +372,8 @@ them. Files outside the project are reported as "not in the project".
 ## Completion
 
 - The package exposes `pawoverESLint` as a named export; `eslint.config.js` re-exports it (there is no default export).
-- Only the needed groups are enabled; `javascript` is left implicit.
+- Only the needed groups are enabled; `javascript` rules are opted into explicitly.
+- Groups that must keep parsing but not lint use `rules: false`; `vue.parser: false` is only for removing Vue parsing entirely.
 - Group overrides use `overrides` / `overridesTypeAware`, not a separate layer
   that lacks plugin registration.
 - Layer overrides use the exact generated layer name.

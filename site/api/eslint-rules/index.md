@@ -6,6 +6,7 @@
 
 ## Interfaces
 
+- [PawoverESLintJavaScriptOptions](interfaces/PawoverESLintJavaScriptOptions.md)
 - [PawoverESLintOptions](interfaces/PawoverESLintOptions.md)
 - [PawoverESLintReactOptions](interfaces/PawoverESLintReactOptions.md)
 - [PawoverESLintRulesOverrideOptions](interfaces/PawoverESLintRulesOverrideOptions.md)
