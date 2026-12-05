@@ -3,7 +3,7 @@ import type { PawoverOxlintRuleConfig } from "@pawover/kit-oxlint-rules";
 /**
  * 抽样对齐记录
  *
- * 每组记录 1–2 条代表规则的 Oxlint 预设值，并对照 `@pawover/kit-eslint-rules` 的原始值；
+ * 每组记录 1–3 条代表规则的 Oxlint 预设值，并对照 `@pawover/kit-eslint-rules` 的原始值；
  * 仅用于人工复核与回归抽样，不构成逐条映射表或漂移守卫。
  */
 export interface AlignmentSample {

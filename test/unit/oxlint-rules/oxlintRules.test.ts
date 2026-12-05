@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pawoverOxlint } from "@pawover/kit-oxlint-rules";
 import type { PawoverOxlintOptions } from "@pawover/kit-oxlint-rules";
@@ -76,6 +77,13 @@ describe("pawoverOxlint", () => {
     expect(config.rules).not.toHaveProperty("import/no-duplicates");
     expect(config.rules).not.toHaveProperty("react/no-danger");
     expect(config.rules).not.toHaveProperty("vue/no-arrow-functions-in-watch");
+  });
+
+  it("treats null group options as absent", () => {
+    const defaults = pawoverOxlint();
+
+    expect(pawoverOxlint({ react: null as unknown as boolean })).toEqual(defaults);
+    expect(pawoverOxlint({ typescript: null as unknown as boolean })).toEqual(defaults);
   });
 
   it("only emits native plugins and native rule ids", () => {
@@ -202,6 +210,11 @@ describe("preset alignment", () => {
   });
 });
 
+/** 未覆盖规则在 eslint-rules 中必须启用；`"off"` 与 `0` 同为关闭。 */
+function isEnabledSeverity (severity: unknown): boolean {
+  return severity !== 0 && severity !== "off";
+}
+
 describe("unsupported rules", () => {
   it("lists unsupported rules per group in a stable shape", () => {
     expect(Object.keys(unsupportedRules)).toEqual(["javascript", "typescript", "stylistic", "imports", "vue", "react"]);
@@ -233,13 +246,28 @@ describe("unsupported rules", () => {
       for (const rule of rules) {
         const source = coreRules[group as keyof typeof coreRules]?.[rule.rule];
         const severity = Array.isArray(source) ? source[0] : source;
-        expect(severity).not.toBe(0);
+        expect(isEnabledSeverity(severity)).toBe(true);
       }
     }
+  });
+
+  it("treats off as a disabled severity", () => {
+    expect(isEnabledSeverity("off")).toBe(false);
+    expect(isEnabledSeverity(0)).toBe(false);
+    expect(isEnabledSeverity("warn")).toBe(true);
+    expect(isEnabledSeverity(2)).toBe(true);
   });
 });
 
 describe("pawover-oxlint cli", () => {
+  it("maps the bin to the built cli", () => {
+    const manifest = JSON.parse(readFileSync(resolve("packages/oxlint-rules/package.json"), "utf8")) as {
+      bin?: Record<string, string>;
+    };
+
+    expect(manifest.bin?.["pawover-oxlint"]).toBe("./dist/cli.js");
+  });
+
   it("prints usage and exits with 0 for --help", () => {
     const result = spawnSync(process.execPath, [cli, "--help"], { encoding: "utf8" });
 

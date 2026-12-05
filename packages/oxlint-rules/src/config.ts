@@ -309,7 +309,7 @@ export function generateOxlintConfig (options: PawoverOxlintOptions = {}): strin
 function resolveGroupOverrides (
   value: boolean | PawoverOxlintRulesOverrideOptions | undefined,
 ): PawoverOxlintRuleMap {
-  if (typeof value !== "object") {
+  if (typeof value !== "object" || value === null) {
     return {};
   }
 
@@ -317,7 +317,7 @@ function resolveGroupOverrides (
 }
 
 function isTypeAwareEnabled (value: boolean | PawoverOxlintTypeScriptOptions): boolean {
-  if (typeof value !== "object") {
+  if (typeof value !== "object" || value === null) {
     return true;
   }
 

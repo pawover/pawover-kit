@@ -44,6 +44,13 @@ describe("root package subpath exports", () => {
     expect(Object.keys(mod)).not.toContain("default");
   });
 
+  it("entry/oxlint-rules should re-export only named exports", async () => {
+    const mod = await import("../../../entry/oxlint-rules.js");
+    expect(typeof mod.pawoverOxlint).toBe("function");
+    expect(typeof mod.generateOxlintConfig).toBe("function");
+    expect(Object.keys(mod)).not.toContain("default");
+  });
+
   it("@pawover/kit/oxlint-rules should expose only named exports", async () => {
     const mod = await import("@pawover/kit/oxlint-rules");
     expect(typeof mod.pawoverOxlint).toBe("function");

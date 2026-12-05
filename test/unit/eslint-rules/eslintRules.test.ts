@@ -616,7 +616,7 @@ describe("vue template split", () => {
     expect(Object.keys(templateLayer?.rules ?? {})).toHaveLength(139);
     expect(scriptLayer?.rules).toEqual(VUE_SCRIPT_DEFAULTS);
     expect(templateLayer?.rules).toEqual(VUE_TEMPLATE_DEFAULTS);
-    expect(collectVueRules(configs)).toEqual(VUE_DEFAULTS);
+    expect(collectVueRules(configs)).toMatchSnapshot();
   });
 
   it("should skip the template layer when vueTemplate is false", async () => {

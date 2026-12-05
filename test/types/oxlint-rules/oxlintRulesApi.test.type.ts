@@ -1,28 +1,33 @@
 import { generateOxlintConfig, pawoverOxlint } from "@pawover/kit/oxlint-rules";
-import type { PawoverOxlintConfig, PawoverOxlintOptions, PawoverOxlintRuleMap } from "@pawover/kit/oxlint-rules";
+import type { PawoverOxlintConfig, PawoverOxlintRuleMap } from "@pawover/kit/oxlint-rules";
 
 pawoverOxlint();
 pawoverOxlint({ typescript: true, react: true });
-
-const options: PawoverOxlintOptions = {
+pawoverOxlint({
   javascript: { overrides: { "eslint/no-console": "warn" } },
   typescript: { typeAware: false, overrides: { "typescript/no-explicit-any": "warn" } },
   stylistic: true,
   imports: { overrides: { "import/no-cycle": "error" } },
   react: true,
   vue: true,
-};
-pawoverOxlint(options);
-
-const rules: PawoverOxlintRuleMap = {
-  "eslint/no-console": 2,
-  "eslint/no-unused-vars": ["warn", { args: "none" }],
-};
-const config: PawoverOxlintConfig = pawoverOxlint({ imports: { overrides: rules } });
-const plugins: PawoverOxlintConfig["plugins"] = config.plugins;
+});
+pawoverOxlint({
+  imports: {
+    overrides: {
+      "eslint/no-console": 2,
+      "eslint/no-unused-vars": ["warn", { args: "none" }],
+    },
+  },
+});
 
 // @ts-expect-error — 返回配置不是字符串
 const badReturn: string = pawoverOxlint();
+
+// @ts-expect-error — plugins 是原生插件名数组，不是数字数组
+const badPlugins: number[] = pawoverOxlint().plugins;
+
+// @ts-expect-error — 规则映射的值必须是严重级别或元组
+const badRules: PawoverOxlintRuleMap = { "eslint/no-console": "verbose" };
 
 // @ts-expect-error — javascript 组常开，不是开关
 pawoverOxlint({ javascript: true });

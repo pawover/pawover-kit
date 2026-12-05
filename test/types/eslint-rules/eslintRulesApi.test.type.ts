@@ -56,18 +56,19 @@ pawoverESLint({
   },
 });
 
-const options: PawoverESLintOptions = { typescript: true };
-pawoverESLint(options);
-
-const userConfig: PawoverESLintUserConfig = {
-  rules: { "no-console": "error" },
-};
-pawoverESLint({ typescript: true }, userConfig);
-pawoverESLint({ typescript: true }).append(userConfig);
+pawoverESLint({ typescript: true });
+pawoverESLint({ typescript: true }, { rules: { "no-console": "error" } });
+pawoverESLint({ typescript: true }).append({ rules: { "no-console": "error" } });
 pawoverESLint({ typescript: true }).override("pawover/typescript/rules", {
   rules: { "ts/no-explicit-any": "error" },
 });
 pawoverESLint({ typescript: true }).renamePlugins({ ts: "typescript" });
+
+// @ts-expect-error — PawoverESLintOptions 不接受未知分组
+const badOptions: PawoverESLintOptions = { unknown: true };
+
+// @ts-expect-error — PawoverESLintUserConfig 的 rules 必须是规则表
+const badUserConfig: PawoverESLintUserConfig = { rules: "error" };
 
 // @ts-expect-error — javascript 组常开，不是开关
 pawoverESLint({ javascript: true });
