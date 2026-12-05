@@ -1989,17 +1989,16 @@
       ]
     },
     "source:.changeset/README.md": {
-      "fingerprint": "7cf9d01b0cb9a2295d4c71fa27037f50c29028ca209eb11107856f977e7aeb72",
+      "fingerprint": "aa0932a2aafcaef6fb881c7907ccc8c4ef9626239347ad01687c747f9b5da88f",
       "snapshot": {
-        ".changeset/README.md": "fcb52a41d988dbc7ab6428035c79406494b982ca9517458ab13fdf1a1fe2a199"
+        ".changeset/README.md": "e2b2357a75cfb59b47973736f54bb86457f1ebd391c9d56f23f7adc7e4dc07cc"
       },
-      "head": "0a77e9603dc312fed104dbce2942744f7c5f4134",
+      "head": "7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
       "outcome": "updated",
-      "reason": "Release docs now describe scheme A for syncBaseline: only the PACKAGE_FILES version fields are patched and .changeset/pre/ is removed; the whole-branch merge, the main-source-diff guard and the manual 'git merge origin/main' fallback are gone. The mermaid stage 4, guard table, troubleshooting row and quick-reference row all match scripts/syncBaseline.ts.",
+      "reason": "Release documentation now states the root version is computed once against the main stable baseline and that the prerelease counter never resets, including major bumps.",
       "evidence": [
-        ".changeset/README.md stage 4, guard table, troubleshooting and quick reference",
-        "scripts/syncBaseline.ts header design notes",
-        "pnpm vitest run test/unit/utils/scripts/syncBaseline.test.ts — 17 passed"
+        "Changed: .changeset/README.md at 7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
+        "Scoped to the root-version release fix; unrelated pending items are handled by their own task"
       ]
     },
     "source:.github/workflows/ci.yml": {
@@ -2015,15 +2014,16 @@
       ]
     },
     "source:.github/workflows/release.yml": {
-      "fingerprint": "122031733d55295b16a8ae2ce92df533a02a91e86770366cc9c292b090967ba3",
+      "fingerprint": "128024866c5dcab1278d1e5c802c01a47e860232321df947c4fae371c4da9320",
       "snapshot": {
-        ".github/workflows/release.yml": "dd82f5e4bb39107186f21b029c7654235732c409a8fa0a96878407c80552c62e"
+        ".github/workflows/release.yml": "44c6135634083e2f3edf966b6036a9832029fd316993877b8e84d91fced9000c"
       },
-      "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
+      "head": "7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
       "outcome": "no-change",
-      "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
+      "reason": "The workflow only fetches the main ref before versioning so the root baseline is available; no skill guidance or runtime behavior changes.",
       "evidence": [
-        "Changed: .github/workflows/release.yml at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
+        "Changed: .github/workflows/release.yml at 7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
+        "Scoped to the root-version release fix; unrelated pending items are handled by their own task"
       ]
     },
     "source:docs/agents/ci-review.md": {
@@ -2411,15 +2411,16 @@
       ]
     },
     "source:scripts/bumpRoot.ts": {
-      "fingerprint": "dbb37a6f3c371d27ce276e6d15553a8b220d5f7a0aa0bb5c20984de27a0a50da",
+      "fingerprint": "8a0e1df669d844e72b78855cc4d83d5133b251183b025b278ababe9ffd338f9f",
       "snapshot": {
-        "scripts/bumpRoot.ts": "528a1a4330b4a4ce5f569d05814030d667ccec095e8fc0cfb06904704ad2ca03"
+        "scripts/bumpRoot.ts": "502282a91de37a29563c33e22fe59c4369370b05bcdee93c827c677304ba134c"
       },
-      "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
+      "head": "7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
       "outcome": "no-change",
-      "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
+      "reason": "Release script now computes the root version from the main baseline; it is release tooling, not skill guidance or package runtime behavior.",
       "evidence": [
-        "Changed: scripts/bumpRoot.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
+        "Changed: scripts/bumpRoot.ts at 7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
+        "Scoped to the root-version release fix; unrelated pending items are handled by their own task"
       ]
     },
     "source:scripts/checkPack.ts": {
@@ -3207,6 +3208,19 @@
       "evidence": [
         "Changed: .prettierignore at 351b08665e3e9a914cbe02ab8d774d82f3748f77",
         "The ignore entry only affects formatting of the intent review-state file"
+      ]
+    },
+    "source:test/unit/utils/scripts/bumpRoot.test.ts": {
+      "fingerprint": "b794ac0b82e3494a7952a41387029389fda9afc4b0756b0aa0c2670b5c227ba6",
+      "snapshot": {
+        "test/unit/utils/scripts/bumpRoot.test.ts": "2b0fa3bb65147719c4426a90b4588d26d4400b9b1c335668e8b307c3c467829d"
+      },
+      "head": "7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
+      "outcome": "no-change",
+      "reason": "New unit tests for the release version algorithm; no skill guidance or runtime behavior changes.",
+      "evidence": [
+        "Changed: test/unit/utils/scripts/bumpRoot.test.ts at 7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
+        "Scoped to the root-version release fix; unrelated pending items are handled by their own task"
       ]
     }
   }

@@ -1,45 +1,71 @@
 /**
  * 根包版本同步脚本：
- * 在 `changeset version` 之后运行，将根包 @pawover/kit 的版本与子包同步递增。
+ * 在 `changeset version` 之后运行，把根包 @pawover/kit 的版本相对 main 的
+ * 稳定基线推进一次，再叠加 pre 计数。
  *
  * changesets 的包列表（packages.packages）不包含根包（getPackages 将根包
  * 单独放在 rootPackage），因此根包无法通过 changeset / linked / dependents
- * 机制联动发布。本脚本读取子包 version 后的新版本，按子包中的最高 bump
- * 类型（patch / minor / major）同步根包版本；pre 计数（如 alpha.1）取自
- * 根包自身并单调 +1（与 changesets 对子包的实测行为一致），
- * 并强制校验「子包版本变化 ⇒ 根包必变」，不一致时以退出码 1 结束。
+ * 机制联动发布。若每次 bump 都叠加在「当前根包版本」上，同一预发布周期内的
+ * 多个 minor 会让正式版连续跳号（1.4.0 → 1.5.0-alpha.* → 1.6.0-alpha.* →
+ * 1.6.0）。本脚本改为：
+ *  - 稳定基线 mainBase 按 refs/remotes/origin/main → refs/heads/main → 当前
+ *    根包基版本读取，回退时打印警告但不阻断；
+ *  - 目标基版本 = max(applyBump(mainBase, bump), 当前根包基版本)，只升不降；
+ *  - pre 系列内计数单调 +1 且基版本升高不归零，正式版直接输出目标基版本；
+ *  - 强制校验「子包版本变化 ⇒ 根包必变」，不一致时以退出码 1 结束。
  *
  * 用法（在 ci:version 中，changeset version 之后）：
  *   node scripts/bumpRoot.ts
  *
  * 退出码：
  *   0 根包版本已正确同步（或无子包版本变化）
- *   1 子包版本变化但根包未同步 / 根包变化类型不一致
+ *   1 子包版本变化但根包未同步 / 子包 pre tag 不一致
  */
 
 import { execSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { SUB_PACKAGE_DIRS, SUB_PACKAGE_NAMES } from "./packages.ts";
 
 const ROOT_PACKAGE = "@pawover/kit";
 
-function getVersion (pkgPath: string) {
-  return JSON.parse(readFileSync(pkgPath, "utf8")).version;
+export type BumpType = "major" | "minor" | "patch" | "none";
+
+export interface RootVersionInput {
+  mainBase: string;
+  currentRoot: string;
+  bump: BumpType;
+  preTag: string | null;
 }
 
-function readGitVersion (pkgPath: string) {
-  const out = execSync(`git show HEAD:${pkgPath}`, { encoding: "utf8" });
-
-  return JSON.parse(out).version;
+export interface StableBaseInput {
+  remoteMain?: string;
+  localMain?: string;
+  currentRoot: string;
 }
 
-function parseTriple (version: string): [number, number, number] {
+export interface StableBase {
+  version: string;
+  source: "remote-main" | "local-main" | "current";
+}
+
+const BUMP_RANK: Record<BumpType, number> = {
+  none: 0,
+  patch: 1,
+  minor: 2,
+  major: 3,
+};
+
+/** 解析 `major.minor.patch`，忽略 prerelease 后缀。 */
+export function parseTriple (version: string): [number, number, number] {
   const parts = (version.split("-")[0] ?? "0.0.0").split(".").map(Number);
 
   return [parts[0] ?? 0, parts[1] ?? 0, parts[2] ?? 0];
 }
 
-function getPreCount (version: string): number | null {
+/** 读取 prerelease 计数（`alpha.3` → 3），无 prerelease 或无计数时为 null。 */
+export function getPreCount (version: string): number | null {
   const pre = version.split("-")[1];
   if (!pre) {
     return null;
@@ -51,7 +77,11 @@ function getPreCount (version: string): number | null {
     : count;
 }
 
-function bumpType (oldVersion: string, newVersion: string): "major" | "minor" | "patch" | "none" {
+/**
+ * 比较子包 HEAD 与工作区版本得到 bump 类型。
+ * 主数字不变、仅 pre 计数变化时返回 patch（changeset 在 pre 模式下的退化形态）。
+ */
+export function bumpType (oldVersion: string, newVersion: string): BumpType {
   const [oldMajor, oldMinor, oldPatch] = parseTriple(oldVersion);
   const [newMajor, newMinor, newPatch] = parseTriple(newVersion);
   if (newMajor > oldMajor) {
@@ -70,108 +100,222 @@ function bumpType (oldVersion: string, newVersion: string): "major" | "minor" | 
   return "none";
 }
 
+/** 在基版本上应用 bump 类型，返回剥离 prerelease 的版本字符串。 */
+export function applyBump (base: string, type: BumpType): string {
+  const [major, minor, patch] = parseTriple(base);
+  if (type === "major") {
+    return `${major + 1}.0.0`;
+  }
+  if (type === "minor") {
+    return `${major}.${minor + 1}.0`;
+  }
+  if (type === "patch") {
+    return `${major}.${minor}.${patch + 1}`;
+  }
+
+  return `${major}.${minor}.${patch}`;
+}
+
 /**
- * 按 bump 类型与 pre 系列计算根包新版本。
+ * 相对 main 稳定基线计算根包新版本。
  *
- * - 同一 pre 系列内：major / minor 升对应主数字位，patch 保持主数字；
- *   pre 计数在根包自身计数上单调 +1（与 changesets 对子包的行为一致）
- * - 非 pre 系列：patch / minor / major 升对应主数字位，pre 计数从 0 起
- * - `preTag` 为 null（正式版发布）：剥离 prerelease 后缀（旧版本含后缀时），
- *   否则按类型递增主版本
- *
- * @param oldVersion 根包当前版本（git HEAD）
- * @param type 子包中的最高 bump 类型
- * @param preTag 预发布标签（如 `alpha`）；正式版发布时为 null
- * @returns 根包同步后的新版本
+ * - `bump` 为 none 时原样返回当前版本（调用方已提前退出）；
+ * - 目标基版本取 `applyBump(mainBase, bump)` 与当前基版本的较大者，只升不降；
+ * - 正式版直接返回目标基版本，不再额外 bump；
+ * - pre 版本在同一 pre 系列内计数单调递增（基版本升高也不归零），
+ *   换 tag 或当前无计数时从 0 起。
  */
-function bumpVersion (oldVersion: string, type: string, preTag: string | null) {
-  let [major, minor, patch] = parseTriple(oldVersion);
-  const oldPre = oldVersion.split("-")[1] ?? null;
-  const oldCount = getPreCount(oldVersion);
-  const oldTag = oldPre
-    ? (oldPre.split(".")[0] ?? null)
-    : null;
+export function computeRootVersion (input: RootVersionInput): string {
+  const { mainBase, currentRoot, bump, preTag } = input;
+  if (bump === "none") {
+    return currentRoot;
+  }
+
+  const currentBase = stripPrerelease(currentRoot);
+  const targetBase = maxVersion(applyBump(stripPrerelease(mainBase), bump), currentBase);
 
   if (preTag === null) {
-    if (oldPre !== null) {
-      return `${major}.${minor}.${patch}`;
+    return targetBase;
+  }
+
+  const currentCount = getPreCount(currentRoot);
+  const sameSeries = currentCount !== null && tagOf(currentRoot) === preTag;
+
+  return sameSeries
+    ? `${targetBase}-${preTag}.${currentCount + 1}`
+    : `${targetBase}-${preTag}.0`;
+}
+
+/**
+ * 按 remote main → local main → 当前根包基版本的顺序确定稳定基线。
+ * 返回值始终剥离 prerelease；`source` 供调用方决定是否打印回退警告。
+ */
+export function resolveStableBase (input: StableBaseInput): StableBase {
+  if (input.remoteMain) {
+    return {
+      version: stripPrerelease(input.remoteMain),
+      source: "remote-main",
+    };
+  }
+  if (input.localMain) {
+    return {
+      version: stripPrerelease(input.localMain),
+      source: "local-main",
+    };
+  }
+
+  return {
+    version: stripPrerelease(input.currentRoot),
+    source: "current",
+  };
+}
+
+function stripPrerelease (version: string): string {
+  return version.split("-")[0] ?? version;
+}
+
+function tagOf (version: string): string | null {
+  return version.split("-")[1]?.split(".")[0] ?? null;
+}
+
+function compareTriple (left: [number, number, number], right: [number, number, number]): number {
+  for (let i = 0; i < 3; i += 1) {
+    const a = left[i] ?? 0;
+    const b = right[i] ?? 0;
+    if (a !== b) {
+      return a - b;
     }
-    if (type === "major") {
-      major += 1;
-      minor = 0;
-      patch = 0;
-    } else if (type === "minor") {
-      minor += 1;
-      patch = 0;
-    } else {
-      patch += 1;
+  }
+
+  return 0;
+}
+
+function compareVersion (left: string, right: string): number {
+  return compareTriple(parseTriple(left), parseTriple(right));
+}
+
+function maxVersion (left: string, right: string): string {
+  return compareVersion(left, right) >= 0
+    ? left
+    : right;
+}
+
+function getVersion (pkgPath: string): string {
+  return JSON.parse(readFileSync(pkgPath, "utf8")).version;
+}
+
+function readGitVersion (pkgPath: string): string {
+  const out = execSync(`git show HEAD:${pkgPath}`, { encoding: "utf8" });
+
+  return JSON.parse(out).version;
+}
+
+function readRefVersion (ref: string): string | undefined {
+  try {
+    execSync(`git rev-parse --verify --quiet ${ref}`, { stdio: "ignore" });
+    const out = execSync(`git show ${ref}:package.json`, {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+
+    return JSON.parse(out).version;
+  } catch {
+    return undefined;
+  }
+}
+
+function main () {
+  const rootPackage = JSON.parse(readFileSync("package.json", "utf8"));
+  const rootOld: string = readGitVersion("package.json");
+
+  let changedType: BumpType = "none";
+  const preTags = new Set<string>();
+
+  for (let i = 0; i < SUB_PACKAGE_NAMES.length; i += 1) {
+    const pkgPath = `${SUB_PACKAGE_DIRS[i]}/package.json`;
+    const oldVersion = readGitVersion(pkgPath);
+    const newVersion = getVersion(pkgPath);
+    if (oldVersion === newVersion) {
+      continue;
     }
-
-    return `${major}.${minor}.${patch}`;
+    const type = bumpType(oldVersion, newVersion);
+    if (BUMP_RANK[type] > BUMP_RANK[changedType]) {
+      changedType = type;
+    }
+    const tag = tagOf(newVersion);
+    if (tag) {
+      preTags.add(tag);
+    }
   }
 
-  const inSameSeries = oldPre !== null && oldTag === preTag && oldCount !== null;
-  if (type === "major") {
-    major += 1;
-    minor = 0;
-    patch = 0;
-  } else if (type === "minor") {
-    minor += 1;
-    patch = 0;
-  } else if (!inSameSeries) {
-    patch += 1;
-  }
-  const count = inSameSeries
-    ? (oldCount ?? 0) + 1
-    : 0;
+  if (changedType === "none") {
+    console.log(`✔ 无子包版本变化，根包保持 ${rootPackage.version}`);
 
-  return `${major}.${minor}.${patch}-${preTag}.${count}`;
+    return;
+  }
+
+  if (preTags.size > 1) {
+    console.error(`❌ 子包 pre tag 不一致：${[...preTags].join("、")}，请检查 .changeset/pre.json`);
+    process.exit(1);
+  }
+  const preTag = [...preTags][0] ?? null;
+
+  const remoteMain = readRefVersion("refs/remotes/origin/main");
+  const localMain = readRefVersion("refs/heads/main");
+  const baseInput: StableBaseInput = { currentRoot: rootOld };
+  if (remoteMain !== undefined) {
+    baseInput.remoteMain = remoteMain;
+  }
+  if (localMain !== undefined) {
+    baseInput.localMain = localMain;
+  }
+  const stableBase = resolveStableBase(baseInput);
+  const currentBase = stripPrerelease(rootOld);
+
+  if (stableBase.source === "current") {
+    console.warn(`⚠ 无法读取 main 基线（refs/remotes/origin/main 与 refs/heads/main 均不可用），回退当前根包基版本 ${stableBase.version}；请先执行 git fetch origin main`);
+  } else {
+    const mainRaw = stableBase.source === "remote-main"
+      ? remoteMain
+      : localMain;
+    if (mainRaw !== undefined && mainRaw !== stableBase.version) {
+      console.warn(`⚠ main 根包版本 ${mainRaw} 带 prerelease，按 ${stableBase.version} 计算`);
+    }
+    if (compareVersion(currentBase, stableBase.version) < 0) {
+      console.warn(`⚠ 当前根包基版本 ${currentBase} 低于 main 基线 ${stableBase.version}，按 main 基线计算`);
+    } else if (currentBase === stableBase.version && rootOld !== currentBase) {
+      console.warn(`⚠ 当前根包 ${rootOld} 与 main 基线同基版本却仍处于预发布，请确认发布状态`);
+    }
+  }
+
+  const expected = computeRootVersion({
+    mainBase: stableBase.version,
+    currentRoot: rootOld,
+    bump: changedType,
+    preTag,
+  });
+
+  if (rootPackage.version !== expected) {
+    rootPackage.version = expected;
+    writeFileSync("package.json", `${JSON.stringify(rootPackage, null, 2)}\n`);
+    console.log(`✔ 根包版本已同步：${rootOld} -> ${expected}（子包最高 ${changedType}${preTag
+      ? ` / ${preTag}`
+      : ""}）`);
+  } else if (rootPackage.version !== rootOld) {
+    console.log(`✔ 根包版本已同步：${rootOld} -> ${rootPackage.version}`);
+  } else {
+    console.error("❌ 根包版本同步失败：");
+    console.error(`   子包版本已变化（${changedType}${preTag
+      ? ` / ${preTag}`
+      : ""}），`);
+    console.error(`   但根包 ${ROOT_PACKAGE} 版本仍为 ${rootPackage.version}（期望 ${expected}）。`);
+    console.error("   请检查 scripts/bumpRoot.ts 或发布流程配置。");
+    process.exit(1);
+  }
 }
 
-const rootPackage = JSON.parse(readFileSync("package.json", "utf8"));
-const rootOld = readGitVersion("package.json");
+const isEntryPoint = process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
-let changedType: "major" | "minor" | "patch" | "none" = "none";
-let preTag: string | null = null;
-
-for (let i = 0; i < SUB_PACKAGE_NAMES.length; i++) {
-  const pkgPath = `${SUB_PACKAGE_DIRS[i]}/package.json`;
-  const oldVersion = readGitVersion(pkgPath);
-  const newVersion = getVersion(pkgPath);
-  if (oldVersion === newVersion) {
-    continue;
-  }
-  const type = bumpType(oldVersion, newVersion);
-  if (changedType === "none" || type === "major" || (type === "minor" && changedType === "patch")) {
-    changedType = type;
-  }
-  const tag = newVersion.split("-")[1]?.split(".")[0];
-  if (tag) {
-    preTag = tag;
-  }
-}
-
-if (changedType === "none") {
-  console.log(`✔ 无子包版本变化，根包保持 ${rootPackage.version}`);
-  process.exit(0);
-}
-
-const expected = bumpVersion(rootOld, changedType, preTag);
-
-if (rootPackage.version !== expected) {
-  rootPackage.version = expected;
-  writeFileSync("package.json", `${JSON.stringify(rootPackage, null, 2)}\n`);
-  console.log(`✔ 根包版本已同步：${rootOld} -> ${expected}（子包最高 ${changedType}${preTag
-    ? ` / ${preTag}`
-    : ""}）`);
-} else if (rootPackage.version !== rootOld) {
-  console.log(`✔ 根包版本已同步：${rootOld} -> ${rootPackage.version}`);
-} else {
-  console.error("❌ 根包版本同步失败：");
-  console.error(`   子包版本已变化（${changedType}${preTag
-    ? ` / ${preTag}`
-    : ""}），`);
-  console.error(`   但根包 ${ROOT_PACKAGE} 版本仍为 ${rootPackage.version}（期望 ${expected}）。`);
-  console.error("   请检查 scripts/bumpRoot.ts 或发布流程配置。");
-  process.exit(1);
+if (isEntryPoint) {
+  main();
 }
