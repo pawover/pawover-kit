@@ -48,6 +48,15 @@ describe("root package subpath exports", () => {
     const mod = await import("../../../entry/oxlint-rules.js");
     expect(typeof mod.pawoverOxlint).toBe("function");
     expect(typeof mod.generateOxlintConfig).toBe("function");
+    expect(typeof mod.pawoverOxlintUnsupportedRules).toBe("object");
+    expect(Object.keys(mod.pawoverOxlintUnsupportedRules)).toEqual([
+      "javascript",
+      "typescript",
+      "stylistic",
+      "imports",
+      "vue",
+      "react",
+    ]);
     expect(Object.keys(mod)).not.toContain("default");
   });
 
@@ -55,6 +64,15 @@ describe("root package subpath exports", () => {
     const mod = await import("@pawover/kit/oxlint-rules");
     expect(typeof mod.pawoverOxlint).toBe("function");
     expect(typeof mod.generateOxlintConfig).toBe("function");
+    expect(typeof mod.pawoverOxlintUnsupportedRules).toBe("object");
+    expect(Object.keys(mod.pawoverOxlintUnsupportedRules)).toEqual([
+      "javascript",
+      "typescript",
+      "stylistic",
+      "imports",
+      "vue",
+      "react",
+    ]);
     expect(Object.keys(mod)).not.toContain("default");
   });
 

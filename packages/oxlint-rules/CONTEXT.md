@@ -35,7 +35,7 @@ _Avoid_: 映射表（已取消逐条映射设计）
 
 #### 未覆盖项（Unsupported Rule）
 
-eslint-rules 中启用、但 Oxlint 无原生实现的规则，记录在 `src/unsupported.ts` 供人工复核，不参与配置生成。`reason` 分为 `no-native-rule` 与 `type-aware`；react 的 4 条 type-aware 启用项不写入配置。
+eslint-rules 中启用、但 Oxlint 无原生实现的规则，记录在 `src/unsupported.ts` 并经包入口导出为 `pawoverOxlintUnsupportedRules` 供人工复核，不参与配置生成。`reason` 分为 `no-native-rule` 与 `type-aware`；react 的 4 条 type-aware 启用项不写入配置。
 _Avoid_: 缺失规则（未覆盖是已声明的预期差异）
 
 #### 差异清单（Difference List）

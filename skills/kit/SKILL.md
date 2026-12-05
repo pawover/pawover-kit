@@ -88,7 +88,7 @@ pnpm add zod
 | `@pawover/kit/hooks/react` | React hooks |
 | `@pawover/kit/hooks/alova` | Alova hooks |
 | `@pawover/kit/eslint-rules` | ESLint flat config preset (named export `pawoverESLint`) |
-| `@pawover/kit/oxlint-rules` | Pure-native Oxlint preset (named exports `pawoverOxlint` / `generateOxlintConfig`) |
+| `@pawover/kit/oxlint-rules` | Pure-native Oxlint preset (named exports `pawoverOxlint` / `generateOxlintConfig` / `pawoverOxlintUnsupportedRules`) |
 | `@pawover/kit/vite-plugins` | Vite plugins: CSS `@layer` order injection (`createPluginCssLayerOrder`) and asset type generation (`createPluginAutoAssets`) |
 | `@pawover/kit/vite-plugins/naive-ui-css-layer` | naive-ui css-render layering runtime (`installNaiveUiCssLayer` / `createNaiveUiCssLayerPlugin`) |
 | `@pawover/kit/zod` | Prebuilt Zod v4 schemas |

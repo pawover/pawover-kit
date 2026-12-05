@@ -101,7 +101,7 @@ installNaiveUiCssLayer({ layerName: "vendor" });
 id.parse("abc"); // "abc"
 ```
 
-> The Oxlint preset differences, unsupported list and `tsrs` notes are documented in [site/api/oxlint-rules.md](site/api/oxlint-rules.md).
+> The Oxlint preset differences, the exported unsupported list `pawoverOxlintUnsupportedRules` and `tsrs` notes are documented in [site/api/oxlint-rules.md](site/api/oxlint-rules.md).
 
 ## Requirements
 

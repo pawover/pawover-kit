@@ -10,6 +10,7 @@
 | :--- | :--- |
 | `pawoverOxlint(options?)` | 返回纯 JSON 可序列化的 `PawoverOxlintConfig`，供 `oxlint.config.ts` 的 `extends` 使用；无默认导出 |
 | `generateOxlintConfig(options?)` | 返回带 `$schema` 的 JSON 文本，可写入 `.oxlintrc.json` |
+| `pawoverOxlintUnsupportedRules` | 六组未覆盖规则清单，单条记录类型为 `PawoverOxlintUnsupportedRule`；只用于人工复核 |
 | `PawoverOxlintOptions` 等类型 | 全部公共类型使用 `PawoverOxlint*` 前缀 |
 | CLI `pawover-oxlint` | `--out <path>` 写入文件、`--check` 校验生成的配置、`-h` / `--help` |
 
@@ -52,7 +53,7 @@ export default {
 
 ## 未覆盖项
 
-eslint-rules 中启用、但 Oxlint 无原生实现的规则记录在 `src/unsupported.ts`，只用于人工复核，不参与配置生成。
+eslint-rules 中启用、但 Oxlint 无原生实现的规则记录在 `src/unsupported.ts`，并通过包入口导出为 `pawoverOxlintUnsupportedRules`（单条记录类型 `PawoverOxlintUnsupportedRule`），只用于人工复核，不参与配置生成。
 
 | 组 | 未覆盖数 | 代表项 |
 | :--- | :--- | :--- |

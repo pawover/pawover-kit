@@ -67,3 +67,9 @@ export type DefaultExport = typeof import("@pawover/kit-oxlint-rules").default;
 
 // @ts-expect-error — vue 组只覆盖 script，不存在 vueTemplate 子选项
 pawoverOxlint({ vue: { vueTemplate: true } });
+
+// @ts-expect-error — 旧名 unsupportedRules 不再从子包入口导出
+export type OldUnsupportedRules = typeof import("@pawover/kit-oxlint-rules").unsupportedRules;
+
+// @ts-expect-error — 旧名 unsupportedRules 不再从根包入口导出
+export type OldRootUnsupportedRules = typeof import("@pawover/kit/oxlint-rules").unsupportedRules;

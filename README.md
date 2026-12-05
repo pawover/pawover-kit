@@ -101,7 +101,7 @@ installNaiveUiCssLayer({ layerName: "vendor" });
 id.parse("abc"); // "abc"
 ```
 
-> Oxlint 预设与 ESLint 预设的差异、未覆盖清单与 `tsrs` 说明见 [site/api/oxlint-rules.md](site/api/oxlint-rules.md)。
+> Oxlint 预设与 ESLint 预设的差异、导出的未覆盖清单 `pawoverOxlintUnsupportedRules` 与 `tsrs` 说明见 [site/api/oxlint-rules.md](site/api/oxlint-rules.md)。
 
 ## 环境要求
 

@@ -5,6 +5,17 @@ import type { PawoverOxlintRuleMap } from "./config.ts";
  *
  * 记录 `@pawover/kit-eslint-rules` 中启用、但 Oxlint 无原生对应的规则，用于人工复核差异；不参与配置生成。
  * `type-aware` 表示该规则依赖类型信息，Oxlint 无原生实现且不通过 JS 插件补齐。
+ *
+ * @example
+ * ```ts
+ * import type { PawoverOxlintUnsupportedRule } from "@pawover/kit-oxlint-rules";
+ *
+ * const rule: PawoverOxlintUnsupportedRule = {
+ *   rule: "no-dupe-args",
+ *   value: 2,
+ *   reason: "no-native-rule",
+ * };
+ * ```
  */
 export interface PawoverOxlintUnsupportedRule {
   /** `eslint-rules` 中的规则名 */
@@ -15,7 +26,19 @@ export interface PawoverOxlintUnsupportedRule {
   reason: "no-native-rule" | "type-aware";
 }
 
-export const unsupportedRules: {
+/**
+ * 未覆盖规则清单
+ *
+ * 按 `javascript` / `typescript` / `stylistic` / `imports` / `vue` / `react` 六组列出未覆盖记录，只用于人工复核，不参与配置生成。
+ *
+ * @example
+ * ```ts
+ * import { pawoverOxlintUnsupportedRules } from "@pawover/kit-oxlint-rules";
+ *
+ * const typeAwareRules = pawoverOxlintUnsupportedRules.react.filter(rule => rule.reason === "type-aware");
+ * ```
+ */
+export const pawoverOxlintUnsupportedRules: {
   javascript: readonly PawoverOxlintUnsupportedRule[];
   typescript: readonly PawoverOxlintUnsupportedRule[];
   stylistic: readonly PawoverOxlintUnsupportedRule[];

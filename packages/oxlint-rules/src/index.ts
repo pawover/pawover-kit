@@ -13,3 +13,5 @@ export type {
   PawoverOxlintTypeScriptOptions,
 } from "./config.ts";
 export { generateOxlintConfig, pawoverOxlint } from "./config.ts";
+export type { PawoverOxlintUnsupportedRule } from "./unsupported.ts";
+export { pawoverOxlintUnsupportedRules } from "./unsupported.ts";

@@ -18,7 +18,7 @@ import { reactRules } from "../../../packages/oxlint-rules/src/core.react.ts";
 import { stylisticRules } from "../../../packages/oxlint-rules/src/core.stylistic.ts";
 import { typescriptRules } from "../../../packages/oxlint-rules/src/core.typescript.ts";
 import { vueRules } from "../../../packages/oxlint-rules/src/core.vue.ts";
-import { unsupportedRules } from "../../../packages/oxlint-rules/src/unsupported.ts";
+import { pawoverOxlintUnsupportedRules } from "../../../packages/oxlint-rules/src/unsupported.ts";
 import { alignment } from "./alignment.ts";
 
 const cli = resolve("packages/oxlint-rules/src/cli.ts");
@@ -217,10 +217,10 @@ function isEnabledSeverity (severity: unknown): boolean {
 
 describe("unsupported rules", () => {
   it("lists unsupported rules per group in a stable shape", () => {
-    expect(Object.keys(unsupportedRules)).toEqual(["javascript", "typescript", "stylistic", "imports", "vue", "react"]);
+    expect(Object.keys(pawoverOxlintUnsupportedRules)).toEqual(["javascript", "typescript", "stylistic", "imports", "vue", "react"]);
 
     const expectedCounts = { javascript: 5, typescript: 2, stylistic: 62, imports: 0, vue: 32, react: 50 };
-    for (const [group, rules] of Object.entries(unsupportedRules)) {
+    for (const [group, rules] of Object.entries(pawoverOxlintUnsupportedRules)) {
       expect(rules.length).toBe(expectedCounts[group as keyof typeof expectedCounts]);
       for (const rule of rules) {
         expect(Object.keys(rule)).toEqual(["rule", "value", "reason"]);
@@ -231,7 +231,7 @@ describe("unsupported rules", () => {
   });
 
   it("declares the type-aware react rules as unsupported", () => {
-    const typeAwareRules = unsupportedRules.react.filter(rule => rule.reason === "type-aware");
+    const typeAwareRules = pawoverOxlintUnsupportedRules.react.filter(rule => rule.reason === "type-aware");
 
     expect(typeAwareRules.map(rule => rule.rule)).toEqual([
       "react/no-implicit-key",
@@ -242,7 +242,7 @@ describe("unsupported rules", () => {
   });
 
   it("keeps every unsupported rule enabled in eslint-rules", () => {
-    for (const [group, rules] of Object.entries(unsupportedRules)) {
+    for (const [group, rules] of Object.entries(pawoverOxlintUnsupportedRules)) {
       for (const rule of rules) {
         const source = coreRules[group as keyof typeof coreRules]?.[rule.rule];
         const severity = Array.isArray(source) ? source[0] : source;
