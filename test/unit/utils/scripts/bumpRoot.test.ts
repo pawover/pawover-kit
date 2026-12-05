@@ -87,6 +87,15 @@ describe("computeRootVersion", () => {
     })).toBe("1.5.1");
   });
 
+  it("keeps graduation at or above the main baseline when the feature is behind", () => {
+    expect(computeRootVersion({
+      mainBase: "1.6.0",
+      currentRoot: "1.5.0-alpha.5",
+      bump: "patch",
+      preTag: null,
+    })).toBe("1.6.0");
+  });
+
   it("starts at alpha.0 when the main baseline is already in sync", () => {
     expect(rootVersion("1.4.0", "minor")).toBe("1.5.0-alpha.0");
   });

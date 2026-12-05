@@ -123,6 +123,7 @@ export function applyBump (base: string, type: BumpType): string {
  * - 目标基版本取 `applyBump(mainBase, bump)` 与当前基版本的较大者，只升不降；
  * - 正式版：当前版本带 prerelease 时只剥离后缀（毕业不因 bump 再升），
  *   当前版本已稳定时才按目标基版本递增；
+ * - 毕业结果与稳定版递增结果都不低于 main 基线；
  * - pre 版本在同一 pre 系列内计数单调递增（基版本升高也不归零），
  *   换 tag 或当前无计数时从 0 起。
  */
@@ -136,7 +137,7 @@ export function computeRootVersion (input: RootVersionInput): string {
 
   if (preTag === null) {
     if (currentRoot !== currentBase) {
-      return currentBase;
+      return maxVersion(currentBase, stripPrerelease(mainBase));
     }
 
     return maxVersion(applyBump(stripPrerelease(mainBase), bump), currentBase);

@@ -2411,15 +2411,15 @@
       ]
     },
     "source:scripts/bumpRoot.ts": {
-      "fingerprint": "88d4f3b302c0fcf46b8709aa89b00f1c6587b8a8eed665b3c42782049b01376e",
+      "fingerprint": "da570629dfe6b1977afc21c3fb07bdcf3c9b7d490cbb05a8d01a31537272c977",
       "snapshot": {
-        "scripts/bumpRoot.ts": "949798e803728c531e00f488b549f93b6974e44bc965b45ac33d6a2bd33f3dc1"
+        "scripts/bumpRoot.ts": "e438f8cb7639f681256241fa460cf26b5ab976046a5b6153cb4eac87b226d848"
       },
-      "head": "2a6b89bd7f87f6b894b705bb2d5c1bb1ce55bc24",
+      "head": "e594b261a8f9a662f43da88ffc099c2150a6bbe8",
       "outcome": "no-change",
-      "reason": "Graduation-path correction in the release version script: stable releases now strip an existing prerelease suffix without applying another bump. Release tooling only; no skill guidance or package runtime behavior changes.",
+      "reason": "Graduation path now returns max(current base, main baseline) so a stable release never lands below main. Release tooling only; no skill guidance or package runtime behavior changes.",
       "evidence": [
-        "Changed: scripts/bumpRoot.ts at 2a6b89bd7f87f6b894b705bb2d5c1bb1ce55bc24",
+        "Changed: scripts/bumpRoot.ts at e594b261a8f9a662f43da88ffc099c2150a6bbe8",
         "Scoped to scripts/bumpRoot.ts and its unit tests"
       ]
     },
@@ -3211,15 +3211,15 @@
       ]
     },
     "source:test/unit/utils/scripts/bumpRoot.test.ts": {
-      "fingerprint": "c4163f7846c981cc34626a0ad413534d63a5f6dd4ed71507d3325880391bb8e3",
+      "fingerprint": "75ad487e7afd74527ab33c28eba37b4ea441ad897c9307e30921ba26f2347deb",
       "snapshot": {
-        "test/unit/utils/scripts/bumpRoot.test.ts": "b1617f17a9309b371a7aed69dbe328d464e3d136ca33a1ba5217726c75c32c3c"
+        "test/unit/utils/scripts/bumpRoot.test.ts": "2a0d423bd37731422745d0b0b158bd9f7197a77c7e816ec802ea1d3b47d9918f"
       },
-      "head": "2a6b89bd7f87f6b894b705bb2d5c1bb1ce55bc24",
+      "head": "e594b261a8f9a662f43da88ffc099c2150a6bbe8",
       "outcome": "no-change",
-      "reason": "Graduation-path correction in the release version script: stable releases now strip an existing prerelease suffix without applying another bump. Release tooling only; no skill guidance or package runtime behavior changes.",
+      "reason": "Graduation path now returns max(current base, main baseline) so a stable release never lands below main. Release tooling only; no skill guidance or package runtime behavior changes.",
       "evidence": [
-        "Changed: test/unit/utils/scripts/bumpRoot.test.ts at 2a6b89bd7f87f6b894b705bb2d5c1bb1ce55bc24",
+        "Changed: test/unit/utils/scripts/bumpRoot.test.ts at e594b261a8f9a662f43da88ffc099c2150a6bbe8",
         "Scoped to scripts/bumpRoot.ts and its unit tests"
       ]
     }
