@@ -163,7 +163,7 @@ describe("pawover-oxlint cli CommonJS guard", () => {
     rmSync(workDir, { force: true, recursive: true });
   });
 
-  it("rejects oxlint.config.ts output in a CommonJS project with an ESM hint", () => {
+  it("warns but still writes oxlint.config.ts in a CommonJS project", () => {
     const project = join(workDir, "cjs");
     mkdirSync(project, { recursive: true });
     writeFileSync(join(project, "package.json"), JSON.stringify({ name: "cjs-fixture", private: true }));
@@ -171,14 +171,15 @@ describe("pawover-oxlint cli CommonJS guard", () => {
 
     const result = runCli(["--out", target], { cwd: project });
 
-    expect(result.status).toBe(1);
+    expect(result.status).toBe(0);
+    expect(result.stderr).toContain("警告");
     expect(result.stderr).toContain("ESM");
-    expect(result.stderr).toContain("oxlint.config.ts");
-    expect(result.stderr).toContain(".oxlintrc.json");
-    expect(existsSync(target)).toBe(false);
+    expect(result.stderr).toContain("CommonJS");
+    expect(existsSync(target)).toBe(true);
+    expect(JSON.parse(readFileSync(target, "utf8"))).toMatchObject({ $schema: schema });
   });
 
-  it("still writes a JSON config in a CommonJS project", () => {
+  it("writes a JSON config in a CommonJS project without warning", () => {
     const project = join(workDir, "cjs-json");
     mkdirSync(project, { recursive: true });
     writeFileSync(join(project, "package.json"), JSON.stringify({ name: "cjs-json", private: true }));
@@ -187,10 +188,11 @@ describe("pawover-oxlint cli CommonJS guard", () => {
     const result = runCli(["--out", target], { cwd: project });
 
     expect(result.status).toBe(0);
+    expect(result.stderr).not.toContain("警告");
     expect(existsSync(target)).toBe(true);
   });
 
-  it("never writes oxlint.config.ts in an ESM project either", () => {
+  it("writes oxlint.config.ts in an ESM project without warning", () => {
     const project = join(workDir, "esm");
     mkdirSync(project, { recursive: true });
     writeFileSync(join(project, "package.json"), JSON.stringify({ name: "esm-fixture", private: true, type: "module" }));
@@ -198,8 +200,8 @@ describe("pawover-oxlint cli CommonJS guard", () => {
 
     const result = runCli(["--out", target], { cwd: project });
 
-    expect(result.status).toBe(1);
-    expect(result.stderr).toContain("oxlint.config.ts");
-    expect(existsSync(target)).toBe(false);
+    expect(result.status).toBe(0);
+    expect(result.stderr).not.toContain("警告");
+    expect(existsSync(target)).toBe(true);
   });
 });

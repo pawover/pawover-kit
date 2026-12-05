@@ -15,7 +15,7 @@ const USAGE = `用法：pawover-oxlint [选项]
   --check        用 oxlint -c <path> --print-config 校验生成的配置
   -h, --help     显示本帮助
 
-只生成 .oxlintrc.json，不改写 oxlint.config.ts。`;
+输出纯 JSON，可写入 .oxlintrc.json；CommonJS 项目写入 .ts 目标时附加 ESM 警告。`;
 
 const TYPESCRIPT_EXTENSIONS = new Set([".ts", ".mts", ".cts"]);
 
@@ -60,12 +60,6 @@ export function main (argv: readonly string[] = process.argv.slice(2)): number {
     return 0;
   }
 
-  if (out !== undefined && isTypeScriptConfigPath(out)) {
-    printTypeScriptTargetError();
-
-    return 1;
-  }
-
   const config = generateOxlintConfig();
 
   if (check && checkConfig(config) !== 0) {
@@ -88,6 +82,10 @@ export function main (argv: readonly string[] = process.argv.slice(2)): number {
       ? `已写入 ${out}，配置可被 oxlint 加载。`
       : `已写入 ${out}`;
     console.error(message);
+
+    if (isTypeScriptConfigPath(out) && isCommonJsProject()) {
+      console.error("警告：oxlint.config.ts 需要 ESM（\"type\": \"module\"），当前项目为 CommonJS。");
+    }
   } else {
     process.stdout.write(`${config}\n`);
   }
@@ -149,18 +147,6 @@ function isCommonJsProject (): boolean {
   } catch {
     return true;
   }
-}
-
-function printTypeScriptTargetError (): void {
-  if (isCommonJsProject()) {
-    console.error(
-      "当前项目为 CommonJS（package.json 缺少 \"type\": \"module\"），oxlint.config.ts 需 ESM。请改用 --out .oxlintrc.json，或为项目启用 ESM。",
-    );
-
-    return;
-  }
-
-  console.error("pawover-oxlint 只生成 .oxlintrc.json，不改写 oxlint.config.ts。");
 }
 
 function checkConfig (config: string): number {
