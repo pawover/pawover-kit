@@ -130,31 +130,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "2af6fa84fd14bb1e60110b1e91dee9d84cb7d60fe2ed103edadafb20f5d8fc37",
+      "fingerprint": "9c80297688fb6126d8e6021803e7dc443af7bd7609d7dfd27cdc95efba009887",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "3ab6a5126927d482b0b21951950d746d902845185a14415351b3b99b44a4f26f",
+        "package.json": "68d339d1361ab1d1564b4b55f7c17db7295d8d191bee8a8fb721d5b18f0a2167",
         "site/guide/import-paths.md": "4ed78d2b7eb8ac31ff7deee06bc2c314a51bef5476d1e9a8a103638dd8c88342",
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
         "skills/kit/SKILL.md": "ed3b3ada3c14ead962d017944bd223991b4ebb907a759677aae558566c8f0669"
       },
-      "head": "e6b9408c94dafa92ac7d8882be632f0e5290dbd5",
+      "head": "99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at e6b9408c94dafa92ac7d8882be632f0e5290dbd5"
+        "Changed: package.json at 99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "cd19129b1caeff5005d30abb887fdc5dba2a881b22ae9210224d3d97805e93e4",
+      "fingerprint": "28f51245e7fdeddd92295fc0d8152ba5530e5ee24e1bc77ef60c8d5093d7a9f4",
       "snapshot": {
         "_artifacts/domain_map.yaml": "1cf9eb09ff3a4df848fafa2134f8a3858870236f242a03a6cbc1a58544949295",
         "_artifacts/skill_spec.md": "844506a60242c86adef69171fd19882805cd3ce9d6d101cda0907017c9ec80fb",
         "_artifacts/skill_tree.yaml": "2d2c30a772ec787da395f1d241b70cb8d41c80f0cc23e7b7e48ffae51051fbc1",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "3ab6a5126927d482b0b21951950d746d902845185a14415351b3b99b44a4f26f",
+        "package.json": "68d339d1361ab1d1564b4b55f7c17db7295d8d191bee8a8fb721d5b18f0a2167",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
         "packages/eslint-rules/src/config.ts": "0cff3b3bbf1c18528e843092224ab9916005e9014c1bec89664a03fee4539d58",
@@ -217,11 +217,11 @@
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
         "skills/kit/SKILL.md": "ed3b3ada3c14ead962d017944bd223991b4ebb907a759677aae558566c8f0669"
       },
-      "head": "b3925531300f7f9dda3413cb5e5fd3c62f03962c",
+      "head": "99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1",
       "outcome": "no-change",
-      "reason": "eslint-rules comma-dangle 细化配置与仓库内尾随逗号同步，不改变 skills/kit 引导",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/eslint-rules/src/core.stylistic.ts, packages/eslint-rules/src/index.ts, packages/eslint-rules/src/reactCompiler.ts, packages/hooks/src/alova/hookOptions.ts, packages/utils/src/tree/treeUtil.ts at b3925531300f7f9dda3413cb5e5fd3c62f03962c"
+        "Changed: package.json at 99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -261,15 +261,15 @@
       ]
     },
     "source:packages/eslint-rules/CHANGELOG.md": {
-      "fingerprint": "19c018a04fc5920f9240d881179a1cc161e2893722f1e71da561c0a19f633382",
+      "fingerprint": "e4766f77c167c2f8d4ffec4044e8a7cb65872ca979fd70ed9e44b0f7f354a55f",
       "snapshot": {
-        "packages/eslint-rules/CHANGELOG.md": "35b3ac6abdc73103a4b23527f0fbcbe3786e05fa8535823b543d188c1e6f25d6"
+        "packages/eslint-rules/CHANGELOG.md": "3ce50647df2833161465a650f6279c31ee9f101f73f449a32f04629ff941ac71"
       },
-      "head": "1383d1bbd29a03f63f728bc1179dc7683950c4be",
+      "head": "99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/eslint-rules/CHANGELOG.md at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
+        "Changed: packages/eslint-rules/CHANGELOG.md at 99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1"
       ]
     },
     "source:packages/hooks/CHANGELOG.md": {
@@ -5196,15 +5196,27 @@
       ]
     },
     "source:.changeset/eslint-rules-comma-dangle.md": {
-      "fingerprint": "d9ea716aa1e81f26ac75136f7090d044b225eeee2120c4f363c7ab13ad1ccacd",
+      "fingerprint": "32fb399f2232c762a5919cef4fef397ecd0b4ac0621fe47cbe8e4ffdc2122691",
       "snapshot": {
-        ".changeset/eslint-rules-comma-dangle.md": "cd6efb1a6dd1f0e1f6f5010e3bd8436c82e22a781dfd8f5cdc3ca0b25ec59916"
+        ".changeset/eslint-rules-comma-dangle.md": null
       },
-      "head": "b3925531300f7f9dda3413cb5e5fd3c62f03962c",
+      "head": "99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1",
       "outcome": "no-change",
-      "reason": "eslint-rules comma-dangle 细化配置与仓库内尾随逗号同步，不改变 skills/kit 引导",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/eslint-rules-comma-dangle.md at b3925531300f7f9dda3413cb5e5fd3c62f03962c"
+        "Changed: .changeset/eslint-rules-comma-dangle.md at 99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1"
+      ]
+    },
+    "source:.changeset/pre/eslint-rules-comma-dangle.md": {
+      "fingerprint": "adcaf90e1888e135d9262944e7565d228a8517b136ed734ddf201aa9962dadc4",
+      "snapshot": {
+        ".changeset/pre/eslint-rules-comma-dangle.md": "cd6efb1a6dd1f0e1f6f5010e3bd8436c82e22a781dfd8f5cdc3ca0b25ec59916"
+      },
+      "head": "99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/eslint-rules-comma-dangle.md at 99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1"
       ]
     }
   }
