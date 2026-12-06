@@ -130,31 +130,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "9c80297688fb6126d8e6021803e7dc443af7bd7609d7dfd27cdc95efba009887",
+      "fingerprint": "a7ee118a2b1ae82a62558651f72faecb13d2c340114dcbf794aab0e23ba4b465",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "68d339d1361ab1d1564b4b55f7c17db7295d8d191bee8a8fb721d5b18f0a2167",
+        "package.json": "00cac7ebac2dcded0b2254603325e0f53911344103d4ec3da8f2e033206e3475",
         "site/guide/import-paths.md": "4ed78d2b7eb8ac31ff7deee06bc2c314a51bef5476d1e9a8a103638dd8c88342",
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
         "skills/kit/SKILL.md": "ed3b3ada3c14ead962d017944bd223991b4ebb907a759677aae558566c8f0669"
       },
-      "head": "99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1",
+      "head": "58cc5dabb3a8262217af668f0f5c34b47fc7dfce",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at 99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1"
+        "Changed: package.json at 58cc5dabb3a8262217af668f0f5c34b47fc7dfce"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "4cfda155bd2f98d51c5a8aff933e28eb062c44870effd6d51c192981987003c6",
+      "fingerprint": "3a34bacc3b66256879f7ab41858e7094869c17d94ed10e57b6d16762b4802e7a",
       "snapshot": {
         "_artifacts/domain_map.yaml": "1cf9eb09ff3a4df848fafa2134f8a3858870236f242a03a6cbc1a58544949295",
         "_artifacts/skill_spec.md": "844506a60242c86adef69171fd19882805cd3ce9d6d101cda0907017c9ec80fb",
         "_artifacts/skill_tree.yaml": "2d2c30a772ec787da395f1d241b70cb8d41c80f0cc23e7b7e48ffae51051fbc1",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "68d339d1361ab1d1564b4b55f7c17db7295d8d191bee8a8fb721d5b18f0a2167",
+        "package.json": "00cac7ebac2dcded0b2254603325e0f53911344103d4ec3da8f2e033206e3475",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
         "packages/eslint-rules/src/config.ts": "4ed0be65f1588bca39dcdbafed5b9ba986d0ffb5aa74d1c721b8da0746f6d2aa",
@@ -217,11 +217,11 @@
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
         "skills/kit/SKILL.md": "ed3b3ada3c14ead962d017944bd223991b4ebb907a759677aae558566c8f0669"
       },
-      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
+      "head": "58cc5dabb3a8262217af668f0f5c34b47fc7dfce",
       "outcome": "no-change",
-      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/eslint-rules/src/config.ts, packages/eslint-rules/src/core.javascript.ts, packages/eslint-rules/src/core.react.ts, packages/eslint-rules/src/core.stylistic.ts, packages/eslint-rules/src/core.typescript.ts, packages/eslint-rules/src/core.vue.ts, packages/eslint-rules/src/globExclude.ts, packages/eslint-rules/src/globs.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
+        "Changed: package.json at 58cc5dabb3a8262217af668f0f5c34b47fc7dfce"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -4656,15 +4656,15 @@
       ]
     },
     "source:packages/oxlint-rules/CHANGELOG.md": {
-      "fingerprint": "624abe15fcf85ad0552cdd28e0fd6a759c2c418785614f23075ba819a9504415",
+      "fingerprint": "6bdc04492c066c46252934dcd2cf8f09ef2710c3dd30f7c6fab7861f43d95c11",
       "snapshot": {
-        "packages/oxlint-rules/CHANGELOG.md": "5a0ccf67bda6d168e756e3f19d155d3f9951c6368e80719004d34f665915ca21"
+        "packages/oxlint-rules/CHANGELOG.md": "346d9b949915c2f8eac3b03c5ac9c46be5a215e252baeeb528d95476926920c9"
       },
-      "head": "e6b9408c94dafa92ac7d8882be632f0e5290dbd5",
+      "head": "58cc5dabb3a8262217af668f0f5c34b47fc7dfce",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/oxlint-rules/CHANGELOG.md at e6b9408c94dafa92ac7d8882be632f0e5290dbd5"
+        "Changed: packages/oxlint-rules/CHANGELOG.md at 58cc5dabb3a8262217af668f0f5c34b47fc7dfce"
       ]
     },
     "source:packages/vite-plugins/CHANGELOG.md": {
@@ -5244,15 +5244,27 @@
       ]
     },
     "source:.changeset/oxlint-rules-import-rules-enabled.md": {
-      "fingerprint": "0801a8ffe8b257f601f65a77c477655228f030351c8c659cb07bc58e94706f76",
+      "fingerprint": "ae951cd54a5ffc457462d6b25757685b4a640c6d5ab87acd37cf6ca7dffca6f6",
       "snapshot": {
-        ".changeset/oxlint-rules-import-rules-enabled.md": "25fc1616f9bce6b92faf7379d927cd6fa384d2d32b9fc459f4f7f9bf9a5a866d"
+        ".changeset/oxlint-rules-import-rules-enabled.md": null
       },
-      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
+      "head": "58cc5dabb3a8262217af668f0f5c34b47fc7dfce",
       "outcome": "no-change",
-      "reason": "本批为内部结构与规则表调整：eslint-rules 的 core.* 改名与具名导出、生成脚本改为按具名导出加载 eslint 规则表并导出 loadEslintTables 守卫入口、oxlint import 组三条规则（import/no-empty-named-blocks、import/no-self-import、import/no-cycle）由 0 显式开启为 2、新增加载守卫测试与 minor changeset；site/api/oxlint-rules.md 已同步 import 33/11/22 与 370 生效 / 516 零值，packages/oxlint-rules 无 skill、skills/kit 未描述具体规则值，skills/kit 用法引导未变。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/oxlint-rules-import-rules-enabled.md at daac02731b0074537ba6c198c0aa063fe5510e26"
+        "Changed: .changeset/oxlint-rules-import-rules-enabled.md at 58cc5dabb3a8262217af668f0f5c34b47fc7dfce"
+      ]
+    },
+    "source:.changeset/pre/oxlint-rules-import-rules-enabled.md": {
+      "fingerprint": "c419615dc16a75a793e9228916583cddc6f34c6431d2588159d5232b1b36fae7",
+      "snapshot": {
+        ".changeset/pre/oxlint-rules-import-rules-enabled.md": "25fc1616f9bce6b92faf7379d927cd6fa384d2d32b9fc459f4f7f9bf9a5a866d"
+      },
+      "head": "58cc5dabb3a8262217af668f0f5c34b47fc7dfce",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/oxlint-rules-import-rules-enabled.md at 58cc5dabb3a8262217af668f0f5c34b47fc7dfce"
       ]
     }
   }
