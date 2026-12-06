@@ -7,7 +7,7 @@ import {
   DEFAULT_ASSET_TYPE_NAME,
   DEFAULT_AUTO_ASSETS_DIR,
   DEFAULT_AUTO_ASSETS_DTS,
-  DEFAULT_AUTO_ASSETS_VIRTUAL_ID,
+  DEFAULT_AUTO_ASSETS_VIRTUAL_ID
 } from "./constants";
 
 export * from "./constants";

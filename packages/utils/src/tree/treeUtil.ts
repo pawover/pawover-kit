@@ -55,7 +55,7 @@ export class TreeUtil {
     CK extends string = ChildrenKey,
     R extends AnyObject = TreeLike<T, CK>,
     RK extends string = RowKey,
-    PK extends string = ParentIdKey,
+    PK extends string = ParentIdKey
   > (
     rows: T[],
     options?: RowsToTreeOptions<RK, PK, CK> | undefined,
@@ -150,7 +150,7 @@ export class TreeUtil {
   static treeToRows<
     T extends AnyObject,
     CK extends string = ChildrenKey,
-    R extends AnyObject = TreeLikeOptionalChildren<T, CK>,
+    R extends AnyObject = TreeLikeOptionalChildren<T, CK>
   > (
     tree: T | T[],
     options: TreeToRowsOptions<T, CK> = {},

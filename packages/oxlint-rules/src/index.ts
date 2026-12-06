@@ -11,6 +11,6 @@ export type {
   PawoverOxlintRuleMap,
   PawoverOxlintRulesOverrideOptions,
   PawoverOxlintSeverity,
-  PawoverOxlintTypeScriptOptions,
+  PawoverOxlintTypeScriptOptions
 } from "./config.ts";
 export { generateOxlintConfig, pawoverOxlint } from "./config.ts";

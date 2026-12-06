@@ -44,7 +44,7 @@ interface AttachableExposure<AG extends AlovaGenerics, Args extends any[]> {
 export function attachExposureHandlers<
   AG extends AlovaGenerics = AlovaGenerics,
   Args extends any[] = any[],
-  TExposure extends AttachableExposure<AG, Args> = AttachableExposure<AG, Args>,
+  TExposure extends AttachableExposure<AG, Args> = AttachableExposure<AG, Args>
 > (
   exposure: TExposure,
   options: HookOptionsBase<AG, Args>,

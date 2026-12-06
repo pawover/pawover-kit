@@ -53,7 +53,21 @@ const rules = {
    * @descEN Require or disallow trailing commas
    * @see https://eslint.style/rules/comma-dangle
    */
-  "stylistic/comma-dangle": [2, "always-multiline"],
+  "stylistic/comma-dangle": [
+    2,
+    {
+      arrays: "always-multiline",
+      objects: "always-multiline",
+      imports: "never",
+      exports: "never",
+      functions: "always-multiline",
+      importAttributes: "never",
+      dynamicImports: "never",
+      enums: "always-multiline",
+      generics: "never",
+      tuples: "always-multiline",
+    },
+  ],
   /**
    * @desc 强制逗号前后间距一致
    * @descEN Enforce consistent spacing before and after commas

@@ -3,44 +3,43 @@
   "baseline": "948686cbd56793d76e9585d18b4c63fe33073070",
   "items": {
     "skill:packages/eslint-rules/skills/eslint-preset/SKILL.md": {
-      "fingerprint": "031d25f3e4337af6528d0f2936556770246ab4bbfd98c694549448c5c888c48f",
+      "fingerprint": "7b04aef62815229e77adc5f7b2c2816c38973d34b9b09c09afbd0ebede105254",
       "snapshot": {
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
         "packages/eslint-rules/src/config.ts": "0cff3b3bbf1c18528e843092224ab9916005e9014c1bec89664a03fee4539d58",
         "packages/eslint-rules/src/core.javascript.ts": "63f0ffb6f4800e40b6283f902694dfce3d0254fa83af31db6e5fe39b439b161e",
         "packages/eslint-rules/src/core.react.ts": "2b9cf7c1c8bec0befd530dad2b082d0042f56453e9ce61961ff679d56a5f7666",
-        "packages/eslint-rules/src/core.stylistic.ts": "4efe4a8576d0b37f2e7276dbe4fb6e1920f891f6e370f89ab0c9a664f9632026",
+        "packages/eslint-rules/src/core.stylistic.ts": "ef11d96e2179e46467dc19fa77efcb3f3c34f8ed0bcf156111c93986ad1a8785",
         "packages/eslint-rules/src/core.typescript.ts": "29d3826fe0b4f223b1c37fba11ef9fee5a8769234b9e1935af502645df820e7c",
         "packages/eslint-rules/src/core.vue.ts": "069bb54421974870f710f368cee10d731439b05ad959d30e487e6ae097639d18",
         "packages/eslint-rules/src/globExclude.ts": "eb3f70c085e2ca04c89eabf5bfb3395fb098c07602de9d0edebaeba1ba4da92e",
         "packages/eslint-rules/src/globs.ts": "bc51effa11c7c90fb1a94976438cf20efa5d3cf0ac8b4d66bbb59e1c8be20c65",
-        "packages/eslint-rules/src/index.ts": "b8b96d0d899e02e716783f7d2f4de67ef5d922f6846a2e79689a065dc267991a",
-        "packages/eslint-rules/src/reactCompiler.ts": "23393647f7d13bb291748f24a4e3243422eda61ed1aa33b43229dedb9290f48e"
+        "packages/eslint-rules/src/index.ts": "37eb587cdab247b64f5c22fd539a23baf395f1c8550cd59318528e164cddce36",
+        "packages/eslint-rules/src/reactCompiler.ts": "038a11c0b137fe5d8ba36ab51d12f1324fae6beb7ac2efd4fbc9fe614779e2a1"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "b3925531300f7f9dda3413cb5e5fd3c62f03962c",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "eslint-rules comma-dangle 细化配置与仓库内尾随逗号同步，不改变 skills/kit 引导",
       "evidence": [
-        "Changed: packages/eslint-rules/skills/eslint-preset/SKILL.md, packages/eslint-rules/skills/eslint-preset/references/options.md, packages/eslint-rules/src/config.ts, packages/eslint-rules/src/core.javascript.ts, packages/eslint-rules/src/index.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: packages/eslint-rules/src/core.stylistic.ts, packages/eslint-rules/src/index.ts, packages/eslint-rules/src/reactCompiler.ts at b3925531300f7f9dda3413cb5e5fd3c62f03962c"
       ]
     },
     "skill:packages/hooks/skills/alova-hooks/SKILL.md": {
-      "fingerprint": "19e8d11768d38c11d9c601942a805ca94a3d8750eef7ae274b4fcabd66fd0211",
+      "fingerprint": "aae69bc01f71c3c1d643587189477d8af0055a32f6d9496a3704f28714b375eb",
       "snapshot": {
         "packages/hooks/skills/alova-hooks/SKILL.md": "69f66a5e53b02b5c2e7a303aa144689a2ad470b5247f72e76d15a7c767a565ae",
         "packages/hooks/src/alova/createBeforeRequestMiddleware.ts": "ce926b2ec582ca2c0a7b44ad97281801331413cb22f857816b9fe9f62aa695e5",
-        "packages/hooks/src/alova/hookOptions.ts": "ccaf66baa731cf384cceb5e86573b6f2c1ca29deacb5288f4532f04e09789dcd",
+        "packages/hooks/src/alova/hookOptions.ts": "0873c8b8f23e0ed302d5e323b058ac364022df407b10574469991b5533411974",
         "packages/hooks/src/alova/useAlovaPagination.ts": "256e0038b0c9a87561bc6444c7aac260249f5fbcb441f38d4788e0332a29cf7b",
         "packages/hooks/src/alova/useAlovaRequest.ts": "e1562d9254f2446f7691f41913499734aaf23e813bca8aba76a06b72e37bdbd2",
         "packages/hooks/src/alova/useAlovaWatcher.ts": "07324adf6180b5561580a5f5c764400ca7001e1dcfaad7c8afa6fd9c82783957"
       },
-      "head": "a35ca29fa7a926c3105511b8f9405ae7e606daa3",
-      "outcome": "updated",
-      "reason": "Documented that @pawover/kit-hooks/alova depends only on alova and takes the framework from createAlova({ statesHook }); added a Vue example and made the React setup pass ReactHook.",
+      "head": "b3925531300f7f9dda3413cb5e5fd3c62f03962c",
+      "outcome": "no-change",
+      "reason": "eslint-rules comma-dangle 细化配置与仓库内尾随逗号同步，不改变 skills/kit 引导",
       "evidence": [
-        "packages/hooks/src/alova/*.ts import only alova and alova/client (no react import)",
-        "packages/hooks/skills/alova-hooks/SKILL.md"
+        "Changed: packages/hooks/src/alova/hookOptions.ts at b3925531300f7f9dda3413cb5e5fd3c62f03962c"
       ]
     },
     "skill:packages/hooks/skills/react-hooks/SKILL.md": {
@@ -81,7 +80,7 @@
       ]
     },
     "skill:packages/utils/skills/utils/SKILL.md": {
-      "fingerprint": "a836cf78c8d12c2be4029bc0437506b3479a59151e5bb3a3bc7a5f1a6003ec47",
+      "fingerprint": "f7e51e7f45f155b2240eb3e20b008f17af2ed263b304d974cef7771080ad158c",
       "snapshot": {
         "packages/utils/skills/utils/SKILL.md": "ccb5b3cdd12aeec801ff0526c2769495ee953c42d93e35d9995c116ef31b3dd7",
         "packages/utils/skills/utils/references/array-object-string.md": "dd0f7cdc7219aa2807fd588c161dc6f636b08c85663f0e8082f1d9ac178a8654",
@@ -100,16 +99,16 @@
         "packages/utils/src/object/objectUtil.ts": "89116e79d13110398639f572bf731a8e70fbb8132bf2b8a68795d808cd233952",
         "packages/utils/src/string/stringUtil.ts": "60faa41ea3d2def95d6d3981d1bb1518888ef230942841497c90cf498d22d3c9",
         "packages/utils/src/theme/themeUtil.ts": "e9e8d4bcace5f727377762287f6f3eb3cb2f7bba0c891aa2e700987cf366d6a8",
-        "packages/utils/src/tree/treeUtil.ts": "21798f517cad33b1049b4b1c69c491399bcfe2de987abda2fb4b4b93afe34e57",
+        "packages/utils/src/tree/treeUtil.ts": "836ce41dfa1ce96491ebf9959a9b2357a9ac4924fd7d3745a35c0e0f671adcf1",
         "packages/utils/src/type/typeUtil.ts": "35a62814c9146a731e334126791ae6049f9bab099f2981dda2587f5c6487a2d2",
         "packages/utils/src/validate/validateUtil.ts": "a884e3747bbc40c537dfa6196ce42e6863d65ca01a9eced2add0091b02f8889f",
         "packages/utils/src/vite/viteUtil.ts": "343eead87f17bdd153d552e9c7dc0973418a2a0040c4c8b60a7350f208757fcf"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "b3925531300f7f9dda3413cb5e5fd3c62f03962c",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "eslint-rules comma-dangle 细化配置与仓库内尾随逗号同步，不改变 skills/kit 引导",
       "evidence": [
-        "Changed: packages/utils/src/validate/validateUtil.ts at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: packages/utils/src/tree/treeUtil.ts at b3925531300f7f9dda3413cb5e5fd3c62f03962c"
       ]
     },
     "skill:packages/zod/skills/zod-schemas/SKILL.md": {
@@ -148,7 +147,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "7694d3b12cd0e2146d6fe27e291d5ad0ae2bcfaf704e198b446527e00ae961e0",
+      "fingerprint": "cd19129b1caeff5005d30abb887fdc5dba2a881b22ae9210224d3d97805e93e4",
       "snapshot": {
         "_artifacts/domain_map.yaml": "1cf9eb09ff3a4df848fafa2134f8a3858870236f242a03a6cbc1a58544949295",
         "_artifacts/skill_spec.md": "844506a60242c86adef69171fd19882805cd3ce9d6d101cda0907017c9ec80fb",
@@ -161,17 +160,17 @@
         "packages/eslint-rules/src/config.ts": "0cff3b3bbf1c18528e843092224ab9916005e9014c1bec89664a03fee4539d58",
         "packages/eslint-rules/src/core.javascript.ts": "63f0ffb6f4800e40b6283f902694dfce3d0254fa83af31db6e5fe39b439b161e",
         "packages/eslint-rules/src/core.react.ts": "2b9cf7c1c8bec0befd530dad2b082d0042f56453e9ce61961ff679d56a5f7666",
-        "packages/eslint-rules/src/core.stylistic.ts": "4efe4a8576d0b37f2e7276dbe4fb6e1920f891f6e370f89ab0c9a664f9632026",
+        "packages/eslint-rules/src/core.stylistic.ts": "ef11d96e2179e46467dc19fa77efcb3f3c34f8ed0bcf156111c93986ad1a8785",
         "packages/eslint-rules/src/core.typescript.ts": "29d3826fe0b4f223b1c37fba11ef9fee5a8769234b9e1935af502645df820e7c",
         "packages/eslint-rules/src/core.vue.ts": "069bb54421974870f710f368cee10d731439b05ad959d30e487e6ae097639d18",
         "packages/eslint-rules/src/globExclude.ts": "eb3f70c085e2ca04c89eabf5bfb3395fb098c07602de9d0edebaeba1ba4da92e",
         "packages/eslint-rules/src/globs.ts": "bc51effa11c7c90fb1a94976438cf20efa5d3cf0ac8b4d66bbb59e1c8be20c65",
-        "packages/eslint-rules/src/index.ts": "b8b96d0d899e02e716783f7d2f4de67ef5d922f6846a2e79689a065dc267991a",
-        "packages/eslint-rules/src/reactCompiler.ts": "23393647f7d13bb291748f24a4e3243422eda61ed1aa33b43229dedb9290f48e",
+        "packages/eslint-rules/src/index.ts": "37eb587cdab247b64f5c22fd539a23baf395f1c8550cd59318528e164cddce36",
+        "packages/eslint-rules/src/reactCompiler.ts": "038a11c0b137fe5d8ba36ab51d12f1324fae6beb7ac2efd4fbc9fe614779e2a1",
         "packages/hooks/skills/alova-hooks/SKILL.md": "69f66a5e53b02b5c2e7a303aa144689a2ad470b5247f72e76d15a7c767a565ae",
         "packages/hooks/skills/react-hooks/SKILL.md": "a14741e9e8a617cfbad0edab42858f3e96aa7659aed683f4b5c04f11472a9477",
         "packages/hooks/src/alova/createBeforeRequestMiddleware.ts": "ce926b2ec582ca2c0a7b44ad97281801331413cb22f857816b9fe9f62aa695e5",
-        "packages/hooks/src/alova/hookOptions.ts": "ccaf66baa731cf384cceb5e86573b6f2c1ca29deacb5288f4532f04e09789dcd",
+        "packages/hooks/src/alova/hookOptions.ts": "0873c8b8f23e0ed302d5e323b058ac364022df407b10574469991b5533411974",
         "packages/hooks/src/alova/useAlovaPagination.ts": "256e0038b0c9a87561bc6444c7aac260249f5fbcb441f38d4788e0332a29cf7b",
         "packages/hooks/src/alova/useAlovaRequest.ts": "e1562d9254f2446f7691f41913499734aaf23e813bca8aba76a06b72e37bdbd2",
         "packages/hooks/src/alova/useAlovaWatcher.ts": "07324adf6180b5561580a5f5c764400ca7001e1dcfaad7c8afa6fd9c82783957",
@@ -206,7 +205,7 @@
         "packages/utils/src/object/objectUtil.ts": "89116e79d13110398639f572bf731a8e70fbb8132bf2b8a68795d808cd233952",
         "packages/utils/src/string/stringUtil.ts": "60faa41ea3d2def95d6d3981d1bb1518888ef230942841497c90cf498d22d3c9",
         "packages/utils/src/theme/themeUtil.ts": "e9e8d4bcace5f727377762287f6f3eb3cb2f7bba0c891aa2e700987cf366d6a8",
-        "packages/utils/src/tree/treeUtil.ts": "21798f517cad33b1049b4b1c69c491399bcfe2de987abda2fb4b4b93afe34e57",
+        "packages/utils/src/tree/treeUtil.ts": "836ce41dfa1ce96491ebf9959a9b2357a9ac4924fd7d3745a35c0e0f671adcf1",
         "packages/utils/src/type/typeUtil.ts": "35a62814c9146a731e334126791ae6049f9bab099f2981dda2587f5c6487a2d2",
         "packages/utils/src/validate/validateUtil.ts": "a884e3747bbc40c537dfa6196ce42e6863d65ca01a9eced2add0091b02f8889f",
         "packages/utils/src/vite/viteUtil.ts": "343eead87f17bdd153d552e9c7dc0973418a2a0040c4c8b60a7350f208757fcf",
@@ -218,11 +217,11 @@
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
         "skills/kit/SKILL.md": "ed3b3ada3c14ead962d017944bd223991b4ebb907a759677aae558566c8f0669"
       },
-      "head": "e6b9408c94dafa92ac7d8882be632f0e5290dbd5",
+      "head": "b3925531300f7f9dda3413cb5e5fd3c62f03962c",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "eslint-rules comma-dangle 细化配置与仓库内尾随逗号同步，不改变 skills/kit 引导",
       "evidence": [
-        "Changed: package.json at e6b9408c94dafa92ac7d8882be632f0e5290dbd5"
+        "Changed: packages/eslint-rules/src/core.stylistic.ts, packages/eslint-rules/src/index.ts, packages/eslint-rules/src/reactCompiler.ts, packages/hooks/src/alova/hookOptions.ts, packages/utils/src/tree/treeUtil.ts at b3925531300f7f9dda3413cb5e5fd3c62f03962c"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -3490,15 +3489,15 @@
       ]
     },
     "source:packages/oxlint-rules/src/index.ts": {
-      "fingerprint": "d72afbd242dd3f8433ca068aa2a6cbb516acba2f0ea61c37363dc2ce7ad4113b",
+      "fingerprint": "60dd89ae94f4d0bb1eee263d82f224d915c42a15525aac4a0cda33d4b900fe88",
       "snapshot": {
-        "packages/oxlint-rules/src/index.ts": "f532c26f87abc460cf64d7d31eb0940937b96065173f77f7ad25d2360a5240da"
+        "packages/oxlint-rules/src/index.ts": "5d3a637ce055a1d2959321fa69891e8b06b75828c79c19121d0499d149c3eb49"
       },
-      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "head": "b3925531300f7f9dda3413cb5e5fd3c62f03962c",
       "outcome": "no-change",
-      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "reason": "eslint-rules comma-dangle 细化配置与仓库内尾随逗号同步，不改变 skills/kit 引导",
       "evidence": [
-        "Changed: packages/oxlint-rules/src/index.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+        "Changed: packages/oxlint-rules/src/index.ts at b3925531300f7f9dda3413cb5e5fd3c62f03962c"
       ]
     },
     "source:packages/oxlint-rules/src/unsupported.ts": {
@@ -4116,15 +4115,15 @@
       ]
     },
     "source:packages/vite-plugins/src/auto-assets/index.ts": {
-      "fingerprint": "8df1c9e683fe28ccc9ac63bbf43930b4f161b87ee935642816903d7a7104726b",
+      "fingerprint": "51df6c6ee21aa08fe4cf14d38c5bc873309b5de2a3597bb5125e0bf07e808a66",
       "snapshot": {
-        "packages/vite-plugins/src/auto-assets/index.ts": "9527761b26797943c9339011d7cc4bf9e71f6886a2840b361cd453012c550f1e"
+        "packages/vite-plugins/src/auto-assets/index.ts": "069151c211d44fca51ecfbe20678977c8ff51f420b3d970cc74bd186b9243d50"
       },
-      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "head": "b3925531300f7f9dda3413cb5e5fd3c62f03962c",
       "outcome": "no-change",
-      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
+      "reason": "eslint-rules comma-dangle 细化配置与仓库内尾随逗号同步，不改变 skills/kit 引导",
       "evidence": [
-        "packages/vite-plugins/src/auto-assets/index.ts"
+        "Changed: packages/vite-plugins/src/auto-assets/index.ts at b3925531300f7f9dda3413cb5e5fd3c62f03962c"
       ]
     },
     "source:packages/vite-plugins/src/css-layer-order/constants.ts": {
@@ -5194,6 +5193,18 @@
       "reason": "T4 清理 T1/T3 遗留建议：测试保真、脚本守卫、@descEN 与文档统计，不改变 skills/kit 的导入路径与用法引导",
       "evidence": [
         "Changed: test/unit/oxlint-rules/docsStats.test.ts at 7733fc8d4698935c6ba6dc77e0bbb6835d239efc"
+      ]
+    },
+    "source:.changeset/eslint-rules-comma-dangle.md": {
+      "fingerprint": "d9ea716aa1e81f26ac75136f7090d044b225eeee2120c4f363c7ab13ad1ccacd",
+      "snapshot": {
+        ".changeset/eslint-rules-comma-dangle.md": "cd6efb1a6dd1f0e1f6f5010e3bd8436c82e22a781dfd8f5cdc3ca0b25ec59916"
+      },
+      "head": "b3925531300f7f9dda3413cb5e5fd3c62f03962c",
+      "outcome": "no-change",
+      "reason": "eslint-rules comma-dangle 细化配置与仓库内尾随逗号同步，不改变 skills/kit 引导",
+      "evidence": [
+        "Changed: .changeset/eslint-rules-comma-dangle.md at b3925531300f7f9dda3413cb5e5fd3c62f03962c"
       ]
     }
   }
