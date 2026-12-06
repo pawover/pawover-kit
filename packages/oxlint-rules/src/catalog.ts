@@ -10,7 +10,6 @@ import type { PawoverOxlintCategory, PawoverOxlintRuleConfig } from "./config.ts
 export const OXLINT_VERSION = "1.96.0";
 export const UNIQUE_RULES = 886;
 export const ROW_COUNT = 899;
-export const GENERATED_COMMAND = "node packages/oxlint-rules/scripts/generate-catalog.mts";
 
 export interface OxlintCatalogEntry {
   group: string;

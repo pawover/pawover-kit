@@ -52,6 +52,10 @@ const GROUPS: GroupFixture[] = [
   { group: "reactPerf", catalogGroup: "react-perf", file: "core.reactPerf.ts", rules: reactPerfRules, rows: 4, effective: 0, zero: 4 },
 ];
 
+const RULE_GROUP_BY_CATALOG: Record<string, PawoverOxlintRuleGroup> = Object.fromEntries(
+  GROUPS.map(({ group, catalogGroup }) => [catalogGroup, group]),
+);
+
 const CROSS_GROUP_IDS: Record<string, [PawoverOxlintRuleGroup, PawoverOxlintRuleGroup]> = {
   "eslint/no-dupe-class-members": ["javascript", "typescript"],
   "eslint/no-unused-private-class-members": ["javascript", "typescript"],
@@ -322,6 +326,8 @@ const PRESET_VALUES: Record<string, PawoverOxlintRuleConfig> = {
   "vue:vue/valid-next-tick": 2,
 };
 
+const PRESET_GROUPS = new Set(Object.keys(PRESET_VALUES).map(key => key.slice(0, key.indexOf(":"))));
+
 function coreSource (file: string): string {
   return readFileSync(resolve("packages/oxlint-rules/src", file), "utf8");
 }
@@ -488,6 +494,36 @@ describe("core rule tables", () => {
   it("keeps the 247 migrated preset values unchanged", () => {
     expect(Object.keys(PRESET_VALUES)).toHaveLength(247);
     expect(presetValues()).toEqual(PRESET_VALUES);
+  });
+
+  it("writes the nine category-only groups as correctness 2 and the rest 0", () => {
+    const categoryOnly = oxlintRulesCatalog.filter(entry => !PRESET_GROUPS.has(entry.group));
+
+    expect(new Set(categoryOnly.map(entry => entry.group)).size).toBe(9);
+    for (const entry of categoryOnly) {
+      const expected = entry.category === "correctness" ? 2 : 0;
+
+      expect(
+        groupRuleTables[RULE_GROUP_BY_CATALOG[entry.group]][entry.id],
+        `${entry.group}:${entry.id}`,
+      ).toBe(expected);
+    }
+  });
+
+  it("derives the five preset groups from preset, eslint-off and correctness", () => {
+    const presetGroups = oxlintRulesCatalog.filter(entry => PRESET_GROUPS.has(entry.group));
+
+    expect(presetGroups).toHaveLength(504);
+    for (const entry of presetGroups) {
+      const key = `${entry.group}:${entry.id}`;
+      const expected = Object.hasOwn(PRESET_VALUES, key)
+        ? PRESET_VALUES[key]
+        : entry.eslint !== null && severityOf(entry.eslint.value) === 0
+          ? 0
+          : entry.category === "correctness" ? 2 : 0;
+
+      expect(groupRuleTables[RULE_GROUP_BY_CATALOG[entry.group]][entry.id], key).toEqual(expected);
+    }
   });
 
   it("diffs upstream rows by group and id", () => {

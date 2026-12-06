@@ -3,7 +3,8 @@
  *
  * 手动运行：`node packages/oxlint-rules/scripts/scaffold-core.mts`
  *
- * 读取 `descriptions.mts` 产出的英文描述缓存与人工中文映射（默认同目录 `zh.json`），
+ * 读取 `descriptions.mts` 产出的英文描述缓存与人工中文映射（默认同目录 `zh.json`；缓存目录可用
+ * `OXLINT_DESCRIPTIONS_CACHE_DIR` 覆盖），
  * 为每条规则补齐 `@desc` / `@descEN` / `@see`；`@see` 取自 `catalog.docsUrl` 并去掉 `.html`。
  * 已有中文不重写，规则值不改动，仅在手动调用时写 src；`--check` 只报告未补齐项并以非零码退出。
  */
@@ -32,6 +33,21 @@ interface DocTags {
   see: string;
 }
 
+interface Summary {
+  filled: number;
+  kept: number;
+  normalized: number;
+  missing: string[];
+  changedFiles: string[];
+}
+
+interface ScaffoldContext {
+  docsByKey: Map<string, string>;
+  descriptions: DescriptionCache;
+  translations: TranslationCache | null;
+  summary: Summary;
+}
+
 const CORE_FILES: CoreFile[] = [
   { file: "core.javascript.ts", group: "javascript" },
   { file: "core.typescript.ts", group: "typescript" },
@@ -54,58 +70,67 @@ const TAG_LINE = /^\s*\* ?@(desc|descEN|see) (.*)$/;
 
 const scriptDir = import.meta.dirname;
 const srcDir = resolve(scriptDir, "../src");
-const cacheDir = resolve(scriptDir, "../../../node_modules/.cache/oxlint-descriptions");
-const args = parseArgs(process.argv.slice(2));
-const descriptions = readJson<DescriptionCache>(resolve(cacheDir, `${OXLINT_VERSION}.json`), "英文描述缓存");
-const translations = args.translations
-  ? readJson<TranslationCache>(args.translations, "中文映射")
-  : readOptionalJson<TranslationCache>(resolve(cacheDir, "zh.json"));
+const cacheDir = process.env["OXLINT_DESCRIPTIONS_CACHE_DIR"]
+  || resolve(scriptDir, "../../../node_modules/.cache/oxlint-descriptions");
 
-if (descriptions.version !== OXLINT_VERSION) {
-  throw new Error(`描述缓存版本 ${descriptions.version} 与 catalog 版本 ${OXLINT_VERSION} 不一致`);
-}
-if (translations !== null && translations.version !== OXLINT_VERSION) {
-  throw new Error(`中文映射版本 ${translations.version} 与 catalog 版本 ${OXLINT_VERSION} 不一致`);
+if (import.meta.main) {
+  main();
 }
 
-const docsByKey = new Map(
-  oxlintRulesCatalog.map(entry => [`${entry.group}:${entry.id}`, entry.docsUrl.replace(/\.html$/, "")]),
-);
+function main (): void {
+  const args = parseArgs(process.argv.slice(2));
+  const descriptions = readJson<DescriptionCache>(resolve(cacheDir, `${OXLINT_VERSION}.json`), "英文描述缓存");
+  const translations = args.translations
+    ? readJson<TranslationCache>(args.translations, "中文映射")
+    : readOptionalJson<TranslationCache>(resolve(cacheDir, "zh.json"));
 
-const summary: { filled: number; kept: number; normalized: number; missing: string[]; changedFiles: string[] } = {
-  filled: 0,
-  kept: 0,
-  normalized: 0,
-  missing: [],
-  changedFiles: [],
-};
+  if (descriptions.version !== OXLINT_VERSION) {
+    throw new Error(`描述缓存版本 ${descriptions.version} 与 catalog 版本 ${OXLINT_VERSION} 不一致`);
+  }
+  if (translations !== null && translations.version !== OXLINT_VERSION) {
+    throw new Error(`中文映射版本 ${translations.version} 与 catalog 版本 ${OXLINT_VERSION} 不一致`);
+  }
 
-for (const core of CORE_FILES) {
-  const path = resolve(srcDir, core.file);
-  const source = readFileSync(path, "utf8");
-  const output = scaffold(source, core);
-  if (output !== source) {
-    summary.changedFiles.push(core.file);
-    if (!args.check) {
-      writeFileSync(path, output, "utf8");
+  const docsByKey = new Map(
+    oxlintRulesCatalog.map(entry => [`${entry.group}:${entry.id}`, entry.docsUrl.replace(/\.html$/, "")]),
+  );
+
+  const summary: Summary = {
+    filled: 0,
+    kept: 0,
+    normalized: 0,
+    missing: [],
+    changedFiles: [],
+  };
+  const context: ScaffoldContext = { docsByKey, descriptions, translations, summary };
+
+  for (const core of CORE_FILES) {
+    const path = resolve(srcDir, core.file);
+    const source = readFileSync(path, "utf8");
+    const output = scaffold(source, core, context);
+    if (output !== source) {
+      summary.changedFiles.push(core.file);
+      if (!args.check) {
+        writeFileSync(path, output, "utf8");
+      }
     }
+  }
+
+  console.log(`FILLED=${summary.filled}`);
+  console.log(`KEPT=${summary.kept}`);
+  console.log(`SEE_NORMALIZED=${summary.normalized}`);
+  console.log(`MISSING=${summary.missing.length}`);
+  for (const item of summary.missing) {
+    console.log(`  ${item}`);
+  }
+  console.log(`CHANGED_FILES=${summary.changedFiles.length}${summary.changedFiles.length === 0 ? "" : ` (${summary.changedFiles.join(", ")})`}`);
+
+  if (args.check && (summary.missing.length > 0 || summary.changedFiles.length > 0)) {
+    process.exitCode = 1;
   }
 }
 
-console.log(`FILLED=${summary.filled}`);
-console.log(`KEPT=${summary.kept}`);
-console.log(`SEE_NORMALIZED=${summary.normalized}`);
-console.log(`MISSING=${summary.missing.length}`);
-for (const item of summary.missing) {
-  console.log(`  ${item}`);
-}
-console.log(`CHANGED_FILES=${summary.changedFiles.length}${summary.changedFiles.length === 0 ? "" : ` (${summary.changedFiles.join(", ")})`}`);
-
-if (args.check && (summary.missing.length > 0 || summary.changedFiles.length > 0)) {
-  process.exitCode = 1;
-}
-
-function scaffold (source: string, core: CoreFile): string {
+function scaffold (source: string, core: CoreFile, context: ScaffoldContext): string {
   const lines = source.split("\n");
   const output: string[] = [];
   let index = 0;
@@ -122,7 +147,7 @@ function scaffold (source: string, core: CoreFile): string {
     const indent = key[1] ?? "  ";
     const id = key[2] ?? "";
     const keyLabel = `${core.file}:${id}`;
-    const docsUrl = docsByKey.get(`${core.group}:${id}`);
+    const docsUrl = context.docsByKey.get(`${core.group}:${id}`);
     if (!docsUrl) {
       throw new Error(`${keyLabel} 在 catalog 中缺少 docsUrl`);
     }
@@ -130,11 +155,11 @@ function scaffold (source: string, core: CoreFile): string {
     const block = /^\s*\*\/$/.test(output.at(-1) ?? "") ? takeBlock(output, keyLabel) : null;
     const current = block === null ? null : block.tags;
     if (current !== null && current.see !== docsUrl) {
-      summary.normalized++;
+      context.summary.normalized++;
     }
     const next: DocTags = {
-      desc: resolveDesc(current?.desc, id, keyLabel),
-      descEN: resolveDescEN(current?.descEN, descriptions.rules[id]?.en, keyLabel),
+      desc: resolveDesc(current?.desc, id, keyLabel, context),
+      descEN: resolveDescEN(current?.descEN, context.descriptions.rules[id]?.en, keyLabel, context.summary),
       see: docsUrl,
     };
     const rendered = renderTags(indent, next);
@@ -187,21 +212,21 @@ function takeBlock (pending: string[], keyLabel: string): { tags: DocTags; lengt
   return { tags, length: pending.length - openIndex };
 }
 
-function resolveDesc (current: string | undefined, id: string, keyLabel: string): string {
+function resolveDesc (current: string | undefined, id: string, keyLabel: string, context: ScaffoldContext): string {
   if (current !== undefined && current.trim() !== "" && !current.includes("TODO")) {
-    summary.kept++;
+    context.summary.kept++;
     return current;
   }
-  const translated = translations?.rules[id]?.trim();
+  const translated = context.translations?.rules[id]?.trim();
   if (translated !== undefined && translated !== "") {
-    summary.filled++;
+    context.summary.filled++;
     return translated;
   }
-  summary.missing.push(`${keyLabel} 缺少中文 @desc`);
+  context.summary.missing.push(`${keyLabel} 缺少中文 @desc`);
   return "TODO";
 }
 
-function resolveDescEN (current: string | undefined, fetched: string | undefined, keyLabel: string): string {
+function resolveDescEN (current: string | undefined, fetched: string | undefined, keyLabel: string, summary: Summary): string {
   if (current !== undefined && current.trim() !== "" && !current.includes("TODO")) {
     return current;
   }

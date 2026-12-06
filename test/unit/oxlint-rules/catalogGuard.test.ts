@@ -1,28 +1,28 @@
 import { pawoverOxlint } from "@pawover/kit-oxlint-rules";
 import type { PawoverOxlintOptions, PawoverOxlintRuleMap } from "@pawover/kit-oxlint-rules";
 import { describe, expect, it } from "vitest";
-import antfuCoreRules from "../../../packages/eslint-rules/src/core.antfu.ts";
 import importCoreRules from "../../../packages/eslint-rules/src/core.imports.ts";
-import importsSortCoreRules from "../../../packages/eslint-rules/src/core.importsSort.ts";
 import javascriptCoreRules from "../../../packages/eslint-rules/src/core.javascript.ts";
 import reactCoreRules from "../../../packages/eslint-rules/src/core.react.ts";
 import reactHooksCoreRules from "../../../packages/eslint-rules/src/core.reactHooks.ts";
-import stylisticCoreRules from "../../../packages/eslint-rules/src/core.stylistic.ts";
 import typescriptCoreRules from "../../../packages/eslint-rules/src/core.typescript.ts";
 import vueCoreRules from "../../../packages/eslint-rules/src/core.vue.ts";
-import vueTemplateCoreRules from "../../../packages/eslint-rules/src/core.vueTemplate.ts";
 import { oxlintRulesCatalog } from "../../../packages/oxlint-rules/src/catalog.ts";
 import { importRules } from "../../../packages/oxlint-rules/src/core.imports.ts";
 import { javascriptRules } from "../../../packages/oxlint-rules/src/core.javascript.ts";
 import { reactRules } from "../../../packages/oxlint-rules/src/core.react.ts";
 import { typescriptRules } from "../../../packages/oxlint-rules/src/core.typescript.ts";
 import { vueRules } from "../../../packages/oxlint-rules/src/core.vue.ts";
+import { assertNoDeprecatedRules } from "../../../packages/oxlint-rules/scripts/deprecatedGuard.mts";
+import { REACT_ESLINT_KEYS, surveyEslintMapping } from "../../../packages/oxlint-rules/scripts/ruleMappings.mts";
+import type { EslintMapping, EslintTables } from "../../../packages/oxlint-rules/scripts/ruleMappings.mts";
 
 type CatalogEntry = (typeof oxlintRulesCatalog)[number];
 type Group = "javascript" | "typescript" | "import" | "vue" | "react";
 
 const GROUPS: Group[] = ["javascript", "typescript", "import", "vue", "react"];
 
+// 外部契约期望：关闭项在 5 个组的分组计数（合计 155 条），不从生成脚本的 SCOPE_COUNTS 派生。
 const OFF_COUNTS: Record<Group, number> = { javascript: 70, typescript: 73, import: 3, vue: 7, react: 2 };
 
 const CORE_RULES: Record<Group, PawoverOxlintRuleMap> = {
@@ -33,25 +33,12 @@ const CORE_RULES: Record<Group, PawoverOxlintRuleMap> = {
   vue: vueRules,
 };
 
-const ESLINT_RULE_TABLES: Record<Group, Record<string, unknown>> = {
+const ESLINT_RULE_TABLES: EslintTables = {
   javascript: javascriptCoreRules,
   typescript: typescriptCoreRules,
   import: importCoreRules,
   vue: vueCoreRules,
   react: { ...reactCoreRules, ...reactHooksCoreRules },
-};
-
-// stylistic / antfu / importSort / vueTemplate 无 oxlint 原生对应，生成脚本不消费其关闭项。
-const ESLINT_ONLY_TABLES: Record<"stylistic" | "antfu" | "importSort" | "vueTemplate", Record<string, unknown>> = {
-  stylistic: stylisticCoreRules,
-  antfu: antfuCoreRules,
-  importSort: importsSortCoreRules,
-  vueTemplate: vueTemplateCoreRules,
-};
-
-const REACT_ESLINT_KEYS: Record<string, string> = {
-  "react/no-children-prop": "react/jsx-no-children-prop",
-  "react/void-use-memo": "react-hooks/void-use-memo",
 };
 
 const CROSS_GROUP_IDS: Record<string, [Group, Group]> = {
@@ -95,35 +82,16 @@ function isOffSeverity (value: unknown): boolean {
   return severity === 0 || severity === "off";
 }
 
-function lookupEslint (group: Group, key: string): { group: Group; rule: string; value: unknown } | null {
-  const value = ESLINT_RULE_TABLES[group][key];
-  return value === undefined ? null : { group, rule: key, value };
-}
-
-function surveyEslint (id: string): { group: Group; rule: string; value: unknown } | null {
+function surveyEslint (id: string): EslintMapping | null {
   const separator = id.indexOf("/");
   if (separator === -1) {
     return null;
   }
-  const scope = id.slice(0, separator);
-  const name = id.slice(separator + 1);
 
-  if (scope === "eslint" || scope === "oxc") {
-    return lookupEslint("javascript", name);
-  }
-  if (scope === "typescript") {
-    return lookupEslint("typescript", `typescript/${name}`) ?? lookupEslint("typescript", name);
-  }
-  if (scope === "import") {
-    return lookupEslint("import", `import/${name}`);
-  }
-  if (scope === "vue") {
-    return lookupEslint("vue", `vue/${name}`);
-  }
-  if (scope === "react") {
-    return lookupEslint("react", REACT_ESLINT_KEYS[`react/${name}`] ?? `react/${name}`);
-  }
-  return null;
+  return surveyEslintMapping(
+    { scope: id.slice(0, separator), value: id.slice(separator + 1) },
+    ESLINT_RULE_TABLES,
+  );
 }
 
 function derivedOffKeys (): string[] {
@@ -173,14 +141,11 @@ describe("oxlint catalog guards", () => {
     expect(coreOffKeys().sort()).toEqual(catalogOffKeys().sort());
   });
 
-  it("does not derive off rows from eslint-only tables", () => {
-    const derived = new Set(derivedOffKeys());
-    const eslintOnlyKeys = Object.entries(ESLINT_ONLY_TABLES).flatMap(([group, rules]) =>
-      Object.keys(rules).map(rule => `${group}:${rule}`),
-    );
-
-    for (const key of eslintOnlyKeys) {
-      expect(derived.has(key), key).toBe(false);
+  it("matches every catalog eslint mapping to the eslint core tables", () => {
+    for (const entry of oxlintRulesCatalog) {
+      expect(entry.eslint, entry.id).toEqual(
+        surveyEslintMapping({ scope: entry.scope, value: entry.name }, ESLINT_RULE_TABLES),
+      );
     }
   });
 
@@ -244,5 +209,24 @@ describe("oxlint catalog guards", () => {
       const id = key.slice(key.indexOf(":") + 1);
       expect(rules[id], id).toBe(0);
     }
+  });
+});
+
+describe("upstream deprecated guard", () => {
+  const deprecatedRule = { scope: "eslint", value: "no-debugger", deprecated: false };
+
+  it("throws for a rule carrying the deprecated field", () => {
+    expect(() => assertNoDeprecatedRules([deprecatedRule], "1.96.0")).toThrow(/oxlint 1\.96\.0/);
+    expect(() => assertNoDeprecatedRules([deprecatedRule], "1.96.0")).toThrow(/eslint\/no-debugger/);
+  });
+
+  it("points at the current spec in the guard message", () => {
+    expect(() => assertNoDeprecatedRules([deprecatedRule], "1.96.0")).toThrow(
+      "oxlint 1.96.0 的 --rules 输出新增 deprecated 字段（eslint/no-debugger）；先更新 Spec #113 / T4 的 deprecated 口径再重新生成。",
+    );
+  });
+
+  it("accepts rules without the deprecated field", () => {
+    expect(() => assertNoDeprecatedRules([{ scope: "eslint", value: "no-debugger" }], "1.96.0")).not.toThrow();
   });
 });

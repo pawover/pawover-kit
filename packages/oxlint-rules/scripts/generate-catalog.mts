@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
-import type { PawoverOxlintCategory, PawoverOxlintRuleConfig, PawoverOxlintRuleMap } from "../src/config.ts";
+import type { PawoverOxlintCategory, PawoverOxlintRuleMap } from "../src/config.ts";
 import { importRules } from "../src/core.imports.ts";
 import { javascriptRules } from "../src/core.javascript.ts";
 import { jestRules } from "../src/core.jest.ts";
@@ -17,6 +17,9 @@ import { typescriptRules } from "../src/core.typescript.ts";
 import { unicornRules } from "../src/core.unicorn.ts";
 import { vitestRules } from "../src/core.vitest.ts";
 import { vueRules } from "../src/core.vue.ts";
+import { assertNoDeprecatedRules } from "./deprecatedGuard.mts";
+import { surveyEslintMapping } from "./ruleMappings.mts";
+import type { EslintMapping, EslintTables } from "./ruleMappings.mts";
 
 type CatalogGroup =
   | "javascript"
@@ -34,8 +37,6 @@ type CatalogGroup =
   | "promise"
   | "react-perf";
 
-type EslintGroup = "javascript" | "typescript" | "import" | "vue" | "react";
-
 interface RuleMetadata {
   scope: string;
   value: string;
@@ -44,20 +45,6 @@ interface RuleMetadata {
   default: boolean;
   docs_url: string;
   [field: string]: unknown;
-}
-
-interface EslintMapping {
-  group: EslintGroup;
-  rule: string;
-  value: PawoverOxlintRuleConfig;
-}
-
-interface EslintTables {
-  javascript: Record<string, unknown>;
-  typescript: Record<string, unknown>;
-  import: Record<string, unknown>;
-  vue: Record<string, unknown>;
-  react: Record<string, unknown>;
 }
 
 interface CatalogEntry {
@@ -237,11 +224,6 @@ const CORE_TABLES: Readonly<Record<CatalogGroup, PawoverOxlintRuleMap>> = {
   "react-perf": reactPerfRules,
 };
 
-const REACT_ESLINT_KEYS: Record<string, string> = {
-  "react/no-children-prop": "react/jsx-no-children-prop",
-  "react/void-use-memo": "react-hooks/void-use-memo",
-};
-
 /**
  * 比对已提交快照、实时上游与规则表的差异
  *
@@ -404,13 +386,7 @@ function readUpstreamRules (): { version: string; rules: RuleMetadata[] } {
 
   const rules = JSON.parse(result.stdout) as RuleMetadata[];
 
-  for (const rule of rules) {
-    if ("deprecated" in rule) {
-      throw new Error(
-        `oxlint ${oxlintPackage.version} 的 --rules 输出新增 deprecated 字段；先更新 Spec #107 的 deprecated 口径再重新生成。`,
-      );
-    }
-  }
+  assertNoDeprecatedRules(rules, oxlintPackage.version);
 
   return { version: oxlintPackage.version, rules };
 }
@@ -465,38 +441,6 @@ function normalizePlugin (scope: string): string {
     return scope;
   }
   throw new Error(`未知的 oxlint scope：${scope}`);
-}
-
-function surveyEslintMapping (rule: RuleMetadata, tables: EslintTables): EslintMapping | null {
-  const { scope, value: name } = rule;
-  if (scope === "eslint" || scope === "oxc") {
-    return lookupEslint("javascript", name, tables);
-  }
-  if (scope === "typescript") {
-    return lookupEslint("typescript", `typescript/${name}`, tables) ?? lookupEslint("typescript", name, tables);
-  }
-  if (scope === "import") {
-    return lookupEslint("import", `import/${name}`, tables);
-  }
-  if (scope === "vue") {
-    return lookupEslint("vue", `vue/${name}`, tables);
-  }
-  if (scope === "react") {
-    return lookupEslint("react", REACT_ESLINT_KEYS[`react/${name}`] ?? `react/${name}`, tables);
-  }
-  return null;
-}
-
-function lookupEslint (group: EslintGroup, key: string, tables: EslintTables): EslintMapping | null {
-  const value = tables[group][key];
-  if (value === undefined) {
-    return null;
-  }
-  return {
-    group,
-    rule: key,
-    value: value as PawoverOxlintRuleConfig,
-  };
 }
 
 function naturalGroupOf (rule: RuleMetadata): CatalogGroup {
@@ -572,7 +516,6 @@ import type { PawoverOxlintCategory, PawoverOxlintRuleConfig } from "./config.ts
 export const OXLINT_VERSION = ${JSON.stringify(version)};
 export const UNIQUE_RULES = ${upstreamCount};
 export const ROW_COUNT = ${rows.length};
-export const GENERATED_COMMAND = ${JSON.stringify(command)};
 
 export interface OxlintCatalogEntry {
   group: string;

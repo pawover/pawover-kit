@@ -414,7 +414,7 @@ export const javascriptRules: PawoverOxlintRuleMap = {
   "oxc/bad-replace-all-arg": 2,
   /**
    * @desc 检查多余或逻辑上不可能成立的比较
-   * @descEN Checks for redundant or logically impossible comparisons. This includes:
+   * @descEN Checks for redundant or logically impossible comparisons.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/oxc/const-comparisons
    */
   "oxc/const-comparisons": 2,
@@ -988,7 +988,7 @@ export const javascriptRules: PawoverOxlintRuleMap = {
   // Style
   /**
    * @desc 强制或禁止箭头函数体使用花括号
-   * @descEN This rule can enforce or disallow the use of braces around arrow function body. Arrow functions can use either:
+   * @descEN This rule can enforce or disallow the use of braces around arrow function bodies.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/eslint/arrow-body-style
    */
   "eslint/arrow-body-style": 0,

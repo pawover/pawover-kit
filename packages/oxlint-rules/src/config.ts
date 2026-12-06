@@ -12,6 +12,7 @@ import { typescriptRules } from "./core.typescript.ts";
 import { unicornRules } from "./core.unicorn.ts";
 import { vitestRules } from "./core.vitest.ts";
 import { vueRules } from "./core.vue.ts";
+import { GROUP_ORDER, type PawoverOxlintRuleGroup } from "./groupOrder.ts";
 
 /**
  * Oxlint 内置插件名
@@ -292,26 +293,7 @@ interface PawoverOxlintGroupDefinition {
   rules: PawoverOxlintRuleMap;
 }
 
-const GROUP_ORDER = [
-  "javascript",
-  "typescript",
-  "import",
-  "react",
-  "vue",
-  "jest",
-  "vitest",
-  "unicorn",
-  "jsxA11y",
-  "jsdoc",
-  "nextjs",
-  "node",
-  "promise",
-  "reactPerf",
-] as const;
-
-type PawoverOxlintGroupKey = (typeof GROUP_ORDER)[number];
-
-const GROUP_DEFINITIONS: Readonly<Record<PawoverOxlintGroupKey, PawoverOxlintGroupDefinition>> = {
+const GROUP_DEFINITIONS: Readonly<Record<PawoverOxlintRuleGroup, PawoverOxlintGroupDefinition>> = {
   javascript: {
     plugins: ["eslint", "oxc"],
     rules: javascriptRules,

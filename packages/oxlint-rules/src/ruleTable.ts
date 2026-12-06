@@ -13,32 +13,9 @@ import { unicornRules } from "./core.unicorn.ts";
 import { vitestRules } from "./core.vitest.ts";
 import { vueRules } from "./core.vue.ts";
 import type { PawoverOxlintRuleConfig, PawoverOxlintRuleMap, PawoverOxlintSeverity } from "./config.ts";
+import { GROUP_ORDER, type PawoverOxlintRuleGroup } from "./groupOrder.ts";
 
-/**
- * 规则组标识
- *
- * `javascript` 聚合 `eslint` 与 `oxc`，其余组与 Oxlint 插件一一对应。
- *
- * @example
- * ```ts
- * const group: PawoverOxlintRuleGroup = "jsxA11y";
- * ```
- */
-export type PawoverOxlintRuleGroup =
-  | "javascript"
-  | "typescript"
-  | "import"
-  | "react"
-  | "vue"
-  | "jest"
-  | "vitest"
-  | "unicorn"
-  | "jsxA11y"
-  | "jsdoc"
-  | "nextjs"
-  | "node"
-  | "promise"
-  | "reactPerf";
+export type { PawoverOxlintRuleGroup };
 
 /**
  * 单个组的规则表
@@ -109,23 +86,6 @@ export interface PawoverOxlintRuleTableDiff {
   /** 规则表存在、上游缺失的键 */
   removed: string[];
 }
-
-const GROUP_ORDER: readonly PawoverOxlintRuleGroup[] = [
-  "javascript",
-  "typescript",
-  "import",
-  "react",
-  "vue",
-  "jest",
-  "vitest",
-  "unicorn",
-  "jsxA11y",
-  "jsdoc",
-  "nextjs",
-  "node",
-  "promise",
-  "reactPerf",
-];
 
 const CATALOG_GROUP_ALIASES: Readonly<Record<string, PawoverOxlintRuleGroup>> = {
   "jsx-a11y": "jsxA11y",

@@ -39,7 +39,7 @@ export const nextjsRules: PawoverOxlintRuleMap = {
   "nextjs/no-assign-module-variable": 2,
   /**
    * @desc 禁止在 Next.js 客户端组件中使用 async 函数
-   * @descEN Prevents the use of async functions for client components in Next.js applications. This rule checks for any async function that:
+   * @descEN Prevents the use of async functions for client components in Next.js applications.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/nextjs/no-async-client-component
    */
   "nextjs/no-async-client-component": 2,

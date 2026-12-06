@@ -1,7 +1,7 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
-import { oxlintRulesCatalog } from "../../../packages/oxlint-rules/src/catalog.ts";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { describe, expect, it, vi } from "vitest";
+import { OXLINT_VERSION, oxlintRulesCatalog } from "../../../packages/oxlint-rules/src/catalog.ts";
 
 interface CoreFile {
   file: string;
@@ -76,6 +76,13 @@ describe("core 表 JSDoc", () => {
     }
   });
 
+  it("ends each English @descEN without a colon", () => {
+    for (const entry of entries) {
+      const descEN = entry.tags[1]?.slice("@descEN ".length) ?? "";
+      expect(descEN, label(entry)).not.toMatch(/[:：]$/);
+    }
+  });
+
   it("points @see at the catalog docsUrl without .html", () => {
     for (const entry of entries) {
       const expected = DOCS_BY_KEY.get(`${entry.group}:${entry.id}`);
@@ -88,6 +95,48 @@ describe("core 表 JSDoc", () => {
 function label (entry: ParsedEntry): string {
   return `${entry.file}:${entry.id}`;
 }
+
+describe("generator scripts", () => {
+  const SCRIPT_DIR = "packages/oxlint-rules/scripts";
+  const SCRIPTS = ["descriptions.mts", "scaffold-core.mts"];
+
+  function scriptSource (file: string): string {
+    return readFileSync(resolve(SCRIPT_DIR, file), "utf8");
+  }
+
+  it("guards the entry point behind import.meta.main", () => {
+    for (const file of SCRIPTS) {
+      expect(scriptSource(file), file).toContain("if (import.meta.main) {");
+    }
+  });
+
+  it("keeps the catalog scope unwrapped by a no-op ternary", () => {
+    expect(scriptSource("descriptions.mts")).not.toMatch(/scope === "jsx_a11y" \? "jsx_a11y"/);
+  });
+
+  it("imports both scripts without touching the network or the cache directory", async () => {
+    mkdirSync(".cache", { recursive: true });
+    const cacheDir = mkdtempSync(join(".cache", "oxlint-descriptions-"));
+    const cachePath = join(cacheDir, `${OXLINT_VERSION}.json`);
+    const coreFiles = CORE_FILES.map(core => resolve("packages/oxlint-rules/src", core.file));
+    const before = coreFiles.map(file => readFileSync(file, "utf8"));
+    const fetchMock = vi.fn(() => Promise.reject(new Error("network disabled")));
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubEnv("OXLINT_DESCRIPTIONS_CACHE_DIR", cacheDir);
+    try {
+      await import("../../../packages/oxlint-rules/scripts/descriptions.mts");
+      await import("../../../packages/oxlint-rules/scripts/scaffold-core.mts");
+
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(existsSync(cachePath)).toBe(false);
+      expect(coreFiles.map(file => readFileSync(file, "utf8"))).toEqual(before);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+      rmSync(cacheDir, { force: true, recursive: true });
+    }
+  });
+});
 
 function parseCoreFile (core: CoreFile): ParsedEntry[] {
   const source = readFileSync(resolve("packages/oxlint-rules/src", core.file), "utf8");

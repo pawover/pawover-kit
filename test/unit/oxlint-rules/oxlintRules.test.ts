@@ -9,7 +9,6 @@ import javascriptCoreRules from "../../../packages/eslint-rules/src/core.javascr
 import importCoreRules from "../../../packages/eslint-rules/src/core.imports.ts";
 import reactCoreRules from "../../../packages/eslint-rules/src/core.react.ts";
 import reactHooksCoreRules from "../../../packages/eslint-rules/src/core.reactHooks.ts";
-import stylisticCoreRules from "../../../packages/eslint-rules/src/core.stylistic.ts";
 import typescriptCoreRules from "../../../packages/eslint-rules/src/core.typescript.ts";
 import vueCoreRules from "../../../packages/eslint-rules/src/core.vue.ts";
 import vueTemplateCoreRules from "../../../packages/eslint-rules/src/core.vueTemplate.ts";
@@ -28,7 +27,6 @@ const NATIVE_RULE_PREFIXES = ["eslint/", "oxc/", "typescript/", "import/", "reac
 const coreRules = {
   javascript: javascriptCoreRules as Record<string, unknown>,
   typescript: typescriptCoreRules as Record<string, unknown>,
-  stylistic: stylisticCoreRules as Record<string, unknown>,
   import: importCoreRules as Record<string, unknown>,
   vue: vueCoreRules as Record<string, unknown>,
   react: { ...reactCoreRules, ...reactHooksCoreRules } as Record<string, unknown>,

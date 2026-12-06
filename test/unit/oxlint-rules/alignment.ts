@@ -33,7 +33,6 @@ export const alignment: Record<string, AlignmentSample[]> = {
       ],
     },
   ],
-  stylistic: [],
   import: [
     { oxlint: "import/no-duplicates", eslint: "import/no-duplicates", value: 2 },
   ],

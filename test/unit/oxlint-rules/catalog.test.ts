@@ -2,12 +2,20 @@ import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import importCoreRules from "../../../packages/eslint-rules/src/core.imports.ts";
+import javascriptCoreRules from "../../../packages/eslint-rules/src/core.javascript.ts";
+import reactCoreRules from "../../../packages/eslint-rules/src/core.react.ts";
+import reactHooksCoreRules from "../../../packages/eslint-rules/src/core.reactHooks.ts";
+import typescriptCoreRules from "../../../packages/eslint-rules/src/core.typescript.ts";
+import vueCoreRules from "../../../packages/eslint-rules/src/core.vue.ts";
 import {
   OXLINT_VERSION,
   ROW_COUNT,
   UNIQUE_RULES,
   oxlintRulesCatalog,
 } from "../../../packages/oxlint-rules/src/catalog.ts";
+import { surveyEslintMapping } from "../../../packages/oxlint-rules/scripts/ruleMappings.mts";
+import type { EslintTables } from "../../../packages/oxlint-rules/scripts/ruleMappings.mts";
 
 interface OxlintRuleMetadata {
   scope: string;
@@ -33,6 +41,13 @@ if (upstreamResult.status !== 0) {
 
 const upstreamRules = JSON.parse(upstreamResult.stdout) as OxlintRuleMetadata[];
 const catalogById = new Map(oxlintRulesCatalog.map(entry => [entry.id, entry]));
+const ESLINT_RULE_TABLES: EslintTables = {
+  javascript: javascriptCoreRules,
+  typescript: typescriptCoreRules,
+  import: importCoreRules,
+  vue: vueCoreRules,
+  react: { ...reactCoreRules, ...reactHooksCoreRules },
+};
 
 const SCOPE_COUNTS: Record<string, number> = {
   eslint: 187,
@@ -110,6 +125,7 @@ describe("oxlint rules catalog", () => {
         defaultLevel: rule.default ? "warn" : null,
         deprecated: false,
         docsUrl: rule.docs_url,
+        eslint: surveyEslintMapping(rule, ESLINT_RULE_TABLES),
       });
     }
   });

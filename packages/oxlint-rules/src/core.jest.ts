@@ -57,7 +57,7 @@ export const jestRules: PawoverOxlintRuleMap = {
   "jest/require-to-throw-message": 2,
   /**
    * @desc 校验 describe() 的第二个参数为合法回调
-   * @descEN This rule validates that the second parameter of a describe() function is a callback function. This callback function:
+   * @descEN This rule validates that the second parameter of a describe() function is a callback function.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/jest/valid-describe-callback
    */
   "jest/valid-describe-callback": 2,
@@ -96,7 +96,7 @@ export const jestRules: PawoverOxlintRuleMap = {
   // Style
   /**
    * @desc 要求统一使用 it 或 test 定义测试
-   * @descEN Jest allows you to choose how you want to define your tests, using the it or the test keywords, with multiple permutations for each:
+   * @descEN Jest allows you to choose how you want to define your tests, using the it or the test keywords, with multiple permutations for each. This rule enforces a consistent style.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/jest/consistent-test-it
    */
   "jest/consistent-test-it": 0,
@@ -228,7 +228,7 @@ export const jestRules: PawoverOxlintRuleMap = {
   "jest/padding-around-after-each-blocks": 0,
   /**
    * @desc 要求测试框架函数前后保留空行，聚合各组 padding 规则
-   * @descEN This rule enforces padding around test framework functions. It combines the behavior of these rules:
+   * @descEN This rule enforces padding around test framework functions. It combines the behavior of the individual padding rules.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/jest/padding-around-all
    */
   "jest/padding-around-all": 0,
@@ -270,7 +270,7 @@ export const jestRules: PawoverOxlintRuleMap = {
   "jest/prefer-called-with": 0,
   /**
    * @desc 要求用内置比较 matcher 替代手工比较
-   * @descEN This rule checks for comparisons in tests that could be replaced with one of the following built-in comparison matchers:
+   * @descEN This rule checks for comparisons in tests that could be replaced with one of the built-in comparison matchers.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/jest/prefer-comparison-matcher
    */
   "jest/prefer-comparison-matcher": 0,
@@ -396,7 +396,7 @@ export const jestRules: PawoverOxlintRuleMap = {
   "jest/prefer-todo": 0,
   /**
    * @desc 禁止在测试文件顶层或 describe 体内直接写表达式
-   * @descEN This rule flags any expression that is either at the toplevel of a test file or directly within the body of a describe, except for the following:
+   * @descEN This rule flags any expression that is either at the toplevel of a test file or directly within the body of a describe, except for a few allowed expression statements.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/jest/require-hook
    */
   "jest/require-hook": 0,

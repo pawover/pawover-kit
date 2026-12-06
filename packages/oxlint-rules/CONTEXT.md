@@ -18,7 +18,7 @@ _Avoid_: 配置生成器（那是 `generateOxlintConfig` 的职责）
 
 #### 关闭基线（Off Baseline）
 
-`rules` 的运行时起点：始终由 214 条常驻 `eslint` + `oxc` 规则写 `0`，从 `core.javascript.ts` 的键派生，不新增数据。无组、组关闭与 `rules: false` 都落到该基线，因此「组关闭 = off」对无法从 `plugins` 移除的 `eslint` 也成立；开启组表值覆盖基线。
+`rules` 的运行时起点：始终由 214 条常驻 `eslint` + `oxc` 规则写 `0`，从 `core.javascript.ts` 的键派生，不新增数据。无组或组 `false` / 缺省时不合并任何组表，`rules` 即该基线；组 `rules: false` 落到该基线后，其独占规则保持 `0`、跨组规则由其它规则开启的组覆盖。因此「组关闭 = off」对无法从 `plugins` 移除的 `eslint` 也成立；开启组表值覆盖基线。
 _Avoid_: 空 `rules`（不再表达关闭，`eslint` 默认仍会生效）
 
 #### 分组覆盖（Group Overrides）
@@ -57,7 +57,7 @@ _Avoid_: 映射表（已取消逐条映射设计）
 
 #### 差异清单（Difference List）
 
-文档中按组给出的「原生可对齐 / 无原生对应」说明。只列组级数量与代表项，不做逐条规则对照表，也不设跨包自动守卫。
+文档按 14 个正式组给出与 eslint-rules 的对齐差异，只列组级数量与代表项，不做逐条规则对照表，也不设跨包自动守卫。组 `false` / 缺省不注册插件、不输出规则；组 `rules: false` 时插件保留、该组独占规则写 `0`，13 条跨组规则（8 条 `javascript` ↔ `typescript`、5 条 `javascript` ↔ `vue`）按并集由其它规则开启的组决定，不因单组关闭被撤销。预设不输出 `categories`（14 组规则已全部显式）。
 _Avoid_: 一致性保证（两套 linter 独立升级，允许漂移）
 
 ### 生成与集成

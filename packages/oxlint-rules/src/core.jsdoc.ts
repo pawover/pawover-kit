@@ -119,13 +119,13 @@ export const jsdocRules: PawoverOxlintRuleMap = {
   // Restriction
   /**
    * @desc 检查 @access 标签使用允许的取值
-   * @descEN Checks that @access tags use one of the following values:
+   * @descEN Checks that @access tags use one of the allowed values.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/jsdoc/check-access
    */
   "jsdoc/check-access": 0,
   /**
    * @desc 要求指定标签不包含任何内容
-   * @descEN Expects the following tags to be empty of any content:
+   * @descEN Expects certain JSDoc tags to be empty of any content.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/jsdoc/empty-tags
    */
   "jsdoc/empty-tags": 0,

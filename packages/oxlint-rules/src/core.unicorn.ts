@@ -69,7 +69,7 @@ export const unicornRules: PawoverOxlintRuleMap = {
   "unicorn/no-useless-length-check": 2,
   /**
    * @desc 禁止下列场景中多余的展开语法
-   * @descEN Disallows using spread syntax in following, unnecessary cases:
+   * @descEN Disallows using spread syntax in unnecessary cases.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-useless-spread
    */
   "unicorn/no-useless-spread": 2,
@@ -124,7 +124,7 @@ export const unicornRules: PawoverOxlintRuleMap = {
   "unicorn/no-confusing-array-with": 0,
   /**
    * @desc 禁止对 ECMAScript 内置构造函数使用 instanceof
-   * @descEN Disallows the use of instanceof with ECMAScript built-in constructors because:
+   * @descEN Disallows the use of instanceof with ECMAScript built-in constructors because it can fail for values created in another realm.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-instanceof-builtins
    */
   "unicorn/no-instanceof-builtins": 0,
@@ -728,7 +728,7 @@ export const unicornRules: PawoverOxlintRuleMap = {
   "unicorn/prefer-logical-operator-over-ternary": 0,
   /**
    * @desc 要求使用现代 DOM API
-   * @descEN Enforces the use of:
+   * @descEN Enforces the use of modern DOM APIs instead of legacy ones.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-modern-dom-apis
    */
   "unicorn/prefer-modern-dom-apis": 0,
@@ -824,7 +824,7 @@ export const unicornRules: PawoverOxlintRuleMap = {
   "unicorn/switch-case-break-position": 0,
   /**
    * @desc 要求文本编码标识符使用一致的大小写
-   * @descEN This rule enforces consistent casing for text encoding identifiers, specifically:
+   * @descEN This rule enforces consistent casing for text encoding identifiers.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/unicorn/text-encoding-identifier-case
    */
   "unicorn/text-encoding-identifier-case": 0,

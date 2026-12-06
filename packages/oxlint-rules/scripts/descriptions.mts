@@ -5,7 +5,8 @@
  *
  * 先取官方文档 `docsUrl` 页面 “What it does” 段的首个段落；页面缺失、锚点缺失或文本不像句子时，
  * 回退 `oxlint_v1.96.0` tag 的 Rust 源码 `declare_oxc_lint!` 文档注释。结果按 `oxlint 版本 + 规则 id`
- * 缓存在根 `node_modules/.cache/oxlint-descriptions/`，不进入版本库；抓取失败与需人工补的规则在结束时列出。
+ * 缓存在根 `node_modules/.cache/oxlint-descriptions/`（可用 `OXLINT_DESCRIPTIONS_CACHE_DIR` 覆盖），不进入版本库；
+ * 抓取失败与需人工补的规则在结束时列出。
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -30,54 +31,58 @@ interface DescriptionCache {
 }
 
 const scriptDir = import.meta.dirname;
-const cacheDir = resolve(scriptDir, "../../../node_modules/.cache/oxlint-descriptions");
+const cacheDir = process.env["OXLINT_DESCRIPTIONS_CACHE_DIR"]
+  || resolve(scriptDir, "../../../node_modules/.cache/oxlint-descriptions");
 const cachePath = resolve(cacheDir, `${OXLINT_VERSION}.json`);
 const rustTag = `oxlint_v${OXLINT_VERSION}`;
 const rustBase = `https://raw.githubusercontent.com/oxc-project/oxc/${rustTag}/crates/oxc_linter/src/rules`;
-const args = parseArgs(process.argv.slice(2));
-const concurrency = args.concurrency ?? 8;
 
-const uniqueRules = new Map<string, { docsUrl: string; scope: string; name: string }>();
-for (const entry of oxlintRulesCatalog) {
-  if (!uniqueRules.has(entry.id)) {
-    uniqueRules.set(entry.id, {
-      docsUrl: entry.docsUrl,
-      scope: entry.scope === "jsx_a11y" ? "jsx_a11y" : entry.scope,
-      name: entry.name,
-    });
-  }
+if (import.meta.main) {
+  await main();
 }
 
-const existing = readCache();
-const rules: Record<string, DescriptionEntry> = args.force ? {} : { ...existing.rules };
-const pending = [...uniqueRules.entries()].filter(([id, rule]) => !isSettled(rules[id], rule.docsUrl));
+async function main (): Promise<void> {
+  const args = parseArgs(process.argv.slice(2));
+  const concurrency = args.concurrency ?? 8;
 
-const results = await mapLimit(pending, concurrency, async ([id, rule]) => {
-  const docs = await describeFromDocs(rule.docsUrl);
-  if (docs.entry) {
-    return [id, { ...docs.entry, url: rule.docsUrl }] as const;
+  const uniqueRules = new Map<string, { docsUrl: string; scope: string; name: string }>();
+  for (const entry of oxlintRulesCatalog) {
+    if (!uniqueRules.has(entry.id)) {
+      uniqueRules.set(entry.id, { docsUrl: entry.docsUrl, scope: entry.scope, name: entry.name });
+    }
   }
-  const rustEntry = await describeFromRust(rule.scope, rule.name);
-  if (rustEntry) {
-    return [id, { ...rustEntry, url: rule.docsUrl, note: `docs ${docs.issue}` }] as const;
-  }
-  return [id, {
-    url: rule.docsUrl,
-    en: "",
-    source: null,
-    needsManual: true,
-    reason: `docs ${docs.issue}，Rust 源码未取到可用描述`,
-  } satisfies DescriptionEntry] as const;
-});
 
-for (const [id, entry] of results) {
-  rules[id] = entry;
+  const existing = readCache();
+  const rules: Record<string, DescriptionEntry> = args.force ? {} : { ...existing.rules };
+  const pending = [...uniqueRules.entries()].filter(([id, rule]) => !isSettled(rules[id], rule.docsUrl));
+
+  const results = await mapLimit(pending, concurrency, async ([id, rule]) => {
+    const docs = await describeFromDocs(rule.docsUrl);
+    if (docs.entry) {
+      return [id, { ...docs.entry, url: rule.docsUrl }] as const;
+    }
+    const rustEntry = await describeFromRust(rule.scope, rule.name);
+    if (rustEntry) {
+      return [id, { ...rustEntry, url: rule.docsUrl, note: `docs ${docs.issue}` }] as const;
+    }
+    return [id, {
+      url: rule.docsUrl,
+      en: "",
+      source: null,
+      needsManual: true,
+      reason: `docs ${docs.issue}，Rust 源码未取到可用描述`,
+    } satisfies DescriptionEntry] as const;
+  });
+
+  for (const [id, entry] of results) {
+    rules[id] = entry;
+  }
+
+  const cache: DescriptionCache = { version: OXLINT_VERSION, rules: sortRecord(rules) };
+  mkdirSync(cacheDir, { recursive: true });
+  writeFileSync(cachePath, `${JSON.stringify(cache, null, 2)}\n`, "utf8");
+  report(cache, uniqueRules.size);
 }
-
-const cache: DescriptionCache = { version: OXLINT_VERSION, rules: sortRecord(rules) };
-mkdirSync(cacheDir, { recursive: true });
-writeFileSync(cachePath, `${JSON.stringify(cache, null, 2)}\n`, "utf8");
-report(cache);
 
 async function describeFromDocs (docsUrl: string): Promise<{ entry: DescriptionBody | null; issue: string }> {
   const html = await fetchText(docsUrl);
@@ -273,7 +278,7 @@ function parseArgs (argv: string[]): { force: boolean; concurrency?: number } {
   return parsed;
 }
 
-function report (cache: DescriptionCache): void {
+function report (cache: DescriptionCache, total: number): void {
   const bySource = { docs: 0, rust: 0, none: 0 };
   const manual: string[] = [];
   const fallback: string[] = [];
@@ -287,7 +292,7 @@ function report (cache: DescriptionCache): void {
     }
   }
   console.log(`OXLINT_VERSION=${cache.version}`);
-  console.log(`DESCRIBED=${Object.keys(cache.rules).length}/${uniqueRules.size}`);
+  console.log(`DESCRIBED=${Object.keys(cache.rules).length}/${total}`);
   console.log(`FROM_DOCS=${bySource.docs}`);
   console.log(`FROM_RUST=${bySource.rust}`);
   console.log(`MISSING=${bySource.none}`);
