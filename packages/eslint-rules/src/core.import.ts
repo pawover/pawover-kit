@@ -3,7 +3,7 @@
  *
  * 规则名 → 严重级别/配置的映射：`import` 组经预设工厂（`src/config.ts`）装配进 flat config，注册名 `import`。
  */
-const rules = {
+export const importRules = {
   /**
    * @desc 强制类型导入的标记风格保持一致（顶级或内联）
    * @descEN Enforce consistent style for type-only import specifiers (top-level vs inline)
@@ -62,6 +62,3 @@ const rules = {
    */
   "import/prefer-default-export": 0,
 };
-
-export { rules };
-export default rules;

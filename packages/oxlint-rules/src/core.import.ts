@@ -3,7 +3,7 @@ import type { PawoverOxlintRuleMap } from "./config.ts";
 /**
  * `import` 组原生规则表（oxlint 1.96.0）
  *
- * 覆盖 `import` 插件全部 33 条规则，按 category 分段；既有预设值原样保留，其余按 Oxlint 默认。
+ * 覆盖 `import` 插件全部 33 条规则，按 category 分段；`import/no-empty-named-blocks`、`import/no-self-import`、`import/no-cycle` 为人工显式开启，其余行沿用既有预设与 Oxlint 默认口径。
  */
 export const importRules: PawoverOxlintRuleMap = {
   // Correctness
@@ -31,7 +31,7 @@ export const importRules: PawoverOxlintRuleMap = {
    * @descEN Enforces that named import blocks are not empty.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/import/no-empty-named-blocks
    */
-  "import/no-empty-named-blocks": 0,
+  "import/no-empty-named-blocks": 2,
   /**
    * @desc 禁止用命名导出的名称作为默认导入的局部名称
    * @descEN Reports use of an exported name as the locally imported name of a default export. This happens when an imported default export is assigned a name that conflicts with a named export from the same module.
@@ -49,7 +49,7 @@ export const importRules: PawoverOxlintRuleMap = {
    * @descEN Forbids a module from importing itself. This can sometimes happen accidentally, especially during refactoring.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/import/no-self-import
    */
-  "import/no-self-import": 0,
+  "import/no-self-import": 2,
   /**
    * @desc 禁止仅执行副作用而不赋值的导入
    * @descEN This rule aims to remove modules with side-effects by reporting when a module is imported but not assigned.
@@ -87,7 +87,7 @@ export const importRules: PawoverOxlintRuleMap = {
    * @descEN Disallow cyclic dependencies. The rule ensures that there is no resolvable path back to this module via its dependencies.
    * @see https://oxc.rs/docs/guide/usage/linter/rules/import/no-cycle
    */
-  "import/no-cycle": 0,
+  "import/no-cycle": 2,
   /**
    * @desc 禁止模块使用默认导出
    * @descEN Disallow modules from having default exports.

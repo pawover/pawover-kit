@@ -1,8 +1,9 @@
-import { importRules } from "./core.imports.ts";
+import type { PawoverOxlintRuleConfig, PawoverOxlintRuleMap, PawoverOxlintSeverity } from "./config.ts";
+import { importRules } from "./core.import.ts";
 import { javascriptRules } from "./core.javascript.ts";
+import { jestRules } from "./core.jest.ts";
 import { jsdocRules } from "./core.jsdoc.ts";
 import { jsxA11yRules } from "./core.jsxA11y.ts";
-import { jestRules } from "./core.jest.ts";
 import { nextjsRules } from "./core.nextjs.ts";
 import { nodeRules } from "./core.node.ts";
 import { promiseRules } from "./core.promise.ts";
@@ -12,7 +13,6 @@ import { typescriptRules } from "./core.typescript.ts";
 import { unicornRules } from "./core.unicorn.ts";
 import { vitestRules } from "./core.vitest.ts";
 import { vueRules } from "./core.vue.ts";
-import type { PawoverOxlintRuleConfig, PawoverOxlintRuleMap, PawoverOxlintSeverity } from "./config.ts";
 import { GROUP_ORDER, type PawoverOxlintRuleGroup } from "./groupOrder.ts";
 
 export type { PawoverOxlintRuleGroup };
@@ -39,7 +39,7 @@ export interface PawoverOxlintRuleTable {
  *
  * @example
  * ```ts
- * const stats: PawoverOxlintRuleTableStats = { rowCount: 899, uniqueCount: 886, zeroCount: 519, effectiveCount: 367 };
+ * const stats: PawoverOxlintRuleTableStats = { rowCount: 899, uniqueCount: 886, zeroCount: 516, effectiveCount: 370 };
  * ```
  */
 export interface PawoverOxlintRuleTableStats {
@@ -139,7 +139,7 @@ export const allRuleTables: readonly PawoverOxlintRuleTable[] = GROUP_ORDER.map(
  * @example
  * ```ts
  * const stats = summarizeRuleTables();
- * // { rowCount: 899, uniqueCount: 886, zeroCount: 519, effectiveCount: 367 }
+ * // { rowCount: 899, uniqueCount: 886, zeroCount: 516, effectiveCount: 370 }
  * ```
  */
 export function summarizeRuleTables (

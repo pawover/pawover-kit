@@ -7,7 +7,7 @@ import preset from "./preset.ts";
  * 模板规则见 `core.vueTemplate.ts`。
  */
 
-const rules = {
+export const vueRules = {
   // Base Rules
   /**
    * @desc 防止 JSX 模板中使用的变量被 no-unused-vars 误报
@@ -727,6 +727,3 @@ const rules = {
    */
   "vue/template-curly-spacing": 2,
 };
-
-export { rules };
-export default rules;

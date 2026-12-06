@@ -3,7 +3,7 @@
  *
  * 规则名 → 严重级别/配置的映射：`reactHooks` 组经预设工厂（`src/config.ts`）装配进 flat config，注册名 `react-hooks`。
  */
-const rules = {
+export const reactHooksRules = {
   /**
    * @desc 验证 Hooks 依赖数组包含所有必要的依赖
    * @descEN Validates that dependency arrays for React hooks contain all necessary dependencies
@@ -113,6 +113,3 @@ const rules = {
    */
   "react-hooks/void-use-memo": 0,
 };
-
-export { rules };
-export default rules;

@@ -57,15 +57,15 @@ describe("site oxlint-rules 分组统计", () => {
     }
   });
 
-  it("生效列行计合计 380、去重后 367，并在文档中标出口径", () => {
+  it("生效列行计合计 383、去重后 370，并在文档中标出口径", () => {
     const stats = summarizeRuleTables();
     const rowTotal = documentedRows().reduce((sum, row) => sum + row.effective, 0);
 
-    expect(rowTotal).toBe(380);
-    expect(stats.effectiveCount).toBe(367);
+    expect(rowTotal).toBe(383);
+    expect(stats.effectiveCount).toBe(370);
     expect(stats.uniqueCount).toBe(886);
-    expect(stats.zeroCount).toBe(519);
-    expect(DOC).toContain("`生效` 列合计 380 行");
-    expect(DOC).toContain("886 个规则键 / 367 生效 / 519 零值");
+    expect(stats.zeroCount).toBe(516);
+    expect(DOC).toContain("`生效` 列合计 383 行");
+    expect(DOC).toContain("886 个规则键 / 370 生效 / 516 零值");
   });
 });

@@ -19,7 +19,7 @@ interface ParsedEntry {
 const CORE_FILES: CoreFile[] = [
   { file: "core.javascript.ts", group: "javascript", rows: 214 },
   { file: "core.typescript.ts", group: "typescript", rows: 121 },
-  { file: "core.imports.ts", group: "import", rows: 33 },
+  { file: "core.import.ts", group: "import", rows: 33 },
   { file: "core.react.ts", group: "react", rows: 85 },
   { file: "core.vue.ts", group: "vue", rows: 51 },
   { file: "core.jest.ts", group: "jest", rows: 66 },

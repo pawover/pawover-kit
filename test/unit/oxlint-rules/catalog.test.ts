@@ -2,20 +2,21 @@ import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import importCoreRules from "../../../packages/eslint-rules/src/core.imports.ts";
-import javascriptCoreRules from "../../../packages/eslint-rules/src/core.javascript.ts";
-import reactCoreRules from "../../../packages/eslint-rules/src/core.react.ts";
-import reactHooksCoreRules from "../../../packages/eslint-rules/src/core.reactHooks.ts";
-import typescriptCoreRules from "../../../packages/eslint-rules/src/core.typescript.ts";
-import vueCoreRules from "../../../packages/eslint-rules/src/core.vue.ts";
+import { importRules as importCoreRules } from "../../../packages/eslint-rules/src/core.import.ts";
+import { javascriptRules as javascriptCoreRules } from "../../../packages/eslint-rules/src/core.javascript.ts";
+import { reactRules as reactCoreRules } from "../../../packages/eslint-rules/src/core.react.ts";
+import { reactHooksRules as reactHooksCoreRules } from "../../../packages/eslint-rules/src/core.reactHooks.ts";
+import { typescriptRules as typescriptCoreRules } from "../../../packages/eslint-rules/src/core.typescript.ts";
+import { vueRules as vueCoreRules } from "../../../packages/eslint-rules/src/core.vue.ts";
+import type { EslintTables } from "../../../packages/oxlint-rules/scripts/ruleMappings.mts";
+import { surveyEslintMapping } from "../../../packages/oxlint-rules/scripts/ruleMappings.mts";
+import { loadEslintTables } from "../../../packages/oxlint-rules/scripts/generate-catalog.mts";
 import {
   OXLINT_VERSION,
   ROW_COUNT,
   UNIQUE_RULES,
   oxlintRulesCatalog,
 } from "../../../packages/oxlint-rules/src/catalog.ts";
-import { surveyEslintMapping } from "../../../packages/oxlint-rules/scripts/ruleMappings.mts";
-import type { EslintTables } from "../../../packages/oxlint-rules/scripts/ruleMappings.mts";
 
 interface OxlintRuleMetadata {
   scope: string;
@@ -166,5 +167,16 @@ describe("oxlint rules catalog", () => {
       expect(Object.keys(entry).sort()).toEqual(ENTRY_FIELDS);
       expect(entry.deprecated).toBe(false);
     }
+  });
+});
+
+describe("catalog generator eslint tables", () => {
+  it("loads each eslint core table through its named export", async () => {
+    const tables = await loadEslintTables();
+
+    for (const [group, table] of Object.entries(tables)) {
+      expect(Object.keys(table).length, group).toBeGreaterThan(0);
+    }
+    expect(tables).toEqual(ESLINT_RULE_TABLES);
   });
 });

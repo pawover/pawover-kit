@@ -1,13 +1,13 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { PawoverOxlintRuleConfig, PawoverOxlintRuleMap } from "../../../packages/oxlint-rules/src/config.ts";
 import { oxlintRulesCatalog } from "../../../packages/oxlint-rules/src/catalog.ts";
-import { importRules } from "../../../packages/oxlint-rules/src/core.imports.ts";
+import type { PawoverOxlintRuleConfig, PawoverOxlintRuleMap } from "../../../packages/oxlint-rules/src/config.ts";
+import { importRules } from "../../../packages/oxlint-rules/src/core.import.ts";
 import { javascriptRules } from "../../../packages/oxlint-rules/src/core.javascript.ts";
+import { jestRules } from "../../../packages/oxlint-rules/src/core.jest.ts";
 import { jsdocRules } from "../../../packages/oxlint-rules/src/core.jsdoc.ts";
 import { jsxA11yRules } from "../../../packages/oxlint-rules/src/core.jsxA11y.ts";
-import { jestRules } from "../../../packages/oxlint-rules/src/core.jest.ts";
 import { nextjsRules } from "../../../packages/oxlint-rules/src/core.nextjs.ts";
 import { nodeRules } from "../../../packages/oxlint-rules/src/core.node.ts";
 import { promiseRules } from "../../../packages/oxlint-rules/src/core.promise.ts";
@@ -17,13 +17,13 @@ import { typescriptRules } from "../../../packages/oxlint-rules/src/core.typescr
 import { unicornRules } from "../../../packages/oxlint-rules/src/core.unicorn.ts";
 import { vitestRules } from "../../../packages/oxlint-rules/src/core.vitest.ts";
 import { vueRules } from "../../../packages/oxlint-rules/src/core.vue.ts";
-import {
-  allRuleTables,
-  diffRuleTables,
-  groupRuleTables,
-  summarizeRuleTables,
-} from "../../../packages/oxlint-rules/src/ruleTable.ts";
 import type { PawoverOxlintRuleGroup, PawoverOxlintRuleTable } from "../../../packages/oxlint-rules/src/ruleTable.ts";
+import {
+    allRuleTables,
+    diffRuleTables,
+    groupRuleTables,
+    summarizeRuleTables,
+} from "../../../packages/oxlint-rules/src/ruleTable.ts";
 
 interface GroupFixture {
   group: PawoverOxlintRuleGroup;
@@ -38,7 +38,7 @@ interface GroupFixture {
 const GROUPS: GroupFixture[] = [
   { group: "javascript", catalogGroup: "javascript", file: "core.javascript.ts", rules: javascriptRules, rows: 214, effective: 131, zero: 83 },
   { group: "typescript", catalogGroup: "typescript", file: "core.typescript.ts", rules: typescriptRules, rows: 121, effective: 44, zero: 77 },
-  { group: "import", catalogGroup: "import", file: "core.imports.ts", rules: importRules, rows: 33, effective: 8, zero: 25 },
+  { group: "import", catalogGroup: "import", file: "core.import.ts", rules: importRules, rows: 33, effective: 11, zero: 22 },
   { group: "react", catalogGroup: "react", file: "core.react.ts", rules: reactRules, rows: 85, effective: 45, zero: 40 },
   { group: "vue", catalogGroup: "vue", file: "core.vue.ts", rules: vueRules, rows: 51, effective: 42, zero: 9 },
   { group: "jest", catalogGroup: "jest", file: "core.jest.ts", rules: jestRules, rows: 66, effective: 12, zero: 54 },
@@ -328,6 +328,13 @@ const PRESET_VALUES: Record<string, PawoverOxlintRuleConfig> = {
 
 const PRESET_GROUPS = new Set(Object.keys(PRESET_VALUES).map(key => key.slice(0, key.indexOf(":"))));
 
+// oxlint import 组显式开启、eslint 侧无对应规则的预设偏离。
+const IMPORT_ENABLED_EXTRAS: Record<string, PawoverOxlintRuleConfig> = {
+  "import:import/no-empty-named-blocks": 2,
+  "import:import/no-self-import": 2,
+  "import:import/no-cycle": 2,
+};
+
 function coreSource (file: string): string {
   return readFileSync(resolve("packages/oxlint-rules/src", file), "utf8");
 }
@@ -388,8 +395,8 @@ describe("core rule tables", () => {
     expect(summarizeRuleTables()).toEqual({
       rowCount: 899,
       uniqueCount: 886,
-      effectiveCount: 367,
-      zeroCount: 519,
+      effectiveCount: 370,
+      zeroCount: 516,
     });
   });
 
@@ -510,7 +517,7 @@ describe("core rule tables", () => {
     }
   });
 
-  it("derives the five preset groups from preset, eslint-off and correctness", () => {
+  it("derives the five preset groups from preset, import extras, eslint-off and correctness", () => {
     const presetGroups = oxlintRulesCatalog.filter(entry => PRESET_GROUPS.has(entry.group));
 
     expect(presetGroups).toHaveLength(504);
@@ -518,9 +525,11 @@ describe("core rule tables", () => {
       const key = `${entry.group}:${entry.id}`;
       const expected = Object.hasOwn(PRESET_VALUES, key)
         ? PRESET_VALUES[key]
-        : entry.eslint !== null && severityOf(entry.eslint.value) === 0
-          ? 0
-          : entry.category === "correctness" ? 2 : 0;
+        : Object.hasOwn(IMPORT_ENABLED_EXTRAS, key)
+          ? IMPORT_ENABLED_EXTRAS[key]
+          : entry.eslint !== null && severityOf(entry.eslint.value) === 0
+            ? 0
+            : entry.category === "correctness" ? 2 : 0;
 
       expect(groupRuleTables[RULE_GROUP_BY_CATALOG[entry.group]][entry.id], key).toEqual(expected);
     }

@@ -51,7 +51,7 @@ interface ScaffoldContext {
 const CORE_FILES: CoreFile[] = [
   { file: "core.javascript.ts", group: "javascript" },
   { file: "core.typescript.ts", group: "typescript" },
-  { file: "core.imports.ts", group: "import" },
+  { file: "core.import.ts", group: "import" },
   { file: "core.react.ts", group: "react" },
   { file: "core.vue.ts", group: "vue" },
   { file: "core.jest.ts", group: "jest" },

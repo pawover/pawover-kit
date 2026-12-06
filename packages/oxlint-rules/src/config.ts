@@ -1,8 +1,8 @@
-import { importRules } from "./core.imports.ts";
+import { importRules } from "./core.import.ts";
 import { javascriptRules } from "./core.javascript.ts";
+import { jestRules } from "./core.jest.ts";
 import { jsdocRules } from "./core.jsdoc.ts";
 import { jsxA11yRules } from "./core.jsxA11y.ts";
-import { jestRules } from "./core.jest.ts";
 import { nextjsRules } from "./core.nextjs.ts";
 import { nodeRules } from "./core.node.ts";
 import { promiseRules } from "./core.promise.ts";

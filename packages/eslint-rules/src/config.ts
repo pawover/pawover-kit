@@ -1,16 +1,16 @@
 import { ArrayUtil } from "@pawover/kit-utils";
 import type { Linter } from "eslint";
 import { composer, type FlatConfigComposer } from "eslint-flat-config-utils";
-import antfuRules from "./core.antfu.ts";
-import importRules from "./core.imports.ts";
-import importSortRules from "./core.importsSort.ts";
-import javascriptRules from "./core.javascript.ts";
-import reactRules from "./core.react.ts";
-import reactHooksRules from "./core.reactHooks.ts";
-import stylisticRules from "./core.stylistic.ts";
-import typescriptRules from "./core.typescript.ts";
-import vueRules from "./core.vue.ts";
-import vueTemplateRules from "./core.vueTemplate.ts";
+import { antfuRules } from "./core.antfu.ts";
+import { importRules } from "./core.import.ts";
+import { importSortRules } from "./core.importSort.ts";
+import { javascriptRules } from "./core.javascript.ts";
+import { reactRules } from "./core.react.ts";
+import { reactHooksRules } from "./core.reactHooks.ts";
+import { stylisticRules } from "./core.stylistic.ts";
+import { typescriptRules } from "./core.typescript.ts";
+import { vueRules } from "./core.vue.ts";
+import { vueTemplateRules } from "./core.vueTemplate.ts";
 import { GLOB_EXCLUDE } from "./globExclude.ts";
 import { GLOB_JSX, GLOB_SOURCE, GLOB_TYPESCRIPT, GLOB_VUE } from "./globs.ts";
 import { plugins, reactTypeCheckedNames, reactTypeCheckedOff, reactWithoutTypeChecked } from "./plugins.ts";
@@ -194,7 +194,7 @@ function addGroup (configs: PawoverESLintConfigLayer[], options: RulesGroupOptio
     files: [...options.files],
     rules: {
       ...options.ruleMap,
-      ...(options.overrides ?? {}),
+      ...options.overrides,
     },
   });
 }
@@ -611,7 +611,7 @@ function resolveVueNamingShortcuts (options: Partial<PawoverESLintVueOptions>): 
 function mergeGroupOverrides (shortcutRules: PawoverESLintRuleMap, overrides: PawoverESLintRuleMap | undefined): PawoverESLintRuleMap | undefined {
   const merged = {
     ...shortcutRules,
-    ...(overrides ?? {}),
+    ...overrides,
   };
 
   return Object.keys(merged).length > 0
@@ -738,7 +738,7 @@ export function pawoverESLint (
     : undefined;
   const typescriptParserOptions = {
     projectService: true,
-    ...(typescriptOptions.parserOptions ?? {}),
+    ...typescriptOptions.parserOptions,
     ...(extraFileExtensions === undefined
       ? {}
       : { extraFileExtensions }),
@@ -762,7 +762,7 @@ export function pawoverESLint (
         sourceType: "module",
         parserOptions: {
           ecmaFeatures: { jsx: true },
-          ...(javascriptOptions.parserOptions ?? {}),
+          ...javascriptOptions.parserOptions,
         },
       },
     });
@@ -774,7 +774,7 @@ export function pawoverESLint (
       files: [...sourceFiles],
       rules: {
         ...javascript,
-        ...(javascriptOptions.overrides ?? {}),
+        ...javascriptOptions.overrides,
       },
     });
   }
@@ -805,7 +805,7 @@ export function pawoverESLint (
         files: [...typescriptRuleFiles],
         rules: {
           ...typescript,
-          ...(typescriptOptions.overrides ?? {}),
+          ...typescriptOptions.overrides,
         },
       });
       if (typescriptOptions.overridesTypeAware) {
@@ -897,7 +897,7 @@ export function pawoverESLint (
             : reactTypeCheckedOff),
           ...reactCompilerRules.off,
           ...reactCompilerRules.on,
-          ...(reactOptions.overrides ?? {}),
+          ...reactOptions.overrides,
         },
       });
       if (enableTypescript) {
@@ -906,7 +906,7 @@ export function pawoverESLint (
           files: [...reactTypeAwareFiles],
           rules: {
             ...reactTypeCheckedRules,
-            ...(reactOptions.overridesTypeAware ?? {}),
+            ...reactOptions.overridesTypeAware,
           },
         });
       }
@@ -959,7 +959,7 @@ export function pawoverESLint (
             ? resolveVueNamingShortcuts(vueOptions)
             : {}),
           ...Object.fromEntries(templateOverrideEntries),
-          ...(vueTemplateOptions.overrides ?? {}),
+          ...vueTemplateOptions.overrides,
         },
       });
     }

@@ -5,7 +5,7 @@
  * 包含同时作用于 script 与 template 的混合规则。
  */
 
-const rules = {
+export const vueTemplateRules = {
   // Base Rules
   /**
    * @desc 识别模板中 HTML 注释里的 eslint-disable / eslint-enable 指令
@@ -889,6 +889,3 @@ const rules = {
    */
   "vue/quote-props": [2, "consistent-as-needed"],
 };
-
-export { rules };
-export default rules;

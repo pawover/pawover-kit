@@ -14,7 +14,7 @@
  * ];
  * ```
  */
-const GLOB_EXCLUDE = [
+export const GLOB_EXCLUDE = [
   "**/node_modules",
   "**/dist",
   "**/package-lock.json",
@@ -48,5 +48,3 @@ const GLOB_EXCLUDE = [
   "**/auto-component?(s).d.ts",
   "**/auto-router?(s).d.ts",
 ];
-
-export { GLOB_EXCLUDE };

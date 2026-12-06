@@ -1,21 +1,21 @@
-import { pawoverOxlint } from "@pawover/kit-oxlint-rules";
 import type { PawoverOxlintOptions, PawoverOxlintRuleMap } from "@pawover/kit-oxlint-rules";
+import { pawoverOxlint } from "@pawover/kit-oxlint-rules";
 import { describe, expect, it } from "vitest";
-import importCoreRules from "../../../packages/eslint-rules/src/core.imports.ts";
-import javascriptCoreRules from "../../../packages/eslint-rules/src/core.javascript.ts";
-import reactCoreRules from "../../../packages/eslint-rules/src/core.react.ts";
-import reactHooksCoreRules from "../../../packages/eslint-rules/src/core.reactHooks.ts";
-import typescriptCoreRules from "../../../packages/eslint-rules/src/core.typescript.ts";
-import vueCoreRules from "../../../packages/eslint-rules/src/core.vue.ts";
+import { importRules as importCoreRules } from "../../../packages/eslint-rules/src/core.import.ts";
+import { javascriptRules as javascriptCoreRules } from "../../../packages/eslint-rules/src/core.javascript.ts";
+import { reactRules as reactCoreRules } from "../../../packages/eslint-rules/src/core.react.ts";
+import { reactHooksRules as reactHooksCoreRules } from "../../../packages/eslint-rules/src/core.reactHooks.ts";
+import { typescriptRules as typescriptCoreRules } from "../../../packages/eslint-rules/src/core.typescript.ts";
+import { vueRules as vueCoreRules } from "../../../packages/eslint-rules/src/core.vue.ts";
+import { assertNoDeprecatedRules } from "../../../packages/oxlint-rules/scripts/deprecatedGuard.mts";
+import type { EslintMapping, EslintTables } from "../../../packages/oxlint-rules/scripts/ruleMappings.mts";
+import { REACT_ESLINT_KEYS, surveyEslintMapping } from "../../../packages/oxlint-rules/scripts/ruleMappings.mts";
 import { oxlintRulesCatalog } from "../../../packages/oxlint-rules/src/catalog.ts";
-import { importRules } from "../../../packages/oxlint-rules/src/core.imports.ts";
+import { importRules } from "../../../packages/oxlint-rules/src/core.import.ts";
 import { javascriptRules } from "../../../packages/oxlint-rules/src/core.javascript.ts";
 import { reactRules } from "../../../packages/oxlint-rules/src/core.react.ts";
 import { typescriptRules } from "../../../packages/oxlint-rules/src/core.typescript.ts";
 import { vueRules } from "../../../packages/oxlint-rules/src/core.vue.ts";
-import { assertNoDeprecatedRules } from "../../../packages/oxlint-rules/scripts/deprecatedGuard.mts";
-import { REACT_ESLINT_KEYS, surveyEslintMapping } from "../../../packages/oxlint-rules/scripts/ruleMappings.mts";
-import type { EslintMapping, EslintTables } from "../../../packages/oxlint-rules/scripts/ruleMappings.mts";
 
 type CatalogEntry = (typeof oxlintRulesCatalog)[number];
 type Group = "javascript" | "typescript" | "import" | "vue" | "react";
@@ -195,7 +195,7 @@ describe("oxlint catalog guards", () => {
 
   it("keeps the import and vue groups at their contract key and zero counts", () => {
     expect(Object.keys(rulesOf({ import: true }))).toHaveLength(247);
-    expect(zeroKeys({ import: true })).toHaveLength(239);
+    expect(zeroKeys({ import: true })).toHaveLength(236);
     expect(Object.keys(rulesOf({ vue: true }))).toHaveLength(260);
     expect(zeroKeys({ vue: true })).toHaveLength(218);
   });

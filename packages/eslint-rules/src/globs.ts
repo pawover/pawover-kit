@@ -10,7 +10,7 @@
  * const files = [...GLOB_SOURCE, GLOB_VUE];
  * ```
  */
-const GLOB_SOURCE = ["**/*.{js,cjs,mjs,jsx,ts,tsx}"];
+export const GLOB_SOURCE = ["**/*.{js,cjs,mjs,jsx,ts,tsx}"];
 
 /**
  * TypeScript 源文件（ts / tsx）
@@ -24,7 +24,7 @@ const GLOB_SOURCE = ["**/*.{js,cjs,mjs,jsx,ts,tsx}"];
  * const files = GLOB_TYPESCRIPT;
  * ```
  */
-const GLOB_TYPESCRIPT = ["**/*.{ts,tsx}"];
+export const GLOB_TYPESCRIPT = ["**/*.{ts,tsx}"];
 
 /**
  * Vue 单文件组件
@@ -36,7 +36,7 @@ const GLOB_TYPESCRIPT = ["**/*.{ts,tsx}"];
  * const files = [GLOB_VUE];
  * ```
  */
-const GLOB_VUE = "**/*.vue";
+export const GLOB_VUE = "**/*.vue";
 
 /**
  * JSX 组件文件
@@ -50,6 +50,4 @@ const GLOB_VUE = "**/*.vue";
  * const files = [GLOB_JSX];
  * ```
  */
-const GLOB_JSX = "**/*.jsx";
-
-export { GLOB_JSX, GLOB_SOURCE, GLOB_TYPESCRIPT, GLOB_VUE };
+export const GLOB_JSX = "**/*.jsx";

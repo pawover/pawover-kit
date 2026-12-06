@@ -3,26 +3,26 @@
   "baseline": "948686cbd56793d76e9585d18b4c63fe33073070",
   "items": {
     "skill:packages/eslint-rules/skills/eslint-preset/SKILL.md": {
-      "fingerprint": "7b04aef62815229e77adc5f7b2c2816c38973d34b9b09c09afbd0ebede105254",
+      "fingerprint": "bec092a8215f641b1fa073321ff34c8a10530930570107ea5e9ee0a5563b543d",
       "snapshot": {
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
-        "packages/eslint-rules/src/config.ts": "0cff3b3bbf1c18528e843092224ab9916005e9014c1bec89664a03fee4539d58",
-        "packages/eslint-rules/src/core.javascript.ts": "63f0ffb6f4800e40b6283f902694dfce3d0254fa83af31db6e5fe39b439b161e",
-        "packages/eslint-rules/src/core.react.ts": "2b9cf7c1c8bec0befd530dad2b082d0042f56453e9ce61961ff679d56a5f7666",
-        "packages/eslint-rules/src/core.stylistic.ts": "ef11d96e2179e46467dc19fa77efcb3f3c34f8ed0bcf156111c93986ad1a8785",
-        "packages/eslint-rules/src/core.typescript.ts": "29d3826fe0b4f223b1c37fba11ef9fee5a8769234b9e1935af502645df820e7c",
-        "packages/eslint-rules/src/core.vue.ts": "069bb54421974870f710f368cee10d731439b05ad959d30e487e6ae097639d18",
-        "packages/eslint-rules/src/globExclude.ts": "eb3f70c085e2ca04c89eabf5bfb3395fb098c07602de9d0edebaeba1ba4da92e",
-        "packages/eslint-rules/src/globs.ts": "bc51effa11c7c90fb1a94976438cf20efa5d3cf0ac8b4d66bbb59e1c8be20c65",
+        "packages/eslint-rules/src/config.ts": "4ed0be65f1588bca39dcdbafed5b9ba986d0ffb5aa74d1c721b8da0746f6d2aa",
+        "packages/eslint-rules/src/core.javascript.ts": "526b39dede35f86baef6b460fd43533c14f73f8e1b88ab2fa18a32990fb3d51e",
+        "packages/eslint-rules/src/core.react.ts": "76dcb3c3311553a0e48007e63a97d7558b6abe3283cea1c3098e7108de117708",
+        "packages/eslint-rules/src/core.stylistic.ts": "9593096399b8e4eae291b2084d3fccf8d0c7ead27e9c434c440b68cd2f78455f",
+        "packages/eslint-rules/src/core.typescript.ts": "f2b3879899647dce89368a18c6710fb5ed68d332fec741a9b08edfc7ee46c087",
+        "packages/eslint-rules/src/core.vue.ts": "43193c79032dd441b4726c2ceb403e28689885b5a7c2c706ea27945443c0e6a2",
+        "packages/eslint-rules/src/globExclude.ts": "0eff3dbdcc50a1b0b5f6f4d31de728c11e8bca8d5bedcc3710562d2547db4ef1",
+        "packages/eslint-rules/src/globs.ts": "d200bf2c02c3238fd9989d5762ae0cab8ed44bc98c1dab1524cfb1dc60f05425",
         "packages/eslint-rules/src/index.ts": "37eb587cdab247b64f5c22fd539a23baf395f1c8550cd59318528e164cddce36",
         "packages/eslint-rules/src/reactCompiler.ts": "038a11c0b137fe5d8ba36ab51d12f1324fae6beb7ac2efd4fbc9fe614779e2a1"
       },
-      "head": "b3925531300f7f9dda3413cb5e5fd3c62f03962c",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "eslint-rules comma-dangle 细化配置与仓库内尾随逗号同步，不改变 skills/kit 引导",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: packages/eslint-rules/src/core.stylistic.ts, packages/eslint-rules/src/index.ts, packages/eslint-rules/src/reactCompiler.ts at b3925531300f7f9dda3413cb5e5fd3c62f03962c"
+        "Changed: packages/eslint-rules/src/config.ts, packages/eslint-rules/src/core.javascript.ts, packages/eslint-rules/src/core.react.ts, packages/eslint-rules/src/core.stylistic.ts, packages/eslint-rules/src/core.typescript.ts, packages/eslint-rules/src/core.vue.ts, packages/eslint-rules/src/globExclude.ts, packages/eslint-rules/src/globs.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "skill:packages/hooks/skills/alova-hooks/SKILL.md": {
@@ -147,7 +147,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "28f51245e7fdeddd92295fc0d8152ba5530e5ee24e1bc77ef60c8d5093d7a9f4",
+      "fingerprint": "4cfda155bd2f98d51c5a8aff933e28eb062c44870effd6d51c192981987003c6",
       "snapshot": {
         "_artifacts/domain_map.yaml": "1cf9eb09ff3a4df848fafa2134f8a3858870236f242a03a6cbc1a58544949295",
         "_artifacts/skill_spec.md": "844506a60242c86adef69171fd19882805cd3ce9d6d101cda0907017c9ec80fb",
@@ -157,14 +157,14 @@
         "package.json": "68d339d1361ab1d1564b4b55f7c17db7295d8d191bee8a8fb721d5b18f0a2167",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
-        "packages/eslint-rules/src/config.ts": "0cff3b3bbf1c18528e843092224ab9916005e9014c1bec89664a03fee4539d58",
-        "packages/eslint-rules/src/core.javascript.ts": "63f0ffb6f4800e40b6283f902694dfce3d0254fa83af31db6e5fe39b439b161e",
-        "packages/eslint-rules/src/core.react.ts": "2b9cf7c1c8bec0befd530dad2b082d0042f56453e9ce61961ff679d56a5f7666",
-        "packages/eslint-rules/src/core.stylistic.ts": "ef11d96e2179e46467dc19fa77efcb3f3c34f8ed0bcf156111c93986ad1a8785",
-        "packages/eslint-rules/src/core.typescript.ts": "29d3826fe0b4f223b1c37fba11ef9fee5a8769234b9e1935af502645df820e7c",
-        "packages/eslint-rules/src/core.vue.ts": "069bb54421974870f710f368cee10d731439b05ad959d30e487e6ae097639d18",
-        "packages/eslint-rules/src/globExclude.ts": "eb3f70c085e2ca04c89eabf5bfb3395fb098c07602de9d0edebaeba1ba4da92e",
-        "packages/eslint-rules/src/globs.ts": "bc51effa11c7c90fb1a94976438cf20efa5d3cf0ac8b4d66bbb59e1c8be20c65",
+        "packages/eslint-rules/src/config.ts": "4ed0be65f1588bca39dcdbafed5b9ba986d0ffb5aa74d1c721b8da0746f6d2aa",
+        "packages/eslint-rules/src/core.javascript.ts": "526b39dede35f86baef6b460fd43533c14f73f8e1b88ab2fa18a32990fb3d51e",
+        "packages/eslint-rules/src/core.react.ts": "76dcb3c3311553a0e48007e63a97d7558b6abe3283cea1c3098e7108de117708",
+        "packages/eslint-rules/src/core.stylistic.ts": "9593096399b8e4eae291b2084d3fccf8d0c7ead27e9c434c440b68cd2f78455f",
+        "packages/eslint-rules/src/core.typescript.ts": "f2b3879899647dce89368a18c6710fb5ed68d332fec741a9b08edfc7ee46c087",
+        "packages/eslint-rules/src/core.vue.ts": "43193c79032dd441b4726c2ceb403e28689885b5a7c2c706ea27945443c0e6a2",
+        "packages/eslint-rules/src/globExclude.ts": "0eff3dbdcc50a1b0b5f6f4d31de728c11e8bca8d5bedcc3710562d2547db4ef1",
+        "packages/eslint-rules/src/globs.ts": "d200bf2c02c3238fd9989d5762ae0cab8ed44bc98c1dab1524cfb1dc60f05425",
         "packages/eslint-rules/src/index.ts": "37eb587cdab247b64f5c22fd539a23baf395f1c8550cd59318528e164cddce36",
         "packages/eslint-rules/src/reactCompiler.ts": "038a11c0b137fe5d8ba36ab51d12f1324fae6beb7ac2efd4fbc9fe614779e2a1",
         "packages/hooks/skills/alova-hooks/SKILL.md": "69f66a5e53b02b5c2e7a303aa144689a2ad470b5247f72e76d15a7c767a565ae",
@@ -217,11 +217,11 @@
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
         "skills/kit/SKILL.md": "ed3b3ada3c14ead962d017944bd223991b4ebb907a759677aae558566c8f0669"
       },
-      "head": "99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: package.json at 99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1"
+        "Changed: packages/eslint-rules/src/config.ts, packages/eslint-rules/src/core.javascript.ts, packages/eslint-rules/src/core.react.ts, packages/eslint-rules/src/core.stylistic.ts, packages/eslint-rules/src/core.typescript.ts, packages/eslint-rules/src/core.vue.ts, packages/eslint-rules/src/globExclude.ts, packages/eslint-rules/src/globs.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -1641,15 +1641,15 @@
       ]
     },
     "source:test/unit/eslint-rules/eslintRules.test.ts": {
-      "fingerprint": "6e5f4368b323467a5fc68b9d26de5f6d4cf97ce71a3af34dfa10af1f1344c616",
+      "fingerprint": "c8612c55a9af8ecfed955254d4c522a0b713ffdb8d0f018cb382eed144ce795f",
       "snapshot": {
-        "test/unit/eslint-rules/eslintRules.test.ts": "e6a7b990324b0b0fccad18c9fdb684506e5bf7f3d8048e643dae252c46740c96"
+        "test/unit/eslint-rules/eslintRules.test.ts": "cc4b5a2efc479161b7be1c6b5fe748f68bbc403216c126d9960357ac8a3f4273"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: test/unit/eslint-rules/eslintRules.test.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: test/unit/eslint-rules/eslintRules.test.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:.changeset/bump-eslint-plugins.md": {
@@ -2203,39 +2203,39 @@
       ]
     },
     "source:packages/eslint-rules/src/core.antfu.ts": {
-      "fingerprint": "4679e33cc713b887a5b477136a280f34df13aa6ef24771ace22ab4874fd984b8",
+      "fingerprint": "f37f3c0a6766d9313c59b33aa997e565fafe58f1a05d0763fad3aae1fee2082a",
       "snapshot": {
-        "packages/eslint-rules/src/core.antfu.ts": "762a79b3252572fdbf8a432dffa19c75c75c038ef9e5886f869d63452d7011ee"
+        "packages/eslint-rules/src/core.antfu.ts": "0b2c551371380107572215ab119c4591dab15c1533d812e4a6591b3aa7a915d2"
       },
-      "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: packages/eslint-rules/src/core.antfu.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
+        "Changed: packages/eslint-rules/src/core.antfu.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
-    "source:packages/eslint-rules/src/core.imports.ts": {
-      "fingerprint": "5ac7729936f2b69f2479ad94fb6fd2c5a12e36219ba83509b0d6012c9cbdfe81",
+    "source:packages/eslint-rules/src/core.import.ts": {
+      "fingerprint": "53c98edc1337b852785f01903cc24ab5c8be60da7a6f08648afb000ac3f8afca",
       "snapshot": {
-        "packages/eslint-rules/src/core.imports.ts": "105c8d4278f06eb7f06ec44607e46ac64d2c7cca35a6f65220ea87fbbc122bb3"
+        "packages/eslint-rules/src/core.import.ts": "631592081c95669be184ac8d58ba394e599be37d7f75a39363960fd4f29f5b0f"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: packages/eslint-rules/src/core.imports.ts at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: packages/eslint-rules/src/core.import.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:packages/eslint-rules/src/core.reactHooks.ts": {
-      "fingerprint": "cf219696cba9ab3029fa99a19bc71b174c86e16321087e06745718e32a6dc906",
+      "fingerprint": "27b75a433ba4263c0be589f6dc9a10ab8fa1effbf8b954fdfe6c6491225b6bc7",
       "snapshot": {
-        "packages/eslint-rules/src/core.reactHooks.ts": "f84e8fdd3ebb2cfc1d2eac40cb21786a1e5d24441c5d5522024bdf9644d69fff"
+        "packages/eslint-rules/src/core.reactHooks.ts": "5c54af0fd3158fa0db0ee03ea23d58251600bd48e264ba34fdcab915f3d5e1ba"
       },
-      "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: packages/eslint-rules/src/core.reactHooks.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
+        "Changed: packages/eslint-rules/src/core.reactHooks.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:packages/eslint-rules/src/plugins.ts": {
@@ -3369,15 +3369,15 @@
       ]
     },
     "source:packages/eslint-rules/src/core.vueTemplate.ts": {
-      "fingerprint": "d5b02700cab67ffcbf0831ae9045a0e8e9c8589227ef20a006f0d3dc62247d71",
+      "fingerprint": "c48a6c69e65f771187f9ed92324356e406e3fcd5763d471c69834eb5c0e13552",
       "snapshot": {
-        "packages/eslint-rules/src/core.vueTemplate.ts": "e385baf34ed6cafbd337c87fb3138a3eba4746c0c9ee68198a533dd01b2ba45c"
+        "packages/eslint-rules/src/core.vueTemplate.ts": "9b200e188530f8d9eafabd52700270f6d521a64035fe36eb031232cf254c4136"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "packages/eslint-rules/src/core.vueTemplate.ts"
+        "Changed: packages/eslint-rules/src/core.vueTemplate.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:packages/oxlint-rules/CONTEXT.md": {
@@ -3405,27 +3405,27 @@
       ]
     },
     "source:packages/oxlint-rules/src/config.ts": {
-      "fingerprint": "fb22d4b50f77d38f3eb7ef8d1c3b01ce4ece4a74f6dd528a9873c53a022e1b1f",
+      "fingerprint": "f271b3a8937075f4be6fbdf065677c9d1330be803ff4b78d8668c4e8d5dde31f",
       "snapshot": {
-        "packages/oxlint-rules/src/config.ts": "f10b6daeebd93f8778b9e93bf529f1cf751fcb60f52860718650d515c54d38f6"
+        "packages/oxlint-rules/src/config.ts": "a616ad9f9ea38f24c35f76475efd544b9cfbeb08a9f9839d1aa52b852b6ab1fd"
       },
-      "head": "7733fc8d4698935c6ba6dc77e0bbb6835d239efc",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "T4 清理 T1/T3 遗留建议：测试保真、脚本守卫、@descEN 与文档统计，不改变 skills/kit 的导入路径与用法引导",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: packages/oxlint-rules/src/config.ts at 7733fc8d4698935c6ba6dc77e0bbb6835d239efc"
+        "Changed: packages/oxlint-rules/src/config.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
-    "source:packages/oxlint-rules/src/core.imports.ts": {
-      "fingerprint": "063e6517684fbc46c0d1c8aae78028cc5050ed6c78b8ebc76b95f2d27ac982aa",
+    "source:packages/oxlint-rules/src/core.import.ts": {
+      "fingerprint": "4bdfcdebf27f30b3da0cdd2005e24b0097b42712e3981622f87ea57a1e5672a8",
       "snapshot": {
-        "packages/oxlint-rules/src/core.imports.ts": "46b96d9a73f94dc6c15cb0566fd0d5bed095537562e6026d67a6c940cd074540"
+        "packages/oxlint-rules/src/core.import.ts": "015ab649bb9e3ce085fb9fa12bdfeed7245965288347b412635d56ddba618a6f"
       },
-      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "reason": "本批为内部结构与规则表调整：eslint-rules 的 core.* 改名与具名导出、生成脚本改为按具名导出加载 eslint 规则表并导出 loadEslintTables 守卫入口、oxlint import 组三条规则（import/no-empty-named-blocks、import/no-self-import、import/no-cycle）由 0 显式开启为 2、新增加载守卫测试与 minor changeset；site/api/oxlint-rules.md 已同步 import 33/11/22 与 370 生效 / 516 零值，packages/oxlint-rules 无 skill、skills/kit 未描述具体规则值，skills/kit 用法引导未变。",
       "evidence": [
-        "Changed: packages/oxlint-rules/src/core.imports.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+        "Changed: packages/oxlint-rules/src/core.import.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:packages/oxlint-rules/src/core.javascript.ts": {
@@ -3873,15 +3873,15 @@
       ]
     },
     "source:site/api/oxlint-rules.md": {
-      "fingerprint": "0987d1c4861a26435dc4a59dbc91b5017eefd5991377e340f89b34ccf4f7e6b1",
+      "fingerprint": "1acde3095607fbbbe0f2a3ba3f4829c1cc4b2ef907f967fd50f310fff0a96ecc",
       "snapshot": {
-        "site/api/oxlint-rules.md": "bb9d1e2c86bcdc8fc32cd16c42e57664507ce82f39f19ce51cc3b8b2bfd0d59e"
+        "site/api/oxlint-rules.md": "0e2163d425ec015566a5b77849eb9522c37fbe0cc04f7299a4d4fbfb7a93617b"
       },
-      "head": "7733fc8d4698935c6ba6dc77e0bbb6835d239efc",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "T4 I2 文档措辞：区分 false/缺省、开启、rules:false 三态，不改变 skills/kit 引导",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: site/api/oxlint-rules.md at 7733fc8d4698935c6ba6dc77e0bbb6835d239efc"
+        "Changed: site/api/oxlint-rules.md at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:site/guide/quick-start.md": {
@@ -3981,15 +3981,15 @@
       ]
     },
     "source:test/unit/oxlint-rules/oxlintRules.test.ts": {
-      "fingerprint": "44ddfddf07754cf0019949fd75dcc8c601d7be478c0c1d5112776dc41f91a6b9",
+      "fingerprint": "1935ba808b601c889845ddea0b51d44a332aa3b8ac6a0e95543268e4294be6b9",
       "snapshot": {
-        "test/unit/oxlint-rules/oxlintRules.test.ts": "105672f2f67fdd9d2a93b64e948a12d68249fa7b53ee31d023bb57f5e9d2e855"
+        "test/unit/oxlint-rules/oxlintRules.test.ts": "690ab40f7a235e61395dde04706aea87d15583c88ef79347e742aa43727260bb"
       },
-      "head": "7733fc8d4698935c6ba6dc77e0bbb6835d239efc",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "T4 清理 T1/T3 遗留建议：测试保真、脚本守卫、@descEN 与文档统计，不改变 skills/kit 的导入路径与用法引导",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: test/unit/oxlint-rules/oxlintRules.test.ts at 7733fc8d4698935c6ba6dc77e0bbb6835d239efc"
+        "Changed: test/unit/oxlint-rules/oxlintRules.test.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:test/unit/vite-plugins/autoAssets.test.ts": {
@@ -4727,16 +4727,16 @@
         "Changed: .changeset/oxlint-rules-unsupported-namespace.md at c18e389beb11fb4191650cfa0a769a71059b9350"
       ]
     },
-    "source:packages/eslint-rules/src/core.importsSort.ts": {
-      "fingerprint": "9b3940475703e36a2a5b280e97312dcee86e9f2ec54fe872173fee3f1666a27e",
+    "source:packages/eslint-rules/src/core.importSort.ts": {
+      "fingerprint": "fc34830103922d0bc78b3af19b550162b8540ce14e31e1466bf3421656ef8677",
       "snapshot": {
-        "packages/eslint-rules/src/core.importsSort.ts": "fc59e1c7f3beb0da26e3d2498b3a4aa555657d184ed7a6e615abcb8caddbd0ee"
+        "packages/eslint-rules/src/core.importSort.ts": "fa68beb0d7e836596ac19a2327d3d9c77382cc61755a6667604da09ba931e192"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: packages/eslint-rules/src/core.importsSort.ts at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: packages/eslint-rules/src/core.importSort.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:.changeset/pre/eslint-rules-namespace.md": {
@@ -4860,15 +4860,15 @@
       ]
     },
     "source:packages/oxlint-rules/scripts/generate-catalog.mts": {
-      "fingerprint": "66ee35dbaa7a6c8b003d75e577a625f4cef95a59a42dd392bc3bf7af535b83ec",
+      "fingerprint": "161ccb68c181deb3ebc6a8ef978240e91aba6f445723e97a0850a1267170ed85",
       "snapshot": {
-        "packages/oxlint-rules/scripts/generate-catalog.mts": "753886b6631af5fcc2646ac33c5f7d86308cbf4a96c93520b2e043111d1ca2b8"
+        "packages/oxlint-rules/scripts/generate-catalog.mts": "66260a0b28f7479e45c35470b56faad5ac92b2d67b44ad1499ec1eb8748ba02e"
       },
-      "head": "7733fc8d4698935c6ba6dc77e0bbb6835d239efc",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "T4 清理 T1/T3 遗留建议：测试保真、脚本守卫、@descEN 与文档统计，不改变 skills/kit 的导入路径与用法引导",
+      "reason": "本批为内部结构与规则表调整：eslint-rules 的 core.* 改名与具名导出、生成脚本改为按具名导出加载 eslint 规则表并导出 loadEslintTables 守卫入口、oxlint import 组三条规则（import/no-empty-named-blocks、import/no-self-import、import/no-cycle）由 0 显式开启为 2、新增加载守卫测试与 minor changeset；site/api/oxlint-rules.md 已同步 import 33/11/22 与 370 生效 / 516 零值，packages/oxlint-rules 无 skill、skills/kit 未描述具体规则值，skills/kit 用法引导未变。",
       "evidence": [
-        "Changed: packages/oxlint-rules/scripts/generate-catalog.mts at 7733fc8d4698935c6ba6dc77e0bbb6835d239efc"
+        "Changed: packages/oxlint-rules/scripts/generate-catalog.mts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:packages/oxlint-rules/src/catalog.ts": {
@@ -4896,27 +4896,27 @@
       ]
     },
     "source:test/unit/oxlint-rules/catalog.test.ts": {
-      "fingerprint": "f92ecb40a9ac25761e7fe16291dcf8441ad4135443f921cdc35d2fe0eb514627",
+      "fingerprint": "93375bde0f4241a280b2bc5c1e407bca3de757abda4ad8b3735d0ebe39c3fd58",
       "snapshot": {
-        "test/unit/oxlint-rules/catalog.test.ts": "319bc194e1bf24e5178dd057a3f0d51b46863797d334c1d27402a4a7c4691bde"
+        "test/unit/oxlint-rules/catalog.test.ts": "bd6f1ef9e275693bd744279d804e0c6f553d5d3a7dbde45fbf8bba8fb68e0b42"
       },
-      "head": "7733fc8d4698935c6ba6dc77e0bbb6835d239efc",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "T4 清理 T1/T3 遗留建议：测试保真、脚本守卫、@descEN 与文档统计，不改变 skills/kit 的导入路径与用法引导",
+      "reason": "本批为内部结构与规则表调整：eslint-rules 的 core.* 改名与具名导出、生成脚本改为按具名导出加载 eslint 规则表并导出 loadEslintTables 守卫入口、oxlint import 组三条规则（import/no-empty-named-blocks、import/no-self-import、import/no-cycle）由 0 显式开启为 2、新增加载守卫测试与 minor changeset；site/api/oxlint-rules.md 已同步 import 33/11/22 与 370 生效 / 516 零值，packages/oxlint-rules 无 skill、skills/kit 未描述具体规则值，skills/kit 用法引导未变。",
       "evidence": [
-        "Changed: test/unit/oxlint-rules/catalog.test.ts at 7733fc8d4698935c6ba6dc77e0bbb6835d239efc"
+        "Changed: test/unit/oxlint-rules/catalog.test.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:test/unit/oxlint-rules/catalogGuard.test.ts": {
-      "fingerprint": "fd08e1f6780ec8d89aad4fe7509fc56db325211cc516600fbd0da25dd920e468",
+      "fingerprint": "66317e1c969ecbe367a908d06d83f652b60fe014db3dec89fa1a61b665c784d4",
       "snapshot": {
-        "test/unit/oxlint-rules/catalogGuard.test.ts": "e848c445133297ce55f8c4afe694fca449448c1ad833587562a5f75710387fa1"
+        "test/unit/oxlint-rules/catalogGuard.test.ts": "bfa0e8acd390f9a13d3458cd0a64d3cb115d9bd31e0c9f56bf1a14ff443d0a2f"
       },
-      "head": "7733fc8d4698935c6ba6dc77e0bbb6835d239efc",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "T4 复验修复：coreJsdoc 副作用测试改用临时缓存目录、CONTEXT/site 并集表述纠正，不改变 skills/kit 引导",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: test/unit/oxlint-rules/catalogGuard.test.ts at 7733fc8d4698935c6ba6dc77e0bbb6835d239efc"
+        "Changed: test/unit/oxlint-rules/catalogGuard.test.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:test/unit/oxlint-rules/disabledRules.test.ts": {
@@ -4956,15 +4956,15 @@
       ]
     },
     "source:packages/oxlint-rules/scripts/scaffold-core.mts": {
-      "fingerprint": "6cd5c58171f761c4aaa1e47445251e5e06892f3e92d16f8ba2aa98c1c5d9b98e",
+      "fingerprint": "172e581e4a70d2cb94c9e6f57eab537b06eabc3c8729ae1d22f11c1c1890c70d",
       "snapshot": {
-        "packages/oxlint-rules/scripts/scaffold-core.mts": "5c2e45568bac68d3db7a5d36be3d9bb2f688fa021007cb56c5c85f33c76decab"
+        "packages/oxlint-rules/scripts/scaffold-core.mts": "db7185e564225704d2b4c3bfec5fa4294f7f7dfe7b72307afbc659c9d90a87da"
       },
-      "head": "7733fc8d4698935c6ba6dc77e0bbb6835d239efc",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "T4 复验修复：coreJsdoc 副作用测试改用临时缓存目录、CONTEXT/site 并集表述纠正，不改变 skills/kit 引导",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: packages/oxlint-rules/scripts/scaffold-core.mts at 7733fc8d4698935c6ba6dc77e0bbb6835d239efc"
+        "Changed: packages/oxlint-rules/scripts/scaffold-core.mts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:packages/oxlint-rules/src/core.jest.ts": {
@@ -5076,51 +5076,51 @@
       ]
     },
     "source:packages/oxlint-rules/src/ruleTable.ts": {
-      "fingerprint": "7742eafe568cd9a96da9445b8ee744505c41932f739b477cbea447797fb777a5",
+      "fingerprint": "31e1666bdcd0a59a6dcafcfe5b01529f7d9fae67c487f934221b0fe0437ea018",
       "snapshot": {
-        "packages/oxlint-rules/src/ruleTable.ts": "c33cef6807daeca9475e5b7ddd92c3ad9ec163525366eaeb754a2a78298d911f"
+        "packages/oxlint-rules/src/ruleTable.ts": "e481853bdf0f4d9aa99a93b36fd551fa65b752fbbbbc460d03650f2fe1486bc7"
       },
-      "head": "7733fc8d4698935c6ba6dc77e0bbb6835d239efc",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "T4 清理 T1/T3 遗留建议：测试保真、脚本守卫、@descEN 与文档统计，不改变 skills/kit 的导入路径与用法引导",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: packages/oxlint-rules/src/ruleTable.ts at 7733fc8d4698935c6ba6dc77e0bbb6835d239efc"
+        "Changed: packages/oxlint-rules/src/ruleTable.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:test/unit/oxlint-rules/coreJsdoc.test.ts": {
-      "fingerprint": "f7ab88685ecb6f87119388dadd3a5dc07500cc8193b39f9dae257e2371c797ef",
+      "fingerprint": "4a7df2951d3b793b3235cc670104bb0ff2e80e4fe4af1b569e636611ac665a25",
       "snapshot": {
-        "test/unit/oxlint-rules/coreJsdoc.test.ts": "20ff1b11ab535dbaa072b62252e9f0cbbe817ce9df84753e1af8facc7d9a6502"
+        "test/unit/oxlint-rules/coreJsdoc.test.ts": "6aa19c3ac06d48ea4773067ab3b4f455197015fd704183997173d2cdd1dd634c"
       },
-      "head": "7733fc8d4698935c6ba6dc77e0bbb6835d239efc",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "T4 复验修复：coreJsdoc 副作用测试改用临时缓存目录、CONTEXT/site 并集表述纠正，不改变 skills/kit 引导",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: test/unit/oxlint-rules/coreJsdoc.test.ts at 7733fc8d4698935c6ba6dc77e0bbb6835d239efc"
+        "Changed: test/unit/oxlint-rules/coreJsdoc.test.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:test/unit/oxlint-rules/coreTables.test.ts": {
-      "fingerprint": "ae8c0c7de0299f8c8e5695d18c0f864ed7f819c314683b81e2f38240b0c3b9c4",
+      "fingerprint": "126e57ea33da70001cd2f140e493e51ca74808fa0b69f770343c5a16da28d9eb",
       "snapshot": {
-        "test/unit/oxlint-rules/coreTables.test.ts": "6de71f56fbb3d69f48385fdbe7139c138e09724012cd34a626d537dc0467600b"
+        "test/unit/oxlint-rules/coreTables.test.ts": "3c261efdb8f7247e2d3b73260f039e8cf920b7d82728d6713e279980cbdfde36"
       },
-      "head": "7733fc8d4698935c6ba6dc77e0bbb6835d239efc",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "T4 清理 T1/T3 遗留建议：测试保真、脚本守卫、@descEN 与文档统计，不改变 skills/kit 的导入路径与用法引导",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: test/unit/oxlint-rules/coreTables.test.ts at 7733fc8d4698935c6ba6dc77e0bbb6835d239efc"
+        "Changed: test/unit/oxlint-rules/coreTables.test.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:test/unit/oxlint-rules/runtimeContract.test.ts": {
-      "fingerprint": "54418f63cc97ce500028d1a82a2ebf75a7ab7ac6eca05f6e13a196fdf22d3335",
+      "fingerprint": "2de3cfe919011fe6c91a226656572d3e4ee788e6c95ba807743d0b3ad632c679",
       "snapshot": {
-        "test/unit/oxlint-rules/runtimeContract.test.ts": "24f73111d71871411724b3e4b43c3ce4d0aa308c359207965a1cd29b191a6290"
+        "test/unit/oxlint-rules/runtimeContract.test.ts": "5fe60ed71f5dc4c5a1a030a516e824ca3782271a8e6b1c03c7f7175dff58c4d7"
       },
-      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "C1 补测 runtimeContract.test.ts：新增 print-config 与裸配置正控断言，不改变 skills/kit 的导入路径与用法引导",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: test/unit/oxlint-rules/runtimeContract.test.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+        "Changed: test/unit/oxlint-rules/runtimeContract.test.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:test/unit/oxlint-rules/upgradeDiff.test.ts": {
@@ -5184,15 +5184,15 @@
       ]
     },
     "source:test/unit/oxlint-rules/docsStats.test.ts": {
-      "fingerprint": "727e999c11e200af0578906a7863be315f8aaca8d3fe99df262b81ac9c8aaf49",
+      "fingerprint": "7fb94ad9777d07c5f18facf7b4650dc376ec9d02e76ec6fa9a0d4eca6c366701",
       "snapshot": {
-        "test/unit/oxlint-rules/docsStats.test.ts": "2d2240ad44c62b14cb7cf6ed2fffc5894cc37054c5e0ad196e69623a92997077"
+        "test/unit/oxlint-rules/docsStats.test.ts": "02c589f4e360440bcb3e3ad87cd97fe6bf77d1bac6d44a15619977db566e7c67"
       },
-      "head": "7733fc8d4698935c6ba6dc77e0bbb6835d239efc",
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
       "outcome": "no-change",
-      "reason": "T4 清理 T1/T3 遗留建议：测试保真、脚本守卫、@descEN 与文档统计，不改变 skills/kit 的导入路径与用法引导",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
       "evidence": [
-        "Changed: test/unit/oxlint-rules/docsStats.test.ts at 7733fc8d4698935c6ba6dc77e0bbb6835d239efc"
+        "Changed: test/unit/oxlint-rules/docsStats.test.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     },
     "source:.changeset/eslint-rules-comma-dangle.md": {
@@ -5217,6 +5217,42 @@
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
         "Changed: .changeset/pre/eslint-rules-comma-dangle.md at 99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1"
+      ]
+    },
+    "source:packages/eslint-rules/src/core.imports.ts": {
+      "fingerprint": "aec813110f66a4acf591c6e8f683f655911c6dd5634e464ff0e9ce7a16e50a54",
+      "snapshot": {
+        "packages/eslint-rules/src/core.imports.ts": null
+      },
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
+      "outcome": "no-change",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
+      "evidence": [
+        "Changed: packages/eslint-rules/src/core.imports.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
+      ]
+    },
+    "source:packages/eslint-rules/src/core.importsSort.ts": {
+      "fingerprint": "f69cb5a289c73482c68dce8db2efa318c56d9094ff55d513b79bf3c530fd94b4",
+      "snapshot": {
+        "packages/eslint-rules/src/core.importsSort.ts": null
+      },
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
+      "outcome": "no-change",
+      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
+      "evidence": [
+        "Changed: packages/eslint-rules/src/core.importsSort.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
+      ]
+    },
+    "source:.changeset/oxlint-rules-import-rules-enabled.md": {
+      "fingerprint": "0801a8ffe8b257f601f65a77c477655228f030351c8c659cb07bc58e94706f76",
+      "snapshot": {
+        ".changeset/oxlint-rules-import-rules-enabled.md": "25fc1616f9bce6b92faf7379d927cd6fa384d2d32b9fc459f4f7f9bf9a5a866d"
+      },
+      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
+      "outcome": "no-change",
+      "reason": "本批为内部结构与规则表调整：eslint-rules 的 core.* 改名与具名导出、生成脚本改为按具名导出加载 eslint 规则表并导出 loadEslintTables 守卫入口、oxlint import 组三条规则（import/no-empty-named-blocks、import/no-self-import、import/no-cycle）由 0 显式开启为 2、新增加载守卫测试与 minor changeset；site/api/oxlint-rules.md 已同步 import 33/11/22 与 370 生效 / 516 零值，packages/oxlint-rules 无 skill、skills/kit 未描述具体规则值，skills/kit 用法引导未变。",
+      "evidence": [
+        "Changed: .changeset/oxlint-rules-import-rules-enabled.md at daac02731b0074537ba6c198c0aa063fe5510e26"
       ]
     }
   }

@@ -5,7 +5,7 @@ import preset from "./preset.ts";
  *
  * 规则名 → 严重级别/配置的映射：`antfu` 组经预设工厂（`src/config.ts`）装配进 flat config，注册名 `antfu`。
  */
-const rules = {
+export const antfuRules = {
   /**
    * @desc 强制链式成员访问的换行风格保持一致
    * @descEN Enforce consistent line breaks for chaining member access
@@ -93,6 +93,3 @@ const rules = {
    */
   "antfu/top-level-function": 2,
 };
-
-export { rules };
-export default rules;

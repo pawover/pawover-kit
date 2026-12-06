@@ -3,7 +3,7 @@
  *
  * 规则名 → 严重级别/配置的映射：`react` 组经预设工厂（`src/config.ts`）装配进 flat config，注册名 `react`。
  */
-const rules = {
+export const reactRules = {
   /**
    * @desc 验证子组件错误是否使用 Error Boundaries 而非 try/catch
    * @descEN Validates usage of Error Boundaries instead of try/catch for errors in child components
@@ -538,6 +538,3 @@ const rules = {
    */
   "react/naming-convention-ref-name": 2,
 };
-
-export { rules };
-export default rules;

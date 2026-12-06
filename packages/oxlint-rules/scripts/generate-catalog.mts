@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import type { PawoverOxlintCategory, PawoverOxlintRuleMap } from "../src/config.ts";
-import { importRules } from "../src/core.imports.ts";
+import { importRules } from "../src/core.import.ts";
 import { javascriptRules } from "../src/core.javascript.ts";
 import { jestRules } from "../src/core.jest.ts";
 import { jsdocRules } from "../src/core.jsdoc.ts";
@@ -18,8 +18,8 @@ import { unicornRules } from "../src/core.unicorn.ts";
 import { vitestRules } from "../src/core.vitest.ts";
 import { vueRules } from "../src/core.vue.ts";
 import { assertNoDeprecatedRules } from "./deprecatedGuard.mts";
-import { surveyEslintMapping } from "./ruleMappings.mts";
 import type { EslintMapping, EslintTables } from "./ruleMappings.mts";
+import { surveyEslintMapping } from "./ruleMappings.mts";
 
 type CatalogGroup =
   | "javascript"
@@ -392,27 +392,38 @@ function readUpstreamRules (): { version: string; rules: RuleMetadata[] } {
 }
 
 // eslint 规则表在包外，静态导入会触发包 tsconfig 的 rootDir 边界（TS6059），故按运行时 URL 动态加载。
-async function loadEslintTables (): Promise<EslintTables> {
+/**
+ * 加载 eslint 侧的 5 组规则表
+ *
+ * @returns 按组键控的规则表；`react` 为 `core.react.ts` 与 `core.reactHooks.ts` 的合并结果
+ *
+ * @example
+ * ```ts
+ * const tables = await loadEslintTables();
+ * ```
+ */
+export async function loadEslintTables (): Promise<EslintTables> {
   const eslintCoreBase = new URL("../../eslint-rules/src/", import.meta.url);
 
   return {
-    javascript: await loadEslintRules("core.javascript.ts", eslintCoreBase),
-    typescript: await loadEslintRules("core.typescript.ts", eslintCoreBase),
-    import: await loadEslintRules("core.imports.ts", eslintCoreBase),
-    vue: await loadEslintRules("core.vue.ts", eslintCoreBase),
+    javascript: await loadEslintRules("core.javascript.ts", "javascriptRules", eslintCoreBase),
+    typescript: await loadEslintRules("core.typescript.ts", "typescriptRules", eslintCoreBase),
+    import: await loadEslintRules("core.import.ts", "importRules", eslintCoreBase),
+    vue: await loadEslintRules("core.vue.ts", "vueRules", eslintCoreBase),
     react: {
-      ...(await loadEslintRules("core.react.ts", eslintCoreBase)),
-      ...(await loadEslintRules("core.reactHooks.ts", eslintCoreBase)),
+      ...(await loadEslintRules("core.react.ts", "reactRules", eslintCoreBase)),
+      ...(await loadEslintRules("core.reactHooks.ts", "reactHooksRules", eslintCoreBase)),
     },
   };
 }
 
-async function loadEslintRules (file: string, base: URL): Promise<Record<string, unknown>> {
-  const imported = await import(new URL(file, base).href) as { default?: Record<string, unknown> };
-  if (!imported.default) {
-    throw new Error(`eslint-rules/${file} 未导出默认规则表`);
+async function loadEslintRules (file: string, exportName: string, base: URL): Promise<Record<string, unknown>> {
+  const imported = await import(new URL(file, base).href) as Record<string, unknown>;
+  const rules = imported[exportName];
+  if (typeof rules !== "object" || rules === null || Array.isArray(rules)) {
+    throw new Error(`eslint-rules/${file} 未导出规则表 ${exportName}`);
   }
-  return imported.default;
+  return rules as Record<string, unknown>;
 }
 
 function buildEntries (rules: readonly RuleMetadata[], eslintTables: EslintTables): CatalogEntry[] {

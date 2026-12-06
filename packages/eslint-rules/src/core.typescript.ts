@@ -5,7 +5,7 @@ import preset from "./preset.ts";
  *
  * 规则名 → 严重级别/配置的映射：`typescript` 组经预设工厂（`src/config.ts`）装配进 flat config，注册名 `typescript`。
  */
-const rules = {
+export const typescriptRules = {
   /**
    * @desc 强制类方法使用 this
    * @descEN Enforce that class methods utilize this
@@ -995,6 +995,3 @@ const rules = {
    */
   "typescript/use-unknown-in-catch-callback-variable": 0,
 };
-
-export { rules };
-export default rules;

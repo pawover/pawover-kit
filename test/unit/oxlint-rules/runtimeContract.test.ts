@@ -36,7 +36,7 @@ const CONTRACT_ROWS: ContractRow[] = [
   { label: "no groups", options: {}, plugins: ["eslint", "oxc"], keys: 214, effective: 0 },
   { label: "javascript", options: { javascript: true }, plugins: ["eslint", "oxc"], keys: 214, effective: 131 },
   { label: "typescript", options: { typescript: true }, plugins: ["eslint", "oxc", "typescript"], keys: 327, effective: 44 },
-  { label: "import", options: { import: true }, plugins: ["eslint", "oxc", "import"], keys: 247, effective: 8 },
+  { label: "import", options: { import: true }, plugins: ["eslint", "oxc", "import"], keys: 247, effective: 11 },
   { label: "react", options: { react: true }, plugins: ["eslint", "oxc", "react"], keys: 299, effective: 45 },
   { label: "vue", options: { vue: true }, plugins: ["eslint", "oxc", "vue"], keys: 260, effective: 42 },
   { label: "jest", options: { jest: true }, plugins: ["eslint", "oxc", "jest"], keys: 280, effective: 12 },
@@ -69,7 +69,7 @@ const CONTRACT_ROWS: ContractRow[] = [
       "react-perf",
     ],
     keys: 886,
-    effective: 367,
+    effective: 370,
   },
 ];
 

@@ -3,9 +3,9 @@ import { Linter } from "eslint";
 import { builtinRules } from "eslint/use-at-your-own-risk";
 import { pawoverESLint, GLOB_EXCLUDE, GLOB_TYPESCRIPT } from "@pawover/kit/eslint-rules";
 import type { PawoverESLintConfigNames, PawoverESLintOptions } from "@pawover/kit/eslint-rules";
-import stylisticCoreRules from "../../../packages/eslint-rules/src/core.stylistic.ts";
-import vueCoreRules from "../../../packages/eslint-rules/src/core.vue.ts";
-import vueTemplateCoreRules from "../../../packages/eslint-rules/src/core.vueTemplate.ts";
+import { stylisticRules as stylisticCoreRules } from "../../../packages/eslint-rules/src/core.stylistic.ts";
+import { vueRules as vueCoreRules } from "../../../packages/eslint-rules/src/core.vue.ts";
+import { vueTemplateRules as vueTemplateCoreRules } from "../../../packages/eslint-rules/src/core.vueTemplate.ts";
 import {
   getReactHooksPresetRules,
   normalizeRuleLevel,
