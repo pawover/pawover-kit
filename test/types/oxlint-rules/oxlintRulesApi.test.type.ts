@@ -14,7 +14,6 @@ pawoverOxlint({ javascript: { rules: true, overrides: { "eslint/no-console": "wa
 pawoverOxlint({ typescript: true, react: true });
 pawoverOxlint({
   typescript: { rules: false },
-  stylistic: { rules: false },
   import: { rules: false },
   react: { rules: false },
   vue: { rules: false },
@@ -22,10 +21,20 @@ pawoverOxlint({
 pawoverOxlint({
   javascript: { overrides: { "eslint/no-console": "warn" } },
   typescript: { typeAware: false, overrides: { "typescript/no-explicit-any": "warn" } },
-  stylistic: true,
   import: { overrides: { "import/no-cycle": "error" } },
   react: true,
   vue: true,
+});
+pawoverOxlint({
+  jest: true,
+  vitest: { rules: false },
+  unicorn: { overrides: { "unicorn/filename-case": "warn" } },
+  jsxA11y: true,
+  jsdoc: true,
+  nextjs: { rules: false },
+  node: true,
+  promise: true,
+  reactPerf: true,
 });
 pawoverOxlint({
   import: {
@@ -78,6 +87,9 @@ pawoverOxlint({ importSort: true });
 // @ts-expect-error — 旧选项键 imports 已改名为 import
 pawoverOxlint({ imports: true });
 
+// @ts-expect-error — stylistic 组已删除
+pawoverOxlint({ stylistic: true });
+
 // @ts-expect-error — typescript.typeAware 只接受 boolean
 pawoverOxlint({ typescript: { typeAware: "yes" } });
 
@@ -99,8 +111,11 @@ export type DefaultExport = typeof import("@pawover/kit-oxlint-rules").default;
 // @ts-expect-error — vue 组只覆盖 script，不存在 vueTemplate 子选项
 pawoverOxlint({ vue: { vueTemplate: true } });
 
-// @ts-expect-error — 旧名 unsupportedRules 不再从子包入口导出
-export type OldUnsupportedRules = typeof import("@pawover/kit-oxlint-rules").unsupportedRules;
+// @ts-expect-error — 未覆盖清单已删除，别名 unsupportedRules 与正式名均不再从子包入口导出
+export type RemovedUnsupportedRules = typeof import("@pawover/kit-oxlint-rules").pawoverOxlintUnsupportedRules;
 
-// @ts-expect-error — 旧名 unsupportedRules 不再从根包入口导出
-export type OldRootUnsupportedRules = typeof import("@pawover/kit/oxlint-rules").unsupportedRules;
+// @ts-expect-error — 未覆盖清单已删除，别名 unsupportedRules 与正式名均不再从根包入口导出
+export type RemovedRootUnsupportedRules = typeof import("@pawover/kit/oxlint-rules").pawoverOxlintUnsupportedRules;
+
+// @ts-expect-error — 未覆盖清单记录类型已删除
+export type RemovedUnsupportedRule = import("@pawover/kit-oxlint-rules").PawoverOxlintUnsupportedRule;

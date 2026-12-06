@@ -10,7 +10,7 @@ pawover-kit 是一个 pnpm 单体仓库（monorepo），由 7 个独立可发布
 - **静态工具类** `@pawover/kit-utils`：数组、字符串、对象、树、货币、日期、数学等 15 个工具类、144 个静态方法
 - **React / Alova Hooks** `@pawover/kit-hooks`：`useMount`、`useUnmount`、`useLatest`、`useResponsive`、`useTitle` 与 Alova 请求系列 Hooks
 - **ESLint flat config 预设** `@pawover/kit-eslint-rules`：自包含（上游插件随包精确锁定并自动注册，同时依赖同仓库 `@pawover/kit-utils` 作为装配期共享工具），8 大规则组（javascript / typescript / react / vue / stylistic / antfu / import / importSort；`reactHooks` 已并入 `react`）按开关启用，`vue` 与 `vueTemplate` 分 script / 模板两层，`stylistic` / `vue` 组额外提供风格与命名快捷开关
-- **Oxlint 纯原生预设** `@pawover/kit-oxlint-rules`：只启用 Oxlint 内置规则与原生插件，零 ESLint JS 插件；六组（javascript / typescript / stylistic / import / react / vue script）按开关启用，`typescript` 默认开启 type-aware 检查，需消费端显式安装 `tsrs` 或 `oxlint-tsgolint` 之一；同时提供 `pawover-oxlint` 生成器输出带 `$schema` 的 `.oxlintrc.json`
+- **Oxlint 纯原生预设** `@pawover/kit-oxlint-rules`：只启用 Oxlint 内置规则与原生插件，零 ESLint JS 插件；14 个正式组（javascript / typescript / import / react / vue / jest / vitest / unicorn / jsxA11y / jsdoc / nextjs / node / promise / reactPerf，`javascript` 聚合 eslint 与 oxc）按开关启用、全部默认关闭，`typescript` 默认开启 type-aware 检查，需消费端显式安装 `tsrs` 或 `oxlint-tsgolint` 之一；同时提供 `pawover-oxlint` 生成器输出带 `$schema` 的 `.oxlintrc.json`
 - 两套 lint 预设的 `javascript` 规则均默认关闭，需要时显式开启；ESLint 的基础 parser 层默认常驻，可用 `javascript: { parser: false }` 关闭
 - **Vite 插件** `@pawover/kit-vite-plugins`：层序注入与资源类型生成，`./naive-ui-css-layer` 子路径提供 Naive UI 样式分层运行时
 - **Zod v4 Schema** `@pawover/kit-zod`：id、string、number、boolean、bigint 等 30 个常用校验器

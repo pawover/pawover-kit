@@ -11,7 +11,7 @@ const USAGE = `用法：pawover-oxlint [选项]
 生成 pawover 纯原生 Oxlint 预设配置并输出 JSON。
 
 选项：
-  --javascript   启用 javascript 规则组并写入 categories（默认不启用）
+  --javascript   启用 javascript 规则组（eslint + oxc，默认不启用）
   --out <path>   将生成的配置写入指定路径（默认输出到标准输出）
   --check        用 oxlint -c <path> --print-config 校验生成的配置
   -h, --help     显示本帮助

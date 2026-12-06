@@ -101,7 +101,7 @@ installNaiveUiCssLayer({ layerName: "vendor" });
 id.parse("abc"); // "abc"
 ```
 
-> Oxlint preset differences and the exported unsupported list `pawoverOxlintUnsupportedRules` are documented in [site/api/oxlint-rules.md](site/api/oxlint-rules.md); type-aware checks require `tsrs` or `oxlint-tsgolint`, see [type-aware backend notes](site/api/oxlint-rules.md).
+> Oxlint preset differences, the 14 group options and the off-on-close semantics are documented in [site/api/oxlint-rules.md](site/api/oxlint-rules.md); type-aware checks require `tsrs` or `oxlint-tsgolint`, see [type-aware backend notes](site/api/oxlint-rules.md).
 
 ## Requirements
 

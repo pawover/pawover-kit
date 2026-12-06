@@ -1,6 +1,6 @@
 # @pawover/kit-oxlint-rules
 
-纯原生 Oxlint 预设：只启用 Oxlint 内置规则与原生插件，不加载任何 ESLint JS 插件。规则值在编写期参考 `@pawover/kit-eslint-rules`，未覆盖项在本文声明；用户通过各组 `overrides` 覆盖预设值。两个包各自维护规则预设，不承诺跨版本行为一致。
+纯原生 Oxlint 预设：只启用 Oxlint 内置规则与原生插件，不加载任何 ESLint JS 插件。14 个正式组全部默认关闭，组关闭即该组规则全部 off；规则值来自包内手写的全量表，不依赖 Oxlint 默认值。用户通过各组 `overrides` 覆盖预设值。与 `@pawover/kit-eslint-rules` 各自维护规则预设，不承诺跨版本行为一致。
 
 实测基准：oxlint `1.96.0`；本地人工验证使用 tsrs `7.1.0-beta.tsrs9`，消费端可自选后端与版本。
 
@@ -10,11 +10,10 @@
 | :--- | :--- |
 | `pawoverOxlint(options?)` | 返回纯 JSON 可序列化的 `PawoverOxlintConfig`，供 `oxlint.config.ts` 的 `extends` 使用；无默认导出 |
 | `generateOxlintConfig(options?)` | 返回带 `$schema` 的 JSON 文本，可写入 `.oxlintrc.json` |
-| `pawoverOxlintUnsupportedRules` | 六组未覆盖规则清单，单条记录类型为 `PawoverOxlintUnsupportedRule`；只用于人工复核 |
 | `PawoverOxlintOptions` 等类型 | 全部公共类型使用 `PawoverOxlint*` 前缀 |
 | CLI `pawover-oxlint` | `--out <path>` 写入文件、`--check` 校验生成的配置、`--javascript` 启用 javascript 组、`-h` / `--help` |
 
-## 选项与六组
+## 选项与十四组
 
 ```ts
 import { pawoverOxlint } from "@pawover/kit-oxlint-rules";
@@ -32,27 +31,40 @@ export default {
 };
 ```
 
-| 组 | 规则数 | 启用方式 | 说明 |
-| :--- | :--- | :--- | :--- |
-| `javascript` | 117 | `javascript: true` | `{ rules: false }` 同时关闭规则与 `categories` |
-| `typescript` | 44 | `typescript: true` | 默认 `typeAware: true` |
-| `stylistic` | 0 | `stylistic: true` | 原生无 stylistic 插件，空表；保留组开关是为了参数形状对齐 |
-| `import` | 6 | `import: true` | `import/*` 原生插件 |
-| `react` | 38 | `react: true` | 含 hooks 规则；`react-hooks/*` 诊断 |
-| `vue` | 42 | `vue: true` | 仅 `<script>`，不含模板规则 |
+| 组 | 行数 | 生效 | 零值 | 说明 |
+| :--- | ---: | ---: | ---: | :--- |
+| `javascript` | 214 | 131 | 83 | 聚合 `eslint` + `oxc`；关闭时由关闭基线写 214 条 `0` |
+| `typescript` | 121 | 44 | 77 | 默认 `typeAware: true` |
+| `import` | 33 | 8 | 25 | `import/*` 原生插件 |
+| `react` | 85 | 45 | 40 | 含 hooks 规则；`react-hooks/*` 诊断 |
+| `vue` | 51 | 42 | 9 | 仅 `<script>`，不含模板规则 |
+| `jest` | 66 | 12 | 54 | `jest/*` 原生插件 |
+| `vitest` | 79 | 17 | 62 | `vitest/*` 原生插件 |
+| `unicorn` | 138 | 13 | 125 | `unicorn/*` 原生插件 |
+| `jsxA11y` | 36 | 35 | 1 | `jsx-a11y` 原生插件 |
+| `jsdoc` | 24 | 9 | 15 | `jsdoc/*` 原生插件 |
+| `nextjs` | 21 | 21 | 0 | `nextjs/*` 原生插件 |
+| `node` | 11 | 0 | 11 | 无 correctness 规则，打开后生效数为 0 |
+| `promise` | 16 | 3 | 13 | `promise/*` 原生插件 |
+| `reactPerf` | 4 | 0 | 4 | 无 correctness 规则，打开后生效数为 0 |
 
-每组接受 `{ rules?, overrides? }`（`PawoverOxlintRulesOverrideOptions`），与 ESLint 的同名基类一致；`javascript` 另以 `PawoverOxlintJavaScriptOptions` 表达。优先级：分组 `overrides` > 预设值 > Oxlint 默认（`categories`）。`rules: false` 只跳过该组的规则合并（`overrides` 一并跳过），该组的原生插件仍会注册；javascript 同时不写 `categories`。severity 直接使用 `0 | 1 | 2`（Oxlint schema 同时接受 `"off" | "warn" | "error"`）。
+14 组全开：886 个规则键 / 367 生效 / 519 零值。每组接受 `{ rules?, overrides? }`（`PawoverOxlintRulesOverrideOptions`），与 ESLint 的同名基类一致；`javascript` 另以 `PawoverOxlintJavaScriptOptions`、`typescript` 以 `PawoverOxlintTypeScriptOptions` 表达。severity 直接使用 `0 | 1 | 2`（Oxlint schema 同时接受 `"off" | "warn" | "error"`）。
 
-`javascript` 默认关闭：不合并 `javascriptRules`，也不写 `categories`。`javascript: true` 启用规则并写 `categories: { correctness: "error" }`；`javascript: { rules: false }` 等价关闭两者。`plugins: ["eslint", "oxc"]` 始终保留，供其他组规则使用。
+所有组默认关闭，`false` 与缺省等价。`config.ts` 始终先写入常驻 `eslint` + `oxc` 的 214 条 `0` 关闭基线，因此：
 
 ```ts
-pawoverOxlint(); // rules: {}，无 categories
-pawoverOxlint({ javascript: true }); // javascriptRules + categories
-pawoverOxlint({ javascript: { rules: false } }); // 两者都不写
-pawoverOxlint({ typescript: { rules: false } }); // 插件注册，规则与 overrides 跳过
+pawoverOxlint(); // { plugins: ["eslint", "oxc"], rules: 214 条全 0 }
+pawoverOxlint({ javascript: false }); // 与无组相同
+pawoverOxlint({ javascript: true }); // 合并 javascriptRules，214 条中 131 条生效
+pawoverOxlint({ javascript: { rules: false } }); // 插件保留，214 条保持 0
+pawoverOxlint({ typescript: { rules: false } }); // typescript 插件注册，独占规则写 0
 ```
 
-`typescript: { rules: false }` 只保留 typescript 插件，不合并类型感知规则，也不写 `options.typeAware`；需要类型感知检查时至少保持 `rules` 默认开启。
+- **组关闭即 off**：无组、组关闭把常驻 `eslint` / `oxc` 规则全部写 `0`；不再出现 correctness 规则隐式以 `warn` 生效。
+- **`rules: false`**：只跳过该组规则合并与 `overrides`，原生插件仍注册；该组独占规则写 `0`，与其它开启组重叠的规则保持其它开启组的值。
+- **跨组并集**：13 条 `eslint/*` 同时归属两个组，运行时按 `group + id` 取并集，任一开启组即可激活；关闭单组不影响其它开启组提供的同一规则。
+- **不输出 `categories`**：14 组规则已全部显式，`PawoverOxlintConfig.categories` 类型保留，供调用方自行合并。
+- **`typescript` 组**默认 `typeAware: true`，规则启用时写入 `options.typeAware: true`；`rules: false` 只保留插件，不写 `options.typeAware`。
 
 不提供：`mode`、`native`、顶层 `rules`、`jsPlugins`、`react.tier`、`react.compiler`、`vue.naming`、`antfu`、`importSort`。
 
@@ -64,8 +76,8 @@ pawoverOxlint({ typescript: { rules: false } }); // 插件注册，规则与 ove
 | :--- | :--- | :--- |
 | 组规则开关 | `rules?: boolean`（`PawoverESLintRulesOverrideOptions`） | `rules?: boolean`（`PawoverOxlintRulesOverrideOptions`） |
 | 组规则覆盖 | `overrides?: PawoverESLintRuleMap` | `overrides?: PawoverOxlintRuleMap` |
-| `rules: false` | 跳过该组 rules 层（typescript / react 的 type-aware 层一并跳过），parser / setup 保留 | 跳过该组规则合并与 `overrides`，原生插件注册保留 |
-| javascript 开关 | `boolean \| PawoverESLintJavaScriptOptions`，默认 `false`；基础 parser 独立常驻 | `boolean \| PawoverOxlintJavaScriptOptions`，默认 `false`；`categories` 随规则启用 |
+| `rules: false` | 跳过该组 rules 层（typescript / react 的 type-aware 层一并跳过），parser / setup 保留 | 跳过该组规则合并与 `overrides`，原生插件注册保留，独占规则写 `0` |
+| javascript 开关 | `boolean \| PawoverESLintJavaScriptOptions`，默认 `false`；基础 parser 独立常驻 | `boolean \| PawoverOxlintJavaScriptOptions`，默认 `false`；关闭时由 214 条关闭基线写 `0` |
 | 专属字段 | `parser` / `overridesTypeAware` / `filesTypeAware` / `compiler` / `naming` | `typescript.typeAware` |
 
 Oxlint 没有 parser 层，`rules: false` 不会影响文件范围或插件注册。
@@ -77,20 +89,64 @@ Oxlint 没有 parser 层，`rules: false` 不会影响文件范围或插件注�
 - 与 eslint-rules 无运行时依赖：不 import 对方、不共享数据模块、不读其构建产物。
 - Oxlint 独有规则的额外诊断属预期，不算与 ESLint 不一致。
 
-## 未覆盖项
+## 迁移点
 
-eslint-rules 中启用、但 Oxlint 无原生实现的规则记录在 `src/unsupported.ts`，并通过包入口导出为 `pawoverOxlintUnsupportedRules`（单条记录类型 `PawoverOxlintUnsupportedRule`），只用于人工复核，不参与配置生成。
+从旧版预设升级时需注意：
 
-| 组 | 未覆盖数 | 代表项 |
-| :--- | :--- | :--- |
-| `javascript` | 5 | `no-dupe-args`、`require-atomic-updates`、`no-octal`、`no-undef-init`、`strict` |
-| `typescript` | 2 | `typescript/member-ordering`、`typescript/typedef` |
-| `stylistic` | 62 | 原生无 stylistic 插件；62 条 `stylistic/*` 启用项无对应（另 1 条 `jsx-pascal-case` 归 react 组） |
-| `import` | 0 | 全部对齐 |
-| `vue` | 32 | script 中无原生对应的 Vue 规则（如 `vue/order-in-components`、`vue/define-macros-order`） |
-| `react` | 50 | 46 条无原生对应 + 4 条 type-aware |
+1. **默认 `rules` 非空且全 `0`**：`pawoverOxlint()` 的 `rules` 从空对象变为 214 条 `0`，表达「常驻插件规则全部显式关闭」，不是「默认开启」；配置体积随之增大。
+2. **组关闭即 off**：组关闭与无组都落到 214 条 `0` 基线，`eslint` / `oxc` 的 correctness 规则不再隐式生效；依赖旧行为时需显式打开 `javascript` 组。
+3. **`categories` 移除**：生成器不再输出 `categories`，避免把预设的 `correctness: error` 跨切到用户自行追加的插件。
+4. **`stylistic` 选项删除**：`pawoverOxlint({ stylistic: true })` 在 TypeScript 报多余属性、运行时忽略未知字段；使用方需移除该字段，需要 stylistic 检查时组合 `@pawover/kit-eslint-rules`。
+5. **`pawoverOxlintUnsupportedRules` 导出删除**：连同记录类型 `PawoverOxlintUnsupportedRule` 一并移除，未覆盖项不再由包导出。
+6. **新增 9 个组**：`jest` / `vitest` / `unicorn` / `jsxA11y` / `jsdoc` / `nextjs` / `node` / `promise` / `reactPerf` 成为正式组，打开后注册插件并合并组表；`rules: false` 语义为「插件保留、规则写 `0`」。
 
-react 的 4 条 type-aware 启用项不写入配置：`no-implicit-key`、`no-implicit-ref`、`no-leaked-conditional-rendering`、`no-unused-props`。
+## 全量规则目录
+
+`src/catalog.ts` 是 oxlint `1.96.0` 的上游快照，由脚本生成、静态提交，不手工编辑，不进入 `dist`。每条记录固定 12 个字段：`group` / `id` / `scope` / `plugin` / `name` / `category` / `typeAware` / `defaultEnabled` / `defaultLevel` / `eslint` / `deprecated` / `docsUrl`；只存上游元数据，不存运行时值。
+
+| 统计项 | 数值 |
+| :--- | ---: |
+| 唯一规则 | 886 |
+| 组视图行 | 899 |
+| 插件 scope | 15 |
+| 默认启用 | 111 |
+| type-aware | 62 |
+| `deprecated` | 0 |
+
+主键是「组 + 规则 id」。886 条唯一规则按组展开为 899 行，多出的 13 行是跨组归属：8 个 javascript ↔ typescript、5 个 javascript ↔ vue，同名同值。运行时值在 14 个手写 `core.*.ts` 中，全表覆盖 886 条唯一规则 / 899 行。
+
+各文件的职责：
+
+| 文件 | 角色 |
+| :--- | :--- |
+| `src/core.*.ts` | 14 个手写全量表，运行时值唯一事实源；每条带 `@desc` / `@descEN` / `@see` JSDoc |
+| `src/ruleTable.ts` | 14 表聚合、统计与升级 diff 纯函数，内部模块 |
+| `src/catalog.ts` | 上游快照，生成后静态提交，不进入构建产物 |
+| `config.ts` | 关闭基线 + 并集合并 + 14 组装配；运行时 import 14 个 `core.*.ts` |
+
+脚本单向：`generate-catalog` 重建快照并按 `--diff` 输出升级差异，`scaffold-core` / `descriptions` 只在手动调用时补全 JSDoc 初稿；CI 只用测试做完整性校验，永不重写 `core.*.ts`。
+
+```bash
+# 重建上游快照
+node packages/oxlint-rules/scripts/generate-catalog.mts
+# 只输出升级差异，不写文件
+node packages/oxlint-rules/scripts/generate-catalog.mts --diff
+```
+
+升级 oxlint 后先重跑脚本看 diff（新增 / 删除 / 改名 / 类别 / type-aware / 默认值 / core 漏写与多写），再人工补齐 `core.*.ts`。`test/unit/oxlint-rules/` 下的 `catalog.test.ts`、`catalogGuard.test.ts`、`coreTables.test.ts`、`coreJsdoc.test.ts`、`runtimeContract.test.ts`、`upgradeDiff.test.ts` 锁定条数、跨组同值、155 条 `0`、JSDoc 完整性与升级差异。
+
+### deprecated 口径
+
+oxlint `1.96.0` 的规则元数据没有 deprecated 字段，官方同版本规则文档也没有 Deprecated 分区；版本策略把改名与移除规则列为 breaking，不保留废弃别名。因此本版 886 条即未废弃全集，目录 `deprecated` 全量为 `false`，仅作未来兼容字段。
+
+证据取自 `oxlint_v1.96.0` tag 与同版本官方文档：
+
+- `https://github.com/oxc-project/oxc/releases/tag/oxlint_v1.96.0`
+- `https://raw.githubusercontent.com/oxc-project/oxc/oxlint_v1.96.0/crates/oxc_linter/src/rule.rs`（`RuleMeta` 无 deprecated）
+- `https://raw.githubusercontent.com/oxc-project/oxc/oxlint_v1.96.0/crates/oxc_macros/src/declare_oxc_lint.rs`（宏无 deprecated 参数）
+- `https://raw.githubusercontent.com/oxc-project/oxc/oxlint_v1.96.0/crates/oxc_linter/src/generated/rules_enum.rs`（`#[deprecated` 出现 0 次）
+- `https://oxc.rs/docs/guide/usage/linter/rules`（Total 886，无 Deprecated 分区）
+- `https://oxc.rs/docs/guide/usage/linter/versioning`（改名或移除规则属 breaking）
 
 ## TypeScript / type-aware 后端
 
@@ -126,8 +182,8 @@ pnpm exec pawover-oxlint --javascript --out .oxlintrc.json
 pnpm exec pawover-oxlint --check
 ```
 
-- 默认不启用 javascript；`--javascript` 通过 `generateOxlintConfig({ javascript: true })` 生成规则与 `categories`。
-- 输出仅原生字段：`$schema`、`plugins`、`rules`、`options.typeAware`，以及启用 javascript 时的 `categories`；不输出 `jsPlugins`。
+- 默认不启用任何组，输出 `plugins: ["eslint", "oxc"]` 与 214 条 `0` 规则；`--javascript` 通过 `generateOxlintConfig({ javascript: true })` 启用 javascript 组。
+- 输出仅原生字段：`$schema`、`plugins`、`rules`、`options.typeAware`；不输出 `categories` 与 `jsPlugins`。
 - `$schema` 固定为相对路径 `./node_modules/oxlint/configuration_schema.json`；`--out` 写入子目录时，该路径可能不指向实际 schema。
 - `--check` 调用 PATH 中的 `oxlint -c <path> --print-config`，需要已安装 `oxlint`。
 - CommonJS 项目仅警告不拒绝：写入 `.ts` / `.mts` / `.cts` 目标后提示 `oxlint.config.ts` 需要 ESM；不改变退出码，`.ts` 内容仍是 JSON 文本而非 `export default`。
@@ -135,6 +191,7 @@ pnpm exec pawover-oxlint --check
 
 ## 抽样验证记录
 
-- 对齐抽样表：`test/unit/oxlint-rules/alignment.ts`（每组 1–3 条代表规则，回看 eslint-rules 原始值）。
-- 抽样双跑：`test/integration/oxlint-rules/sampleParity.test.ts`（javascript / typescript / import / react / vue 各取代表规则，断言诊断存在性一致）。
-- 版本记录以 `node_modules/oxlint/package.json` 的 `1.96.0` 为准；本地人工验证另用 tsrs `7.1.0-beta.tsrs9`，消费端自选后端与版本。升级 oxlint 后需人工抽样复核，不设自动漂移守卫。
+- 对齐抽样表：`test/unit/oxlint-rules/alignment.ts`（每组代表规则，回看 eslint-rules 原始值）。
+- 抽样双跑：`test/integration/oxlint-rules/sampleParity.test.ts`（各组取代表规则，断言诊断存在性一致）。
+- 目录与全量守卫：`test/unit/oxlint-rules/catalog.test.ts`、`catalogGuard.test.ts`、`coreTables.test.ts`、`coreJsdoc.test.ts`、`runtimeContract.test.ts`、`upgradeDiff.test.ts` 锁定 886 / 899 / 15 scope、367 生效 / 519 零值、155 条 `0`、JSDoc 完整性与升级差异。
+- 版本记录以 `node_modules/oxlint/package.json` 的 `1.96.0` 为准；本地人工验证另用 tsrs `7.1.0-beta.tsrs9`，消费端自选后端与版本。全量表由人工维护，升级 oxlint 后重跑 `generate-catalog --diff` 并人工复核。

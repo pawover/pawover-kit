@@ -1,8 +1,16 @@
 import { importRules } from "./core.imports.ts";
 import { javascriptRules } from "./core.javascript.ts";
+import { jsdocRules } from "./core.jsdoc.ts";
+import { jsxA11yRules } from "./core.jsxA11y.ts";
+import { jestRules } from "./core.jest.ts";
+import { nextjsRules } from "./core.nextjs.ts";
+import { nodeRules } from "./core.node.ts";
+import { promiseRules } from "./core.promise.ts";
 import { reactRules } from "./core.react.ts";
-import { stylisticRules } from "./core.stylistic.ts";
+import { reactPerfRules } from "./core.reactPerf.ts";
 import { typescriptRules } from "./core.typescript.ts";
+import { unicornRules } from "./core.unicorn.ts";
+import { vitestRules } from "./core.vitest.ts";
 import { vueRules } from "./core.vue.ts";
 
 /**
@@ -20,6 +28,7 @@ import { vueRules } from "./core.vue.ts";
 export type PawoverOxlintPluginName =
   | "eslint"
   | "import"
+  | "jest"
   | "jsdoc"
   | "jsx-a11y"
   | "nextjs"
@@ -104,7 +113,7 @@ export type PawoverOxlintCategories = Partial<Record<PawoverOxlintCategory, Pawo
 /**
  * 分组规则覆盖
  *
- * 与 ESLint 预设的 `PawoverESLintRulesOverrideOptions` 同名同义：`rules: false` 只跳过该组规则合并，插件注册保留。
+ * 与 ESLint 预设的 `PawoverESLintRulesOverrideOptions` 同名同义：`rules: false` 只跳过该组规则合并与 `overrides`，插件注册保留。
  *
  * @example
  * ```ts
@@ -120,7 +129,8 @@ export interface PawoverOxlintRulesOverrideOptions {
   /**
    * 是否写入该组的预设规则与 `overrides`，默认 `true`
    *
-   * 传 `false` 时只跳过规则合并，该组的原生插件仍会注册；javascript 组同时不写 `categories`。
+   * 传 `false` 时只跳过规则合并，该组的原生插件仍会注册；该组独占的规则保持关闭基线，
+   * 与其它开启组重叠的规则仍由开启组生效。
    *
    * @default true
    */
@@ -132,7 +142,7 @@ export interface PawoverOxlintRulesOverrideOptions {
 /**
  * javascript 组选项
  *
- * `rules: false` 时不写 `javascriptRules` 与 `overrides`，也不写 `categories`。
+ * `rules: false` 时只注册原生插件，不写 `javascriptRules` 与 `overrides`。
  *
  * @example
  * ```ts
@@ -164,7 +174,8 @@ export interface PawoverOxlintTypeScriptOptions extends PawoverOxlintRulesOverri
 /**
  * 预设选项
  *
- * 只包含六组分组开关与各组规则覆盖；无 `mode` / `native` / 顶层 `rules` / `jsPlugins`。
+ * 只包含 14 个分组开关与各组规则覆盖；所有组默认关闭，关闭时由关闭基线把常驻 `eslint` / `oxc` 规则写 `0`。
+ * 无 `mode` / `native` / 顶层 `rules` / `jsPlugins`。
  *
  * @example
  * ```ts
@@ -173,6 +184,7 @@ export interface PawoverOxlintTypeScriptOptions extends PawoverOxlintRulesOverri
  * const options: PawoverOxlintOptions = {
  *   typescript: { typeAware: true },
  *   react: true,
+ *   unicorn: true,
  *   import: { overrides: { "import/no-cycle": "error" } },
  * };
  * ```
@@ -181,22 +193,38 @@ export interface PawoverOxlintOptions {
   /**
    * javascript 组开关或选项，默认 `false`
    *
-   * `javascript: true` 写 `javascriptRules` 与 `categories: { correctness: "error" }`；
-   * `{ rules: false }` 两者都不写。
+   * `javascript: true` 写 `eslint` 与 `oxc` 的 214 条规则值；
+   * `{ rules: false }` 只注册两个常驻插件，规则保持关闭基线。
    *
    * @default false
    */
   javascript?: boolean | PawoverOxlintJavaScriptOptions;
   /** typescript 组开关或选项 */
   typescript?: boolean | PawoverOxlintTypeScriptOptions;
-  /** stylistic 组开关或规则覆盖 */
-  stylistic?: boolean | PawoverOxlintRulesOverrideOptions;
   /** import 组开关或规则覆盖 */
   import?: boolean | PawoverOxlintRulesOverrideOptions;
   /** react 组开关或规则覆盖 */
   react?: boolean | PawoverOxlintRulesOverrideOptions;
   /** vue 组开关或规则覆盖，只覆盖 script */
   vue?: boolean | PawoverOxlintRulesOverrideOptions;
+  /** jest 组开关或规则覆盖 */
+  jest?: boolean | PawoverOxlintRulesOverrideOptions;
+  /** vitest 组开关或规则覆盖 */
+  vitest?: boolean | PawoverOxlintRulesOverrideOptions;
+  /** unicorn 组开关或规则覆盖 */
+  unicorn?: boolean | PawoverOxlintRulesOverrideOptions;
+  /** jsx-a11y 组开关或规则覆盖 */
+  jsxA11y?: boolean | PawoverOxlintRulesOverrideOptions;
+  /** jsdoc 组开关或规则覆盖 */
+  jsdoc?: boolean | PawoverOxlintRulesOverrideOptions;
+  /** nextjs 组开关或规则覆盖 */
+  nextjs?: boolean | PawoverOxlintRulesOverrideOptions;
+  /** node 组开关或规则覆盖 */
+  node?: boolean | PawoverOxlintRulesOverrideOptions;
+  /** promise 组开关或规则覆盖 */
+  promise?: boolean | PawoverOxlintRulesOverrideOptions;
+  /** react-perf 组开关或规则覆盖 */
+  reactPerf?: boolean | PawoverOxlintRulesOverrideOptions;
 }
 
 /**
@@ -233,7 +261,7 @@ export interface PawoverOxlintNativeOptions {
 export interface PawoverOxlintConfig {
   /** 启用的 Oxlint 内置插件 */
   plugins?: PawoverOxlintPluginName[];
-  /** 规则类别开关 */
+  /** 规则类别开关；生成器不再输出，保留供调用方自行合并 */
   categories?: PawoverOxlintCategories;
   /** 规则映射 */
   rules?: PawoverOxlintRuleMap;
@@ -259,77 +287,154 @@ export interface PawoverOxlintGeneratedConfig extends PawoverOxlintConfig {
   $schema: string;
 }
 
+interface PawoverOxlintGroupDefinition {
+  plugins: readonly PawoverOxlintPluginName[];
+  rules: PawoverOxlintRuleMap;
+}
+
+const GROUP_ORDER = [
+  "javascript",
+  "typescript",
+  "import",
+  "react",
+  "vue",
+  "jest",
+  "vitest",
+  "unicorn",
+  "jsxA11y",
+  "jsdoc",
+  "nextjs",
+  "node",
+  "promise",
+  "reactPerf",
+] as const;
+
+type PawoverOxlintGroupKey = (typeof GROUP_ORDER)[number];
+
+const GROUP_DEFINITIONS: Readonly<Record<PawoverOxlintGroupKey, PawoverOxlintGroupDefinition>> = {
+  javascript: {
+    plugins: ["eslint", "oxc"],
+    rules: javascriptRules,
+  },
+  typescript: {
+    plugins: ["typescript"],
+    rules: typescriptRules,
+  },
+  import: {
+    plugins: ["import"],
+    rules: importRules,
+  },
+  react: {
+    plugins: ["react"],
+    rules: reactRules,
+  },
+  vue: {
+    plugins: ["vue"],
+    rules: vueRules,
+  },
+  jest: {
+    plugins: ["jest"],
+    rules: jestRules,
+  },
+  vitest: {
+    plugins: ["vitest"],
+    rules: vitestRules,
+  },
+  unicorn: {
+    plugins: ["unicorn"],
+    rules: unicornRules,
+  },
+  jsxA11y: {
+    plugins: ["jsx-a11y"],
+    rules: jsxA11yRules,
+  },
+  jsdoc: {
+    plugins: ["jsdoc"],
+    rules: jsdocRules,
+  },
+  nextjs: {
+    plugins: ["nextjs"],
+    rules: nextjsRules,
+  },
+  node: {
+    plugins: ["node"],
+    rules: nodeRules,
+  },
+  promise: {
+    plugins: ["promise"],
+    rules: promiseRules,
+  },
+  reactPerf: {
+    plugins: ["react-perf"],
+    rules: reactPerfRules,
+  },
+};
+
+const OFF_BASELINE: PawoverOxlintRuleMap = Object.fromEntries(
+  Object.keys(javascriptRules).map((id) => [id, 0]),
+);
+
 /**
  * 生成纯原生 Oxlint 预设配置
  *
- * javascript 组默认关闭，其余组按选项启用对应内置插件；不加载 ESLint JS 插件，不生成 `jsPlugins`。
- * 合并优先级为分组 `overrides` > 预设值 > Oxlint 默认。
+ * 所有组默认关闭；关闭时由关闭基线把常驻 `eslint` / `oxc` 规则全部写 `0`。开启组注册对应内置插件并合并组表，
+ * 跨组重叠的规则任一开启组即可生效（并集）；不加载 ESLint JS 插件，不生成 `jsPlugins` 与 `categories`。
+ * 合并优先级为分组 `overrides` > 开启组表值 > 关闭基线 > Oxlint 默认。
  *
- * @param options 六组分组开关与各组规则覆盖
+ * @param options 14 个分组开关与各组规则覆盖
  * @returns 纯 JSON 可序列化的 Oxlint 配置对象
  *
  * @example
  * ```ts
  * import { pawoverOxlint } from "@pawover/kit-oxlint-rules";
  *
- * const config = pawoverOxlint({ javascript: true, typescript: true, react: true });
+ * const config = pawoverOxlint({ javascript: true, typescript: true, unicorn: true });
  * ```
  */
 export function pawoverOxlint (options: PawoverOxlintOptions = {}): PawoverOxlintConfig {
+  const rules: PawoverOxlintRuleMap = { ...OFF_BASELINE };
   const plugins: PawoverOxlintPluginName[] = ["eslint", "oxc"];
-  const presetRules: PawoverOxlintRuleMap = {};
   const overrides: PawoverOxlintRuleMap[] = [];
-  const javascriptOptions = resolveJavascriptOptions(options.javascript);
-  const enableJavascriptRules = Boolean(options.javascript) && (javascriptOptions.rules ?? true);
+  const activated = new Set<string>();
+  const disabledGroups: PawoverOxlintGroupDefinition[] = [];
 
-  if (enableJavascriptRules) {
-    Object.assign(presetRules, javascriptRules);
-    overrides.push(javascriptOptions.overrides ?? {});
+  for (const group of GROUP_ORDER) {
+    const value = options[group];
+    const definition = GROUP_DEFINITIONS[group];
+
+    if (!value) {
+      continue;
+    }
+
+    for (const plugin of definition.plugins) {
+      if (!plugins.includes(plugin)) {
+        plugins.push(plugin);
+      }
+    }
+
+    if (!isGroupRulesEnabled(value)) {
+      disabledGroups.push(definition);
+      continue;
+    }
+
+    Object.assign(rules, definition.rules);
+    for (const id of Object.keys(definition.rules)) {
+      activated.add(id);
+    }
+    overrides.push(resolveGroupOverrides(value));
   }
 
-  if (options.typescript) {
-    plugins.push("typescript");
-    if (isGroupRulesEnabled(options.typescript)) {
-      Object.assign(presetRules, typescriptRules);
-      overrides.push(resolveGroupOverrides(options.typescript));
-    }
-  }
-  if (options.stylistic) {
-    if (isGroupRulesEnabled(options.stylistic)) {
-      Object.assign(presetRules, stylisticRules);
-      overrides.push(resolveGroupOverrides(options.stylistic));
-    }
-  }
-  if (options.import) {
-    plugins.push("import");
-    if (isGroupRulesEnabled(options.import)) {
-      Object.assign(presetRules, importRules);
-      overrides.push(resolveGroupOverrides(options.import));
-    }
-  }
-  if (options.react) {
-    plugins.push("react");
-    if (isGroupRulesEnabled(options.react)) {
-      Object.assign(presetRules, reactRules);
-      overrides.push(resolveGroupOverrides(options.react));
-    }
-  }
-  if (options.vue) {
-    plugins.push("vue");
-    if (isGroupRulesEnabled(options.vue)) {
-      Object.assign(presetRules, vueRules);
-      overrides.push(resolveGroupOverrides(options.vue));
+  for (const definition of disabledGroups) {
+    for (const id of Object.keys(definition.rules)) {
+      if (!activated.has(id)) {
+        rules[id] = 0;
+      }
     }
   }
 
-  const config: PawoverOxlintConfig = {
-    plugins,
-    rules: Object.assign(presetRules, ...overrides),
-  };
+  Object.assign(rules, ...overrides);
 
-  if (enableJavascriptRules) {
-    config.categories = { correctness: "error" };
-  }
+  const config: PawoverOxlintConfig = { plugins, rules };
 
   if (options.typescript && isGroupRulesEnabled(options.typescript) && isTypeAwareEnabled(options.typescript)) {
     config.options = { typeAware: true };
@@ -343,7 +448,7 @@ export function pawoverOxlint (options: PawoverOxlintOptions = {}): PawoverOxlin
  *
  * 输出可直接写入 `.oxlintrc.json`；只包含 Oxlint 原生字段，不生成 `jsPlugins`。
  *
- * @param options 六组分组开关与各组规则覆盖
+ * @param options 14 个分组开关与各组规则覆盖
  * @returns 两空格缩进、可直接写入 `.oxlintrc.json` 的 JSON 文本
  *
  * @example
@@ -376,12 +481,6 @@ function isGroupRulesEnabled (value: boolean | PawoverOxlintRulesOverrideOptions
   return typeof value === "object" && value !== null
     ? (value.rules ?? true)
     : true;
-}
-
-function resolveJavascriptOptions (value: boolean | PawoverOxlintJavaScriptOptions | undefined): Partial<PawoverOxlintJavaScriptOptions> {
-  return typeof value === "object" && value !== null
-    ? value
-    : {};
 }
 
 function isTypeAwareEnabled (value: boolean | PawoverOxlintTypeScriptOptions): boolean {

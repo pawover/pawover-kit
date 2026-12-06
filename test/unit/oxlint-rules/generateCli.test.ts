@@ -35,18 +35,20 @@ describe("generateOxlintConfig", () => {
     const config = JSON.parse(text) as Record<string, unknown>;
 
     expect(config.$schema).toBe(schema);
-    expect(Object.keys(config).sort()).toEqual(["$schema", "categories", "options", "plugins", "rules"]);
+    expect(Object.keys(config).sort()).toEqual(["$schema", "options", "plugins", "rules"]);
     expect(config).not.toHaveProperty("jsPlugins");
     expect(config.plugins).toEqual(["eslint", "oxc", "typescript", "import", "react", "vue"]);
-    expect(config.categories).toEqual({ correctness: "error" });
+    expect(config).not.toHaveProperty("categories");
     expect(config.options).toEqual({ typeAware: true });
   });
 
-  it("omits categories and javascript rules by default", () => {
+  it("turns the resident rules off by default", () => {
     const config = JSON.parse(generateOxlintConfig()) as Record<string, unknown>;
+    const rules = config.rules as Record<string, unknown>;
 
     expect(config.categories).toBeUndefined();
-    expect(config.rules).toEqual({});
+    expect(Object.keys(rules)).toHaveLength(214);
+    expect(Object.values(rules).every(value => value === 0)).toBe(true);
   });
 
   it("embeds the object preset returned by pawoverOxlint", () => {
@@ -100,7 +102,7 @@ describe("pawover-oxlint cli generation", () => {
     const config = JSON.parse(result.stdout) as Record<string, unknown>;
 
     expect(result.status).toBe(0);
-    expect(config.categories).toEqual({ correctness: "error" });
+    expect(config.categories).toBeUndefined();
     expect(config.rules).toMatchObject({ "eslint/no-debugger": 2 });
   });
 
@@ -143,10 +145,18 @@ describe("pawover-oxlint cli generation", () => {
     writeFileSync(configPath, generateOxlintConfig({
       javascript: true,
       typescript: true,
-      stylistic: true,
       import: true,
       react: true,
       vue: true,
+      jest: true,
+      vitest: true,
+      unicorn: true,
+      jsxA11y: true,
+      jsdoc: true,
+      nextjs: true,
+      node: true,
+      promise: true,
+      reactPerf: true,
     }));
 
     const result = spawnSync(

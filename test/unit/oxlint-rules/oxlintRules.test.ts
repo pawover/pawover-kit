@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { pawoverOxlint } from "@pawover/kit-oxlint-rules";
 import type { PawoverOxlintOptions } from "@pawover/kit-oxlint-rules";
 import { describe, expect, it } from "vitest";
+import { oxlintRulesCatalog } from "../../../packages/oxlint-rules/src/catalog.ts";
 import javascriptCoreRules from "../../../packages/eslint-rules/src/core.javascript.ts";
 import importCoreRules from "../../../packages/eslint-rules/src/core.imports.ts";
 import reactCoreRules from "../../../packages/eslint-rules/src/core.react.ts";
@@ -15,10 +16,8 @@ import vueTemplateCoreRules from "../../../packages/eslint-rules/src/core.vueTem
 import { importRules } from "../../../packages/oxlint-rules/src/core.imports.ts";
 import { javascriptRules } from "../../../packages/oxlint-rules/src/core.javascript.ts";
 import { reactRules } from "../../../packages/oxlint-rules/src/core.react.ts";
-import { stylisticRules } from "../../../packages/oxlint-rules/src/core.stylistic.ts";
 import { typescriptRules } from "../../../packages/oxlint-rules/src/core.typescript.ts";
 import { vueRules } from "../../../packages/oxlint-rules/src/core.vue.ts";
-import { pawoverOxlintUnsupportedRules } from "../../../packages/oxlint-rules/src/unsupported.ts";
 import { alignment } from "./alignment.ts";
 
 const cli = resolve("packages/oxlint-rules/src/cli.ts");
@@ -38,7 +37,6 @@ const coreRules = {
 const ruleTables = {
   javascript: javascriptRules,
   typescript: typescriptRules,
-  stylistic: stylisticRules,
   import: importRules,
   vue: vueRules,
   react: reactRules,
@@ -50,28 +48,26 @@ describe("pawoverOxlint", () => {
 
     expect(config.plugins).toEqual(["eslint", "oxc"]);
     expect(config.categories).toBeUndefined();
-    expect(config.rules).toEqual({});
+    expect(Object.keys(config.rules ?? {})).toHaveLength(214);
+    expect(Object.values(config.rules ?? {}).every(value => value === 0)).toBe(true);
     expect(JSON.parse(JSON.stringify(config))).toEqual(config);
   });
 
-  it("enables the javascript rules and categories only when asked", () => {
+  it("enables the javascript rules only when asked", () => {
     const enabled = pawoverOxlint({ javascript: true });
 
-    expect(enabled.categories).toEqual({ correctness: "error" });
+    expect(enabled.categories).toBeUndefined();
     expect(enabled.rules).toMatchObject({ "eslint/no-debugger": 2, "eslint/eqeqeq": 2 });
-    expect(pawoverOxlint({ javascript: { rules: false } }).categories).toBeUndefined();
-    expect(pawoverOxlint({ javascript: { rules: false } }).rules).not.toHaveProperty("eslint/no-debugger");
+    expect(pawoverOxlint({ javascript: { rules: false } }).rules?.["eslint/no-debugger"]).toBe(0);
     expect(pawoverOxlint({ typescript: true }).categories).toBeUndefined();
   });
 
   it("keeps javascript overrides behind the rules switch", () => {
-    const overridden = pawoverOxlint({ javascript: { overrides: { "eslint/no-debugger": 0 } } });
-    const closed = pawoverOxlint({ javascript: { rules: false, overrides: { "eslint/no-debugger": 0 } } });
+    const overridden = pawoverOxlint({ javascript: { overrides: { "eslint/no-debugger": 1 } } });
+    const closed = pawoverOxlint({ javascript: { rules: false, overrides: { "eslint/no-debugger": 1 } } });
 
-    expect(overridden.categories).toEqual({ correctness: "error" });
-    expect(overridden.rules?.["eslint/no-debugger"]).toBe(0);
-    expect(closed.categories).toBeUndefined();
-    expect(closed.rules).not.toHaveProperty("eslint/no-debugger");
+    expect(overridden.rules?.["eslint/no-debugger"]).toBe(1);
+    expect(closed.rules?.["eslint/no-debugger"]).toBe(0);
   });
 
   it("does not generate jsPlugins", () => {
@@ -93,7 +89,7 @@ describe("pawoverOxlint", () => {
     expect(config.plugins).not.toContain("import");
     expect(config.plugins).not.toContain("react");
     expect(config.plugins).not.toContain("vue");
-    expect(config.rules).not.toHaveProperty("eslint/no-debugger");
+    expect(config.rules?.["eslint/no-debugger"]).toBe(0);
     expect(config.rules).not.toHaveProperty("typescript/no-explicit-any");
     expect(config.rules).not.toHaveProperty("import/no-duplicates");
     expect(config.rules).not.toHaveProperty("react/no-danger");
@@ -110,7 +106,6 @@ describe("pawoverOxlint", () => {
   it("only emits native plugins and native rule ids", () => {
     const options: PawoverOxlintOptions = {
       typescript: true,
-      stylistic: true,
       import: true,
       react: true,
       vue: true,
@@ -127,8 +122,9 @@ describe("pawoverOxlint", () => {
 
   it("keeps template-only eslint rules out of the vue group", () => {
     const config = pawoverOxlint({ vue: true });
-    const templateRuleIds = new Set(Object.keys(vueTemplateCoreRules));
-    const emittedTemplateRules = Object.keys(config.rules ?? {}).filter(ruleId => templateRuleIds.has(ruleId));
+    const nativeVueRuleIds = new Set(oxlintRulesCatalog.filter(entry => entry.group === "vue").map(entry => entry.id));
+    const templateRuleIds = Object.keys(vueTemplateCoreRules).filter(ruleId => !nativeVueRuleIds.has(ruleId));
+    const emittedTemplateRules = Object.keys(config.rules ?? {}).filter(ruleId => templateRuleIds.includes(ruleId));
 
     expect(emittedTemplateRules).toEqual([]);
   });
@@ -169,17 +165,6 @@ describe("pawoverOxlint", () => {
     expect(pawoverOxlint().rules).not.toHaveProperty("react/jsx-pascal-case");
   });
 
-  it("keeps stylistic group without a native preset while accepting overrides", () => {
-    const base = pawoverOxlint();
-    const config = pawoverOxlint({
-      stylistic: { overrides: { "eslint/no-debugger": "warn" } },
-    });
-
-    expect(config.plugins).toEqual(["eslint", "oxc"]);
-    expect(config.rules).toEqual({ ...base.rules, "eslint/no-debugger": "warn" });
-    expect(stylisticRules).toEqual({});
-  });
-
   it("applies group overrides after every preset", () => {
     const config = pawoverOxlint({
       javascript: { overrides: { "eslint/no-debugger": 0 } },
@@ -212,18 +197,10 @@ describe("pawoverOxlint", () => {
     });
 
     expect(config.plugins).toEqual(["eslint", "oxc", "typescript", "import", "react", "vue"]);
-    expect(config.rules).toEqual({});
+    expect(Object.keys(config.rules ?? {})).toHaveLength(491);
+    expect(Object.values(config.rules ?? {}).every(value => value === 0)).toBe(true);
     expect(config.options).toBeUndefined();
     expect(pawoverOxlint({ typescript: true }).options).toEqual({ typeAware: true });
-  });
-
-  it("skips stylistic overrides when stylistic rules are disabled", () => {
-    const config = pawoverOxlint({
-      stylistic: { rules: false, overrides: { "eslint/no-debugger": 0 } },
-    });
-
-    expect(config.plugins).toEqual(["eslint", "oxc"]);
-    expect(config.rules).toEqual({});
   });
 
   it("does not expose removed option fields", () => {
@@ -232,6 +209,7 @@ describe("pawoverOxlint", () => {
     expect("mode" in config).toBe(false);
     expect("native" in config).toBe(false);
     expect("jsPlugins" in config).toBe(false);
+    expect(pawoverOxlint({ stylistic: true } as unknown as PawoverOxlintOptions)).toEqual(pawoverOxlint());
   });
 });
 
@@ -251,55 +229,6 @@ describe("preset alignment", () => {
         expect(NATIVE_RULE_PREFIXES.some(prefix => ruleId.startsWith(prefix))).toBe(true);
       }
     }
-  });
-});
-
-/** 未覆盖规则在 eslint-rules 中必须启用；`"off"` 与 `0` 同为关闭。 */
-function isEnabledSeverity (severity: unknown): boolean {
-  return severity !== 0 && severity !== "off";
-}
-
-describe("unsupported rules", () => {
-  it("lists unsupported rules per group in a stable shape", () => {
-    expect(Object.keys(pawoverOxlintUnsupportedRules)).toEqual(["javascript", "typescript", "stylistic", "import", "vue", "react"]);
-
-    const expectedCounts = { javascript: 5, typescript: 2, stylistic: 62, import: 0, vue: 32, react: 50 };
-    for (const [group, rules] of Object.entries(pawoverOxlintUnsupportedRules)) {
-      expect(rules.length).toBe(expectedCounts[group as keyof typeof expectedCounts]);
-      for (const rule of rules) {
-        expect(Object.keys(rule)).toEqual(["rule", "value", "reason"]);
-        expect(["no-native-rule", "type-aware"]).toContain(rule.reason);
-        expect(rule.value).toBeDefined();
-      }
-    }
-  });
-
-  it("declares the type-aware react rules as unsupported", () => {
-    const typeAwareRules = pawoverOxlintUnsupportedRules.react.filter(rule => rule.reason === "type-aware");
-
-    expect(typeAwareRules.map(rule => rule.rule)).toEqual([
-      "react/no-implicit-key",
-      "react/no-implicit-ref",
-      "react/no-leaked-conditional-rendering",
-      "react/no-unused-props",
-    ]);
-  });
-
-  it("keeps every unsupported rule enabled in eslint-rules", () => {
-    for (const [group, rules] of Object.entries(pawoverOxlintUnsupportedRules)) {
-      for (const rule of rules) {
-        const source = coreRules[group as keyof typeof coreRules]?.[rule.rule];
-        const severity = Array.isArray(source) ? source[0] : source;
-        expect(isEnabledSeverity(severity)).toBe(true);
-      }
-    }
-  });
-
-  it("treats off as a disabled severity", () => {
-    expect(isEnabledSeverity("off")).toBe(false);
-    expect(isEnabledSeverity(0)).toBe(false);
-    expect(isEnabledSeverity("warn")).toBe(true);
-    expect(isEnabledSeverity(2)).toBe(true);
   });
 });
 

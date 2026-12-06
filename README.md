@@ -101,7 +101,7 @@ installNaiveUiCssLayer({ layerName: "vendor" });
 id.parse("abc"); // "abc"
 ```
 
-> Oxlint 预设与 ESLint 预设的差异、导出的未覆盖清单 `pawoverOxlintUnsupportedRules` 见 [site/api/oxlint-rules.md](site/api/oxlint-rules.md)；type-aware 检查需安装 `tsrs` 或 `oxlint-tsgolint`，见 [type-aware 后端说明](site/api/oxlint-rules.md)。
+> Oxlint 预设与 ESLint 预设的差异、14 组选项与关闭语义见 [site/api/oxlint-rules.md](site/api/oxlint-rules.md)；type-aware 检查需安装 `tsrs` 或 `oxlint-tsgolint`，见 [type-aware 后端说明](site/api/oxlint-rules.md)。
 
 ## 环境要求
 

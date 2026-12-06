@@ -13,12 +13,17 @@ _Avoid_: compat 档、JS 插件档（已取消）
 
 #### 预设工厂（Preset Factory）
 
-命名导出 `pawoverOxlint(options?)`：按六组开关装配 `plugins`、`categories`、`rules` 与 `options.typeAware`，返回 `PawoverOxlintConfig`。javascript 组默认关闭；`javascript: true` 才写入 `javascriptRules` 与 `categories`，`{ rules: false }` 两者都不写。返回值不注册插件对象，也不迁移 `.override(name, config)`。
+命名导出 `pawoverOxlint(options?)`：按 14 个正式组开关装配 `plugins`、`rules` 与 `options.typeAware`，返回 `PawoverOxlintConfig`；`javascript` 聚合 `eslint` 与 `oxc`，其余 13 组与 Oxlint 插件一一对应。所有组默认关闭；关闭时由关闭基线把常驻插件规则写 `0`，开启时注册该组插件并合并组表。不输出 `categories`，返回值不注册插件对象，也不迁移 `.override(name, config)`。
 _Avoid_: 配置生成器（那是 `generateOxlintConfig` 的职责）
+
+#### 关闭基线（Off Baseline）
+
+`rules` 的运行时起点：始终由 214 条常驻 `eslint` + `oxc` 规则写 `0`，从 `core.javascript.ts` 的键派生，不新增数据。无组、组关闭与 `rules: false` 都落到该基线，因此「组关闭 = off」对无法从 `plugins` 移除的 `eslint` 也成立；开启组表值覆盖基线。
+_Avoid_: 空 `rules`（不再表达关闭，`eslint` 默认仍会生效）
 
 #### 分组覆盖（Group Overrides）
 
-每组选项的 `{ rules?, overrides? }` 字段：`rules: false` 时只跳过该组规则合并与 `overrides`，原生插件注册保留；默认与预设规则表在生成阶段合并，优先级为分组 `overrides` > 预设值 > Oxlint 默认（`categories`）。severity 直接使用 `0|1|2`（Oxlint schema 同时接受 `"off"|"warn"|"error"`）。`javascript` 关闭规则时连同 `categories` 一起跳过。
+每组选项的 `{ rules?, overrides? }` 字段：`rules: false` 时只跳过该组规则合并与 `overrides`，原生插件注册保留，该组独占规则写 `0`，与其它开启组重叠的规则仍由开启组决定；开启组的 `overrides` 最后合并。合并优先级为分组 `overrides` > 开启组表值 > 关闭基线 > Oxlint 默认。severity 直接使用 `0|1|2`（Oxlint schema 同时接受 `"off"|"warn"|"error"`）。跨组重叠（13 条）按 `group + id` 取并集，任一开启组即可激活，关闭单组不影响其它开启组的同一规则。
 _Avoid_: 顶层 `rules`（本包不提供）
 
 #### 类型感知后端（Type-aware Backend）
@@ -26,17 +31,29 @@ _Avoid_: 顶层 `rules`（本包不提供）
 `typescript` 组默认 `typeAware: true`，在规则启用时写入 `options.typeAware: true`；实际检查交给消费端显式安装的后端（`tsrs` 或 `oxlint-tsgolint` 二选一）；本包不捆绑后端，pnpm 不会把传递依赖的 bin 暴露到消费端根 `node_modules/.bin`。`typescript: { typeAware: false }` 是关闭依赖类型信息规则的逃生阀；`typescript: { rules: false }` 只保留插件，不写 `options.typeAware`。
 _Avoid_: ESLint type-aware（那是 eslint-rules 的 typescript-eslint 方案）
 
+### 规则表与生成
+
+#### 全量表（Full Table）
+
+14 个手写 `core.*.ts`，覆盖 oxlint `1.96.0` 的 886 条唯一规则 / 899 行，每条显式值加固定 `@desc` / `@descEN` / `@see` JSDoc。某条规则的最终状态不依赖 Oxlint 默认值，升级后默认值变化可由 diff 看见；跨组 13 条保留两份且值相等，主键为 `group + id`。
+_Avoid_: 只写启用值的稀疏表
+
+#### 上游快照（Upstream Snapshot）
+
+`src/catalog.ts` 由 `oxlint --rules --format=json` 生成，只存上游元数据（group / id / scope / plugin / name / category / typeAware / defaultEnabled / defaultLevel / eslint / deprecated / docsUrl），不存运行时值，不进入 `dist`。用作升级差异与测试基准。
+_Avoid_: 事实源（运行时值在 `core.*.ts`）
+
+#### 单向脚本（One-way Scripts）
+
+`generate-catalog` 重建上游快照并按 `--diff` 输出升级差异；`scaffold-core` / `descriptions` 只在手动调用时补全 JSDoc 初稿。CI 用测试做完整性校验，永不重写 `core.*.ts`。
+_Avoid_: 构建期回写 `core.*.ts`
+
 ### 规则对齐
 
 #### 对齐参考（Alignment Reference）
 
 oxlint-rules 与 eslint-rules 各自维护独立规则预设：编写期参考 eslint-rules 的 severity 与选项，尽量接近；不共享数据模块、不 import 对方，也不承诺跨版本行为一致。
 _Avoid_: 映射表（已取消逐条映射设计）
-
-#### 未覆盖项（Unsupported Rule）
-
-eslint-rules 中启用、但 Oxlint 无原生实现的规则，记录在 `src/unsupported.ts` 并经包入口导出为 `pawoverOxlintUnsupportedRules` 供人工复核，不参与配置生成。`reason` 分为 `no-native-rule` 与 `type-aware`；react 的 4 条 type-aware 启用项不写入配置。
-_Avoid_: 缺失规则（未覆盖是已声明的预期差异）
 
 #### 差异清单（Difference List）
 

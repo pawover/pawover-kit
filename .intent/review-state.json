@@ -131,24 +131,24 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "a603b27f4325ce4157d3903906a1ff1c5cd8815c5a6f570e54f948e6041de8e6",
+      "fingerprint": "680f1066ab5905bffa75df11b0d0ba9712315031fe1c888bc72ad29da9aaa9b6",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
         "package.json": "9a791197a814af6fa556e2c50464efc70cf2626ac7a9641cf3cf0913de196c20",
-        "site/guide/import-paths.md": "1dd7257129de6bf0a59f71408292dc1a04d5a62e227ecdadd2a9c259364973c2",
+        "site/guide/import-paths.md": "4ed78d2b7eb8ac31ff7deee06bc2c314a51bef5476d1e9a8a103638dd8c88342",
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
-        "skills/kit/SKILL.md": "83ed8cf5b107832bc87c65894a734471fdfd89b0735983c9df28f319b20506e1"
+        "skills/kit/SKILL.md": "ed3b3ada3c14ead962d017944bd223991b4ebb907a759677aae558566c8f0669"
       },
-      "head": "1383d1bbd29a03f63f728bc1179dc7683950c4be",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: package.json at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
+        "Changed: site/guide/import-paths.md, skills/kit/SKILL.md at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "5d157ef5cf68773a0acade4c8743ec44a40c60955d388c0f3fea9320cda69253",
+      "fingerprint": "51476be88b739da98be581dc348bc705478a12769a5795246524e592c22f1367",
       "snapshot": {
         "_artifacts/domain_map.yaml": "1cf9eb09ff3a4df848fafa2134f8a3858870236f242a03a6cbc1a58544949295",
         "_artifacts/skill_spec.md": "844506a60242c86adef69171fd19882805cd3ce9d6d101cda0907017c9ec80fb",
@@ -214,15 +214,15 @@
         "packages/zod/src/index.ts": "8754f6ec4cf4e7256101b0df9b78816339947dd7e20414ec30a1a122f7e55071",
         "packages/zod/src/server.ts": "c48d780e73198f778237bbfefc0dd1fc23d8f88779f546f26a17c055142339f8",
         "packages/zod/src/type.ts": "fc3c9ddb656dfcabc9515d6f725329f048c2bc932e0306cf639772b672a72e52",
-        "site/guide/import-paths.md": "1dd7257129de6bf0a59f71408292dc1a04d5a62e227ecdadd2a9c259364973c2",
+        "site/guide/import-paths.md": "4ed78d2b7eb8ac31ff7deee06bc2c314a51bef5476d1e9a8a103638dd8c88342",
         "site/guide/installation.md": "da6556a639eb3fa042ed54bb6afb70bb66498da66f8baa9f010119074891ec2b",
-        "skills/kit/SKILL.md": "83ed8cf5b107832bc87c65894a734471fdfd89b0735983c9df28f319b20506e1"
+        "skills/kit/SKILL.md": "ed3b3ada3c14ead962d017944bd223991b4ebb907a759677aae558566c8f0669"
       },
-      "head": "1383d1bbd29a03f63f728bc1179dc7683950c4be",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: package.json at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
+        "Changed: site/guide/import-paths.md, skills/kit/SKILL.md at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -1775,15 +1775,15 @@
       ]
     },
     "source:site/guide/introduction.md": {
-      "fingerprint": "89196160883536ac572bb0ffda077bd3b515df32aec25d59a944e87c8b8cf937",
+      "fingerprint": "6ca0fde02383b6583d621f3329985ac2e7f7020090e5d97b5d6bc3e50d418135",
       "snapshot": {
-        "site/guide/introduction.md": "5bfa64160de7622a898034074b1c708881d97ff7922d1bf2040e567d4d4c7b0f"
+        "site/guide/introduction.md": "71a63c40e3cf006da028dc2af81dc8b27ef17daf860f11f3bf8772385cd5ff9b"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: site/guide/introduction.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: site/guide/introduction.md at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:.changeset/pre/bump-eslint-plugins.md": {
@@ -2459,15 +2459,15 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "18f9a57cae233f7b56211bfcab6ae6450c7e1c2d2e315ccab5709ab9b4a21b00",
+      "fingerprint": "7f8be9c5b3786fd0f9be6f20e3f471b9847ce4c1c123737ed1c89b1702e1ac57",
       "snapshot": {
-        "README.md": "c548d61186b9e6f278fe98c1dc4d7fb42896b845fd98417f9280dca90eb03378"
+        "README.md": "0068f6916aa754782eb6f70c982f9b09b03b27817ad1f904e2533c98ee129d80"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: README.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: README.md at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:site/guide/contributing.md": {
@@ -3190,15 +3190,15 @@
       ]
     },
     "source:README.en.md": {
-      "fingerprint": "1eb0cfc29cad275eff7bca14dea9897eaf1d2e562f908446b8378df107fddbd8",
+      "fingerprint": "390cb14c8ee131165f9f3085efefe2b052c0ac986fd5ffa8ce9ba008e1cef72c",
       "snapshot": {
-        "README.en.md": "da663077dcc37a10540191d72132d01303cde85b1c8c5bebdd0b1b667757f3be"
+        "README.en.md": "ec13b757762552cb837993bb0994df8cfba1cf970cb54271aae37a0893691d26"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: README.en.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: README.en.md at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:entry/eslint-rules.d.ts": {
@@ -3382,75 +3382,75 @@
       ]
     },
     "source:packages/oxlint-rules/CONTEXT.md": {
-      "fingerprint": "bd04bbf8f2438ba984bf79f1ce45b3cda5f5174cd7a87501c9ad47504e611337",
+      "fingerprint": "97df6ef42dfb6501d6f2803f00ac68a39f532a35e843f7c1931bfa4cf8b2cb8d",
       "snapshot": {
-        "packages/oxlint-rules/CONTEXT.md": "c6af0aead7c82a52e5e47b580f6b8fd8c538ed6b665769ca7fb3fc16769fec05"
+        "packages/oxlint-rules/CONTEXT.md": "692385922917aac88bbec73508487ccb6ff99ac468960bddf9b581f19172ac2d"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: packages/oxlint-rules/CONTEXT.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: packages/oxlint-rules/CONTEXT.md at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:packages/oxlint-rules/src/cli.ts": {
-      "fingerprint": "e983f65786479e5d95cbc11215dddd801ee40d769a5713e16aa608c80bada74a",
+      "fingerprint": "d6eb6b79b142f48da94af908335311fe27439345d469a936c122c419cbfa01bf",
       "snapshot": {
-        "packages/oxlint-rules/src/cli.ts": "de9340cecd3dc55141093050bde8d14d9e5943526a3d864d6574cb91d41d28ec"
+        "packages/oxlint-rules/src/cli.ts": "62d9fd82b326c2eed7ad043cf6ffdb1c368cf707d8a811098b96d23c005dcf92"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: packages/oxlint-rules/src/cli.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: packages/oxlint-rules/src/cli.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:packages/oxlint-rules/src/config.ts": {
-      "fingerprint": "a8dae828afc83bc456777cea87d9982bf26d787ede52454763c8bce204e13529",
+      "fingerprint": "1ba8dab85fcb0881be32bad6ec106b19c6a78cf33ef389a97003934d00a13812",
       "snapshot": {
-        "packages/oxlint-rules/src/config.ts": "095f83ce5907b1bcb45f700f2b6139752bff567a7be2a1c7e3b0cb698b213730"
+        "packages/oxlint-rules/src/config.ts": "55ef86fde3de155d723285b4139da25778ad7176780adda01e20ae6edfc21f22"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: packages/oxlint-rules/src/config.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: packages/oxlint-rules/src/config.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:packages/oxlint-rules/src/core.imports.ts": {
-      "fingerprint": "ca87dc9d8e2f99cd82ebb0c4c2a363d183ce6adf8b2519fe7d1ed4994aefc6f3",
+      "fingerprint": "063e6517684fbc46c0d1c8aae78028cc5050ed6c78b8ebc76b95f2d27ac982aa",
       "snapshot": {
-        "packages/oxlint-rules/src/core.imports.ts": "b37ce7bdd1e66bac034108ded755b78ab66cdb438ef6c0f78857052a1457a92c"
+        "packages/oxlint-rules/src/core.imports.ts": "46b96d9a73f94dc6c15cb0566fd0d5bed095537562e6026d67a6c940cd074540"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: packages/oxlint-rules/src/core.imports.ts at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: packages/oxlint-rules/src/core.imports.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:packages/oxlint-rules/src/core.javascript.ts": {
-      "fingerprint": "f27d0e2129e6e7bd5bf53519798174b9c269cfc3747964860fa6fe56b6e78cdc",
+      "fingerprint": "0a876971f03ce7a769b6be95c60717cd3c08a2b0b42595c11b9288a96638abd9",
       "snapshot": {
-        "packages/oxlint-rules/src/core.javascript.ts": "f4ccec38a8c5a9ecc0833aa737901935615812c5d04249437ca4a962f143aadd"
+        "packages/oxlint-rules/src/core.javascript.ts": "adb99c4165c02d33b57d7be16945964a70bc64aa2489bb4e6d1c9516b5d3c8e7"
       },
-      "head": "577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "仅补充规则注释并按 Oxlint 官方 category 重排，skill 指导内容未变",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: packages/oxlint-rules/src/core.javascript.ts at 577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3"
+        "Changed: packages/oxlint-rules/src/core.javascript.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:packages/oxlint-rules/src/core.react.ts": {
-      "fingerprint": "ed66680277aeee760d844f9366634262093044c6f02ff1a88c6ed9e812d88651",
+      "fingerprint": "1a9005b49c497531bb32d70296ac494dbc029d9014727aef9e2243aec258dbdb",
       "snapshot": {
-        "packages/oxlint-rules/src/core.react.ts": "d8f9d6d9e0105b6fce32795e63ae88a1b9a165797dc8c43e9b6a50a5b3c80e40"
+        "packages/oxlint-rules/src/core.react.ts": "49151f9601c1771e92e80d74cbbb819c14eab50118ecb4c41a7ffd264828bb88"
       },
-      "head": "577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "修正 react 规则注释措辞，skill 指导内容未变",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: packages/oxlint-rules/src/core.react.ts at 577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3"
+        "Changed: packages/oxlint-rules/src/core.react.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:packages/oxlint-rules/src/core.stylistic.ts": {
@@ -3466,39 +3466,39 @@
       ]
     },
     "source:packages/oxlint-rules/src/core.typescript.ts": {
-      "fingerprint": "955ede15fef7a117482e14f3852880a5e1aa556c49bc87a2e6827c3a6e24fea4",
+      "fingerprint": "455d580220aa357b014a4b89dce10c30e034a8776d303ddd9e50c0791d4c336e",
       "snapshot": {
-        "packages/oxlint-rules/src/core.typescript.ts": "685cc29e82fa36b3932a7bd4ecf9b2e374957d717b1a126b7718b53b9d330f83"
+        "packages/oxlint-rules/src/core.typescript.ts": "80d8191527c15b477798e604560a475047fd03f1cc40547b1be558a45be6424d"
       },
-      "head": "577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "仅补充规则注释并按 Oxlint 官方 category 重排，skill 指导内容未变",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: packages/oxlint-rules/src/core.typescript.ts at 577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3"
+        "Changed: packages/oxlint-rules/src/core.typescript.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:packages/oxlint-rules/src/core.vue.ts": {
-      "fingerprint": "0794decaf8364bd9d51e23eed6fe86e0b64d7c12f726404ff2c987fb53dd4c97",
+      "fingerprint": "99c321197108c244d23472fdde7997e386b12535c4eff8f047b3cfd7b6419037",
       "snapshot": {
-        "packages/oxlint-rules/src/core.vue.ts": "ed1768ace63e915b468414555d9d59e1c3eb77eb8fd947f451baf57e74141e02"
+        "packages/oxlint-rules/src/core.vue.ts": "09840eba153cc52bdf7fc8a1681971878bf22564eb53110ed8c554c9e37ce8cc"
       },
-      "head": "577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "仅补充规则注释并按 Oxlint 官方 category 重排，skill 指导内容未变",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: packages/oxlint-rules/src/core.vue.ts at 577a11bab9b46aa4f5513200d0dff3ebf6b6f1f3"
+        "Changed: packages/oxlint-rules/src/core.vue.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:packages/oxlint-rules/src/index.ts": {
-      "fingerprint": "b5c371d6f1802c31e4d528ee3470a579f9d143fdcd2ef4e2c718caa47c7e0498",
+      "fingerprint": "d72afbd242dd3f8433ca068aa2a6cbb516acba2f0ea61c37363dc2ce7ad4113b",
       "snapshot": {
-        "packages/oxlint-rules/src/index.ts": "c2bb1046921bedd23ebceff74dd18a6941349ac7f3028c4e6b85d01b2f0a3ec7"
+        "packages/oxlint-rules/src/index.ts": "f532c26f87abc460cf64d7d31eb0940937b96065173f77f7ad25d2360a5240da"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: packages/oxlint-rules/src/index.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: packages/oxlint-rules/src/index.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:packages/oxlint-rules/src/unsupported.ts": {
@@ -3526,15 +3526,15 @@
       ]
     },
     "source:packages/oxlint-rules/tsdown.config.ts": {
-      "fingerprint": "a4737744cea86ff1f593df61ce9f9d3c1e2683bb6c4d91086edce3e2533937f9",
+      "fingerprint": "81c7e2f563372b683eb10c41f14a972efaf5542c2e233217acfdbeb95e19be93",
       "snapshot": {
-        "packages/oxlint-rules/tsdown.config.ts": "57e7f94f8c45c0651adbbbd7c84cfe6316b9e4770358b63856f91f8db3e0d1a2"
+        "packages/oxlint-rules/tsdown.config.ts": "a0d11a2c3f26b7484242485458b4610c42136e254ddeda0e426e0016466b7e7f"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "packages/oxlint-rules/tsdown.config.ts"
+        "Changed: packages/oxlint-rules/tsdown.config.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:packages/vite-plugins/src/autoAssets.ts": {
@@ -3634,16 +3634,15 @@
       ]
     },
     "source:site/.vitepress/theme/HomePage.vue": {
-      "fingerprint": "b43b5f854ee8d3c8b6e451ef923032200e1c9fc209de4abcc27a14f204834021",
+      "fingerprint": "a5a7ec008420c2b796d57c07e61540a885f82c48fc0aa0ca232fc27ff4af20da",
       "snapshot": {
-        "site/.vitepress/theme/HomePage.vue": "87ff8d74225cebceda4eab81a64f322df1699afcf814c902dbe8643e263ba295"
+        "site/.vitepress/theme/HomePage.vue": "8f4b9ae5100aaf20508e456be002e49c09c4be3645605ed182b0f55b312acd79"
       },
-      "head": "6d0ed61bb1759bf4232032affbe1d587d6f8e27f",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "首页包清单由 6 个更新为 7 个并补 vite-plugins 卡片，属站点展示数据，与 skill 指引无交叉。",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "site/.vitepress/theme/HomePage.vue:43-52 新增 vite-plugins 卡片；hero 文案与计数改为七个包",
-        "该文件不在任何已注册 skill 的 sources 内"
+        "Changed: site/.vitepress/theme/HomePage.vue at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:site/api/eslint-rules/functions/pawoverESLint.md": {
@@ -3875,39 +3874,39 @@
       ]
     },
     "source:site/api/oxlint-rules.md": {
-      "fingerprint": "4c72e6965d6c09025a2b56e67565592307f3f86416e6513f4e18da59e0a50002",
+      "fingerprint": "63c020bb6e0fb5b3f1eb5d31487a2e06ef453c498c45f8a15f408b557d51db12",
       "snapshot": {
-        "site/api/oxlint-rules.md": "fd2bf1b9261330c9c944c205fad14e3a179a8a26290f003f006e40a1052f32eb"
+        "site/api/oxlint-rules.md": "df291d8c81a4f19e9668d5554cf78e8332ecec90021d4bb0316df2e1c091250d"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: site/api/oxlint-rules.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: site/api/oxlint-rules.md at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:site/guide/quick-start.md": {
-      "fingerprint": "f968f98be29d72bdf9e5ae6e4ecdbe7c8e0208fa2b969a70421ab4cc40872959",
+      "fingerprint": "7f8c3bbfab27f4660029e8b250c1a98ce1b0e46d12d85fb72bfefa0a4c682562",
       "snapshot": {
-        "site/guide/quick-start.md": "8d8b70d5801bc161a7f3217582d131e5437be7fcc6084c28727b1b1ae2039a7d"
+        "site/guide/quick-start.md": "4903fd813d501638fcc90a146878a3d74e4cf1848890832cd62e930ddf296e54"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: site/guide/quick-start.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: site/guide/quick-start.md at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:test/integration/exports/rootExports.test.ts": {
-      "fingerprint": "aa87a26ecd24e89705ede183af7ffbbd4cd54412acb3a4fd7eb4027996add4c6",
+      "fingerprint": "0047a7d5606f43463082a6aa92ec9827f29d79e93494ee2cad1ebe123185652e",
       "snapshot": {
-        "test/integration/exports/rootExports.test.ts": "c116c847ff362c7b93d51f7f1025adaa1cea406d0647c1720f65eab4ccf4e3bc"
+        "test/integration/exports/rootExports.test.ts": "5a27b2007b52139a780be71c75e4e2a940ac21a06181cf9d3328cf1a8aa57369"
       },
-      "head": "22170ccd96fbf32271e5ebe8a3272065f2a7cb66",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "统一 ESLint 与 Oxlint 预设命名空间，skill 示例同步",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: test/integration/exports/rootExports.test.ts at 22170ccd96fbf32271e5ebe8a3272065f2a7cb66"
+        "Changed: test/integration/exports/rootExports.test.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:test/integration/oxlint-rules/sampleParity.test.ts": {
@@ -3935,15 +3934,15 @@
       ]
     },
     "source:test/types/oxlint-rules/oxlintRulesApi.test.type.ts": {
-      "fingerprint": "6f325c08264eac8e22c5e0de75a029079d1c2abae352eb5710f935fb93774aed",
+      "fingerprint": "022c75a55fe0effff782f8dbd6d08214368d948315e68535fde39115eb2151ba",
       "snapshot": {
-        "test/types/oxlint-rules/oxlintRulesApi.test.type.ts": "b9e8914cf4da5846db33024f95c6577a133b98feb19d485f990f8edad6e09e28"
+        "test/types/oxlint-rules/oxlintRulesApi.test.type.ts": "509401756977ebd2b0e03fc4f383f57efd99562ba1fa53b0545a3e98222fdf76"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: test/types/oxlint-rules/oxlintRulesApi.test.type.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: test/types/oxlint-rules/oxlintRulesApi.test.type.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:test/types/vite-plugins/vitePluginsApi.test.type.ts": {
@@ -3971,27 +3970,27 @@
       ]
     },
     "source:test/unit/oxlint-rules/generateCli.test.ts": {
-      "fingerprint": "89b43ed5e1b0323a24b897aa7dcc83095e12fee4bc5ea8ada8acd8d35643eeb6",
+      "fingerprint": "1a741678d606a6f6ffdee1f4eb12167ae2387fe9905b00563902e1a0fd8064f8",
       "snapshot": {
-        "test/unit/oxlint-rules/generateCli.test.ts": "79c2327499540055a27cd84291a9c1df7ff70549470ff4bc6ccc18cfbcc55500"
+        "test/unit/oxlint-rules/generateCli.test.ts": "26e8f2bc4f6c167d6bed7164b21f82dde1345220d737f52a8435dfddca85354f"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: test/unit/oxlint-rules/generateCli.test.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: test/unit/oxlint-rules/generateCli.test.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:test/unit/oxlint-rules/oxlintRules.test.ts": {
-      "fingerprint": "5f502dd6c10739d6148908d7a3e1163d147c2d86fd08107bae38653f7684d54f",
+      "fingerprint": "9dce594cd0e071c3fe387ed9e5d6b6bf4e071bfe7de0499551aa829fa90a7c24",
       "snapshot": {
-        "test/unit/oxlint-rules/oxlintRules.test.ts": "e1393c8b02d5d8300273646ebcdc9e934266fd5a68ebeed4c78381b8dcab3154"
+        "test/unit/oxlint-rules/oxlintRules.test.ts": "568c9c0693da207a0cbc66405089c8b1134e06d81596f57827ff61e6e90b6d37"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
       "evidence": [
-        "Changed: test/unit/oxlint-rules/oxlintRules.test.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "Changed: test/unit/oxlint-rules/oxlintRules.test.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     },
     "source:test/unit/vite-plugins/autoAssets.test.ts": {
@@ -4847,6 +4846,294 @@
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
         "Changed: .changeset/pre/oxlint-rules-type-aware-backends.md at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
+      ]
+    },
+    "source:.changeset/oxlint-rules-catalog.md": {
+      "fingerprint": "b12240179cbda91b2d3281620d7f7c48107435eac1c5475c35196c6173d009e7",
+      "snapshot": {
+        ".changeset/oxlint-rules-catalog.md": "14fc6d9184f8264db3127eb9f54ecf1ae1e8bee1dfe21373130b70f78bb109b7"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: .changeset/oxlint-rules-catalog.md at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:packages/oxlint-rules/scripts/generate-catalog.mts": {
+      "fingerprint": "9a655ef2f4036d8aba2add756e20cacabe4472319763de678597d6d1d86aa6c5",
+      "snapshot": {
+        "packages/oxlint-rules/scripts/generate-catalog.mts": "7b4a0b871f8ffae9c2cd425e0b4c833578015e4b27f49e9f2564552fdb6cd019"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: packages/oxlint-rules/scripts/generate-catalog.mts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:packages/oxlint-rules/src/catalog.ts": {
+      "fingerprint": "ca9a2d6d4deabc9f6b58e47cf5551f4d92827628b1e149c57b7ecd7fc5cd6d60",
+      "snapshot": {
+        "packages/oxlint-rules/src/catalog.ts": "1456f7d43f451c4c5e1f2970b84aa2abd1a0f78914ffd1083b28a0017e375216"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: packages/oxlint-rules/src/catalog.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:packages/oxlint-rules/src/disabledRules.ts": {
+      "fingerprint": "eb93af81bae44bb071d430bedb9e1e4c3e619ae4e66f070deb66fd4a6f9a9b9e",
+      "snapshot": {
+        "packages/oxlint-rules/src/disabledRules.ts": "1e5392cc96abc5f362c17e7db30a60bc449308bdb953d385d1630d3164f732c0"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T1 oxlint 规则目录对齐：变更限于 oxlint-rules 包内数据/配置/测试、site 文档与 changeset，未改变对外 skill 引导所需的用法说明",
+      "evidence": [
+        "Changed: packages/oxlint-rules/src/disabledRules.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:test/unit/oxlint-rules/catalog.test.ts": {
+      "fingerprint": "b1f5d390fb5a25b3b109efd8310cdf4b00fe15c0db53b3d055f14cad092e0539",
+      "snapshot": {
+        "test/unit/oxlint-rules/catalog.test.ts": "dd1f5145c60122e5bc778ccbbaaa96510e948a9d46128580f9a7349ee67b87d6"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: test/unit/oxlint-rules/catalog.test.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:test/unit/oxlint-rules/catalogGuard.test.ts": {
+      "fingerprint": "6fad62c1a25802aee9ddef293f15fa0e7573becf566d13fc8e7d565c2eca2eed",
+      "snapshot": {
+        "test/unit/oxlint-rules/catalogGuard.test.ts": "eb538ed0875b4c9cd39a116768329e9f14c26eb45d303e3f11214f943e9e000a"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: test/unit/oxlint-rules/catalogGuard.test.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:test/unit/oxlint-rules/disabledRules.test.ts": {
+      "fingerprint": "6e9cf7de9748868e91cb5895bd2db11fe31cfa58ca642b42272df59e421e025b",
+      "snapshot": {
+        "test/unit/oxlint-rules/disabledRules.test.ts": "d8a4ae02df88c84368991efad41fe1d14cefead9f3df68067d82bb4ea6dedacc"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T1 oxlint 规则目录对齐：变更限于 oxlint-rules 包内数据/配置/测试、site 文档与 changeset，未改变对外 skill 引导所需的用法说明",
+      "evidence": [
+        "Changed: test/unit/oxlint-rules/disabledRules.test.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:docs/adr/0011-oxlint-full-rule-table.md": {
+      "fingerprint": "481395012de9fe69a27cd41aca77cf350deab2f3995c280408cb8c461327db70",
+      "snapshot": {
+        "docs/adr/0011-oxlint-full-rule-table.md": "ddea86c55c821cb9df8fd3213d79e54a8d207e29ccc9497dddec71b959dc4cc8"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: docs/adr/0011-oxlint-full-rule-table.md at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:packages/oxlint-rules/scripts/descriptions.mts": {
+      "fingerprint": "e62272d8f5314d3e5a3f90860eca55663a04dffbcfdb747485c0ba962424a382",
+      "snapshot": {
+        "packages/oxlint-rules/scripts/descriptions.mts": "17c587a504b2d1f723f7499784b77c0c577da900c893de9901778370a27b8b07"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: packages/oxlint-rules/scripts/descriptions.mts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:packages/oxlint-rules/scripts/scaffold-core.mts": {
+      "fingerprint": "a053a594f4ed5ce4868340d9e1c71ccf10d6464ecb09762f53ce7f4301854725",
+      "snapshot": {
+        "packages/oxlint-rules/scripts/scaffold-core.mts": "4317b9a89dee168fdc4a641bf950c425d2a1d706013ddb08cd163bc0b04d1db2"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: packages/oxlint-rules/scripts/scaffold-core.mts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:packages/oxlint-rules/src/core.jest.ts": {
+      "fingerprint": "17e95d0c499a16a1df8536aaca6a7c8aa8dc4a33f61cf0b0a73d3242bd2dbfb8",
+      "snapshot": {
+        "packages/oxlint-rules/src/core.jest.ts": "429a775cfe4a8b2ed9ef0d0d7ace83f7f8de2c051b9f9697ae213b3ae9b322d5"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: packages/oxlint-rules/src/core.jest.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:packages/oxlint-rules/src/core.jsdoc.ts": {
+      "fingerprint": "7c76be5937432acb277f98202d62d9918ce97b728f03008d3e5dd5bc73a8d1e6",
+      "snapshot": {
+        "packages/oxlint-rules/src/core.jsdoc.ts": "030d206d6d4bf6b81bd29f71acf3ea81fc0e10f65426b5c1d7ca054752f3502c"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: packages/oxlint-rules/src/core.jsdoc.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:packages/oxlint-rules/src/core.jsxA11y.ts": {
+      "fingerprint": "54eb53b2c7c0f861dbdc00ca49c6d628b0395f267c23f2e004c102e4c1aeb946",
+      "snapshot": {
+        "packages/oxlint-rules/src/core.jsxA11y.ts": "8d24ca90b73bf1b21fcc3908e094e83d65a2f1603aab63ca57ec97efc5914c8a"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: packages/oxlint-rules/src/core.jsxA11y.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:packages/oxlint-rules/src/core.nextjs.ts": {
+      "fingerprint": "842c3859db92ffc9ff9e16c6f635133309b9c8f10c1a53b5626d5bf64ec29aa7",
+      "snapshot": {
+        "packages/oxlint-rules/src/core.nextjs.ts": "5cc99294f4cb04092a264ca84317591a202656ce6d6c930581ae5a65277a0d0d"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: packages/oxlint-rules/src/core.nextjs.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:packages/oxlint-rules/src/core.node.ts": {
+      "fingerprint": "445f1a6d4c08f2aada5241ba1af35babe0897acfe457afd7c00e3df588c994d1",
+      "snapshot": {
+        "packages/oxlint-rules/src/core.node.ts": "c15db6b39da387cf5a423eeab8f9f51d860691b7609523f9390b186038ed430a"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: packages/oxlint-rules/src/core.node.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:packages/oxlint-rules/src/core.promise.ts": {
+      "fingerprint": "136815035ffe70c198ab8aee34f1a106abb929a5b4fdd4255f79c063d857f6cf",
+      "snapshot": {
+        "packages/oxlint-rules/src/core.promise.ts": "52c17e5bb6039867910e5f27d5788c960273c881041fe2553707d100e817c079"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: packages/oxlint-rules/src/core.promise.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:packages/oxlint-rules/src/core.reactPerf.ts": {
+      "fingerprint": "2c790e52b7b9c8f0a27e8e044e4c9a286c2b70e876ca85ae546eefded64ee297",
+      "snapshot": {
+        "packages/oxlint-rules/src/core.reactPerf.ts": "d2923d59c867095c89ffcebdb50a159ca1a58cdce9f772e4780f0470e68243ef"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: packages/oxlint-rules/src/core.reactPerf.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:packages/oxlint-rules/src/core.unicorn.ts": {
+      "fingerprint": "cf91887ddfa045f3854583bf281f27e8b8dc001ab472da11500d83f98682883f",
+      "snapshot": {
+        "packages/oxlint-rules/src/core.unicorn.ts": "235faf1d7cbf49b247fd1369fc18e76308b1f8ab12d4e20e46b26f1283d1692f"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: packages/oxlint-rules/src/core.unicorn.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:packages/oxlint-rules/src/core.vitest.ts": {
+      "fingerprint": "a011156b14a8ead98e971ce11e30fa846d0261dd2dffc13c5327d74f6be7a0ee",
+      "snapshot": {
+        "packages/oxlint-rules/src/core.vitest.ts": "368d4c62efff8ac6147f7b0b30a4f687a13e2470c8ac5b45d7d0e91051a5ec1d"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: packages/oxlint-rules/src/core.vitest.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:packages/oxlint-rules/src/ruleTable.ts": {
+      "fingerprint": "f0f8222b3b6d882ea12a839c9baf3cb559ccad39258ec6c18b0ab2c491890768",
+      "snapshot": {
+        "packages/oxlint-rules/src/ruleTable.ts": "1da7f358ecdb22157f6438f94f2faa00efbf69114375082cbc57c810e20401b3"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: packages/oxlint-rules/src/ruleTable.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:test/unit/oxlint-rules/coreJsdoc.test.ts": {
+      "fingerprint": "35a47dbeacae8144126786e45887734c8b89487eb38ab858629b9b4f18ac67de",
+      "snapshot": {
+        "test/unit/oxlint-rules/coreJsdoc.test.ts": "e453e0be202f11d2830acc3341ede86dd84ec7d558fa947fbb7f870bcd26958e"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: test/unit/oxlint-rules/coreJsdoc.test.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:test/unit/oxlint-rules/coreTables.test.ts": {
+      "fingerprint": "314f9a56d53037d5fd0a8b17f819f43190b5c6f436d6514be0a69c13d957a3d7",
+      "snapshot": {
+        "test/unit/oxlint-rules/coreTables.test.ts": "e5324355e2fd9f673639630a3bbe14207ce406657eaf2022bc486657a838b702"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: test/unit/oxlint-rules/coreTables.test.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:test/unit/oxlint-rules/runtimeContract.test.ts": {
+      "fingerprint": "54418f63cc97ce500028d1a82a2ebf75a7ab7ac6eca05f6e13a196fdf22d3335",
+      "snapshot": {
+        "test/unit/oxlint-rules/runtimeContract.test.ts": "24f73111d71871411724b3e4b43c3ce4d0aa308c359207965a1cd29b191a6290"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "C1 补测 runtimeContract.test.ts：新增 print-config 与裸配置正控断言，不改变 skills/kit 的导入路径与用法引导",
+      "evidence": [
+        "Changed: test/unit/oxlint-rules/runtimeContract.test.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
+      ]
+    },
+    "source:test/unit/oxlint-rules/upgradeDiff.test.ts": {
+      "fingerprint": "4d123f2e82a9b4f89c1288c8f9f5437d6a332d259211d4e6f20575f92cfca841",
+      "snapshot": {
+        "test/unit/oxlint-rules/upgradeDiff.test.ts": "0d6a0f31ef1f614fdca4e3a7b3fd68c42fee9bb8dbca3192b3b46dc99489c3a3"
+      },
+      "head": "49d4df2c6715449009c550b13ec7666d1612276b",
+      "outcome": "no-change",
+      "reason": "T3 oxlint 14 组全量规则表：公开导出仅移除 unsupported，新增 9 个组选项不改变 skills/kit 的导入路径与用法引导；文档与 skill 已同步",
+      "evidence": [
+        "Changed: test/unit/oxlint-rules/upgradeDiff.test.ts at 49d4df2c6715449009c550b13ec7666d1612276b"
       ]
     }
   }

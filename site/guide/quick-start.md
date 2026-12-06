@@ -60,7 +60,7 @@ export default {
 };
 ```
 
-`javascript` 默认关闭，`javascript: true` 同时启用规则与 `categories`。`typescript` 默认开启 type-aware，需安装 `tsrs` 或 `oxlint-tsgolint` 之一，详见 [type-aware 后端说明](/api/oxlint-rules)。
+`javascript` 默认关闭，`javascript: true` 才写入 `eslint` 与 `oxc` 的规则值；14 个组全部默认关闭，未开启的组不生效，生成结果不含 `categories`。`typescript` 默认开启 type-aware，需安装 `tsrs` 或 `oxlint-tsgolint` 之一，详见 [type-aware 后端说明](/api/oxlint-rules)。
 
 也可以生成带 `$schema` 的 `.oxlintrc.json`：
 

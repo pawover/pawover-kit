@@ -32,7 +32,7 @@ import type { PlainObject } from "@pawover/kit-types";
 | `@pawover/kit/hooks/react` | React Hooks（`useMount`、`useResponsive`…） |
 | `@pawover/kit/hooks/alova` | Alova Hooks（`useAlovaRequest`、`useAlovaPagination`…） |
 | `@pawover/kit/eslint-rules` | ESLint flat config 预设（命名导出工厂 `pawoverESLint(options?, ...userConfigs)`，返回 `FlatConfigComposer`） |
-| `@pawover/kit/oxlint-rules` | Oxlint 纯原生预设（命名导出 `pawoverOxlint` / `generateOxlintConfig` / `pawoverOxlintUnsupportedRules`，无默认导出） |
+| `@pawover/kit/oxlint-rules` | Oxlint 纯原生预设（命名导出 `pawoverOxlint` / `generateOxlintConfig`，无默认导出） |
 | `@pawover/kit/vite-plugins` | Vite 插件：层序注入与资源类型生成（另有 `./vite-plugins/naive-ui-css-layer` 子路径） |
 | `@pawover/kit/zod` | Zod v4 Schema（30 个） |
 

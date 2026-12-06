@@ -8,6 +8,7 @@ export default defineConfig({
   },
   format: ["esm"],
   dts: true,
+  minify: true,
   target: "es2022",
   platform: "neutral",
   deps: {
