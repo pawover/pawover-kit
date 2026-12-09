@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createRequestGeneration } from "../../../../packages/hooks/src/generation";
 import { createPaginationCore, type PaginationCore } from "../../../../packages/hooks/src/pagination/createPaginationCore";
 import type { PaginationAdapter, PaginationState } from "../../../../packages/hooks/src/pagination/types";
+import { findChangedIndex } from "../../../../packages/hooks/src/pagination/utils";
 
 const cacheMocks = vi.hoisted(() => ({
   queryCache: vi.fn(),
@@ -18,10 +19,14 @@ vi.mock("../../../../packages/hooks/src/pagination/cache", () => ({
 interface TestAdapter {
   adapter: PaginationAdapter;
   mounts: Array<() => void>;
-  watches: Array<{ sources: () => readonly unknown[]; effect: (changedIndex: number) => void }>;
+  watches: Array<{
+    sources: () => readonly unknown[];
+    effect: (changedIndex: number) => void;
+    previous: readonly unknown[];
+  }>;
   disposes: Array<() => void>;
   runMounts: () => void;
-  triggerWatch: (changedIndex: number) => void;
+  notifyWatches: () => void;
   runDisposes: () => void;
 }
 
@@ -62,7 +67,7 @@ function createTestAdapter (): TestAdapter {
       mounts.push(effect);
     },
     watch (sources, effect) {
-      watches.push({ sources, effect });
+      watches.push({ sources, effect, previous: sources() });
     },
     onDispose (effect) {
       disposes.push(effect);
@@ -78,7 +83,14 @@ function createTestAdapter (): TestAdapter {
     watches,
     disposes,
     runMounts: () => mounts.forEach((effect) => effect()),
-    triggerWatch: (changedIndex) => watches.forEach(({ effect }) => effect(changedIndex)),
+    notifyWatches: () => watches.forEach((entry) => {
+      const next = entry.sources();
+      const changedIndex = findChangedIndex(entry.previous, next);
+      entry.previous = next;
+      if (changedIndex >= 0) {
+        entry.effect(changedIndex);
+      }
+    }),
     runDisposes: () => disposes.forEach((effect) => effect()),
   };
 }
@@ -369,19 +381,26 @@ describe("pagination fork 核心", () => {
   });
 
   it("watchingStates 变化重置到 initialPage，页面 watch 不重复发送", async () => {
+    const watchingStates = ["a"];
     const { core, calls, adapter } = createHarness(async (page) => ({ data: [{ id: page }], total: 30 }), {
       initialPage: 1,
-      watchingStates: ["keyword"],
+      watchingStates,
       immediate: false,
     });
     core.page.value = 2;
+    adapter.notifyWatches();
+    await flushMicrotasks();
 
-    adapter.triggerWatch(0);
-    adapter.triggerWatch(1);
+    expect(core.page.value).toBe(2);
+    expect(calls).toEqual([{ page: 2, pageSize: 10, force: false }]);
+
+    watchingStates[0] = "b";
+    adapter.notifyWatches();
+    adapter.notifyWatches();
     await flushMicrotasks();
 
     expect(core.page.value).toBe(1);
-    expect(calls).toEqual([{ page: 1, pageSize: 10, force: false }]);
+    expect(calls.map((call) => call.page)).toEqual([2, 1]);
   });
 
   it("middleware 与 onBeforeRequest 组合后包住 Method.send", async () => {
@@ -400,18 +419,50 @@ describe("pagination fork 核心", () => {
     expect(middleware).toHaveBeenCalledTimes(1);
   });
 
-  it("debounce 窗口内页面变化只发最后一次", async () => {
+  it("debounce 数组按 watchingStates / page / pageSize 的 upstream 索引取延迟", async () => {
     vi.useFakeTimers();
-    const { core, calls, adapter } = createHarness(async (page) => ({ data: [{ id: page }], total: 30 }), {
-      debounce: 50,
+    const watchingStates = ["a"];
+    const { core, calls, adapter } = createHarness(async (page, pageSize) => ({ data: [{ id: page }], total: 30 }), {
+      watchingStates,
+      debounce: [0, 50, 80],
     });
 
     core.page.value = 2;
-    adapter.triggerWatch(0);
+    adapter.notifyWatches();
+    await vi.advanceTimersByTimeAsync(49);
     expect(calls).toHaveLength(0);
-
-    await vi.advanceTimersByTimeAsync(50);
+    await vi.advanceTimersByTimeAsync(1);
     expect(calls).toEqual([{ page: 2, pageSize: 10, force: false }]);
+
+    core.pageSize.value = 20;
+    adapter.notifyWatches();
+    await vi.advanceTimersByTimeAsync(79);
+    expect(calls).toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(calls.at(-1)).toEqual({ page: 2, pageSize: 20, force: false });
+    vi.useRealTimers();
+  });
+
+  it("多个 watchingStates 时按被改动项的索引取 debounce 延迟", async () => {
+    vi.useFakeTimers();
+    const watchingStates = ["a", "b"];
+    const { core, calls, adapter } = createHarness(async (page) => ({ data: [{ id: page }], total: 30 }), {
+      watchingStates,
+      debounce: [10, 20, 30, 40],
+    });
+
+    core.page.value = 2;
+    adapter.notifyWatches();
+    await vi.advanceTimersByTimeAsync(30);
+    expect(calls).toEqual([{ page: 2, pageSize: 10, force: false }]);
+
+    watchingStates[1] = "c";
+    adapter.notifyWatches();
+    expect(core.page.value).toBe(1);
+    await vi.advanceTimersByTimeAsync(19);
+    expect(calls).toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(calls.at(-1)).toEqual({ page: 1, pageSize: 10, force: false });
     vi.useRealTimers();
   });
 
@@ -437,6 +488,28 @@ describe("pagination fork 核心", () => {
     expect(core.total.value).toBe(20);
     expect(core.loading.value).toBe(false);
     expect(onSuccess).toHaveBeenCalledTimes(1);
+  });
+
+  it("晚到完成不清更新代次的 loading", async () => {
+    const first = deferred<{ data: Row[]; total: number }>();
+    const second = deferred<{ data: Row[]; total: number }>();
+    const { core } = createHarness(async (page) => (page === 1 ? first.promise : second.promise));
+
+    const firstSend = core.send();
+    core.page.value = 2;
+    const secondSend = core.send();
+
+    first.resolve({ data: [{ id: 1 }], total: 99 });
+    await expect(firstSend).resolves.toEqual({ stale: true });
+    expect(core.loading.value).toBe(true);
+    expect(core.data.value).toEqual([]);
+    expect(core.total.value).toBeUndefined();
+
+    second.resolve({ data: [{ id: 2 }], total: 20 });
+    await expect(secondSend).resolves.toEqual({ stale: false, value: { data: [{ id: 2 }], total: 20 } });
+    expect(core.loading.value).toBe(false);
+    expect(core.data.value).toEqual([{ id: 2 }]);
+    expect(core.total.value).toBe(20);
   });
 
   it("晚到失败按原错误对象 reject，不写 error、不触发回调", async () => {

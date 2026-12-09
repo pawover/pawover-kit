@@ -112,6 +112,132 @@ describe("useAlovaPagination（React）fork 行为", () => {
     expect(result.current.data).toEqual([{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }]);
   });
 
+  it("存在 watchingStates 时翻页按 page 索引处理，append 数据保留", async () => {
+    const pager = createPager(async (page) => ({
+      data: page === 1 ? [{ id: 1 }, { id: 2 }] : [{ id: 3 }, { id: 4 }],
+      total: 4,
+    }));
+    const { result } = renderHook(({ keyword }: { keyword: string }) => useAlovaPagination(pager as never, {
+      immediate: false,
+      append: true,
+      initialPageSize: 2,
+      preloadPreviousPage: false,
+      preloadNextPage: false,
+      watchingStates: [keyword],
+    }), { initialProps: { keyword: "a" } });
+
+    await act(async () => {
+      await result.current.send();
+    });
+    await act(async () => {
+      result.current.update({ page: 2 });
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(result.current.page).toBe(2);
+    expect(pager).toHaveBeenLastCalledWith(2, 2);
+    expect(result.current.data).toEqual([{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }]);
+  });
+
+  it("watchingStates 变化重置 initialPage，只发送一次", async () => {
+    const pager = createPager(async (page) => ({
+      data: page === 1 ? [{ id: 1 }, { id: 2 }] : [{ id: 3 }, { id: 4 }],
+      total: 4,
+    }));
+    const { result, rerender } = renderHook(({ keyword }: { keyword: string }) => useAlovaPagination(pager as never, {
+      immediate: false,
+      append: true,
+      initialPage: 1,
+      initialPageSize: 2,
+      preloadPreviousPage: false,
+      preloadNextPage: false,
+      watchingStates: [keyword],
+    }), { initialProps: { keyword: "a" } });
+
+    await act(async () => {
+      await result.current.send();
+    });
+    await act(async () => {
+      result.current.update({ page: 2 });
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(result.current.data).toEqual([{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }]);
+    const pageOneCalls = pager.mock.calls.filter(([page]) => page === 1).length;
+
+    rerender({ keyword: "b" });
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(result.current.page).toBe(1);
+    expect(pager.mock.calls.filter(([page]) => page === 1)).toHaveLength(pageOneCalls + 1);
+    expect(result.current.data).toEqual([{ id: 1 }, { id: 2 }]);
+  });
+
+  it("存在 watchingStates 时 pageSize 变化按 pageSize 索引发送", async () => {
+    const pager = createPager(async () => ({ data: [{ id: 1 }], total: 10 }));
+    const { result } = renderHook(() => useAlovaPagination(pager as never, {
+      immediate: false,
+      initialPageSize: 2,
+      preloadPreviousPage: false,
+      preloadNextPage: false,
+      watchingStates: ["a"],
+    }));
+
+    await act(async () => {
+      await result.current.send();
+    });
+    await act(async () => {
+      result.current.update({ pageSize: 4 });
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(result.current.pageSize).toBe(4);
+    expect(pager).toHaveBeenLastCalledWith(1, 4);
+  });
+
+  it("debounce 数组按 watchingStates / page / pageSize 索引取延迟", async () => {
+    vi.useFakeTimers();
+    const pager = createPager(async () => ({ data: [{ id: 1 }], total: 10 }));
+    const { result } = renderHook(() => useAlovaPagination(pager as never, {
+      immediate: false,
+      initialPageSize: 2,
+      preloadPreviousPage: false,
+      preloadNextPage: false,
+      watchingStates: ["a"],
+      debounce: [0, 30, 60],
+    }));
+
+    act(() => {
+      result.current.update({ page: 2 });
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(29);
+    });
+    expect(pager).not.toHaveBeenCalled();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1);
+    });
+    expect(pager).toHaveBeenLastCalledWith(2, 2);
+
+    act(() => {
+      result.current.update({ pageSize: 20 });
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(59);
+    });
+    expect(pager).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1);
+    });
+    expect(pager).toHaveBeenLastCalledWith(2, 20);
+    vi.useRealTimers();
+  });
+
   it("显式共享 generation：与 useAlovaRequest 的 send 互相作废", async () => {
     const requestGate = createDeferred<Row>();
     client.dispatch = vi.fn(() => requestGate.promise);

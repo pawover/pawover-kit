@@ -165,6 +165,35 @@ describe("useAlovaRequest 代次行为", () => {
     expect(result.current.loading).toBe(false);
   });
 
+  it("晚到完成不清更新代次的 loading", async () => {
+    const slowGate = createDeferred<string>();
+    const fastGate = createDeferred<string>();
+    client.dispatch = vi.fn((key: string) => (key === "slow" ? slowGate.promise : fastGate.promise));
+
+    const { result } = renderHook(() => useAlovaRequest(handler as never, { immediate: false }));
+
+    let slowSend!: Promise<GenerationResult<string>>;
+    let fastSend!: Promise<GenerationResult<string>>;
+    await act(async () => {
+      slowSend = result.current.send("slow");
+      fastSend = result.current.send("fast");
+    });
+
+    await act(async () => {
+      slowGate.resolve("slow-data");
+      await expect(slowSend).resolves.toEqual({ stale: true });
+    });
+    expect(result.current.loading).toBe(true);
+    expect(result.current.data).toBeUndefined();
+
+    await act(async () => {
+      fastGate.resolve("fast-data");
+      await expect(fastSend).resolves.toEqual({ stale: false, value: "fast-data" });
+    });
+    expect(result.current.loading).toBe(false);
+    expect(result.current.data).toBe("fast-data");
+  });
+
   it("卸载后晚到：状态与回调不动，send 返回 stale", async () => {
     const gate = createDeferred<string>();
     client.dispatch = vi.fn(() => gate.promise);

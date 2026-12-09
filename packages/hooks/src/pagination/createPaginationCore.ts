@@ -5,14 +5,14 @@
  * Copyright (c) 2022 JOU Amjs
  * Licensed under the MIT License; see ./LICENSE.
  *
- * Changes from upstream:
- * - state primitives, lifecycle and trigger source are injected by a framework adapter
- * - `useWatcher` / `useFetcher` / internal state cache / `__referingObj` / `then` are removed;
- *   `Method.send` is the only request entry and state commits are gated by this hook's generation
- * - success, failure and completion call the configured handlers directly instead of the upstream event manager
- * - prefetch only writes cache, `fetching` and `onFetch*`, never the main page state
- * - cache lookup drops the internal expiry probe, so preloading relies on `queryCache` existence and `force`
- * - `pageCount` / `isLastPage` are computed instead of asynchronously mirrored into a separate state
+ * 相对上游改动：
+ * - 状态原语、生命周期与触发源由框架适配器注入
+ * - 移除 `useWatcher` / `useFetcher` / 内部状态缓存 / `__referingObj` / `then`；
+ *   `Method.send` 为唯一发送入口，状态提交由本 hook 的 generation 门控
+ * - 成功、失败与完成直接调用配置的回调，不订阅上游事件管理器
+ * - 预取只写缓存、`fetching` 与 `onFetch*`，不写主页状态
+ * - 缓存命中判断去掉内部过期探测，预取只依赖 `queryCache` 存在性与 `force`
+ * - `pageCount` / `isLastPage` 改为 computed，不再异步镜像为独立状态
  */
 import type { AlovaGenerics, Method } from "alova";
 import type {
@@ -886,23 +886,34 @@ export function createPaginationCore<AG extends AlovaGenerics, ListData extends 
 
   adapter.watch(
     () => [
+      ...watchingStates.map((state) => adapter.readSource(state)),
       page.value,
       pageSize.value,
-      ...watchingStates.map((state) => adapter.readSource(state)),
     ],
     (changedIndex) => {
       if (changedIndex < 0) {
         return;
       }
-      if (suppressPageWatch.current && changedIndex === watchedCount) {
-        suppressPageWatch.current = false;
+      if (changedIndex < watchedCount) {
+        const pageWillChange = page.value !== initialPage;
+        suppressPageWatch.current = pageWillChange;
+        if (pageWillChange) {
+          page.value = initialPage;
+        }
+        isReset.current = true;
+        scheduleSend(changedIndex);
 
         return;
       }
-      if (changedIndex < watchedCount) {
-        page.value = initialPage;
-        isReset.current = true;
-        suppressPageWatch.current = true;
+      if (changedIndex === watchedCount) {
+        if (suppressPageWatch.current) {
+          suppressPageWatch.current = false;
+
+          return;
+        }
+        scheduleSend(changedIndex);
+
+        return;
       }
       scheduleSend(changedIndex);
     },

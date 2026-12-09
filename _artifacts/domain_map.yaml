@@ -357,6 +357,8 @@ skills:
       - "onBeforeRequest / onSuccess / onError / onComplete in hookOptions"
       - "immediate defaults"
       - "default independent generations and explicit sharing"
+      - "options timing (React useLatest vs Vue setup capture)"
+      - "no abortLast; explicit abort() / invalidate()"
     tasks:
       - "Send an Alova request from React (/alova) or Vue 3 (/alova-vue) with a built-in generation"
       - "Share one generation across hooks, components, or async tasks explicitly"
@@ -440,6 +442,27 @@ skills:
         priority: CRITICAL
         status: active
         skills: [alova-hooks, kit]
+      - mistake: "Pass abortLast to a watcher or pagination hook"
+        mechanism: "abortLast is typed never and removed from the public option types; the runtime ignores a JS-bypassed value and does not abort automatically."
+        wrong_pattern: |
+          useAlovaWatcher(method, [keyword], { abortLast: true });
+        correct_pattern: |
+          const { abort } = useAlovaWatcher(method, [keyword]);
+          await abort();
+        source: "packages/hooks/src/alova/useAlovaWatcher.ts; packages/hooks/src/pagination/types.ts"
+        priority: HIGH
+        status: active
+        skills: [alova-hooks]
+      - mistake: "Replace Vue callback options on every render"
+        mechanism: "Vue reads hookOptions once at setup, pagination included; callbacks must be stable references and dynamic values are read inside them."
+        wrong_pattern: |
+          useAlovaRequest(method, { onSuccess: (event) => setList(event.data) });
+        correct_pattern: |
+          useAlovaRequest(method, { onSuccess: () => { setList(listSource.value); } });
+        source: "packages/hooks/src/alova-vue/useAlovaRequestRuntime.ts"
+        priority: MEDIUM
+        status: active
+        skills: [alova-hooks]
       - mistake: "Forget the alova peer or the framework package for the entry"
         mechanism: "The hooks resolve alova and alova/client at runtime; /alova needs react and /alova-vue needs vue."
         wrong_pattern: |

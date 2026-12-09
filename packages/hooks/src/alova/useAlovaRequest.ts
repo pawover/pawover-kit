@@ -36,7 +36,7 @@ export interface UseAlovaRequestResult<AG extends AlovaGenerics, Args extends an
  * ```ts
  * const { loading, data, error, send, generation } = useAlovaRequest(handler, {
  *   immediate: false,
- *   onSuccess: ({ data }) => { list.value = data; },
+ *   onSuccess: ({ data }) => { setList(data); },
  * });
  *
  * await send();

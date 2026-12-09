@@ -56,7 +56,7 @@ manager 验收后统一执行的两项：`pnpm check:format` 与带 `--fix` 的 
 | 测试脚本与初始化 | `test/scripts/smoke.ts`、`test/scripts/globalTypes.ts`、`test/setup/vitest.setup.ts` | `package.json:179-180`、`vitest.config.ts:80` |
 | 文档 | `docs/agents/*.md`、`docs/adr/*.md`、根 `CONTEXT-MAP.md` 与各 `packages/*/CONTEXT.md`、`site/`（VitePress） | `AGENTS.md:55,109-121`、`package.json:196-198` |
 | 构建产物 | 各包 `dist/`（tsdown 产物，含声明文件） | `turbo.json:4-18`、`AGENTS.md:63-65` |
-| 已提交 metadata | `entry/metadata.json`（数组形状）、`entry/hooks-metadata.json`（`{alova, react}` 形状），gitignore 例外，干净检出可直接 pack | `AGENTS.md:65`、`package.json:120,167` |
+| 已提交 metadata | `entry/metadata.json`（数组形状）、`entry/hooks-metadata.json`（`{alova, alovaVue, generation, generationVue, react}` 五键形状），gitignore 例外，干净检出可直接 pack | `AGENTS.md:65`、`package.json:120,167` |
 | entry 目录 | `entry/index.*`、`entry/math.*`、`entry/vite.*`、`entry/types.*`、`entry/types-react.*`、`entry/types-global.d.ts`、`entry/types-react-global.d.ts`、`entry/hooks-react.*`、`entry/hooks-alova.*`、`entry/eslint-rules.*`、`entry/oxlint-rules.*`、`entry/vite-plugins.*`、`entry/vite-plugins-naive-ui-css-layer.*`、`entry/zod.*` | `entry/` 目录、`package.json:39-168` |
 | 构建流水线 | `tsdown (build:source) → turbo build → postbuild scripts/syncEntry.ts` | `package.json:182-183`、`turbo.json:4-18`、`AGENTS.md:57-65` |
 

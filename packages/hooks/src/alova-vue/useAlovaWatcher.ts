@@ -5,7 +5,11 @@ import type { HookOptionsBase } from "../alova/hookOptions";
 import type { GenerationResult, RequestGeneration } from "../generation";
 import { useAlovaVueRequestRuntime } from "./useAlovaRequestRuntime";
 
-interface HookOptions<AG extends AlovaGenerics, Args extends any[]> extends WatcherHookConfig<AG, Args>, HookOptionsBase<AG, Args> {}
+interface HookOptions<AG extends AlovaGenerics, Args extends any[]>
+  extends WatcherHookConfig<AG, Args>, HookOptionsBase<AG, Args> {
+  /** 不支持自动 abort，需要时显式调用 `abort()` 或 `generation.invalidate()` */
+  abortLast?: never;
+}
 
 export interface UseAlovaWatcherResult<AG extends AlovaGenerics, Args extends any[]> {
   /** 最新代次的响应数据 */
@@ -36,6 +40,10 @@ function resolveDebounceDelay (debounce: number | number[] | undefined, index: n
 
 /**
  * Alova 监听请求 Hook（Vue），默认自建独立代次，状态变化经适配层 debounce 后发送
+ *
+ * 不支持 `abortLast`，需要取消时显式调用 `abort()` 或 `generation.invalidate()`。
+ * options 在 setup 期读取一次：回调应传稳定引用，不支持跨渲染替换 options；
+ * 需要随渲染变化的配置请放进响应式数据并在回调内读取。
  *
  * @param methodHandler Method 实例或返回 Method 的函数
  * @param watchingStates 被监听的响应式来源数组

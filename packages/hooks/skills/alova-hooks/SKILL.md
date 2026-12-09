@@ -151,6 +151,24 @@ const { generation } = useAlovaRequest(api.LIST);
 const { send } = useAlovaPagination(listHandler, { generation });
 ```
 
+## Options timing and callback stability
+
+The two frameworks read options differently:
+
+- React: the runtime keeps `hookOptions` in `useLatest`, so callbacks and
+  options may be replaced on every render and the latest one is used.
+- Vue: `hookOptions` is read once at setup. Pass stable callback references; for
+  values that change per render, read the reactive source inside the callback
+  instead of replacing the callback. Pagination options are captured at setup
+  the same way.
+
+The two request runtimes are intentionally not merged into one shared send /
+callback kernel: state shape (`value` vs `Ref`), cleanup (`useEffect` cleanup vs
+`onScopeDispose`), and trigger source (`useEffect` vs `onMounted` / `watch`) all
+differ. What is shared is the generation runner and its race decision, so there
+is no second race implementation. This is an accepted trade-off, not an
+omission.
+
 ## `track` and `ctx`: share the epoch with any async task
 
 `generation.track(async (ctx) => ...)` joins the generation. Use it for work
@@ -216,6 +234,14 @@ if (!result.stale) {
   when you already have one) in `hookOptions`.
 - `immediate` defaults: request `true`, pagination `true`, watcher `false`.
 
+## Cancellation
+
+`abortLast` is not supported and is removed from the public watcher and
+pagination option types (`abortLast?: never`). Passing it through a JS call is
+ignored at runtime; it never triggers an automatic abort. To cancel, call
+`abort()` explicitly, or invalidate the generation; invalidating stops state
+writes but does not cancel the network request.
+
 ## Pagination (forked, generation-aware)
 
 `useAlovaPagination` does not wrap upstream `usePagination`; it forks the
@@ -257,10 +283,15 @@ to a pagination hook and a request hook and they invalidate each other.
    `managedStates` passthrough.
 6. `/alova` is React-only. Vue imports `/alova-vue`. Svelte / Solid are not
    supported by these entries.
+7. Drop `abortLast` from watcher / pagination options; call `abort()` when you
+   need to cancel. On Vue, pass stable callback references (options are read at
+   setup) and read reactive values inside the callback.
 
 Breaking changes: `send()` returns `GenerationResult`; the three callbacks are
 not on the exposure; `invalidate()` is reusable and `dispose()` is the terminal
-state; pagination is a fork without the internal cache sharing.
+state; pagination is a fork without the internal cache sharing; `abortLast` is
+removed from the watcher / pagination public types and no longer aborts at
+runtime.
 
 ## Coverage boundary
 
@@ -271,9 +302,9 @@ skips for stale writes.
 
 Not covered: automatic component-level or global sharing, cross-application
 sharing, business error classification, notification / prompt strategy, version
-snapshots, SSR auto-requests, Vue 2 / Nuxt, and forced network cancellation
-(only the generation is invalidated; nothing aborts the request unless you call
-`abort()` yourself).
+snapshots, SSR auto-requests, Vue 2 / Nuxt, `abortLast`-style automatic network
+cancellation, and forced network cancellation (only the generation is
+invalidated; nothing aborts the request unless you call `abort()` yourself).
 
 ## Upgrading the pagination fork
 
@@ -318,6 +349,16 @@ inside `track`.
 They only decide whether a write runs while current; a later invalidation does
 not roll back writes already made.
 
+### Passing `abortLast` to a watcher or pagination hook
+
+It is not supported and is typed `never`. The runtime ignores a JS-bypassed
+value; call `abort()` or `generation.invalidate()` instead.
+
+### Replacing Vue callbacks on every render
+
+Vue reads `hookOptions` once at setup, including pagination options. Pass stable
+references and read reactive values inside the callback.
+
 ### Importing `createBeforeRequestMiddleware` from the entry
 
 The middleware helper is internal and not exported. Pass `onBeforeRequest` in
@@ -351,3 +392,5 @@ Install `alova` plus the framework package the entry imports: `react` for
   creator.
 - `track` is used for multi-request async work, and it does not call the same
   generation's `send`.
+- No `abortLast` is passed; cancellation uses `abort()` / `invalidate()`.
+- Vue callback references are stable; dynamic values are read inside them.

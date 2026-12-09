@@ -26,26 +26,26 @@
       ]
     },
     "skill:packages/hooks/skills/alova-hooks/SKILL.md": {
-      "fingerprint": "13f8895df009cc773fa64b46dcfbe78573365ee3466abd0764a5a4b98cca4f49",
+      "fingerprint": "a9c1230d41bf92ec33363d56aed854d2d8efffa762b36b1aab6c2febe4749a68",
       "snapshot": {
-        "packages/hooks/skills/alova-hooks/SKILL.md": "016b876674230e5c064fa0892ee9a1d80f7339459fd9ae6a5d95ce5ab247c8db",
+        "packages/hooks/skills/alova-hooks/SKILL.md": "5df44b34bf5916d97416500930128f88aea27aaff965aaf424665bded1a7ff5f",
         "packages/hooks/src/alova-vue/index.ts": "b8dccb1f323e9a0449e36c3d612ae76ad21820787afb34b93b319f9927972286",
         "packages/hooks/src/alova/hookOptions.ts": "11081462894decf3a333014ad3694398681cd3c852018bef01b58bb923b4f51d",
         "packages/hooks/src/alova/index.ts": "185c1728d7e421150852cf1f66d36b06dc985378d0e834ea71305bc36e1eb94c",
-        "packages/hooks/src/alova/useAlovaPagination.ts": "f592c21e6367246d15a95cdd922aeb660f21a05ea1745e663e8f4f32e4504da0",
-        "packages/hooks/src/alova/useAlovaRequest.ts": "0903d03471c812c1d4df1ec9ac503a209ce807768d5decd986285bb0fb0260f9",
-        "packages/hooks/src/alova/useAlovaWatcher.ts": "2d5970d9696594b6d707c7a979867128793efab5e96ba9a0fd43e02609bd669e",
+        "packages/hooks/src/alova/useAlovaPagination.ts": "dd9a3b059a63b74bdf6851cc1a775aade08ce662bba23bcc6e9f6cef2c3a5984",
+        "packages/hooks/src/alova/useAlovaRequest.ts": "62b706f786f41434ffd7bb650b2fa82ab4d0d61fee122ea181c0f634bb4ce67e",
+        "packages/hooks/src/alova/useAlovaWatcher.ts": "7635e29a6ee9e863eb74b6e6d7ed87a87940d70c781b46292e50ab049f8b0976",
         "packages/hooks/src/generation/index.ts": "ef3fafd6a697853dec7fe308d3531ab043fd582b2404752f59edc00d034ee1a9",
         "packages/hooks/src/generation/types.ts": "3dc676e8fdee46c1bc0a1ee25d6f4709857915f0306f14cdf1d6128c95d9fde7",
         "packages/hooks/src/generation/vue.ts": "857d506a127a3517e828f2fc05452bcd1738ad64623d8f8b50b258086ea796d3",
         "packages/hooks/src/pagination/NOTICE.md": "f8cd59e697df265b439deae143970d892796add1d1ac867b3f06c333750e94f2",
-        "packages/hooks/src/pagination/createPaginationCore.ts": "a75b52fec00b33b979c5f1e18ead19c99a5492a7b19a1b1bb43d8cba8af58c44"
+        "packages/hooks/src/pagination/createPaginationCore.ts": "bbaf6c939050c368e494da3894396955d238e0f35f0add910dc98f19e92debfe"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "重写为内置请求代次语义：/alova（React）、/alova-vue（Vue）、/generation 与 /generation/vue 四级入口，默认独立 / 显式共享 / 嵌套不继承，send 返回 GenerationResult，track/ctx 写入门控，pagination fork 能力与升级流程，覆盖边界与迁移说明；已按实际源码与入口核对。",
+      "reason": "终验 D2/D3/D6：补 options 捕获时点（React useLatest / Vue setup 期，含 pagination）、两版 runtime 仅共享代次内核的裁定、abortLast 不支持与显式 abort/invalidate、React 示例去掉 .value；入口与代次语义保持上一轮内容。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: packages/hooks/skills/alova-hooks/SKILL.md"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: packages/hooks/skills/alova-hooks/SKILL.md, packages/hooks/src/alova/useAlovaPagination.ts, packages/hooks/src/alova/useAlovaRequest.ts, packages/hooks/src/alova/useAlovaWatcher.ts, packages/hooks/src/pagination/createPaginationCore.ts"
       ]
     },
     "skill:packages/hooks/skills/react-hooks/SKILL.md": {
@@ -153,10 +153,10 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "fbbdfed5be1e8345f255fac81888a8a8d15e08932dca888c53332212ed73bdda",
+      "fingerprint": "e83841b07c830d6a7b01043a66e7a8319b8a89f6057c5c301598352e5f6d230f",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "74dbfaa55eeaff90ba477a379bf926106db8409490c594ff86a1aa1939cf9306",
-        "_artifacts/skill_spec.md": "a9306072dd8aa5338720846829fa5f1b8ade1477bdfeb15f3225cf3f277a767a",
+        "_artifacts/domain_map.yaml": "e80b54b7ccb6d87d33c81091e2eecb4185753c3e140bb05cb4ec7dfbcee053d0",
+        "_artifacts/skill_spec.md": "2cd766367316d2a07ba86602767c111b6c7986b5ae52f6645077427e714eab56",
         "_artifacts/skill_tree.yaml": "77473309984c91e45da32d3bafd2e65e59510cdb716c6c43eda2310b6a284a23",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
@@ -173,19 +173,19 @@
         "packages/eslint-rules/src/globs.ts": "d200bf2c02c3238fd9989d5762ae0cab8ed44bc98c1dab1524cfb1dc60f05425",
         "packages/eslint-rules/src/index.ts": "37eb587cdab247b64f5c22fd539a23baf395f1c8550cd59318528e164cddce36",
         "packages/eslint-rules/src/reactCompiler.ts": "038a11c0b137fe5d8ba36ab51d12f1324fae6beb7ac2efd4fbc9fe614779e2a1",
-        "packages/hooks/skills/alova-hooks/SKILL.md": "016b876674230e5c064fa0892ee9a1d80f7339459fd9ae6a5d95ce5ab247c8db",
+        "packages/hooks/skills/alova-hooks/SKILL.md": "5df44b34bf5916d97416500930128f88aea27aaff965aaf424665bded1a7ff5f",
         "packages/hooks/skills/react-hooks/SKILL.md": "a14741e9e8a617cfbad0edab42858f3e96aa7659aed683f4b5c04f11472a9477",
         "packages/hooks/src/alova-vue/index.ts": "b8dccb1f323e9a0449e36c3d612ae76ad21820787afb34b93b319f9927972286",
         "packages/hooks/src/alova/hookOptions.ts": "11081462894decf3a333014ad3694398681cd3c852018bef01b58bb923b4f51d",
         "packages/hooks/src/alova/index.ts": "185c1728d7e421150852cf1f66d36b06dc985378d0e834ea71305bc36e1eb94c",
-        "packages/hooks/src/alova/useAlovaPagination.ts": "f592c21e6367246d15a95cdd922aeb660f21a05ea1745e663e8f4f32e4504da0",
-        "packages/hooks/src/alova/useAlovaRequest.ts": "0903d03471c812c1d4df1ec9ac503a209ce807768d5decd986285bb0fb0260f9",
-        "packages/hooks/src/alova/useAlovaWatcher.ts": "2d5970d9696594b6d707c7a979867128793efab5e96ba9a0fd43e02609bd669e",
+        "packages/hooks/src/alova/useAlovaPagination.ts": "dd9a3b059a63b74bdf6851cc1a775aade08ce662bba23bcc6e9f6cef2c3a5984",
+        "packages/hooks/src/alova/useAlovaRequest.ts": "62b706f786f41434ffd7bb650b2fa82ab4d0d61fee122ea181c0f634bb4ce67e",
+        "packages/hooks/src/alova/useAlovaWatcher.ts": "7635e29a6ee9e863eb74b6e6d7ed87a87940d70c781b46292e50ab049f8b0976",
         "packages/hooks/src/generation/index.ts": "ef3fafd6a697853dec7fe308d3531ab043fd582b2404752f59edc00d034ee1a9",
         "packages/hooks/src/generation/types.ts": "3dc676e8fdee46c1bc0a1ee25d6f4709857915f0306f14cdf1d6128c95d9fde7",
         "packages/hooks/src/generation/vue.ts": "857d506a127a3517e828f2fc05452bcd1738ad64623d8f8b50b258086ea796d3",
         "packages/hooks/src/pagination/NOTICE.md": "f8cd59e697df265b439deae143970d892796add1d1ac867b3f06c333750e94f2",
-        "packages/hooks/src/pagination/createPaginationCore.ts": "a75b52fec00b33b979c5f1e18ead19c99a5492a7b19a1b1bb43d8cba8af58c44",
+        "packages/hooks/src/pagination/createPaginationCore.ts": "bbaf6c939050c368e494da3894396955d238e0f35f0add910dc98f19e92debfe",
         "packages/hooks/src/react/useLatest.ts": "640efb534bf4d68b2aa9c01c4301fade99f15503662901febeff93cb97695fb5",
         "packages/hooks/src/react/useMount.ts": "cbdfc50057014a3d6fe80547ec68af8052f002db8062ee03c6ff01fc8ce5f0c1",
         "packages/hooks/src/react/useResponsive.ts": "8973b933c253160661dc59a19c7962cf4922d4b6b39126f5ad5a763b06e44062",
@@ -229,11 +229,11 @@
         "site/guide/installation.md": "e4d5b987759623c1f5ac8288649aa56fff06d9fe6314bf69796fae6e113d70e5",
         "skills/kit/SKILL.md": "e28d7e9675ce3f1df70220a5bbbf8a94e6c0da62e5cad10bb5069d919b12e4c5"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "技能规划记录随本次 Alova hooks 代次改造同步：alova-hooks 的覆盖项、失效模式、来源与批次历史已更新，skills/kit 入口与 peer 说明同步。",
+      "reason": "终验 D2/D3/D6 文档修正同步进规划记录：alova-hooks 覆盖项、失效模式、批次历史与 domain_map 补 options 捕获时点、abortLast 不支持与五键 hooks-metadata。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: packages/hooks/skills/alova-hooks/SKILL.md"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, packages/hooks/skills/alova-hooks/SKILL.md, packages/hooks/src/alova/useAlovaPagination.ts, packages/hooks/src/alova/useAlovaRequest.ts, packages/hooks/src/alova/useAlovaWatcher.ts, packages/hooks/src/pagination/createPaginationCore.ts"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -2190,15 +2190,15 @@
       ]
     },
     "source:docs/agents/architecture.md": {
-      "fingerprint": "32ab9d1e5fa946da2c7bf7e882ff346d26f69c116f93c311882102088b2fd60c",
+      "fingerprint": "5c6f500fd9baabd46d6f6ac53bc636093a514a3822c5cefda98a399fbc00d743",
       "snapshot": {
-        "docs/agents/architecture.md": "794d804ea5fdf77f86c9d075a9417be5dc9afd81d792460e15d034e0aa29c618"
+        "docs/agents/architecture.md": "301c43ea7be77762c63481d1e72de7df975645accf00e0f31d86ed2b47bba77a"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "同步 hooks 入口清单与 peer 说明：新增 /hooks/alova-vue、/hooks/generation、/hooks/generation/vue，明确 /hooks/alova 为 React 专用，并修正站点示例到新的 send/track/pagination 语义。",
+      "reason": "D6 文档事实修正：hooks-metadata 改为五键 {alova, alovaVue, generation, generationVue, react}，site 修正 createAlova 归属措辞并补 abortLast 说明；入口清单保持上一轮。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: docs/agents/architecture.md"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: docs/agents/architecture.md"
       ]
     },
     "source:eslint.config.js": {
@@ -2769,15 +2769,15 @@
       ]
     },
     "source:site/api/hooks.md": {
-      "fingerprint": "7da6e769c68965c3bc6b9a00f17444d131748f233828a1a04b920ea381b1065f",
+      "fingerprint": "a17db6be20cd6c4a58572617834b0bc353bbad2e049232f28120f2d584db14f4",
       "snapshot": {
-        "site/api/hooks.md": "129b5cdbed9fe8081058be7d665ea4f36138a3d2fc7d4baed365b78ddc0858e2"
+        "site/api/hooks.md": "6248f97789060321c50d6eec0bc54d6e8d02be6ed0649655a88d98e39819bc01"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "同步 hooks 入口清单与 peer 说明：新增 /hooks/alova-vue、/hooks/generation、/hooks/generation/vue，明确 /hooks/alova 为 React 专用，并修正站点示例到新的 send/track/pagination 语义。",
+      "reason": "D6 文档事实修正：hooks-metadata 改为五键 {alova, alovaVue, generation, generationVue, react}，site 修正 createAlova 归属措辞并补 abortLast 说明；入口清单保持上一轮。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: site/api/hooks.md"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: site/api/hooks.md"
       ]
     },
     "source:site/guide/faq.md": {
@@ -3053,15 +3053,15 @@
       ]
     },
     "source:docs/agents/project-facts.md": {
-      "fingerprint": "60aa2cc303bfa16099fb077a5e81129592efbe863e7db2674672c943eb67395b",
+      "fingerprint": "d7024edd0cbc65590c067ddcbef0ea0ffefc292df12558df0f7a8cae9b7aba34",
       "snapshot": {
-        "docs/agents/project-facts.md": "2d104da6fbc29a18a39933bb78ee24a7a4e2efb11df384502709d6ba424e1816"
+        "docs/agents/project-facts.md": "05a0ca2d2f263507bef6e0dec1094283889b48076d5721bc0c0c2be74d60e7e2"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
-      "outcome": "no-change",
-      "reason": "文档/生成物/测试同步，未改变已有技能指引；ESLint 与 Oxlint 相关指引已在两个 skill 中更新。",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
+      "outcome": "updated",
+      "reason": "D6 文档事实修正：hooks-metadata 改为五键 {alova, alovaVue, generation, generationVue, react}，site 修正 createAlova 归属措辞并补 abortLast 说明；入口清单保持上一轮。",
       "evidence": [
-        "docs/agents/project-facts.md"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: docs/agents/project-facts.md"
       ]
     },
     "source:site/api/zod.md": {
@@ -5279,15 +5279,15 @@
       ]
     },
     "source:.changeset/alova-hooks-generation.md": {
-      "fingerprint": "70b87087a94e4f2a06673b85c4e6b115c360ac4ebef54ef73411e9ac15ec21e6",
+      "fingerprint": "ee8a99ce33edb8373aedc59522947495f6d0127b80de74dee47f9f76be7a8bfd",
       "snapshot": {
-        ".changeset/alova-hooks-generation.md": "b8bfb4af72f071a6a5e70b515c118daa923341a6a116c6a7782bcc895b87bc0c"
+        ".changeset/alova-hooks-generation.md": "87978a75e23966f8dacd615cba5efd571db364a6426f48572bf72a2d8c9bd0d9"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "新增 @pawover/kit-hooks minor changeset，正文标注 breaking、新增能力与覆盖边界，frontmatter 不引用根包。",
+      "reason": "Breaking Changes 增补 abortLast 从 watcher/pagination 公开类型移除且运行时不再自动 abort；覆盖边界补 Vue options setup 期捕获。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: .changeset/alova-hooks-generation.md"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: .changeset/alova-hooks-generation.md"
       ]
     },
     "source:entry/hooks-alova-vue.cjs": {
@@ -5447,39 +5447,39 @@
       ]
     },
     "source:packages/hooks/CONTEXT.md": {
-      "fingerprint": "cdb9406854b540dec5a136a5e1c96bcef9e8f38d82626a795afeaf139b18e1e7",
+      "fingerprint": "5136f3b9551c51e36fee936e32691e2d793d43d1192d3b19ce5869ead6314110",
       "snapshot": {
-        "packages/hooks/CONTEXT.md": "bb1d825fe0dc376f6ce7e64708389d3341839cd52fd9f71f4e32d9719484423e"
+        "packages/hooks/CONTEXT.md": "1bdd1dcb68bf3b3c5490f3a50a2f77f750e229ee0e094ce752a80be4e880c95a"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "补请求代次领域词汇（generation / stale / 门控 / invalidate / dispose / track / ctx / 显式共享 / pagination fork）与包级决策记录，内容与实现一致。",
+      "reason": "补 options 捕获时点、abortLast 不支持两条术语；ADR 增补第 8/9 条决策（运行时不合并为接受的取舍、abortLast 移除）。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: packages/hooks/CONTEXT.md"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: packages/hooks/CONTEXT.md"
       ]
     },
     "source:packages/hooks/docs/adr/0001-alova-hooks-generation.md": {
-      "fingerprint": "b8e33748a735528db28ace83bb2c34cc81266a6d1193908e357deb8d11af2f03",
+      "fingerprint": "eb3bdc7b126cd42441bb970d922089baf7cdafa5653b6d27bca402d44515c04f",
       "snapshot": {
-        "packages/hooks/docs/adr/0001-alova-hooks-generation.md": "78719124ab614fb2a3d4ee16acf661e39e2e80f589b21b63aa518de88ab7745c"
+        "packages/hooks/docs/adr/0001-alova-hooks-generation.md": "52b2e8c0140f442750b263f024243ad1dba85c75e27b9f53d169d162bdb92920"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "补请求代次领域词汇（generation / stale / 门控 / invalidate / dispose / track / ctx / 显式共享 / pagination fork）与包级决策记录，内容与实现一致。",
+      "reason": "补 options 捕获时点、abortLast 不支持两条术语；ADR 增补第 8/9 条决策（运行时不合并为接受的取舍、abortLast 移除）。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: packages/hooks/docs/adr/0001-alova-hooks-generation.md"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: packages/hooks/docs/adr/0001-alova-hooks-generation.md"
       ]
     },
     "source:packages/hooks/src/alova-vue/useAlovaPagination.ts": {
-      "fingerprint": "cb6fd14ab00643f3dbfd8cb4748c6a66f23a5c5b070000369bfa386eff2ad45c",
+      "fingerprint": "87a8f410a7ef2c24685c8b03f81275b378048af64acb1ec9d96d4fe456270d53",
       "snapshot": {
-        "packages/hooks/src/alova-vue/useAlovaPagination.ts": "f36e5ce9cffa570508575345f93d5464370fdada8cd440e0d33dd2794e8d41f7"
+        "packages/hooks/src/alova-vue/useAlovaPagination.ts": "6a8c32bd579177f1eb6212954091dbbe64bc357d687e0d05a1d62e60f57cea53"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "T3 Vue 版接入：三个 hook 默认自建代次、显式 generation 参数、自有 ref 状态、useRequestGeneration；技能文档按此描述。",
+      "reason": "T3 Vue 版实现 + 终验 D2/D6：pagination JSDoc 补 setup 期选项捕获说明，示例保留 .value；业务逻辑与类型未改。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: packages/hooks/src/alova-vue/useAlovaPagination.ts"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: packages/hooks/src/alova-vue/useAlovaPagination.ts"
       ]
     },
     "source:packages/hooks/src/alova-vue/useAlovaRequest.ts": {
@@ -5495,27 +5495,27 @@
       ]
     },
     "source:packages/hooks/src/alova-vue/useAlovaRequestRuntime.ts": {
-      "fingerprint": "b6ed20a73d4faa4485f77ceb0b5208761df3fb8abe1f6d29e310466e607f05cc",
+      "fingerprint": "5288feea02c5eac9ca44e344f624210557a163fa0bb65f8a8764ab0463b71e74",
       "snapshot": {
-        "packages/hooks/src/alova-vue/useAlovaRequestRuntime.ts": "72cc2489d4e73d95a09d36bb00ca14331f379b9ba2ab24072be299e1317c26be"
+        "packages/hooks/src/alova-vue/useAlovaRequestRuntime.ts": "92ae7e231e219cf0898e10db0a8e394e6447e8d42b2fa8e216239b6f5c932da5"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "T3 Vue 版接入：三个 hook 默认自建代次、显式 generation 参数、自有 ref 状态、useRequestGeneration；技能文档按此描述。",
+      "reason": "T3 Vue 版实现 + 终验 D2/D6：pagination JSDoc 补 setup 期选项捕获说明，示例保留 .value；业务逻辑与类型未改。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: packages/hooks/src/alova-vue/useAlovaRequestRuntime.ts"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: packages/hooks/src/alova-vue/useAlovaRequestRuntime.ts"
       ]
     },
     "source:packages/hooks/src/alova-vue/useAlovaWatcher.ts": {
-      "fingerprint": "af5b38c4e47281d18056204c84b5c8ccd989a980f3384933f94fa34b2e1f1acf",
+      "fingerprint": "c49203f43db1c3866de0a0d350bd013087d4e404ed832c7f8963a468dd353d6f",
       "snapshot": {
-        "packages/hooks/src/alova-vue/useAlovaWatcher.ts": "3153d330c5d7011c4019f5ced8efa1ce095acfd4b1250c35de5dc63162795632"
+        "packages/hooks/src/alova-vue/useAlovaWatcher.ts": "be68d003488090124f14fafda7c886d4a49af574761fd76c78b46f5c59c7ca37"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "T3 Vue 版接入：三个 hook 默认自建代次、显式 generation 参数、自有 ref 状态、useRequestGeneration；技能文档按此描述。",
+      "reason": "T3 Vue 版实现 + 终验 D2/D6：pagination JSDoc 补 setup 期选项捕获说明，示例保留 .value；业务逻辑与类型未改。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: packages/hooks/src/alova-vue/useAlovaWatcher.ts"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: packages/hooks/src/alova-vue/useAlovaWatcher.ts"
       ]
     },
     "source:packages/hooks/src/alova/useAlovaRequestRuntime.ts": {
@@ -5567,15 +5567,15 @@
       ]
     },
     "source:packages/hooks/src/pagination/cache.ts": {
-      "fingerprint": "8d9dc4e0bf7415e83fb21ccb02cdb60ddfe6048749c23f9d68116f21c73f023c",
+      "fingerprint": "1e4a9a9296a599c3a021d9f03a9fb0b85695ae5d49f8d669fe7d5a31a2c478b5",
       "snapshot": {
-        "packages/hooks/src/pagination/cache.ts": "b928f90804dd0ef83ec85684f8548036d9dbd8328754618c35ff9aea1c05d4c4"
+        "packages/hooks/src/pagination/cache.ts": "16f272e5af9fb07cd4afed2687d82895b67d352e70f9c473cf87496fed6c011d"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "T4 pagination fork：分页状态、高级方法、预取与代次接入，保留 MIT 许可与文件头；技能文档记录保留能力与升级 diff 要求。",
+      "reason": "T4 pagination fork 实现；本次未改源码，文档记录 abortLast 已从公开类型移除。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: packages/hooks/src/pagination/cache.ts"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: packages/hooks/src/pagination/cache.ts"
       ]
     },
     "source:packages/hooks/src/pagination/index.ts": {
@@ -5603,27 +5603,27 @@
       ]
     },
     "source:packages/hooks/src/pagination/types.ts": {
-      "fingerprint": "369da6a0bad2af269ad1bcde6f5de59bac24d2be237f0e6613c54dd01820b51a",
+      "fingerprint": "eb0ae34fb666c4c6be031e43305cca49bd9119a5ea56b6b6a63a6688caac284a",
       "snapshot": {
-        "packages/hooks/src/pagination/types.ts": "2295cf6444cf920eb3844c94ff2b81d944264aa5dc4cef6ca418f303423c8b1a"
+        "packages/hooks/src/pagination/types.ts": "1219f0bc10f6e80335cf3d660a13990611a00d3368b8c10276d3daa43d88ef6f"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "T4 pagination fork：分页状态、高级方法、预取与代次接入，保留 MIT 许可与文件头；技能文档记录保留能力与升级 diff 要求。",
+      "reason": "T4 pagination fork 实现；本次未改源码，文档记录 abortLast 已从公开类型移除。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: packages/hooks/src/pagination/types.ts"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: packages/hooks/src/pagination/types.ts"
       ]
     },
     "source:packages/hooks/src/pagination/utils.ts": {
-      "fingerprint": "3c05177610869899d2bfcd102f538ab71c44587611c898bab69a265fa72d3311",
+      "fingerprint": "c67f72463c31dddf4f76c474b4eb131469cf13ef5787f76bb1c3d2e6d22f6970",
       "snapshot": {
-        "packages/hooks/src/pagination/utils.ts": "563a475739d8e97ba3afa818fc010f5a8133f12baa4874337098e0dc1e3f42f6"
+        "packages/hooks/src/pagination/utils.ts": "3953dafc934c5732d122e1ecc96247559c93527689c9e7cc2e938590e0df5c74"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "T4 pagination fork：分页状态、高级方法、预取与代次接入，保留 MIT 许可与文件头；技能文档记录保留能力与升级 diff 要求。",
+      "reason": "T4 pagination fork 实现；本次未改源码，文档记录 abortLast 已从公开类型移除。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: packages/hooks/src/pagination/utils.ts"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: packages/hooks/src/pagination/utils.ts"
       ]
     },
     "source:packages/hooks/src/pagination/vueAdapter.ts": {
@@ -5663,27 +5663,27 @@
       ]
     },
     "source:test/types/hooks/alova.test.type.ts": {
-      "fingerprint": "51e4e2808f0f2d4a32f505a6172d19c76221d23ffe293e82828eeb8ebbd07346",
+      "fingerprint": "2f1beda0cec85409419a6bddd901edeb9d7cd3991f40dec3cc559205f1266f57",
       "snapshot": {
-        "test/types/hooks/alova.test.type.ts": "fe976e5de528fea8368b9169bef3b63fa1994722b116a7c8ecc83e4cfbfa5e5a"
+        "test/types/hooks/alova.test.type.ts": "4c7be3800b7d7598c03a0d08b4650d792cc2ae4e2527c4ee3c19c79ebbf61d88"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "T1–T4 测试覆盖：代次原语、两版 hook 竞态与显式共享、pagination fork 与入口导出；作为技能文档的依据。",
+      "reason": "T1–T4 测试与 tester 新增用例（工作区，未回退）；作为文档与类型修正的依据。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: test/types/hooks/alova.test.type.ts"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: test/types/hooks/alova.test.type.ts"
       ]
     },
     "source:test/types/hooks/alovaVue.test.type.ts": {
-      "fingerprint": "3f13917ac0b4d69632bc96f8c9d4e305f223253d04f2fc84b233617da21cfff6",
+      "fingerprint": "162086eca6131e228d31e910eab8e0e395158a09c55395f75175319c4ee5b353",
       "snapshot": {
-        "test/types/hooks/alovaVue.test.type.ts": "42d19f2f151791a57d426c7d9ca14517ad9d7c355247656045efab9d7357c54d"
+        "test/types/hooks/alovaVue.test.type.ts": "d3c02359cc411e5bbc3cc29e5fa1d2ae8cd051d27005c5e437061476084e3c9c"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "T1–T4 测试覆盖：代次原语、两版 hook 竞态与显式共享、pagination fork 与入口导出；作为技能文档的依据。",
+      "reason": "T1–T4 测试与 tester 新增用例（工作区，未回退）；作为文档与类型修正的依据。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: test/types/hooks/alovaVue.test.type.ts"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: test/types/hooks/alovaVue.test.type.ts"
       ]
     },
     "source:test/types/hooks/generation.test.type.ts": {
@@ -5699,15 +5699,15 @@
       ]
     },
     "source:test/types/hooks/pagination.test.type.ts": {
-      "fingerprint": "7773c79d45ef059dae718bb950c846cd45aad0f8967ab55b0f3662229a114c6f",
+      "fingerprint": "f285dc4ddc1357465ea1ff62e443aa8e5182840b69ebfd5d8a1264616072c47e",
       "snapshot": {
-        "test/types/hooks/pagination.test.type.ts": "37e14498f32894ddb5d5a76d0397c356146bbc26126b47f877eb65e053e0deae"
+        "test/types/hooks/pagination.test.type.ts": "27d1b4a1d453b1e705c9bebb1008971448230cf171499e79331af1fb0f6d6f05"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "T1–T4 测试覆盖：代次原语、两版 hook 竞态与显式共享、pagination fork 与入口导出；作为技能文档的依据。",
+      "reason": "T1–T4 测试与 tester 新增用例（工作区，未回退）；作为文档与类型修正的依据。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: test/types/hooks/pagination.test.type.ts"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: test/types/hooks/pagination.test.type.ts"
       ]
     },
     "source:test/unit/hooks/alova-vue/useAlovaGenerationSharing.test.ts": {
@@ -5723,27 +5723,27 @@
       ]
     },
     "source:test/unit/hooks/alova-vue/useAlovaPagination.test.ts": {
-      "fingerprint": "a6a6ed3e71b4df24a11421f86ace8788308b6e83af424d1fa10cbcd917ab6084",
+      "fingerprint": "f111b204e31b1c038156218f0b46a61c60c41fcc86a56d7fe3ca105e652ad70a",
       "snapshot": {
-        "test/unit/hooks/alova-vue/useAlovaPagination.test.ts": "57adbcbfe8e576899193bc55905f45296defe595a2154b26ec70a769513ffb03"
+        "test/unit/hooks/alova-vue/useAlovaPagination.test.ts": "fc0a6d2f8f991de9c27afb4ca2696d87f4547a74ab76b49610fafe48618af982"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "T1–T4 测试覆盖：代次原语、两版 hook 竞态与显式共享、pagination fork 与入口导出；作为技能文档的依据。",
+      "reason": "T1–T4 测试与 tester 新增用例（工作区，未回退）；作为文档与类型修正的依据。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: test/unit/hooks/alova-vue/useAlovaPagination.test.ts"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: test/unit/hooks/alova-vue/useAlovaPagination.test.ts"
       ]
     },
     "source:test/unit/hooks/alova-vue/useAlovaRequest.test.ts": {
-      "fingerprint": "8e96a999812341a7b34c3f5abf512026e39533c25eee677a832df26ef7760080",
+      "fingerprint": "6e43c9b3260cff865eba3b701230727841cf1c02d5f0ed62c9c8f27aa703630f",
       "snapshot": {
-        "test/unit/hooks/alova-vue/useAlovaRequest.test.ts": "e54eb0aa4fd1a9fa581056576e36d29e95a17e2e9a7ffca8c920dbcbb64cf8bd"
+        "test/unit/hooks/alova-vue/useAlovaRequest.test.ts": "68aa05cbd5737d2ea7159192e65c6a58dfd79d9c0c2bb55e96a5543a6cbb308c"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
-      "outcome": "updated",
-      "reason": "T1–T4 测试覆盖：代次原语、两版 hook 竞态与显式共享、pagination fork 与入口导出；作为技能文档的依据。",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
+      "outcome": "no-change",
+      "reason": "tester 增补 B13 晚到 loading 回归用例：仅测试文件改动，不影响技能文档与源码指引",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: test/unit/hooks/alova-vue/useAlovaRequest.test.ts"
+        "Changed: test/unit/hooks/alova-vue/useAlovaRequest.test.ts at fc3deba3be8d7862af5dc58203d415380c6a7d81"
       ]
     },
     "source:test/unit/hooks/alova-vue/useAlovaWatcher.test.ts": {
@@ -5795,27 +5795,27 @@
       ]
     },
     "source:test/unit/hooks/alova/useAlovaPagination.test.tsx": {
-      "fingerprint": "88bceca560cf1cc3961b1db8f2206776573cc16b2ca760dc4b3f327171d8b92c",
+      "fingerprint": "d481fb3b98b3003165e30de37166c7a4ec856da686181f94278ecb1621e82a94",
       "snapshot": {
-        "test/unit/hooks/alova/useAlovaPagination.test.tsx": "7309b1223dc4c0f60033a1c595b3d7a35072254ef6732b28c43c00af2d8cf0a3"
+        "test/unit/hooks/alova/useAlovaPagination.test.tsx": "3ac9e3604c09ecf811667677698554449060c82feb5f32d8211cba2df61f394a"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
       "outcome": "updated",
-      "reason": "T1–T4 测试覆盖：代次原语、两版 hook 竞态与显式共享、pagination fork 与入口导出；作为技能文档的依据。",
+      "reason": "T1–T4 测试与 tester 新增用例（工作区，未回退）；作为文档与类型修正的依据。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: test/unit/hooks/alova/useAlovaPagination.test.tsx"
+        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: test/unit/hooks/alova/useAlovaPagination.test.tsx"
       ]
     },
     "source:test/unit/hooks/alova/useAlovaRequest.test.tsx": {
-      "fingerprint": "ac21375e5b25e8c5677504ec5379694df8d37ba5c9e4ba3dc5373fb5c95dcc02",
+      "fingerprint": "060b7f33a9e9b1b93a3d189228cea488dd40d20ba2b30e77402b80b329441aa9",
       "snapshot": {
-        "test/unit/hooks/alova/useAlovaRequest.test.tsx": "ad5dbdf5802d1cd96be510945c37caadb662e7c38c0d158e445b0e393c83b215"
+        "test/unit/hooks/alova/useAlovaRequest.test.tsx": "701a29a395005b842cb5fe3164ada7c4ff8b9bf21e54c0d4e5ca0bbc0e957ac4"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
-      "outcome": "updated",
-      "reason": "T1–T4 测试覆盖：代次原语、两版 hook 竞态与显式共享、pagination fork 与入口导出；作为技能文档的依据。",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
+      "outcome": "no-change",
+      "reason": "tester 增补 B13 晚到 loading 回归用例：仅测试文件改动，不影响技能文档与源码指引",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: test/unit/hooks/alova/useAlovaRequest.test.tsx"
+        "Changed: test/unit/hooks/alova/useAlovaRequest.test.tsx at fc3deba3be8d7862af5dc58203d415380c6a7d81"
       ]
     },
     "source:test/unit/hooks/alova/useAlovaWatcher.test.tsx": {
@@ -5855,15 +5855,15 @@
       ]
     },
     "source:test/unit/hooks/pagination/paginationCore.test.ts": {
-      "fingerprint": "598e8ae4d1940c95a370787c387098dd5345a6c0481a8a13b575794788e32e6d",
+      "fingerprint": "0a00eb23f6e2d398d319cfe9c13c67a0bb5cf4f4a38dd97986502d4ca7f3936f",
       "snapshot": {
-        "test/unit/hooks/pagination/paginationCore.test.ts": "3fccc41f92e398f129afe93c8a1fc9e0e5e8fc439784936ddd0424913847ec0c"
+        "test/unit/hooks/pagination/paginationCore.test.ts": "10dba450212137c66ce12ec8df5d6bc1d2dd4f90bf2d04e25ec295bac69357a8"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
-      "outcome": "updated",
-      "reason": "T1–T4 测试覆盖：代次原语、两版 hook 竞态与显式共享、pagination fork 与入口导出；作为技能文档的依据。",
+      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
+      "outcome": "no-change",
+      "reason": "tester 复验 D1：为 paginationCore 增补多 watchingStates 的 debounce 索引回归用例，仅测试文件，不影响技能文档",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: test/unit/hooks/pagination/paginationCore.test.ts"
+        "Changed: test/unit/hooks/pagination/paginationCore.test.ts at fc3deba3be8d7862af5dc58203d415380c6a7d81"
       ]
     }
   }

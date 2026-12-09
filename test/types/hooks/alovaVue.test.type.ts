@@ -61,6 +61,9 @@ const badSharedGeneration: string = sharedRequest.generation;
 // @ts-expect-error — watcher 的 watchingStates 只接受 WatchSource
 useAlovaWatcher(method, [1]);
 
+// @ts-expect-error — 不支持 abortLast，需要取消时显式 abort() 或 generation.invalidate()
+useAlovaWatcher(method, [keyword], { abortLast: true });
+
 // @ts-expect-error — watcher 的 send 同样返回 Promise<GenerationResult<Row>>
 const badWatcherSend: Promise<Row> = watcher.send();
 

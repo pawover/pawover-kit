@@ -6,7 +6,11 @@ import { useLatest } from "../react/useLatest";
 import type { HookOptionsBase } from "./hookOptions";
 import { useAlovaRequestRuntime } from "./useAlovaRequestRuntime";
 
-interface HookOptions<AG extends AlovaGenerics, Args extends any[]> extends WatcherHookConfig<AG, Args>, HookOptionsBase<AG, Args> {}
+interface HookOptions<AG extends AlovaGenerics, Args extends any[]>
+  extends WatcherHookConfig<AG, Args>, HookOptionsBase<AG, Args> {
+  /** 不支持自动 abort，需要时显式调用 `abort()` 或 `generation.invalidate()` */
+  abortLast?: never;
+}
 
 export interface UseAlovaWatcherResult<AG extends AlovaGenerics, Args extends any[]> {
   /** 最新代次的响应数据 */
@@ -38,6 +42,8 @@ function resolveDebounceDelay (debounce: number | number[] | undefined, index: n
 /**
  * Alova 监听请求 Hook（React），默认自建独立代次，状态变化经适配层 debounce 后发送
  *
+ * 不支持 `abortLast`，需要取消时显式调用 `abort()` 或 `generation.invalidate()`。
+ *
  * @param methodHandler Method 实例或返回 Method 的函数
  * @param watchingStates 被监听的状态值数组
  * @param hookOptions 请求配置与 hook 回调；传 `generation` 可与其它 hook 显式共享代次
@@ -47,7 +53,7 @@ function resolveDebounceDelay (debounce: number | number[] | undefined, index: n
  * ```ts
  * const { data, loading, send } = useAlovaWatcher(handler, [keyword], {
  *   debounce: 300,
- *   onSuccess: ({ data }) => { list.value = data; },
+ *   onSuccess: ({ data }) => { setList(data); },
  * });
  * ```
  */

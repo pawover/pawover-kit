@@ -54,6 +54,8 @@ import {
 
 pagination 保留 `page` / `pageSize` / `total` / `data` / `pageCount` / `isLastPage` / `update` / `refresh` / `append` / `reload` / `insert` / `remove` / `replace` / `actions` / `status` / `removing` / `replacing` / `fetching` / `onFetch*` / `preload*` / `middleware` / `debounce`。
 
+watcher 与 pagination 不支持 `abortLast`（已从公开类型移除，运行时忽略 JS 绕过传参）：需要取消时显式调用 `abort()` 或 `generation.invalidate()`，代次作废本身不会发起网络取消。
+
 ## 请求代次原语
 
 ```ts
@@ -65,7 +67,7 @@ import { useRequestGeneration } from "@pawover/kit/hooks/generation/vue";
 `createRequestGeneration()` 返回 `run` / `track` / `invalidate` / `dispose` / `isCurrent`；`track(async (ctx) => ...)` 让任意 async 任务加入同一代次，`ctx.set` / `ctx.commit` 提供受控写入。`/generation` 不依赖框架，Svelte / Solid 等无适配入口的场景可直接使用。
 
 > [!WARNING]
-> `/alova` 为 React 专用，需要 `alova` 与 `react`；Vue 3 用 `/alova-vue`，需要 `alova` 与 `vue`。`/alova` 下的 `createAlova({ statesHook })` 只负责请求执行，状态形态由本包对应入口决定。
+> `/alova` 为 React 专用，需要 `alova` 与 `react`；Vue 3 用 `/alova-vue`，需要 `alova` 与 `vue`。Alova 实例由应用自行创建（`createAlova({ statesHook })` 只负责请求执行），hook 入口只消费 Method / handler 与 hook 选项；状态形态由本包对应入口决定。
 
 ## 完整参考
 

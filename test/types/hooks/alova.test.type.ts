@@ -53,6 +53,9 @@ const badWatcherSuccess = watcher.onSuccess;
 // @ts-expect-error — watcher exposure 不暴露 onComplete
 const badWatcherComplete = watcher.onComplete;
 
+// @ts-expect-error — watcher 不支持 abortLast，需要取消时显式调用 abort() / generation.invalidate()
+useAlovaWatcher(method, [], { abortLast: true });
+
 // @ts-expect-error — pagination exposure 不暴露 onSuccess
 const badPaginationSuccess = pagination.onSuccess;
 

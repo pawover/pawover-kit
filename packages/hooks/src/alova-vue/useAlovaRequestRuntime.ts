@@ -50,6 +50,8 @@ function resolveInitialData<AG extends AlovaGenerics> (initialData: unknown): AG
  *
  * 只把 upstream hook 当作发送通道（保留 middleware / onBeforeRequest），
  * 状态写入与三回调由本 hook 在代次门控内完成。
+ * options 在 setup 期读取一次：回调应传稳定引用，不支持跨渲染替换 options；
+ * 需要随渲染变化的配置请放进响应式数据并在回调内读取。
  */
 export function useAlovaVueRequestRuntime<AG extends AlovaGenerics, Args extends any[]> (
   methodHandler: Method<AG> | AlovaMethodHandler<AG, Args>,

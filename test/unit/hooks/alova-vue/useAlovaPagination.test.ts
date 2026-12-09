@@ -1,4 +1,4 @@
-import { effectScope, nextTick, type EffectScope } from "vue";
+import { effectScope, nextTick, ref, type EffectScope } from "vue";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createRequestGeneration } from "../../../../packages/hooks/src/generation";
 import { useAlovaPagination } from "../../../../packages/hooks/src/alova-vue/useAlovaPagination";
@@ -117,6 +117,83 @@ describe("useAlovaPagination（Vue）fork 行为", () => {
 
     expect(pager).toHaveBeenCalledWith(2, 2);
     expect(result.data.value).toEqual([{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }]);
+  });
+
+  it("存在 watchingStates 时翻页按 page 索引处理，append 数据保留", async () => {
+    const keyword = ref("a");
+    const pager = createPager(async (page) => ({
+      data: page === 1 ? [{ id: 1 }, { id: 2 }] : [{ id: 3 }, { id: 4 }],
+      total: 4,
+    }));
+    const { result } = runInScope(() => useAlovaPagination(pager as never, {
+      immediate: false,
+      append: true,
+      initialPageSize: 2,
+      preloadPreviousPage: false,
+      preloadNextPage: false,
+      watchingStates: [keyword],
+    }));
+
+    await result.send();
+    result.page.value = 2;
+    await nextTick();
+    await flushMicrotasks();
+
+    expect(result.page.value).toBe(2);
+    expect(pager).toHaveBeenLastCalledWith(2, 2);
+    expect(result.data.value).toEqual([{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }]);
+  });
+
+  it("watchingStates 变化重置 initialPage，flush sync 不重复发送", async () => {
+    const keyword = ref("a");
+    const pager = createPager(async (page) => ({
+      data: page === 1 ? [{ id: 1 }, { id: 2 }] : [{ id: 3 }, { id: 4 }],
+      total: 4,
+    }));
+    const { result } = runInScope(() => useAlovaPagination(pager as never, {
+      immediate: false,
+      append: true,
+      initialPage: 1,
+      initialPageSize: 2,
+      preloadPreviousPage: false,
+      preloadNextPage: false,
+      watchingStates: [keyword],
+    }));
+
+    await result.send();
+    result.page.value = 2;
+    await nextTick();
+    await flushMicrotasks();
+    expect(result.data.value).toEqual([{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }]);
+    const pageOneCalls = pager.mock.calls.filter(([page]) => page === 1).length;
+
+    keyword.value = "b";
+    await nextTick();
+    await flushMicrotasks();
+
+    expect(result.page.value).toBe(1);
+    expect(pager.mock.calls.filter(([page]) => page === 1)).toHaveLength(pageOneCalls + 1);
+    expect(result.data.value).toEqual([{ id: 1 }, { id: 2 }]);
+  });
+
+  it("存在 watchingStates 时 pageSize 变化按 pageSize 索引发送", async () => {
+    const keyword = ref("a");
+    const pager = createPager(async () => ({ data: [{ id: 1 }], total: 10 }));
+    const { result } = runInScope(() => useAlovaPagination(pager as never, {
+      immediate: false,
+      initialPageSize: 2,
+      preloadPreviousPage: false,
+      preloadNextPage: false,
+      watchingStates: [keyword],
+    }));
+
+    await result.send();
+    result.pageSize.value = 4;
+    await nextTick();
+    await flushMicrotasks();
+
+    expect(result.pageSize.value).toBe(4);
+    expect(pager).toHaveBeenLastCalledWith(1, 4);
   });
 
   it("显式共享 generation：与 useAlovaRequest 的 send 互相作废", async () => {

@@ -1,5 +1,5 @@
 import type { AlovaGenerics, Method } from "alova";
-import type { GenerationResult, RequestGeneration } from "../../../packages/hooks/src/generation";
+import type { RequestGeneration } from "../../../packages/hooks/src/generation";
 import { useAlovaPagination as useReactPagination } from "../../../packages/hooks/src/alova/useAlovaPagination";
 import { useAlovaPagination as useVuePagination } from "../../../packages/hooks/src/alova-vue/useAlovaPagination";
 
@@ -34,8 +34,11 @@ const badReactSend: Promise<Row> = reactPagination.send();
 // @ts-expect-error — pagination send 返回 Promise<GenerationResult<Row>>
 const badVueSend: Promise<Row> = vuePagination.send();
 
-const validReactSend: Promise<GenerationResult<Row>> = reactPagination.send();
-validReactSend;
+// @ts-expect-error — pagination 不接受 abortLast，需要时显式 abort() / generation.invalidate()
+useReactPagination(pageHandler, { abortLast: true });
+
+// @ts-expect-error — Vue 版同样不接受 abortLast
+useVuePagination(pageHandler, { abortLast: true });
 
 // @ts-expect-error — 回调用 hookOptions 承载，exposure 上不再有 onSuccess
 reactPagination.onSuccess;

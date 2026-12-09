@@ -25,7 +25,7 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | `types`         | core      | `@pawover/kit-types`        | `AnyObject`, `PlainObject`, tree types, function types, `AdvancedRecord`, `ApiNameCheck`, React props, global entries                                                                                                | 4             |
 | `utils`         | core      | `@pawover/kit-utils`        | `ArrayUtil`, `StringUtil`, `ObjectUtil`, `TreeUtil`, `TypeUtil`, `ValidateUtil`, specialized classes                                                                                                                 | 6             |
 | `react-hooks`   | framework | `@pawover/kit-hooks`        | `useMount`, `useUnmount`, `useLatest`, `useResponsive`, `useTitle`                                                                                                                                                   | 4             |
-| `alova-hooks`   | framework | `@pawover/kit-hooks`        | React `/alova` and Vue `/alova-vue` hooks, built-in request generations, explicit sharing, `track` / `ctx`, forked generation-aware pagination, `/generation` primitives                                                                                                            | 7             |
+| `alova-hooks`   | framework | `@pawover/kit-hooks`        | React `/alova` and Vue `/alova-vue` hooks, built-in request generations, explicit sharing, `track` / `ctx`, forked generation-aware pagination, `/generation` primitives, options timing, no `abortLast` | 9             |
 | `eslint-preset` | core      | `@pawover/kit-eslint-rules` | Factory, group options, `rules: false` switches, Vue parser switch, group/layer overrides, React Compiler switch, globs, style quick switches (`resolveStylisticShortcuts` / `resolveVueNamingShortcuts` / `mergeGroupOverrides` in `src/config.ts`) | 7             |
 | `zod-schemas`   | core      | `@pawover/kit-zod`          | Ids, scalar schemas, safe-int `int*` schemas, nullable variants, object records                                                                                                                                        | 4             |
 
@@ -37,7 +37,7 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | `types`         | 4     | Runtime import of a type-only package; required `TreeLike` children; global entries imported instead of configured; callback ref with `PropsWithRef`         |
 | `utils`         | 6     | `merge` matcher append assumption; rejected tree parent; `find` mutation; `isChineseID` checksum assumption; `MathUtil` subpath; static class instantiation  |
 | `react-hooks`   | 4     | Async `useMount` cleanup; SSR `useResponsive`; `useLatest` re-render assumption; multiple `useTitle` instances                                               |
-| `alova-hooks`   | 7     | Assuming default sharing; nesting inheriting a generation; calling `send` inside `track`; treating `ctx` as a transaction; expecting the raw `send` response or exposure callbacks; using `/alova` in Vue / Svelte / Solid; importing the internal middleware helper |
+| `alova-hooks`   | 9     | Assuming default sharing; nesting inheriting a generation; calling `send` inside `track`; treating `ctx` as a transaction; expecting the raw `send` response or exposure callbacks; using `/alova` in Vue / Svelte / Solid; importing the internal middleware helper; passing `abortLast`; replacing Vue options per render |
 | `eslint-preset` | 7     | JavaScript rules default off; `rules: false` does not remove parsers; factory `ignores`/`renamePlugins`; manual upstream plugins; React type-aware without TypeScript; quick switch precedence vs `overrides` |
 | `zod-schemas`   | 4     | `AllowEmpty` naming; `id` domain; `empty` meaning; safe-int bound (`int*`)                                                                                   |
 
@@ -348,6 +348,12 @@ The skills reuse the repository's existing tests rather than duplicating them:
   documented upgrade diff; the not-covered list names automatic sharing,
   business error classification, prompts, snapshots, SSR, Vue 2 / Nuxt, and
   network cancellation.
+- Review follow-up (D2 / D3 / D6): the skill now states React reads options
+  through `useLatest` while Vue reads them once at setup (pagination included)
+  with stable callbacks, documents the accepted decision to keep two runtimes
+  sharing only the generation runner, records that `abortLast` is removed from
+  the watcher / pagination public types and no longer aborts at runtime, and
+  corrects the five-key `hooks-metadata` shape plus the React JSDoc examples.
 - Records: `packages/hooks/CONTEXT.md` gained the generation glossary, and
   `packages/hooks/docs/adr/0001-alova-hooks-generation.md` records the decisions.
   `skills/kit/SKILL.md` and the README / AGENTS / site entry lists carry the four

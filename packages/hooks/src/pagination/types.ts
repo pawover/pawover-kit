@@ -47,9 +47,13 @@ export interface PaginationAdapter {
 
 /**
  * 分页内核接收的配置，兼容上游 `PaginationHookConfig` 并加入代次与回调
+ *
+ * 不支持 `abortLast`：需要时显式调用 `abort()` 或 `generation.invalidate()`。
  */
 export interface PaginationOptions<AG extends AlovaGenerics, ListData extends unknown[], Args extends any[]>
   extends PaginationHookConfig<AG, ListData> {
+  /** 不支持自动 abort，需要时显式调用 `abort()` 或 `generation.invalidate()` */
+  abortLast?: never;
   /** 显式共享的代次；不传时由 hook 自建独立代次 */
   generation?: RequestGeneration | undefined;
   /** 请求前中间件处理 */

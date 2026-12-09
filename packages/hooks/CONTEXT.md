@@ -40,6 +40,14 @@
 
 把同一个 `generation` 传给多个 hook、组件或 `track`，使它们互相作废。不传时为每 hook 独立代次；嵌套组件不自动继承。显式共享的创建者负责生命周期（`invalidate` / `dispose`），hook 不代为清理。
 
+### options 捕获时点
+
+React 经 `useLatest` 读取 hook 选项，回调与选项可跨渲染更新；Vue 在 setup 期读取一次（分页选项同样），回调应为稳定引用，随渲染变化的数据放进响应式源并在回调内读取。两版因此不共用同一发送 / 回调内核：共享的是代次 runner 与竞态判定，响应式形态、清理时机与触发源各自实现，属接受的设计。
+
+### abortLast（不支持）
+
+watcher 与 pagination 的公开选项类型已移除 `abortLast`（`abortLast?: never`），运行时忽略 JS 绕过传参，不发起自动网络取消。需要取消时显式调用 `abort()`；`generation.invalidate()` 只作废状态写入，不取消网络请求。
+
 ### pagination fork
 
 `useAlovaPagination` 不复用上游 `usePagination` 的公开实现，而是 fork Alova 3.5.5 的分页源码并改造：状态原语与触发源由适配层注入，发送与状态提交接入本包代次，预取独立于主状态。保留分页公开能力，去掉了内部 stateCache 共享、`__referingObj` 与 `then` / suspense。升级上游前须 diff 上游分页实现与快照管理器并同步文件头。

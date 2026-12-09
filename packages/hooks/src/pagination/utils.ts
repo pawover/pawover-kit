@@ -5,10 +5,10 @@
  * Copyright (c) 2022 JOU Amjs
  * Licensed under the MIT License; see ./LICENSE.
  *
- * Changes:
- * - snapshot manager stores a plain map keyed by the public `Method.key`, keeping `{ entity, total }`
- * - async queue is simplified to a promise chain with a drain callback
- * - key comparison and argument parsing helpers are rebuilt on public `Method` fields
+ * 改动点：
+ * - 快照管理器改为以公开 `Method.key` 为键的轻量 map，保存 `{ entity, total }`
+ * - 异步队列简化为带 drain 回调的 promise 链
+ * - 键比较与参数解析基于公开 `Method` 字段重建
  */
 
 export interface TaskQueue {
