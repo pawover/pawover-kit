@@ -136,31 +136,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "5aa272f768f3b376d9ce90fe3ace88af6c0d45d931032ba975f36d5344781779",
+      "fingerprint": "bbab96b0b29d44c8eb858ede8b4276c1d6027fbfd3acdc5db4a742cb4eb31f43",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "b2d92368c3d00616f500f7253f6f8d34cd5a43d270d867a3d22d20df98239e12",
+        "package.json": "ab2e26ab409b61ae7dd87feae6b9935c1ca7c16ee6509bf2a8930723df921afa",
         "site/guide/import-paths.md": "0b530aca458c033442ed038b906b24dd993af464a2ea10f3d97c8b53f2fd29a0",
         "site/guide/installation.md": "e4d5b987759623c1f5ac8288649aa56fff06d9fe6314bf69796fae6e113d70e5",
         "skills/kit/SKILL.md": "e28d7e9675ce3f1df70220a5bbbf8a94e6c0da62e5cad10bb5069d919b12e4c5"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
-      "outcome": "updated",
-      "reason": "入口表补齐 /hooks/generation、/hooks/generation/vue、/hooks/alova-vue，修正 /hooks/alova 为 React 专用，并更新对应 peer 说明与失效模式。",
+      "head": "bb067a81ec89e28471e08e54579215dbd0e48f21",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: package.json, site/guide/import-paths.md, site/guide/installation.md, skills/kit/SKILL.md"
+        "Changed: package.json at bb067a81ec89e28471e08e54579215dbd0e48f21"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e83841b07c830d6a7b01043a66e7a8319b8a89f6057c5c301598352e5f6d230f",
+      "fingerprint": "506bca9522190273312c977cec16c9e0e2cd26d7d5dce390224b949eade886b9",
       "snapshot": {
         "_artifacts/domain_map.yaml": "e80b54b7ccb6d87d33c81091e2eecb4185753c3e140bb05cb4ec7dfbcee053d0",
         "_artifacts/skill_spec.md": "2cd766367316d2a07ba86602767c111b6c7986b5ae52f6645077427e714eab56",
         "_artifacts/skill_tree.yaml": "77473309984c91e45da32d3bafd2e65e59510cdb716c6c43eda2310b6a284a23",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "b2d92368c3d00616f500f7253f6f8d34cd5a43d270d867a3d22d20df98239e12",
+        "package.json": "ab2e26ab409b61ae7dd87feae6b9935c1ca7c16ee6509bf2a8930723df921afa",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
         "packages/eslint-rules/src/config.ts": "4ed0be65f1588bca39dcdbafed5b9ba986d0ffb5aa74d1c721b8da0746f6d2aa",
@@ -229,11 +229,11 @@
         "site/guide/installation.md": "e4d5b987759623c1f5ac8288649aa56fff06d9fe6314bf69796fae6e113d70e5",
         "skills/kit/SKILL.md": "e28d7e9675ce3f1df70220a5bbbf8a94e6c0da62e5cad10bb5069d919b12e4c5"
       },
-      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
-      "outcome": "updated",
-      "reason": "终验 D2/D3/D6 文档修正同步进规划记录：alova-hooks 覆盖项、失效模式、批次历史与 domain_map 补 options 捕获时点、abortLast 不支持与五键 hooks-metadata。",
+      "head": "bb067a81ec89e28471e08e54579215dbd0e48f21",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, packages/hooks/skills/alova-hooks/SKILL.md, packages/hooks/src/alova/useAlovaPagination.ts, packages/hooks/src/alova/useAlovaRequest.ts, packages/hooks/src/alova/useAlovaWatcher.ts, packages/hooks/src/pagination/createPaginationCore.ts"
+        "Changed: package.json at bb067a81ec89e28471e08e54579215dbd0e48f21"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -285,15 +285,15 @@
       ]
     },
     "source:packages/hooks/CHANGELOG.md": {
-      "fingerprint": "fbc962ed569273d3dcd0be9481252baa405a3f3cc22a70e303697240e90c7a15",
+      "fingerprint": "b8ae234cc5415c0bacaf61caf184c5576f7be06c4e81aab3bca1a491be93c2a6",
       "snapshot": {
-        "packages/hooks/CHANGELOG.md": "af34083d02d5b9f2c547f7a0d832d5395117eb0621eebdb0ddca11e1b74f8667"
+        "packages/hooks/CHANGELOG.md": "87a228ce9bde3dc2ea20c20adf8c68a60c29b5ad37224ae7ebe9ce66c42e740b"
       },
-      "head": "940ac3cda89fc802418a9421a43215bb5dea2c8a",
+      "head": "bb067a81ec89e28471e08e54579215dbd0e48f21",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/hooks/CHANGELOG.md at 940ac3cda89fc802418a9421a43215bb5dea2c8a"
+        "Changed: packages/hooks/CHANGELOG.md at bb067a81ec89e28471e08e54579215dbd0e48f21"
       ]
     },
     "source:packages/types/CHANGELOG.md": {
@@ -5279,15 +5279,15 @@
       ]
     },
     "source:.changeset/alova-hooks-generation.md": {
-      "fingerprint": "ee8a99ce33edb8373aedc59522947495f6d0127b80de74dee47f9f76be7a8bfd",
+      "fingerprint": "113fd5a3e32e54b216737c3489df0f59996c9ef9527cb1507cdbb649ba13df49",
       "snapshot": {
-        ".changeset/alova-hooks-generation.md": "87978a75e23966f8dacd615cba5efd571db364a6426f48572bf72a2d8c9bd0d9"
+        ".changeset/alova-hooks-generation.md": null
       },
-      "head": "fc3deba3be8d7862af5dc58203d415380c6a7d81",
-      "outcome": "updated",
-      "reason": "Breaking Changes 增补 abortLast 从 watcher/pagination 公开类型移除且运行时不再自动 abort；覆盖边界补 Vue options setup 期捕获。",
+      "head": "bb067a81ec89e28471e08e54579215dbd0e48f21",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed files at fc3deba3be8d7862af5dc58203d415380c6a7d81: .changeset/alova-hooks-generation.md"
+        "Changed: .changeset/alova-hooks-generation.md at bb067a81ec89e28471e08e54579215dbd0e48f21"
       ]
     },
     "source:entry/hooks-alova-vue.cjs": {
@@ -5864,6 +5864,18 @@
       "reason": "tester 复验 D1：为 paginationCore 增补多 watchingStates 的 debounce 索引回归用例，仅测试文件，不影响技能文档",
       "evidence": [
         "Changed: test/unit/hooks/pagination/paginationCore.test.ts at fc3deba3be8d7862af5dc58203d415380c6a7d81"
+      ]
+    },
+    "source:.changeset/pre/alova-hooks-generation.md": {
+      "fingerprint": "ff80e55ebc24b19edf8cfacc1ede996638378bdeb18192b1802c00ea001e3dbc",
+      "snapshot": {
+        ".changeset/pre/alova-hooks-generation.md": "87978a75e23966f8dacd615cba5efd571db364a6426f48572bf72a2d8c9bd0d9"
+      },
+      "head": "bb067a81ec89e28471e08e54579215dbd0e48f21",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/alova-hooks-generation.md at bb067a81ec89e28471e08e54579215dbd0e48f21"
       ]
     }
   }
