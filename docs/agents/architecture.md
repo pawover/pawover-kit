@@ -9,7 +9,7 @@
 ```text
 packages/types/      纯类型工具（无运行时代码）
 packages/utils/      静态类工具集（ArrayUtil / StringUtil / TypeUtil / ObjectUtil …）
-packages/hooks/      React hooks + Alova hooks（根导出为空，须走子路径导入）
+packages/hooks/      React hooks + Alova hooks（React / Vue）+ 请求代次原语 + 共享 pagination fork（根导出为空，须走子路径导入）
 packages/eslint-rules/  自包含 ESLint flat config 预设（composer 装配：setup/rules/parser/type-aware 分层）
 packages/oxlint-rules/  纯原生 Oxlint 预设（内置规则与原生插件，不加载 ESLint JS 插件）
 packages/vite-plugins/  双入口：构建期 Vite 插件（层序注入 / 资源类型生成）+ 浏览器样式分层运行时子路径
@@ -17,7 +17,7 @@ packages/zod/        Zod v4 schema
 packages/internal/   内部工具包（private，不发布）：tsdown 共享插件（构建分析）
 ```
 
-导入路径：`@pawover/kit/utils`、`@pawover/kit/hooks/react`、`@pawover/kit/hooks/alova`、`@pawover/kit/types`、`@pawover/kit/eslint-rules`、`@pawover/kit/oxlint-rules`、`@pawover/kit/vite-plugins`、`@pawover/kit/vite-plugins/naive-ui-css-layer`、`@pawover/kit/zod`。
+导入路径：`@pawover/kit/utils`、`@pawover/kit/hooks/react`、`@pawover/kit/hooks/alova`（React）、`@pawover/kit/hooks/alova-vue`（Vue）、`@pawover/kit/hooks/generation`、`@pawover/kit/hooks/generation/vue`、`@pawover/kit/types`、`@pawover/kit/eslint-rules`、`@pawover/kit/oxlint-rules`、`@pawover/kit/vite-plugins`、`@pawover/kit/vite-plugins/naive-ui-css-layer`、`@pawover/kit/zod`。
 
 类型全局入口（经 tsconfig `types` 消费，不做导入）：`@pawover/kit/types/global`、`@pawover/kit/types/react/global`（`declare global` 注入；子包直引 `@pawover/kit-types/global`、`@pawover/kit-types/react/global`。决策见 ADR-0009）。
 

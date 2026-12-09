@@ -39,6 +39,18 @@ const entries: SmokeEntry[] = [
     path: resolve(root, "packages/hooks/dist/alova.js"),
   },
   {
+    name: "@pawover/kit/hooks/generation",
+    path: resolve(root, "packages/hooks/dist/generation.js"),
+  },
+  {
+    name: "@pawover/kit/hooks/generation/vue",
+    path: resolve(root, "packages/hooks/dist/generation-vue.js"),
+  },
+  {
+    name: "@pawover/kit/hooks/alova-vue",
+    path: resolve(root, "packages/hooks/dist/alova-vue.js"),
+  },
+  {
     name: "@pawover/kit/eslint-rules",
     path: resolve(root, "packages/eslint-rules/dist/index.js"),
     namedExports: ["pawoverESLint", "GLOB_SOURCE"],
@@ -85,6 +97,18 @@ const cjsEntries: SmokeEntry[] = [
   {
     name: "@pawover/kit/hooks/alova (cjs)",
     path: resolve(root, "packages/hooks/dist/alova.cjs"),
+  },
+  {
+    name: "@pawover/kit/hooks/generation (cjs)",
+    path: resolve(root, "packages/hooks/dist/generation.cjs"),
+  },
+  {
+    name: "@pawover/kit/hooks/generation/vue (cjs)",
+    path: resolve(root, "packages/hooks/dist/generation-vue.cjs"),
+  },
+  {
+    name: "@pawover/kit/hooks/alova-vue (cjs)",
+    path: resolve(root, "packages/hooks/dist/alova-vue.cjs"),
   },
   {
     name: "@pawover/kit/eslint-rules (cjs via require(esm))",

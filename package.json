@@ -117,6 +117,36 @@
         "default": "./entry/hooks-alova.cjs"
       }
     },
+    "./hooks/generation": {
+      "import": {
+        "types": "./entry/hooks-generation.d.ts",
+        "default": "./entry/hooks-generation.js"
+      },
+      "require": {
+        "types": "./entry/hooks-generation.d.cts",
+        "default": "./entry/hooks-generation.cjs"
+      }
+    },
+    "./hooks/generation/vue": {
+      "import": {
+        "types": "./entry/hooks-generation-vue.d.ts",
+        "default": "./entry/hooks-generation-vue.js"
+      },
+      "require": {
+        "types": "./entry/hooks-generation-vue.d.cts",
+        "default": "./entry/hooks-generation-vue.cjs"
+      }
+    },
+    "./hooks/alova-vue": {
+      "import": {
+        "types": "./entry/hooks-alova-vue.d.ts",
+        "default": "./entry/hooks-alova-vue.js"
+      },
+      "require": {
+        "types": "./entry/hooks-alova-vue.d.cts",
+        "default": "./entry/hooks-alova-vue.cjs"
+      }
+    },
     "./hooks/metadata.json": "./entry/hooks-metadata.json",
     "./zod": {
       "import": {
@@ -288,13 +318,15 @@
     "typedoc-plugin-markdown": "^4.14.1",
     "typescript": "^6.0.3",
     "vitepress": "^1.6.4",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "vue": "^3.5.41"
   },
   "peerDependencies": {
     "alova": "^3.5.5",
     "mathjs": "^15.0.0",
     "react": "^19.2.0",
     "vite": "^7 || ^8",
+    "vue": "^3.5.0",
     "zod": "^4.1.0"
   },
   "peerDependenciesMeta": {
@@ -308,6 +340,9 @@
       "optional": true
     },
     "vite": {
+      "optional": true
+    },
+    "vue": {
       "optional": true
     },
     "zod": {

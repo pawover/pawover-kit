@@ -23,14 +23,14 @@ pawover-kit 是一个 pnpm 单体仓库（monorepo），由 7 个独立可发布
 | :-------------------------- | :--------------------------- | :---------------------------------------------------------------- |
 | `@pawover/kit-types`        | 纯类型工具包（无运行时代码） | `@pawover/kit/types`，react 相关类型见 `@pawover/kit/types/react` |
 | `@pawover/kit-utils`        | 静态工具类                   | `@pawover/kit/utils`（另有 `./math`、`./vite` 子路径）            |
-| `@pawover/kit-hooks`        | React + Alova Hooks          | `@pawover/kit/hooks/react`、`@pawover/kit/hooks/alova`            |
+| `@pawover/kit-hooks`        | React Hooks + Alova Hooks（React / Vue）+ 请求代次 | `@pawover/kit/hooks/react`、`@pawover/kit/hooks/alova`、`@pawover/kit/hooks/alova-vue`、`@pawover/kit/hooks/generation`、`@pawover/kit/hooks/generation/vue` |
 | `@pawover/kit-eslint-rules` | ESLint 规则集                | `@pawover/kit/eslint-rules`                                       |
 | `@pawover/kit-oxlint-rules` | Oxlint 纯原生预设            | `@pawover/kit/oxlint-rules`                                       |
 | `@pawover/kit-vite-plugins` | Vite 插件                    | `@pawover/kit/vite-plugins`（另有 `./vite-plugins/naive-ui-css-layer`） |
 | `@pawover/kit-zod`          | Zod v4 Schema                | `@pawover/kit/zod`                                                |
 
 > [!NOTE]
-> `@pawover/kit-hooks` 的根导出为空，请始终从 `@pawover/kit/hooks/react` 或 `@pawover/kit/hooks/alova` 子路径导入。
+> `@pawover/kit-hooks` 的根导出为空，请始终从 `@pawover/kit/hooks/react`、`@pawover/kit/hooks/alova`（React）、`@pawover/kit/hooks/alova-vue`（Vue）、`@pawover/kit/hooks/generation` 或 `@pawover/kit/hooks/generation/vue` 子路径导入。
 
 ## 环境要求
 

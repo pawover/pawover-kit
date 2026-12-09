@@ -34,7 +34,7 @@ pawover-kit is a pnpm monorepo made of 7 independently publishable packages. The
 | `@pawover/kit-zod` | Zod v4 validators | [![npm version](https://img.shields.io/npm/v/@pawover/kit-zod.svg)](https://www.npmjs.com/package/@pawover/kit-zod) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-zod.svg)](https://www.npmjs.com/package/@pawover/kit-zod) |
 
 <blockquote style="background: rgba(9, 105, 218, 0.05); border-left: 4px solid #0969da; border-radius: 6px; padding: 12px 16px;">
-  <b>📝 Note</b>: The root export of <code>@pawover/kit-hooks</code> is empty. Always import from the <code>@pawover/kit/hooks/react</code> or <code>@pawover/kit/hooks/alova</code> subpaths.
+  <b>📝 Note</b>: The root export of <code>@pawover/kit-hooks</code> is empty. Always import from the <code>@pawover/kit/hooks/react</code>, <code>@pawover/kit/hooks/alova</code> (React), <code>@pawover/kit/hooks/alova-vue</code> (Vue), <code>@pawover/kit/hooks/generation</code>, or <code>@pawover/kit/hooks/generation/vue</code> subpaths.
 </blockquote>
 
 ## Installation
@@ -58,7 +58,7 @@ pnpm add @pawover/kit-zod
 ```
 
 <blockquote style="background: rgba(191, 135, 16, 0.05); border-left: 4px solid #bf870f; border-radius: 6px; padding: 12px 16px;">
-  <b>⚠️ Warning</b>: <code>alova</code>, <code>mathjs</code>, <code>react</code>, <code>vite</code> and <code>zod</code> are optional peer dependencies: install them yourself when using the related features (for example <code>alova</code> and <code>react</code> are required for <code>@pawover/kit/hooks/alova</code>).
+  <b>⚠️ Warning</b>: <code>alova</code>, <code>mathjs</code>, <code>react</code>, <code>vue</code>, <code>vite</code> and <code>zod</code> are optional peer dependencies: install them yourself when using the related features (for example <code>alova</code> and <code>react</code> are required for <code>@pawover/kit/hooks/alova</code>, and <code>alova</code> and <code>vue</code> for <code>@pawover/kit/hooks/alova-vue</code>).
 </blockquote>
 
 ## Quick start

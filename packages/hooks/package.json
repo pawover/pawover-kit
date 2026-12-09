@@ -28,7 +28,9 @@
   "files": [
     "dist",
     "skills/react-hooks",
-    "skills/alova-hooks"
+    "skills/alova-hooks",
+    "src/pagination/LICENSE",
+    "src/pagination/NOTICE.md"
   ],
   "exports": {
     ".": {
@@ -59,6 +61,36 @@
       "require": {
         "types": "./src/react/index.ts",
         "default": "./dist/react.cjs"
+      }
+    },
+    "./generation": {
+      "import": {
+        "types": "./src/generation/index.ts",
+        "default": "./dist/generation.js"
+      },
+      "require": {
+        "types": "./src/generation/index.ts",
+        "default": "./dist/generation.cjs"
+      }
+    },
+    "./generation/vue": {
+      "import": {
+        "types": "./src/generation/vue.ts",
+        "default": "./dist/generation-vue.js"
+      },
+      "require": {
+        "types": "./src/generation/vue.ts",
+        "default": "./dist/generation-vue.cjs"
+      }
+    },
+    "./alova-vue": {
+      "import": {
+        "types": "./src/alova-vue/index.ts",
+        "default": "./dist/alova-vue.js"
+      },
+      "require": {
+        "types": "./src/alova-vue/index.ts",
+        "default": "./dist/alova-vue.cjs"
       }
     }
   },
@@ -97,6 +129,36 @@
           "types": "./dist/react.d.cts",
           "default": "./dist/react.cjs"
         }
+      },
+      "./generation": {
+        "import": {
+          "types": "./dist/generation.d.ts",
+          "default": "./dist/generation.js"
+        },
+        "require": {
+          "types": "./dist/generation.d.cts",
+          "default": "./dist/generation.cjs"
+        }
+      },
+      "./generation/vue": {
+        "import": {
+          "types": "./dist/generation-vue.d.ts",
+          "default": "./dist/generation-vue.js"
+        },
+        "require": {
+          "types": "./dist/generation-vue.d.cts",
+          "default": "./dist/generation-vue.cjs"
+        }
+      },
+      "./alova-vue": {
+        "import": {
+          "types": "./dist/alova-vue.d.ts",
+          "default": "./dist/alova-vue.js"
+        },
+        "require": {
+          "types": "./dist/alova-vue.d.cts",
+          "default": "./dist/alova-vue.cjs"
+        }
       }
     }
   },
@@ -118,7 +180,8 @@
   "peerDependencies": {
     "@types/react": "^19.2.14",
     "alova": "^3.5.5",
-    "react": "^19.2.0"
+    "react": "^19.2.0",
+    "vue": "^3.5.0"
   },
   "peerDependenciesMeta": {
     "@types/react": {
@@ -128,6 +191,9 @@
       "optional": true
     },
     "react": {
+      "optional": true
+    },
+    "vue": {
       "optional": true
     }
   }

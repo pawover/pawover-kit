@@ -3,9 +3,12 @@ import { defineConfig } from "tsdown";
 
 export default defineConfig({
   entry: {
-    index: "src/index.ts",
-    alova: "src/alova/index.ts",
-    react: "src/react/index.ts",
+    "index": "src/index.ts",
+    "alova": "src/alova/index.ts",
+    "react": "src/react/index.ts",
+    "generation": "src/generation/index.ts",
+    "generation-vue": "src/generation/vue.ts",
+    "alova-vue": "src/alova-vue/index.ts",
   },
   format: ["esm", "cjs"],
   dts: true,

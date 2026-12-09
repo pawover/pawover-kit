@@ -3,7 +3,9 @@ name: kit
 description: >-
   Use when installing @pawover/kit or choosing between the root package, a
   standalone subpackage, and a subpath such as @pawover/kit/utils,
-  @pawover/kit/hooks/react, @pawover/kit/types/global,
+  @pawover/kit/hooks/react, @pawover/kit/hooks/alova,
+  @pawover/kit/hooks/alova-vue, @pawover/kit/hooks/generation,
+  @pawover/kit/hooks/generation/vue, @pawover/kit/types/global,
   @pawover/kit/eslint-rules, @pawover/kit/oxlint-rules,
   @pawover/kit/vite-plugins, @pawover/kit/vite-plugins/naive-ui-css-layer,
   or @pawover/kit/zod; also use when an import fails
@@ -49,8 +51,11 @@ feature you use:
 
 | Feature | Peer dependencies |
 | --- | --- |
-| React hooks | `react` |
-| Alova hooks | `alova` + the framework package for your `statesHook` (`react`, `vue`, …) |
+| React hooks (`/hooks/react`) | `react` |
+| Alova hooks (React, `/hooks/alova`) | `alova` + `react` |
+| Alova hooks (Vue, `/hooks/alova-vue`) | `alova` + `vue` |
+| Request generation primitives (`/hooks/generation`) | none |
+| Vue generation helper (`/hooks/generation/vue`) | `vue` |
 | Math utilities (`MathUtil`, `CurrencyUtil.toRealValue`) | `mathjs` |
 | Vite proxy utility (`ViteUtil.toProxy`) | `vite` |
 | Vite plugins (`@pawover/kit/vite-plugins`) | `vite` |
@@ -86,7 +91,10 @@ pnpm add zod
 | `@pawover/kit/types/global` | Type-only ambient entry; configure it in `tsconfig.types` |
 | `@pawover/kit/types/react/global` | Type-only React ambient entry; configure it in `tsconfig.types` |
 | `@pawover/kit/hooks/react` | React hooks |
-| `@pawover/kit/hooks/alova` | Alova hooks |
+| `@pawover/kit/hooks/alova` | Alova request / pagination / watcher hooks (React only) |
+| `@pawover/kit/hooks/alova-vue` | Alova request / pagination / watcher hooks (Vue 3) plus `useRequestGeneration` |
+| `@pawover/kit/hooks/generation` | Framework-agnostic request generation primitives (`createRequestGeneration` and types) |
+| `@pawover/kit/hooks/generation/vue` | `useRequestGeneration` (Vue 3 scope-bound helper) |
 | `@pawover/kit/eslint-rules` | ESLint flat config preset (named export `pawoverESLint`) |
 | `@pawover/kit/oxlint-rules` | Pure-native Oxlint preset (named exports `pawoverOxlint` / `generateOxlintConfig`) |
 | `@pawover/kit/vite-plugins` | Vite plugins: CSS `@layer` order injection (`createPluginCssLayerOrder`) and asset type generation (`createPluginAutoAssets`) |
@@ -163,6 +171,12 @@ Use the concrete subpaths instead:
 import { useMount } from "@pawover/kit/hooks/react";
 import { useAlovaRequest } from "@pawover/kit/hooks/alova";
 ```
+
+### Using `hooks/alova` outside React
+
+`@pawover/kit/hooks/alova` is React-only. Vue apps import
+`@pawover/kit/hooks/alova-vue`; Svelte and Solid have no adapter in this
+version, so use `@pawover/kit/hooks/generation` and wire the state yourself.
 
 ### Expecting the root `.` entry to export everything
 

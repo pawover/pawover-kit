@@ -34,7 +34,7 @@ pawover-kit 是一个 pnpm 单体仓库（monorepo），由 7 个独立可发布
 | `@pawover/kit-zod` | Zod v4 校验器 | [![npm version](https://img.shields.io/npm/v/@pawover/kit-zod.svg)](https://www.npmjs.com/package/@pawover/kit-zod) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-zod.svg)](https://www.npmjs.com/package/@pawover/kit-zod) |
 
 <blockquote style="background: rgba(9, 105, 218, 0.05); border-left: 4px solid #0969da; border-radius: 6px; padding: 12px 16px;">
-  <b>📝 注意</b>：<code>@pawover/kit-hooks</code> 的根导出为空，请始终从 <code>@pawover/kit/hooks/react</code> 或 <code>@pawover/kit/hooks/alova</code> 子路径导入。
+  <b>📝 注意</b>：<code>@pawover/kit-hooks</code> 的根导出为空，请始终从 <code>@pawover/kit/hooks/react</code>、<code>@pawover/kit/hooks/alova</code>（React）、<code>@pawover/kit/hooks/alova-vue</code>（Vue）、<code>@pawover/kit/hooks/generation</code> 或 <code>@pawover/kit/hooks/generation/vue</code> 子路径导入。
 </blockquote>
 
 ## 安装
@@ -58,7 +58,7 @@ pnpm add @pawover/kit-zod
 ```
 
 <blockquote style="background: rgba(191, 135, 16, 0.05); border-left: 4px solid #bf870f; border-radius: 6px; padding: 12px 16px;">
-  <b>⚠️ 警告</b>：<code>alova</code>、<code>mathjs</code>、<code>react</code>、<code>vite</code>、<code>zod</code> 为可选 peer 依赖：使用对应功能前需自行安装（如使用 <code>@pawover/kit/hooks/alova</code> 需要 <code>alova</code> 与 <code>react</code>）。
+  <b>⚠️ 警告</b>：<code>alova</code>、<code>mathjs</code>、<code>react</code>、<code>vue</code>、<code>vite</code>、<code>zod</code> 为可选 peer 依赖：使用对应功能前需自行安装（如 <code>@pawover/kit/hooks/alova</code> 需要 <code>alova</code> 与 <code>react</code>，<code>@pawover/kit/hooks/alova-vue</code> 需要 <code>alova</code> 与 <code>vue</code>）。
 </blockquote>
 
 ## 快速开始

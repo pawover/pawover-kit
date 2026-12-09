@@ -32,6 +32,42 @@ describe("root package subpath exports", () => {
     expect(mod).toBeDefined();
   });
 
+  it("@pawover/kit/hooks/generation should expose the generation API", async () => {
+    const mod = await import("@pawover/kit/hooks/generation");
+    expect(typeof mod.createRequestGeneration).toBe("function");
+  });
+
+  it("entry/hooks-generation should re-export the generation API", async () => {
+    const mod = await import("../../../entry/hooks-generation.js");
+    expect(typeof mod.createRequestGeneration).toBe("function");
+  });
+
+  it("@pawover/kit/hooks/generation/vue should expose useRequestGeneration", async () => {
+    const mod = await import("@pawover/kit/hooks/generation/vue");
+    expect(typeof mod.useRequestGeneration).toBe("function");
+  });
+
+  it("entry/hooks-generation-vue should re-export useRequestGeneration", async () => {
+    const mod = await import("../../../entry/hooks-generation-vue.js");
+    expect(typeof mod.useRequestGeneration).toBe("function");
+  });
+
+  it("@pawover/kit/hooks/alova-vue should expose the Vue alova hooks", async () => {
+    const mod = await import("@pawover/kit/hooks/alova-vue");
+    expect(typeof mod.useAlovaRequest).toBe("function");
+    expect(typeof mod.useAlovaPagination).toBe("function");
+    expect(typeof mod.useAlovaWatcher).toBe("function");
+    expect(typeof mod.useRequestGeneration).toBe("function");
+  });
+
+  it("entry/hooks-alova-vue should re-export the Vue alova hooks", async () => {
+    const mod = await import("../../../entry/hooks-alova-vue.js");
+    expect(typeof mod.useAlovaRequest).toBe("function");
+    expect(typeof mod.useAlovaPagination).toBe("function");
+    expect(typeof mod.useAlovaWatcher).toBe("function");
+    expect(typeof mod.useRequestGeneration).toBe("function");
+  });
+
   it("@pawover/kit/eslint-rules should expose only named exports", async () => {
     const mod = await import("@pawover/kit/eslint-rules");
     expect(typeof mod.pawoverESLint).toBe("function");

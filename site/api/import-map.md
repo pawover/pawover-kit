@@ -10,7 +10,10 @@
 | `@pawover/kit/utils/math` | `MathUtil`（等价 `@pawover/kit/math`） | [utils](utils) |
 | `@pawover/kit/utils/vite` | `ViteUtil`（等价 `@pawover/kit/vite`） | [utils](utils) |
 | `@pawover/kit/hooks/react` | React Hooks（5 个） | [hooks](hooks) |
-| `@pawover/kit/hooks/alova` | Alova Hooks（4 个） | [hooks](hooks) |
+| `@pawover/kit/hooks/alova` | Alova Hooks（React） | [hooks](hooks) |
+| `@pawover/kit/hooks/alova-vue` | Alova Hooks（Vue 3）与 `useRequestGeneration` | [hooks](hooks) |
+| `@pawover/kit/hooks/generation` | 请求代次原语 | [hooks](hooks) |
+| `@pawover/kit/hooks/generation/vue` | `useRequestGeneration`（Vue 3） | [hooks](hooks) |
 | `@pawover/kit/eslint-rules` | ESLint 规则集 | [eslint-rules](eslint-rules) |
 | `@pawover/kit/oxlint-rules` | Oxlint 纯原生预设 | [oxlint-rules](oxlint-rules) |
 | `@pawover/kit/vite-plugins` | Vite 插件：层序注入与资源类型生成 | [vite-plugins](vite-plugins) |

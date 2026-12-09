@@ -27,9 +27,18 @@ async function main () {
   const utilsExports = await collectKeys("packages/utils/dist/index.js");
   const hooksAlovaExports = await collectKeys("packages/hooks/dist/alova.js");
   const hooksReactExports = await collectKeys("packages/hooks/dist/react.js");
+  const hooksGenerationExports = await collectKeys("packages/hooks/dist/generation.js");
+  const hooksGenerationVueExports = await collectKeys("packages/hooks/dist/generation-vue.js");
+  const hooksAlovaVueExports = await collectKeys("packages/hooks/dist/alova-vue.js");
 
   await writeJson("entry/metadata.json", utilsExports);
-  await writeJson("entry/hooks-metadata.json", { alova: hooksAlovaExports, react: hooksReactExports });
+  await writeJson("entry/hooks-metadata.json", {
+    alova: hooksAlovaExports,
+    alovaVue: hooksAlovaVueExports,
+    generation: hooksGenerationExports,
+    generationVue: hooksGenerationVueExports,
+    react: hooksReactExports,
+  });
   console.log("✔ entry/metadata.json 已生成");
   console.log("✔ entry/hooks-metadata.json 已生成");
 }

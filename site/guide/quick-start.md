@@ -38,6 +38,17 @@ useMount(() => {
 });
 ```
 
+## Alova 请求（React / Vue）
+
+```tsx
+// React：@pawover/kit/hooks/alova；Vue 3 改用 @pawover/kit/hooks/alova-vue
+const { loading, data, error, send } = useAlovaRequest(handler, { immediate: false });
+const result = await send();
+if (result.stale) return; // 被更新请求取代
+```
+
+每个 hook 默认独立代次；显式传同一个 `generation` 才共享，晚到响应不写状态、不触发回调。
+
 ## ESLint 配置预设（flat config）
 
 ```ts

@@ -22,8 +22,20 @@ export default defineConfig({
         replacement: resolve("packages/utils/src/index.ts"),
       },
       {
+        find: "@pawover/kit/hooks/generation/vue",
+        replacement: resolve("packages/hooks/src/generation/vue.ts"),
+      },
+      {
+        find: "@pawover/kit/hooks/generation",
+        replacement: resolve("packages/hooks/src/generation/index.ts"),
+      },
+      {
         find: "@pawover/kit/hooks/react",
         replacement: resolve("packages/hooks/src/react/index.ts"),
+      },
+      {
+        find: "@pawover/kit/hooks/alova-vue",
+        replacement: resolve("packages/hooks/src/alova-vue/index.ts"),
       },
       {
         find: "@pawover/kit/hooks/alova",
@@ -58,8 +70,20 @@ export default defineConfig({
         replacement: resolve("packages/utils/src/index.ts"),
       },
       {
+        find: "@pawover/kit-hooks/generation/vue",
+        replacement: resolve("packages/hooks/src/generation/vue.ts"),
+      },
+      {
+        find: "@pawover/kit-hooks/generation",
+        replacement: resolve("packages/hooks/src/generation/index.ts"),
+      },
+      {
         find: "@pawover/kit-hooks/react",
         replacement: resolve("packages/hooks/src/react/index.ts"),
+      },
+      {
+        find: "@pawover/kit-hooks/alova-vue",
+        replacement: resolve("packages/hooks/src/alova-vue/index.ts"),
       },
       {
         find: "@pawover/kit-hooks/alova",
@@ -127,6 +151,8 @@ export default defineConfig({
             "test/unit/oxlint-rules/**/*.test.ts",
             "test/unit/vite-plugins/**/*.test.ts",
             "!test/unit/vite-plugins/**/*.dom.test.ts",
+            "test/unit/hooks/generation/requestGeneration.test.ts",
+            "test/unit/hooks/pagination/paginationCore.test.ts",
             "test/integration/**/*.test.ts",
           ],
         },
@@ -136,7 +162,12 @@ export default defineConfig({
         test: {
           name: "dom",
           environment: "jsdom",
-          include: ["test/unit/hooks/**/*.test.{ts,tsx}", "test/unit/vite-plugins/**/*.dom.test.ts"],
+          include: [
+            "test/unit/hooks/**/*.test.{ts,tsx}",
+            "test/unit/vite-plugins/**/*.dom.test.ts",
+            "!test/unit/hooks/generation/requestGeneration.test.ts",
+            "!test/unit/hooks/pagination/paginationCore.test.ts",
+          ],
         },
       },
     ],
