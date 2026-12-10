@@ -26,11 +26,11 @@
       ]
     },
     "skill:packages/hooks/skills/alova-hooks/SKILL.md": {
-      "fingerprint": "709806a8d569fa74a40febf0eb0a60bc3997ac23a68f17f8f3486297673b0216",
+      "fingerprint": "f3badfcb477af88ad5df51a5958f3a95e342823e7dbf7291f481d205ef753e0a",
       "snapshot": {
         "packages/hooks/skills/alova-hooks/SKILL.md": "b7a3053f9051301b61c0dc55766886146cfea80ce6e49dc6a565221c2a608bd5",
         "packages/hooks/src/alova-react/index.ts": "140eb41ed18449bd3fc0f5bc92e0eb3edb9a5fe6a1a3ba8b322beee6892e6c02",
-        "packages/hooks/src/alova-react/useAlovaPagination.ts": "23b3d7b0290668c5ad1bea8a1ac49c255f06af2135008b11bf96b66f65ec4b71",
+        "packages/hooks/src/alova-react/useAlovaPagination.ts": "044351edaee59834ee4aa825fd20d7a2b8abd27d63358d1b2454efa35d4913dd",
         "packages/hooks/src/alova-react/useAlovaRequest.ts": "f7bfd5a6583636f349d4f5a2bec6f9f38e9c52138f17985d8bb4aac734d97e36",
         "packages/hooks/src/alova-react/useAlovaWatcher.ts": "a713b411379039f1dcc3d7487c3710298d26a4049807b289b771defe06f549a2",
         "packages/hooks/src/alova-vue/index.ts": "140eb41ed18449bd3fc0f5bc92e0eb3edb9a5fe6a1a3ba8b322beee6892e6c02",
@@ -40,15 +40,15 @@
         "packages/hooks/src/alova/hookOptions.ts": "947d231a49a8842dc55e494f938691651acfe9c0ec9e573d22ed0cd507938a33",
         "packages/hooks/src/alova/pagination/NOTICE.md": "f8cd59e697df265b439deae143970d892796add1d1ac867b3f06c333750e94f2",
         "packages/hooks/src/alova/pagination/createPaginationCore.ts": "2e136745e2267486d4595e4be1ee8ac4373efb64f3b557e21c9bcddcbe85f860",
-        "packages/hooks/src/alova/types.ts": "7a81b2593b626374ce8e232acaafbdb1dda2d71615fb5f3f6a497e336b0774be"
+        "packages/hooks/src/alova/types.ts": "fb45fcc93600f60f95f7f3c4ba2e95f3d710b864f4a72740dfaa34c2a7b9f47f"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "updated",
-      "reason": "Entry layout changed to alova-react / alova-vue / alova-generation / alova-generation/vue; removed the old /alova, /generation, /generation/vue guidance, added the migration path, peer split, and Vue helper location.",
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "D2/D3 分页类型修正：`refresh` / `reload` 声明为 `Promise<Responded | undefined>`（与代次被取代时 resolve undefined 的运行时一致），`onFetch*` 链式返回重声明为分页结果类型。现有 alova-hooks 指引只列出这些方法/回调，未承诺旧返回类型，用法与示例不变，故无需改正文。",
       "evidence": [
-        "Changed files: packages/hooks/skills/alova-hooks/SKILL.md, packages/hooks/src/alova-react/index.ts, packages/hooks/src/alova-react/useAlovaPagination.ts, packages/hooks/src/alova-react/useAlovaRequest.ts, packages/hooks/src/alova-react/useAlovaWatcher.ts, packages/hooks/src/alova-vue/index.ts, packages/hooks/src/alova/generation/index.ts, packages/hooks/src/alova/generation/types.ts, packages/hooks/src/alova/generation/vue.ts, packages/hooks/src/alova/hookOptions.ts, packages/hooks/src/alova/index.ts, packages/hooks/src/alova/pagination/NOTICE.md …",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: packages/hooks/src/alova-react/useAlovaPagination.ts, packages/hooks/src/alova/types.ts",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
       ]
     },
     "skill:packages/hooks/skills/react-hooks/SKILL.md": {
@@ -160,7 +160,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "40097758fdb595ae69b75744756062e1ed5bab49c342a7f7fa002c3ba83002bd",
+      "fingerprint": "7bf9013fe2a1638d0aee1e59688f36f48b07bb505193972bd85cb76916fa1d83",
       "snapshot": {
         "_artifacts/domain_map.yaml": "d8d20d0d2e7adc0e9261b1ec4dfb6c692b4a291fdde24e92f67f5bb85e42c949",
         "_artifacts/skill_spec.md": "c6c9d31773d3a2736560afa25d154b1048a4ad60d0609d1749de85000e302ec9",
@@ -183,7 +183,7 @@
         "packages/hooks/skills/alova-hooks/SKILL.md": "b7a3053f9051301b61c0dc55766886146cfea80ce6e49dc6a565221c2a608bd5",
         "packages/hooks/skills/react-hooks/SKILL.md": "a76e75cd4bf04823d15100e3d66ac3e02fed90ba8e8e414f327c6d6ee465716c",
         "packages/hooks/src/alova-react/index.ts": "140eb41ed18449bd3fc0f5bc92e0eb3edb9a5fe6a1a3ba8b322beee6892e6c02",
-        "packages/hooks/src/alova-react/useAlovaPagination.ts": "23b3d7b0290668c5ad1bea8a1ac49c255f06af2135008b11bf96b66f65ec4b71",
+        "packages/hooks/src/alova-react/useAlovaPagination.ts": "044351edaee59834ee4aa825fd20d7a2b8abd27d63358d1b2454efa35d4913dd",
         "packages/hooks/src/alova-react/useAlovaRequest.ts": "f7bfd5a6583636f349d4f5a2bec6f9f38e9c52138f17985d8bb4aac734d97e36",
         "packages/hooks/src/alova-react/useAlovaWatcher.ts": "a713b411379039f1dcc3d7487c3710298d26a4049807b289b771defe06f549a2",
         "packages/hooks/src/alova-vue/index.ts": "140eb41ed18449bd3fc0f5bc92e0eb3edb9a5fe6a1a3ba8b322beee6892e6c02",
@@ -193,7 +193,7 @@
         "packages/hooks/src/alova/hookOptions.ts": "947d231a49a8842dc55e494f938691651acfe9c0ec9e573d22ed0cd507938a33",
         "packages/hooks/src/alova/pagination/NOTICE.md": "f8cd59e697df265b439deae143970d892796add1d1ac867b3f06c333750e94f2",
         "packages/hooks/src/alova/pagination/createPaginationCore.ts": "2e136745e2267486d4595e4be1ee8ac4373efb64f3b557e21c9bcddcbe85f860",
-        "packages/hooks/src/alova/types.ts": "7a81b2593b626374ce8e232acaafbdb1dda2d71615fb5f3f6a497e336b0774be",
+        "packages/hooks/src/alova/types.ts": "fb45fcc93600f60f95f7f3c4ba2e95f3d710b864f4a72740dfaa34c2a7b9f47f",
         "packages/hooks/src/react/useLatest.ts": "640efb534bf4d68b2aa9c01c4301fade99f15503662901febeff93cb97695fb5",
         "packages/hooks/src/react/useMount.ts": "cbdfc50057014a3d6fe80547ec68af8052f002db8062ee03c6ff01fc8ce5f0c1",
         "packages/hooks/src/react/useResponsive.ts": "8973b933c253160661dc59a19c7962cf4922d4b6b39126f5ad5a763b06e44062",
@@ -237,13 +237,13 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "updated",
-      "reason": "domain_map.yaml, skill_spec.md, and skill_tree.yaml reconciled with the four entries, five-key metadata, new source paths, and the 2026-12-10 batch note.",
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "planning 记录（domain_map.yaml / skill_spec.md / skill_tree.yaml）已与四入口、五键 metadata 和分页类型修正一致；本轮 D1/D2 仅改源码实现与生成页，三份记录无需再改，故为 no-change。",
       "evidence": [
-        "Changed files: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, package.json, packages/hooks/skills/alova-hooks/SKILL.md, packages/hooks/skills/react-hooks/SKILL.md, packages/hooks/src/alova-react/index.ts, packages/hooks/src/alova-react/useAlovaPagination.ts, packages/hooks/src/alova-react/useAlovaRequest.ts, packages/hooks/src/alova-react/useAlovaWatcher.ts, packages/hooks/src/alova-vue/index.ts, packages/hooks/src/alova/generation/index.ts …",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: packages/hooks/src/alova-react/useAlovaPagination.ts, packages/hooks/src/alova/types.ts",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -4154,17 +4154,17 @@
       ]
     },
     "source:scripts/generateDocs.ts": {
-      "fingerprint": "7b8e45ecd9fe63e9781311f06b7dd76fcf9e1d0b599a4cf624f7f9c1f571ee71",
+      "fingerprint": "7f2f7a634328d724e889be547ff4ab0fae8a7c5cc4ad11b3c280444adb7d4f9d",
       "snapshot": {
-        "scripts/generateDocs.ts": "20705d83dfba5510cae168c0dda95e78441ceb6d65a983fa84578b5af431116b"
+        "scripts/generateDocs.ts": "31d4b0465975b37d4c7f4613d9d07c00dda0e10dbe8b14df4361b72b616d87a8"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "`scripts/generateDocs.ts` 新增 alova-vue / alova-generation / alova-generation-vue 入口并把 `alova/generation*` 生成目录改名为公共入口名；属文档生成工具，不改变技能指引；对应 page 已重新生成。",
       "evidence": [
-        "Changed files: scripts/generateDocs.ts",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: scripts/generateDocs.ts",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
       ]
     },
     "source:site/api/vite-plugins.md": {
@@ -5541,17 +5541,17 @@
       ]
     },
     "source:packages/hooks/src/alova-vue/useAlovaPagination.ts": {
-      "fingerprint": "c8183e284ff93867bc802b692a2555adf50f070a7e73bb48a43581f2a6295fcb",
+      "fingerprint": "8ac876cd3e278d65fe7370418a92d754b9b6c14e3f73dc52680706a9cf60c32d",
       "snapshot": {
-        "packages/hooks/src/alova-vue/useAlovaPagination.ts": "e504e75fdd95ff79f78799029e7bd90219a271ceb818b410f8f6ab5185223ca8"
+        "packages/hooks/src/alova-vue/useAlovaPagination.ts": "6e6020bd6917ac8c6b78b04b13bd5cf57d2057cf0224755943e794dffd170008"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "D2/D3 分页类型修正：`refresh` / `reload` 声明为 `Promise<Responded | undefined>`（与代次被取代时 resolve undefined 的运行时一致），`onFetch*` 链式返回重声明为分页结果类型。现有 alova-hooks 指引只列出这些方法/回调，未承诺旧返回类型，用法与示例不变，故无需改正文。",
       "evidence": [
-        "Changed files: packages/hooks/src/alova-vue/useAlovaPagination.ts",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: packages/hooks/src/alova-vue/useAlovaPagination.ts",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
       ]
     },
     "source:packages/hooks/src/alova-vue/useAlovaRequest.ts": {
@@ -6381,17 +6381,17 @@
       ]
     },
     "source:packages/hooks/src/alova/pagination/types.ts": {
-      "fingerprint": "478d82bd79520f43d7835004fe6e09b3fbfe5d40d654c553cde573f110829e06",
+      "fingerprint": "01f0309752ab83870d924382db72af9f39311d4ac4613d722116a1ff9e655e22",
       "snapshot": {
-        "packages/hooks/src/alova/pagination/types.ts": "1219f0bc10f6e80335cf3d660a13990611a00d3368b8c10276d3daa43d88ef6f"
+        "packages/hooks/src/alova/pagination/types.ts": "1ee77b485a988d68dc96ab75d61bc4dd0aba9c47afe3eb46096a16c12de5766f"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "D2/D3 分页类型修正：`refresh` / `reload` 声明为 `Promise<Responded | undefined>`（与代次被取代时 resolve undefined 的运行时一致），`onFetch*` 链式返回重声明为分页结果类型。现有 alova-hooks 指引只列出这些方法/回调，未承诺旧返回类型，用法与示例不变，故无需改正文。",
       "evidence": [
-        "Changed files: packages/hooks/src/alova/pagination/types.ts",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: packages/hooks/src/alova/pagination/types.ts",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
       ]
     },
     "source:packages/hooks/src/alova/pagination/utils.ts": {
@@ -6451,45 +6451,45 @@
       ]
     },
     "source:site/api/hooks/alova-react/functions/useAlovaPagination.md": {
-      "fingerprint": "5beaa932894ba084c6f296c2e093071207ee573d4210d9a0f823e355cc650510",
+      "fingerprint": "0aa551c362d8d4987a1f878e902d7cd49c92407a815a1a9ae1f81715ad1d5142",
       "snapshot": {
-        "site/api/hooks/alova-react/functions/useAlovaPagination.md": "e56c753e9fa2f90463a8f223597b7b291023f49e6983e9e2f029c2b1a657f030"
+        "site/api/hooks/alova-react/functions/useAlovaPagination.md": "030f7c488d4a64bb5a0fa97bce2268cfd76388ed8fa90be405b8dd2bc7b8c516"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
       "evidence": [
-        "Changed files: site/api/hooks/alova-react/functions/useAlovaPagination.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: site/api/hooks/alova-react/functions/useAlovaPagination.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
       ]
     },
     "source:site/api/hooks/alova-react/functions/useAlovaRequest.md": {
-      "fingerprint": "aa5454c0de1b0c401689fabab232c713034e6a6de10698d9e6647debaa6471aa",
+      "fingerprint": "cb75aba8995e4152e82af3b616099dd7255bb044cb66662ef2a01cb339b2a587",
       "snapshot": {
-        "site/api/hooks/alova-react/functions/useAlovaRequest.md": "6bf83120a664fcf851e8faa586526b440e051c4afaa1e8b765cae77f83733692"
+        "site/api/hooks/alova-react/functions/useAlovaRequest.md": "b97c5d31172243e6268596bd6bd9fd21c045c964b2792627d729bdaeabad6fec"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
       "evidence": [
-        "Changed files: site/api/hooks/alova-react/functions/useAlovaRequest.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: site/api/hooks/alova-react/functions/useAlovaRequest.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
       ]
     },
     "source:site/api/hooks/alova-react/functions/useAlovaWatcher.md": {
-      "fingerprint": "0f08cb5ffae40064be26d2c2bafeb8deeb90c94c57d3ba607a0477c44cb35257",
+      "fingerprint": "37b79f5557f3186c693529694b1575cd7809ec589f311228a5bef17f6f649767",
       "snapshot": {
-        "site/api/hooks/alova-react/functions/useAlovaWatcher.md": "fac96d477f09eec3fe12bc2b0e7931109a9a11172a6f9d80d07d03245406111e"
+        "site/api/hooks/alova-react/functions/useAlovaWatcher.md": "60829d8ea69bcdf0a1bcf63c705ed8bc9b3db4352e17dce3d20f62d21b62382c"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
       "evidence": [
-        "Changed files: site/api/hooks/alova-react/functions/useAlovaWatcher.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: site/api/hooks/alova-react/functions/useAlovaWatcher.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
       ]
     },
     "source:site/api/hooks/alova-react/index.md": {
@@ -6507,59 +6507,59 @@
       ]
     },
     "source:site/api/hooks/alova-react/interfaces/UseAlovaRequestResult.md": {
-      "fingerprint": "e520f4f0a280cd4ac7b206393a7e52fde3c9549a7685b6bfce8b4c0157914314",
+      "fingerprint": "57bc3e44eb531545e993bcc6f1f0163f30902ca50d582353023af0133316bb4f",
       "snapshot": {
-        "site/api/hooks/alova-react/interfaces/UseAlovaRequestResult.md": "d3e42221fa88a6ae2e1922d19253f6ac6ffca1198777b1e07bb32346d16973c1"
+        "site/api/hooks/alova-react/interfaces/UseAlovaRequestResult.md": "35c7939a9be588c049280d12224d2b8958d7da369b48b7a61391dfc5e5e36350"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
       "evidence": [
-        "Changed files: site/api/hooks/alova-react/interfaces/UseAlovaRequestResult.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: site/api/hooks/alova-react/interfaces/UseAlovaRequestResult.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
       ]
     },
     "source:site/api/hooks/alova-react/interfaces/UseAlovaWatcherResult.md": {
-      "fingerprint": "a79278f9f3a29727bc1884d535bad08595df3bff0d0ed2e97cf396d5ca22d6a2",
+      "fingerprint": "8c28b96225cf12b08c816793d6a58ad6897350ba37bdb6ae6da9b6a7aa782c50",
       "snapshot": {
-        "site/api/hooks/alova-react/interfaces/UseAlovaWatcherResult.md": "273e3d9d7b8ac2b21e3e6c1543a49797a7f736602091f994bb0d2a719d956105"
+        "site/api/hooks/alova-react/interfaces/UseAlovaWatcherResult.md": "8d37d8ade4fabbe9a180451f350537b11c4dd8392951ce38ed1919fae07c6b20"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
       "evidence": [
-        "Changed files: site/api/hooks/alova-react/interfaces/UseAlovaWatcherResult.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: site/api/hooks/alova-react/interfaces/UseAlovaWatcherResult.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
       ]
     },
     "source:site/api/hooks/alova-react/type-aliases/BeforeRequestHandler.md": {
-      "fingerprint": "e52d59d7c4ef53dfdf8c271cf4e2c2f29ce2bb1dddcad64c4cb3b47817cd4f8c",
+      "fingerprint": "b4ad3271b2e4f4f613c5b57e790502006f728b5f25cd3fdaa0a083ec3bbc1707",
       "snapshot": {
-        "site/api/hooks/alova-react/type-aliases/BeforeRequestHandler.md": "dd53cd34930c84258a78b50e08e6f59d4af8e8626d785bec17c8d7e3889e8ee9"
+        "site/api/hooks/alova-react/type-aliases/BeforeRequestHandler.md": "d2b64b686d635b602e84e81dc298845015c3407f6cad6cc164cf080181a0c7cf"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
       "evidence": [
-        "Changed files: site/api/hooks/alova-react/type-aliases/BeforeRequestHandler.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: site/api/hooks/alova-react/type-aliases/BeforeRequestHandler.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
       ]
     },
     "source:site/api/hooks/alova-react/type-aliases/UseAlovaPaginationResult.md": {
-      "fingerprint": "e0cb96ec5a768ed32549014091daa4aca69d9d0c4725087509ccede7909b89c0",
+      "fingerprint": "b65a3560c40734daeefd85fa1a0556ef0beb8f158f8ee6452864a74d12b96b80",
       "snapshot": {
-        "site/api/hooks/alova-react/type-aliases/UseAlovaPaginationResult.md": "a6b993823e7893fc370bad24a442c4901d112bf0f206dbd133c1293fcc3f136f"
+        "site/api/hooks/alova-react/type-aliases/UseAlovaPaginationResult.md": "4803469fd83b7c70fbca936d58cbc27e9e44c9e47d3eda11f0f67ec0cac627fe"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
       "evidence": [
-        "Changed files: site/api/hooks/alova-react/type-aliases/UseAlovaPaginationResult.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: site/api/hooks/alova-react/type-aliases/UseAlovaPaginationResult.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
       ]
     },
     "source:site/api/hooks/alova/index.md": {
@@ -6577,31 +6577,31 @@
       ]
     },
     "source:site/api/hooks/index.md": {
-      "fingerprint": "be4aab3a43c18fe49202ba1681e1850c14507262b14bb04bb06df63e5a6d1dbd",
+      "fingerprint": "1165773624adf0cfaf5810812a3cbfa5c502a6b8490b52868868a171f0fcc43e",
       "snapshot": {
-        "site/api/hooks/index.md": "d23f0e93288ebf364409ddd6e783e8b054f97928c74963ccaecc1f8662bb1ce5"
+        "site/api/hooks/index.md": "869e05c9da70d78c52f1d84bf2dc31cdc3e2be01e08d84c95e1e8458dab34172"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
       "evidence": [
-        "Changed files: site/api/hooks/index.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: site/api/hooks/index.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
       ]
     },
     "source:test/integration/exports/commentStyle.test.ts": {
-      "fingerprint": "33ad1a3af84551b18007d57e6919f1fa8d4f31fbab6c00d72466d214f081eff4",
+      "fingerprint": "2ed5002f7f9d19c77af4cad8fdde432fc291688501cb07c4f712918e40f616f8",
       "snapshot": {
-        "test/integration/exports/commentStyle.test.ts": "98a4a96cc26f65184b0bc3f2e9c145b37d3e4cc28ebd884806e80f057902ed08"
+        "test/integration/exports/commentStyle.test.ts": "be13e437a3a742e5706ae3e91961ac8963592dc6b2b23c621d7b6a16643ab1c4"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "公开 JSDoc 守卫测试，覆盖禁用词与 `@example` 要求；随公开入口与分页类型调整同步文件清单，不产生新的技能指引。",
       "evidence": [
-        "Changed files: test/integration/exports/commentStyle.test.ts",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: test/integration/exports/commentStyle.test.ts",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
       ]
     },
     "source:test/integration/exports/metadataExports.test.ts": {
@@ -6728,6 +6728,258 @@
         "Changed files: test/unit/hooks/alova-react/useAlovaWatcher.test.tsx",
         "pnpm exec intent validate: Validated 7 skill files - all passed",
         "pnpm docs:gen regenerated site/api/hooks/alova-react"
+      ]
+    },
+    "source:site/api/hooks/alova-generation-vue/functions/useRequestGeneration.md": {
+      "fingerprint": "c2072082626510b72bfe684e4fa7aa4ab54fb5ef4437cd8d3b2588a596bcb58c",
+      "snapshot": {
+        "site/api/hooks/alova-generation-vue/functions/useRequestGeneration.md": "1982b5b2341189c6d637f81b1cba3a13bfd1bfedea6dcbb83595deecce58ba98"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-generation-vue/functions/useRequestGeneration.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-generation-vue/index.md": {
+      "fingerprint": "7afede84972f7f680778b098bd7670c85e5774f2d8785076dcaf764d3b2b9f80",
+      "snapshot": {
+        "site/api/hooks/alova-generation-vue/index.md": "ef69c1ce68e6a00e47868548b21a2ca72aee0d8ee356eab1a72e5c631a402efc"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-generation-vue/index.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-generation/functions/createRequestGeneration.md": {
+      "fingerprint": "98212e83be3ebc11f6eff11584816e1a17209c04d80259d819c2f0535dafd423",
+      "snapshot": {
+        "site/api/hooks/alova-generation/functions/createRequestGeneration.md": "a7dc898558c55eabffc6650675e4a7be40e68f2520d7a319d1e1c6c9c7977e71"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-generation/functions/createRequestGeneration.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-generation/index.md": {
+      "fingerprint": "d2fd1138efc111b75eeecc3a7b84a85a0fb75c0c3560f5c5265561ae0082ad85",
+      "snapshot": {
+        "site/api/hooks/alova-generation/index.md": "3cfb7fa6e708bd9e659b69259e278b032a556e231f62f9cf5f5c938eaf60d525"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-generation/index.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-generation/interfaces/GenerationContext.md": {
+      "fingerprint": "68582b0c29152ca594b5b7898d2a4229c9ac18629d0b0034c4faaa3a594e3fca",
+      "snapshot": {
+        "site/api/hooks/alova-generation/interfaces/GenerationContext.md": "107e0829330d123e065f272f9339fee4deaf9c1d59192ad76e99c862969bcd8c"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-generation/interfaces/GenerationContext.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-generation/interfaces/GenerationRefLike.md": {
+      "fingerprint": "c0425b7cb3270107344b87a13d033fdc9dc4799ec169d585ec4004d2b2619a09",
+      "snapshot": {
+        "site/api/hooks/alova-generation/interfaces/GenerationRefLike.md": "836981d6125ce8189d519be853e62cc710a7ef4b6ae81b3ea70811414b4aa1ea"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-generation/interfaces/GenerationRefLike.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-generation/interfaces/GenerationResult.md": {
+      "fingerprint": "deab29dc9d951af48df612badbbab16b2478c8fd393dd1821c9286a4b36b2672",
+      "snapshot": {
+        "site/api/hooks/alova-generation/interfaces/GenerationResult.md": "889f7db6684e1b1a896a485080f005a734200a303e9352db81c6e777b58cfa5f"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-generation/interfaces/GenerationResult.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-generation/interfaces/RequestGeneration.md": {
+      "fingerprint": "c2d987305f552578c17ced3eef94a68809a45bc04b9bc45370560f3f4f905fdb",
+      "snapshot": {
+        "site/api/hooks/alova-generation/interfaces/RequestGeneration.md": "1ae7480cada6e3ea1f72fc5bb560b1fb9b2a4dafbeffd337967d77fdda527a90"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-generation/interfaces/RequestGeneration.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-generation/type-aliases/GenerationProbe.md": {
+      "fingerprint": "4532ea71e0b1753e17656cd30e47988b296899c317e632c72d10bb278cf5e3fa",
+      "snapshot": {
+        "site/api/hooks/alova-generation/type-aliases/GenerationProbe.md": "88b32c77d6ded46c9131af0332293978232160bcc1ce7c3cfe1821ea8f2ce808"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-generation/type-aliases/GenerationProbe.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-generation/type-aliases/GenerationStateSetter.md": {
+      "fingerprint": "c0cc0de1ece1cdd2ac914bff268f4b194684a09ea4b0b242c13ef8fdb1b8f3c7",
+      "snapshot": {
+        "site/api/hooks/alova-generation/type-aliases/GenerationStateSetter.md": "c4c8025b215b6c0369efe266cee80eb00e934374f4341ca3d6e89196e88071be"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-generation/type-aliases/GenerationStateSetter.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-generation/type-aliases/TrackContext.md": {
+      "fingerprint": "8dff64d264131072b22e3d51ceab7a555edbffab5e1eef8ef60f14558e428bf1",
+      "snapshot": {
+        "site/api/hooks/alova-generation/type-aliases/TrackContext.md": "81e64cbd48916d3d330011490d2ea73a669cfe255ce03ba626af9db64d1770a1"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-generation/type-aliases/TrackContext.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-vue/functions/useAlovaPagination.md": {
+      "fingerprint": "63cc728f1acea492e484e9f1bfe097c577a00a7cae08556ae8e9072a510d6611",
+      "snapshot": {
+        "site/api/hooks/alova-vue/functions/useAlovaPagination.md": "9a8c09ad0431ec228c5c258d0eaf6e806c239e67c02ce36d4aca2345ec1ae4ee"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-vue/functions/useAlovaPagination.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-vue/functions/useAlovaRequest.md": {
+      "fingerprint": "39f5ba5d8660e69ee8ed090cdbe2a36a0ffc30b72e9dbd5c3031b49c0f416dcc",
+      "snapshot": {
+        "site/api/hooks/alova-vue/functions/useAlovaRequest.md": "e4467c642adb2025512faf9c9c8fcd45a6b97fdd756da373d66f48185f4b0c7d"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-vue/functions/useAlovaRequest.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-vue/functions/useAlovaWatcher.md": {
+      "fingerprint": "5dbe2e517303f9cedc337beefca21219530bd7b64b0eef0f1b842d0e7cd3028a",
+      "snapshot": {
+        "site/api/hooks/alova-vue/functions/useAlovaWatcher.md": "b93c426032c6dddb1dda97be90ab1c981c300f8f81b7c68871a59082cbddea01"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-vue/functions/useAlovaWatcher.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-vue/index.md": {
+      "fingerprint": "d02101bcf6dfbf4bdc93df403db170ecedf21e4775db940d4bf6f0c1ced2b2e3",
+      "snapshot": {
+        "site/api/hooks/alova-vue/index.md": "ac1dc24cff573be2c0c2d70832d7025107a40a13fd14382144119d07de51787a"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-vue/index.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-vue/interfaces/UseAlovaRequestResult.md": {
+      "fingerprint": "fe17967bb4aa4ae3abe4da6444b43fa7e7c37e083eb6bc07e52b48e1a48330d5",
+      "snapshot": {
+        "site/api/hooks/alova-vue/interfaces/UseAlovaRequestResult.md": "8465ff48e4cedbdfd4c99055d4a7a268804794eeccb0c8e7355b5394de60bc9d"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-vue/interfaces/UseAlovaRequestResult.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-vue/interfaces/UseAlovaWatcherResult.md": {
+      "fingerprint": "691a7764cb1779dacf28444d80c913ef163318f40a980e18fd55464b22a4b8e2",
+      "snapshot": {
+        "site/api/hooks/alova-vue/interfaces/UseAlovaWatcherResult.md": "63a98e61751713e3dc72a3b80c038a7d2a1d01406088d06ca6e7676bdab02709"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-vue/interfaces/UseAlovaWatcherResult.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:site/api/hooks/alova-vue/type-aliases/UseAlovaPaginationResult.md": {
+      "fingerprint": "a0efe2e4a64e5bc8bc5e456ec99f5df89a56f08a37790a63dd030643913e1476",
+      "snapshot": {
+        "site/api/hooks/alova-vue/type-aliases/UseAlovaPaginationResult.md": "6a80fd14afe5cafde38743da4f497682f841afac71fd702b046ff92a1f9228f2"
+      },
+      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "outcome": "no-change",
+      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "evidence": [
+        "Changed: site/api/hooks/alova-vue/type-aliases/UseAlovaPaginationResult.md",
+        "HEAD c7fba36",
+        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
       ]
     }
   }
