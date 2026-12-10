@@ -8,7 +8,7 @@
 
 > **UseAlovaPaginationResult**\<`AG`, `L`, `Args`\> = `Omit`\<`UsePaginationExposure`\<`AG`, `L`, `Args`\>, `"onSuccess"` \| `"onError"` \| `"onComplete"` \| `"send"` \| `"then"` \| `"__proxyState"` \| `"__referingObj"` \| `"onFetchSuccess"` \| `"onFetchError"` \| `"onFetchComplete"` \| `"refresh"` \| `"reload"`\> & `object`
 
-Defined in: [alova-react/useAlovaPagination.ts:27](https://github.com/pawover/pawover-kit/blob/46d315bccfa7b674b0c533e891b23a40773a16a1/packages/hooks/src/alova-react/useAlovaPagination.ts#L27)
+Defined in: [alova-react/useAlovaPagination.ts:27](https://github.com/pawover/pawover-kit/blob/aa435b853dffe77f5db2e9617c81879f465dcfdc/packages/hooks/src/alova-react/useAlovaPagination.ts#L27)
 
 Alova 分页 Hook（React）的返回值。
 
@@ -30,7 +30,7 @@ Alova 分页 Hook（React）的返回值。
 
 ### generation
 
-> **generation**: `RequestGeneration`
+> **generation**: [`RequestGeneration`](../../alova-generation/interfaces/RequestGeneration.md)
 
 本 hook 的请求序列；传给其他 hook 的 `generation` 选项可让它们互相取代
 
@@ -126,7 +126,7 @@ Alova 分页 Hook（React）的返回值。
 
 ### send
 
-> **send**: (...`args`) => `Promise`\<`GenerationResult`\<`AG`\[`"Responded"`\]\>\>
+> **send**: (...`args`) => `Promise`\<[`GenerationResult`](../../alova-generation/interfaces/GenerationResult.md)\<`AG`\[`"Responded"`\]\>\>
 
 发起当前页请求。
 
@@ -140,4 +140,4 @@ resolve `{ stale: false, value }`；请求期间若又发起了新请求，本�
 
 #### Returns
 
-`Promise`\<`GenerationResult`\<`AG`\[`"Responded"`\]\>\>
+`Promise`\<[`GenerationResult`](../../alova-generation/interfaces/GenerationResult.md)\<`AG`\[`"Responded"`\]\>\>

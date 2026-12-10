@@ -8,7 +8,7 @@
 
 > **useAlovaWatcher**\<`AG`, `Args`\>(`methodHandler`, `watchingStates`, `hookOptions?`): [`UseAlovaWatcherResult`](../interfaces/UseAlovaWatcherResult.md)\<`AG`, `Args`\>
 
-Defined in: [alova-react/useAlovaWatcher.ts:71](https://github.com/pawover/pawover-kit/blob/46d315bccfa7b674b0c533e891b23a40773a16a1/packages/hooks/src/alova-react/useAlovaWatcher.ts#L71)
+Defined in: [alova-react/useAlovaWatcher.ts:71](https://github.com/pawover/pawover-kit/blob/aa435b853dffe77f5db2e9617c81879f465dcfdc/packages/hooks/src/alova-react/useAlovaWatcher.ts#L71)
 
 Alova 监听请求 Hook（React）。
 

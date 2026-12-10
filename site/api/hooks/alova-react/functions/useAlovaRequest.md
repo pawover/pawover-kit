@@ -8,7 +8,7 @@
 
 > **useAlovaRequest**\<`AG`, `Args`\>(`methodHandler`, `hookOptions?`): [`UseAlovaRequestResult`](../interfaces/UseAlovaRequestResult.md)\<`AG`, `Args`\>
 
-Defined in: [alova-react/useAlovaRequest.ts:55](https://github.com/pawover/pawover-kit/blob/46d315bccfa7b674b0c533e891b23a40773a16a1/packages/hooks/src/alova-react/useAlovaRequest.ts#L55)
+Defined in: [alova-react/useAlovaRequest.ts:55](https://github.com/pawover/pawover-kit/blob/aa435b853dffe77f5db2e9617c81879f465dcfdc/packages/hooks/src/alova-react/useAlovaRequest.ts#L55)
 
 Alova 请求 Hook（React）。
 

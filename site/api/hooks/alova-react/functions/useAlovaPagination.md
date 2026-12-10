@@ -8,7 +8,7 @@
 
 > **useAlovaPagination**\<`AG`, `L`, `Args`\>(`methodHandler`, `hookOptions?`): [`UseAlovaPaginationResult`](../type-aliases/UseAlovaPaginationResult.md)\<`AG`, `L`, `Args`\>
 
-Defined in: [alova-react/useAlovaPagination.ts:107](https://github.com/pawover/pawover-kit/blob/46d315bccfa7b674b0c533e891b23a40773a16a1/packages/hooks/src/alova-react/useAlovaPagination.ts#L107)
+Defined in: [alova-react/useAlovaPagination.ts:107](https://github.com/pawover/pawover-kit/blob/aa435b853dffe77f5db2e9617c81879f465dcfdc/packages/hooks/src/alova-react/useAlovaPagination.ts#L107)
 
 Alova 分页 Hook（React）。
 
