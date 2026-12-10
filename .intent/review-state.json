@@ -141,33 +141,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "f6d38d3c8cd27276e3b6d6b3b2afca3cc1d010f18ba53dbfb919040a92dcf446",
+      "fingerprint": "57b67da9fc47c32d9e2a4e9dcf9804bf0821aea893166ffe76dc1e20a2b6808a",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "2911038a0ae04c3dab4eb1ef3007330076dbe9031e8a72e93c7592d7e9b0b9d5",
+        "package.json": "b912c077cf74a1a3fe80f01bf1ea6d4295cb171e66937c463f3acfe2bea7e613",
         "site/guide/import-paths.md": "ec49f4accb8baf3c05cb26624e76912ff372c2999c909fc3bbd86d7f1424675e",
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "updated",
-      "reason": "Subpath table, peer table, and import examples now use the four entry names; the old /hooks/alova, /hooks/generation, /hooks/generation/vue paths are documented as removed.",
+      "head": "773f3b16df262e7d0a99b5e699b36d9c8b8282fc",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed files: package.json, site/guide/import-paths.md, site/guide/installation.md, skills/kit/SKILL.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: package.json at 773f3b16df262e7d0a99b5e699b36d9c8b8282fc"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "7bf9013fe2a1638d0aee1e59688f36f48b07bb505193972bd85cb76916fa1d83",
+      "fingerprint": "0e8152bdfe5ee66d56c05b973b6c2ea7998d6d02820e6c130e51c07d8eb4bcbb",
       "snapshot": {
         "_artifacts/domain_map.yaml": "d8d20d0d2e7adc0e9261b1ec4dfb6c692b4a291fdde24e92f67f5bb85e42c949",
         "_artifacts/skill_spec.md": "c6c9d31773d3a2736560afa25d154b1048a4ad60d0609d1749de85000e302ec9",
         "_artifacts/skill_tree.yaml": "7e44144f9bd57a5822a4f6c37b5334beeee436929b879cc0bb79429e87ec7c3e",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "2911038a0ae04c3dab4eb1ef3007330076dbe9031e8a72e93c7592d7e9b0b9d5",
+        "package.json": "b912c077cf74a1a3fe80f01bf1ea6d4295cb171e66937c463f3acfe2bea7e613",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
         "packages/eslint-rules/src/config.ts": "4ed0be65f1588bca39dcdbafed5b9ba986d0ffb5aa74d1c721b8da0746f6d2aa",
@@ -237,13 +235,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "head": "773f3b16df262e7d0a99b5e699b36d9c8b8282fc",
       "outcome": "no-change",
-      "reason": "planning 记录（domain_map.yaml / skill_spec.md / skill_tree.yaml）已与四入口、五键 metadata 和分页类型修正一致；本轮 D1/D2 仅改源码实现与生成页，三份记录无需再改，故为 no-change。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/hooks/src/alova-react/useAlovaPagination.ts, packages/hooks/src/alova/types.ts",
-        "HEAD c7fba36",
-        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+        "Changed: package.json at 773f3b16df262e7d0a99b5e699b36d9c8b8282fc"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -295,15 +291,15 @@
       ]
     },
     "source:packages/hooks/CHANGELOG.md": {
-      "fingerprint": "b8ae234cc5415c0bacaf61caf184c5576f7be06c4e81aab3bca1a491be93c2a6",
+      "fingerprint": "e4d8fbe66fd699765fad9e222012fe558450e6553ee485e0b26ca68ad8508591",
       "snapshot": {
-        "packages/hooks/CHANGELOG.md": "87a228ce9bde3dc2ea20c20adf8c68a60c29b5ad37224ae7ebe9ce66c42e740b"
+        "packages/hooks/CHANGELOG.md": "86f81dcb30ad7a7f184468629491c9b8b3d370e8ff0544e8ea576876baeb47c7"
       },
-      "head": "bb067a81ec89e28471e08e54579215dbd0e48f21",
+      "head": "773f3b16df262e7d0a99b5e699b36d9c8b8282fc",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/hooks/CHANGELOG.md at bb067a81ec89e28471e08e54579215dbd0e48f21"
+        "Changed: packages/hooks/CHANGELOG.md at 773f3b16df262e7d0a99b5e699b36d9c8b8282fc"
       ]
     },
     "source:packages/types/CHANGELOG.md": {
@@ -5989,17 +5985,15 @@
       ]
     },
     "source:.changeset/hooks-entry-layout.md": {
-      "fingerprint": "1b28cfc203c49c7904fa3a48fd62d2190018e2e17e5cf6def22b004765652c39",
+      "fingerprint": "3feb951e0d4454cfb4e50034606baa7f92a09b3d0110e50d318353290c319e1f",
       "snapshot": {
-        ".changeset/hooks-entry-layout.md": "25d23b6171da4e0364aced923571fd60641a7b7f9b02178d4a25abf8a01c31b1"
+        ".changeset/hooks-entry-layout.md": null
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "773f3b16df262e7d0a99b5e699b36d9c8b8282fc",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
-        "Changed files: .changeset/hooks-entry-layout.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: .changeset/hooks-entry-layout.md at 773f3b16df262e7d0a99b5e699b36d9c8b8282fc"
       ]
     },
     "source:entry/hooks-alova-generation-vue.cjs": {
@@ -6956,6 +6950,18 @@
         "Changed: site/api/hooks/alova-vue/type-aliases/UseAlovaPaginationResult.md",
         "HEAD c7fba36",
         "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+      ]
+    },
+    "source:.changeset/pre/hooks-entry-layout.md": {
+      "fingerprint": "28d30fbbfd4e7d60c041e81ad1fdd95072206c10d48762b714ad7de46dae96db",
+      "snapshot": {
+        ".changeset/pre/hooks-entry-layout.md": "25d23b6171da4e0364aced923571fd60641a7b7f9b02178d4a25abf8a01c31b1"
+      },
+      "head": "773f3b16df262e7d0a99b5e699b36d9c8b8282fc",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/hooks-entry-layout.md at 773f3b16df262e7d0a99b5e699b36d9c8b8282fc"
       ]
     }
   }
