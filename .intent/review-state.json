@@ -6003,171 +6003,147 @@
       ]
     },
     "source:entry/hooks-alova-generation-vue.cjs": {
-      "fingerprint": "8e857e241862b8dfaaec0e7ba4f6f7440c79620dd4eb05c4898e5508ea68b469",
+      "fingerprint": "5bd43ed81c3eda05ca7a4933ffe18b543a35497ff24883bd9950f2adaff38df9",
       "snapshot": {
-        "entry/hooks-alova-generation-vue.cjs": "37d2211f0aa5227a28aecfe63576fe33afa15645db70530957664b2051163a7f"
+        "entry/hooks-alova-generation-vue.cjs": "caadc6518e777f594797f880fa6a26a8c89f1ea4f7c76b091604b8062b7af4d0"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "608f8b40ce1d47693a6253bd65cd30e7deb75c56",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "entry/* 行尾归一：工作区 CRLF 已还原为 LF，与 Git index/提交内容一致（文件内容哈希不变，仅行尾差异）；这些 entry shim 不承载独立技能指引，记录为 no-change。",
       "evidence": [
-        "Changed files: entry/hooks-alova-generation-vue.cjs",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: entry/hooks-alova-generation-vue.cjs at 608f8b40ce1d47693a6253bd65cd30e7deb75c56"
       ]
     },
     "source:entry/hooks-alova-generation-vue.d.cts": {
-      "fingerprint": "2fdb7e1ed03de58bdd99e0f878b4914424de53e5897c60ee8d8c16323920f63a",
+      "fingerprint": "5bfb2fcab851bc6344ac65ad1f3b80f13d058d01610f113f0cb728dba08bd1c6",
       "snapshot": {
-        "entry/hooks-alova-generation-vue.d.cts": "2247d06d43f747302b2dfd52637ea11e3cdb8eee5a912227b333aef268f28499"
+        "entry/hooks-alova-generation-vue.d.cts": "90551e79c9cdbdbf55fd867c3a7ea07eff44afdeb727d4502498b94f8646349b"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "608f8b40ce1d47693a6253bd65cd30e7deb75c56",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "entry/* 行尾归一：工作区 CRLF 已还原为 LF，与 Git index/提交内容一致（文件内容哈希不变，仅行尾差异）；这些 entry shim 不承载独立技能指引，记录为 no-change。",
       "evidence": [
-        "Changed files: entry/hooks-alova-generation-vue.d.cts",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: entry/hooks-alova-generation-vue.d.cts at 608f8b40ce1d47693a6253bd65cd30e7deb75c56"
       ]
     },
     "source:entry/hooks-alova-generation-vue.d.ts": {
-      "fingerprint": "0591a902c75dc5be1473d165f11029789d2375bab3ff220304a2927b7eb82b33",
+      "fingerprint": "e40274f0bb7a37ec7533488ea60b713212c344a2bbe2dab011595e2c0895feea",
       "snapshot": {
-        "entry/hooks-alova-generation-vue.d.ts": "814e0b1bcc467a271a5bda45d6e575389fe6f42f625b8681c4d0553e6dd5ca4e"
+        "entry/hooks-alova-generation-vue.d.ts": "0e79b9c7ce76a6cc4a3a7c2292ac25c96588d034ad781a93cb142e22f96f4959"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "608f8b40ce1d47693a6253bd65cd30e7deb75c56",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "entry/* 行尾归一：工作区 CRLF 已还原为 LF，与 Git index/提交内容一致（文件内容哈希不变，仅行尾差异）；这些 entry shim 不承载独立技能指引，记录为 no-change。",
       "evidence": [
-        "Changed files: entry/hooks-alova-generation-vue.d.ts",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: entry/hooks-alova-generation-vue.d.ts at 608f8b40ce1d47693a6253bd65cd30e7deb75c56"
       ]
     },
     "source:entry/hooks-alova-generation-vue.js": {
-      "fingerprint": "6fa7d0aadac13b71e571ef6b562cf4509faf53bafbcc96f5298840fb86ae514f",
+      "fingerprint": "88ea4dd30069d58b0e588154690d142c9ee7ffb43d72716e86518a345e1c4e8f",
       "snapshot": {
-        "entry/hooks-alova-generation-vue.js": "814e0b1bcc467a271a5bda45d6e575389fe6f42f625b8681c4d0553e6dd5ca4e"
+        "entry/hooks-alova-generation-vue.js": "0e79b9c7ce76a6cc4a3a7c2292ac25c96588d034ad781a93cb142e22f96f4959"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "608f8b40ce1d47693a6253bd65cd30e7deb75c56",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "entry/* 行尾归一：工作区 CRLF 已还原为 LF，与 Git index/提交内容一致（文件内容哈希不变，仅行尾差异）；这些 entry shim 不承载独立技能指引，记录为 no-change。",
       "evidence": [
-        "Changed files: entry/hooks-alova-generation-vue.js",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: entry/hooks-alova-generation-vue.js at 608f8b40ce1d47693a6253bd65cd30e7deb75c56"
       ]
     },
     "source:entry/hooks-alova-generation.cjs": {
-      "fingerprint": "310aaee5d4c773ade817a53e3ccbd374024d4021b63d0b7c0c2641c5d507c597",
+      "fingerprint": "017b81e2d72acc5da8c6c03505a07f36d16a99e670914aae07e2f0d631a89349",
       "snapshot": {
-        "entry/hooks-alova-generation.cjs": "205ac815fb93268201f6b82dd1b8e20864cfa522621e42e397a30df32bb9f65b"
+        "entry/hooks-alova-generation.cjs": "2adb4ef299334eecb6ea4a87d467e02b15708f394c189484f5fc3fc19ed44828"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "608f8b40ce1d47693a6253bd65cd30e7deb75c56",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "entry/* 行尾归一：工作区 CRLF 已还原为 LF，与 Git index/提交内容一致（文件内容哈希不变，仅行尾差异）；这些 entry shim 不承载独立技能指引，记录为 no-change。",
       "evidence": [
-        "Changed files: entry/hooks-alova-generation.cjs",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: entry/hooks-alova-generation.cjs at 608f8b40ce1d47693a6253bd65cd30e7deb75c56"
       ]
     },
     "source:entry/hooks-alova-generation.d.cts": {
-      "fingerprint": "79f1a9e2238803d48fdeb8a58ca3335231a012564f935bee4fc0163eace3a1c1",
+      "fingerprint": "3800375db52c86a3b9ac5fcef56c7db560955fbf9bde1de15a53ea13deeb31dd",
       "snapshot": {
-        "entry/hooks-alova-generation.d.cts": "9da75ee4b844ba82ae8fff78aa7d6130290e5c14e8d15fd0b6cde7dd4491865c"
+        "entry/hooks-alova-generation.d.cts": "4706d2151a8bfabc1e082d13c0e89f6d5fbf3326bd90e2a4e24d72c7c023c3f8"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "608f8b40ce1d47693a6253bd65cd30e7deb75c56",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "entry/* 行尾归一：工作区 CRLF 已还原为 LF，与 Git index/提交内容一致（文件内容哈希不变，仅行尾差异）；这些 entry shim 不承载独立技能指引，记录为 no-change。",
       "evidence": [
-        "Changed files: entry/hooks-alova-generation.d.cts",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: entry/hooks-alova-generation.d.cts at 608f8b40ce1d47693a6253bd65cd30e7deb75c56"
       ]
     },
     "source:entry/hooks-alova-generation.d.ts": {
-      "fingerprint": "6e07e9b7e2bf8f014ff67b271d7edd16726dc41940cb40148e6145ee154db583",
+      "fingerprint": "257c52143a04046966e8789d8ec13579e2cd3f90d8e06c5d38dbea6d59c85073",
       "snapshot": {
-        "entry/hooks-alova-generation.d.ts": "87d323b0ad0cd77fb275e146b2a24742e31a5d5f623097977dae70ca3f3e7eac"
+        "entry/hooks-alova-generation.d.ts": "8ade077aae778907440e521788649f651c92bd0934c8e8081e5c63b2142cfaae"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "608f8b40ce1d47693a6253bd65cd30e7deb75c56",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "entry/* 行尾归一：工作区 CRLF 已还原为 LF，与 Git index/提交内容一致（文件内容哈希不变，仅行尾差异）；这些 entry shim 不承载独立技能指引，记录为 no-change。",
       "evidence": [
-        "Changed files: entry/hooks-alova-generation.d.ts",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: entry/hooks-alova-generation.d.ts at 608f8b40ce1d47693a6253bd65cd30e7deb75c56"
       ]
     },
     "source:entry/hooks-alova-generation.js": {
-      "fingerprint": "9e42661f29fb03b08930ec3711ef7f09640f10b47598d491ef0ef4ecd271ea87",
+      "fingerprint": "2450be6e8707fbdf67a589b67eea2a6942b37152adc4bf5b6b06b124b7e33242",
       "snapshot": {
-        "entry/hooks-alova-generation.js": "87d323b0ad0cd77fb275e146b2a24742e31a5d5f623097977dae70ca3f3e7eac"
+        "entry/hooks-alova-generation.js": "8ade077aae778907440e521788649f651c92bd0934c8e8081e5c63b2142cfaae"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "608f8b40ce1d47693a6253bd65cd30e7deb75c56",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "entry/* 行尾归一：工作区 CRLF 已还原为 LF，与 Git index/提交内容一致（文件内容哈希不变，仅行尾差异）；这些 entry shim 不承载独立技能指引，记录为 no-change。",
       "evidence": [
-        "Changed files: entry/hooks-alova-generation.js",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: entry/hooks-alova-generation.js at 608f8b40ce1d47693a6253bd65cd30e7deb75c56"
       ]
     },
     "source:entry/hooks-alova-react.cjs": {
-      "fingerprint": "cb91823d6f3622a836ccc24d3be22b6fd4c32d0e658c3589709f4ae68ad9715b",
+      "fingerprint": "053d4a687d868487be9a5bbd5a9beb4803db7d69a1c6b5cacf7ae224bc61f577",
       "snapshot": {
-        "entry/hooks-alova-react.cjs": "61d53e26e69f60cd6e729329091ba50e8366500cdc7541d810a0d186e037030d"
+        "entry/hooks-alova-react.cjs": "dc99da91f21cda672f7be7b66b807f66f9b842236664de87d51966d0117d3cf4"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "608f8b40ce1d47693a6253bd65cd30e7deb75c56",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "entry/* 行尾归一：工作区 CRLF 已还原为 LF，与 Git index/提交内容一致（文件内容哈希不变，仅行尾差异）；这些 entry shim 不承载独立技能指引，记录为 no-change。",
       "evidence": [
-        "Changed files: entry/hooks-alova-react.cjs",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: entry/hooks-alova-react.cjs at 608f8b40ce1d47693a6253bd65cd30e7deb75c56"
       ]
     },
     "source:entry/hooks-alova-react.d.cts": {
-      "fingerprint": "363e52961b9f2b27f565525bd90b8d54f1cd49f8c74ab5e437f71af32c1347f4",
+      "fingerprint": "e76e1db72ba41365383629f7eb1b81a284f9c4220f51c68ff7254600655735dc",
       "snapshot": {
-        "entry/hooks-alova-react.d.cts": "0e78599b1fb40b9b1bc544ffbb2530b2df44ba7cab397f8c9595eeee9aec8c7a"
+        "entry/hooks-alova-react.d.cts": "71a2436a11dd6910382b701c7a25a4a2732c54acc750e70b53cf579196489d54"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "608f8b40ce1d47693a6253bd65cd30e7deb75c56",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "entry/* 行尾归一：工作区 CRLF 已还原为 LF，与 Git index/提交内容一致（文件内容哈希不变，仅行尾差异）；这些 entry shim 不承载独立技能指引，记录为 no-change。",
       "evidence": [
-        "Changed files: entry/hooks-alova-react.d.cts",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: entry/hooks-alova-react.d.cts at 608f8b40ce1d47693a6253bd65cd30e7deb75c56"
       ]
     },
     "source:entry/hooks-alova-react.d.ts": {
-      "fingerprint": "1bc28059061c271917cd542c9cc0ec3a234e677323b55e5fc4f307da28ec6b4b",
+      "fingerprint": "baa318c80d7c06e574abd8471e1d6b86d414c94824acaab6af957a31306d6468",
       "snapshot": {
-        "entry/hooks-alova-react.d.ts": "2232635fc63494203a8a21c7ec9e19e435c76c5e24a061c82b30a915649ff1c6"
+        "entry/hooks-alova-react.d.ts": "eaeafcb3beacb05c6d24b2d7d36b1d35323f4096973679052ecc62ff28ea3415"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "608f8b40ce1d47693a6253bd65cd30e7deb75c56",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "entry/* 行尾归一：工作区 CRLF 已还原为 LF，与 Git index/提交内容一致（文件内容哈希不变，仅行尾差异）；这些 entry shim 不承载独立技能指引，记录为 no-change。",
       "evidence": [
-        "Changed files: entry/hooks-alova-react.d.ts",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: entry/hooks-alova-react.d.ts at 608f8b40ce1d47693a6253bd65cd30e7deb75c56"
       ]
     },
     "source:entry/hooks-alova-react.js": {
-      "fingerprint": "3f3d438862deeaaca6cf0ac626f48adc1892d4bbf547270642ed10fd38900c78",
+      "fingerprint": "47e160bbd7bff41a8221b62e3199052b2ce0698d53ff4cd8c5ab797474087573",
       "snapshot": {
-        "entry/hooks-alova-react.js": "2232635fc63494203a8a21c7ec9e19e435c76c5e24a061c82b30a915649ff1c6"
+        "entry/hooks-alova-react.js": "eaeafcb3beacb05c6d24b2d7d36b1d35323f4096973679052ecc62ff28ea3415"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "608f8b40ce1d47693a6253bd65cd30e7deb75c56",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "entry/* 行尾归一：工作区 CRLF 已还原为 LF，与 Git index/提交内容一致（文件内容哈希不变，仅行尾差异）；这些 entry shim 不承载独立技能指引，记录为 no-change。",
       "evidence": [
-        "Changed files: entry/hooks-alova-react.js",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: entry/hooks-alova-react.js at 608f8b40ce1d47693a6253bd65cd30e7deb75c56"
       ]
     },
     "source:entry/hooks-alova.cjs": {
