@@ -30,10 +30,10 @@ import type { PlainObject } from "@pawover/kit-types";
 | `@pawover/kit/utils/math` | `MathUtil`（别名 `@pawover/kit/math`） |
 | `@pawover/kit/utils/vite` | `ViteUtil`（别名 `@pawover/kit/vite`） |
 | `@pawover/kit/hooks/react` | React Hooks（`useMount`、`useResponsive`…） |
-| `@pawover/kit/hooks/alova` | Alova Hooks（React，`useAlovaRequest`、`useAlovaPagination`…） |
-| `@pawover/kit/hooks/alova-vue` | Alova Hooks（Vue 3）与 `useRequestGeneration` |
-| `@pawover/kit/hooks/generation` | 请求代次原语（`createRequestGeneration` 与 `Generation*` 类型） |
-| `@pawover/kit/hooks/generation/vue` | `useRequestGeneration`（Vue 3 作用域绑定） |
+| `@pawover/kit/hooks/alova-react` | Alova Hooks（React，`useAlovaRequest`、`useAlovaPagination`…） |
+| `@pawover/kit/hooks/alova-vue` | Alova Hooks（Vue 3） |
+| `@pawover/kit/hooks/alova-generation` | 请求代次原语（`createRequestGeneration` 与 `Generation*` 类型） |
+| `@pawover/kit/hooks/alova-generation/vue` | `useRequestGeneration`（Vue 3 作用域绑定） |
 | `@pawover/kit/eslint-rules` | ESLint flat config 预设（命名导出工厂 `pawoverESLint(options?, ...userConfigs)`，返回 `FlatConfigComposer`） |
 | `@pawover/kit/oxlint-rules` | Oxlint 纯原生预设（命名导出 `pawoverOxlint` / `generateOxlintConfig`，无默认导出） |
 | `@pawover/kit/vite-plugins` | Vite 插件：层序注入与资源类型生成（另有 `./vite-plugins/naive-ui-css-layer` 子路径） |

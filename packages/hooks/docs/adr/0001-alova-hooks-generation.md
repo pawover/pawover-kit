@@ -1,5 +1,7 @@
 # ADR-0001: Alova hooks 内置请求代次与 pagination fork
 
+> 注：本 ADR 中的入口命名（`/alova`、`/generation`、`/generation/vue`）已被 [ADR-0002](./0002-entry-layout-shared-alova.md) 取代；代次语义、显式共享与 pagination fork 决策仍然有效。
+
 `@pawover/kit-hooks` 的 Alova hooks 由「透传上游 client hooks」改为**自带请求代次**：React（`/alova`）与 Vue（`/alova-vue`）两版内置同一套代次内核，`send()` 返回 `GenerationResult`，晚到响应不写管理状态、不触发回调；任意 async 任务可用 `generation.track(async (ctx) => ...)` 加入同一代次。代次原语独立为 `./generation`（框架无关）与 `./generation/vue`（`useRequestGeneration`）两个入口。pagination 改为 fork 上游 3.5.5 源码并接入代次。React / Vue 同一次 minor 发布（`0.1.1 → 0.2.0`），正文标注 breaking。
 
 背景：旧入口只是把 `onSuccess` / `onError` / `onComplete` 挂到 exposure 上再原样返回，不持有任何代次语义。消费端因此长期手写 `generation.run(async (isCurrent) => { ... if (!isCurrent()) return ... })`，每个加载点重复包装，且分页、多请求共享、晚到失败等边界容易漏写。上游只对 watcher 类 hook 应用 `abortLast`，request / fetcher 类不应用，loading 复位也在门控之外，无法只靠选项解决。

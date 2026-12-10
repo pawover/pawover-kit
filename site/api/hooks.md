@@ -1,6 +1,6 @@
 # @pawover/kit-hooks
 
-React Hooks（5 个）+ Alova Hooks（React 版 4 个导出、Vue 版 3 个 hook + `useRequestGeneration`）+ 请求代次原语。根导出为空，必须从子路径导入。
+React Hooks（5 个）+ Alova Hooks（React 入口 3 个 hook、Vue 入口 3 个 hook）+ 请求代次原语（`alova-generation`）与 Vue helper（`alova-generation/vue`）。根导出为空，必须从子路径导入。
 
 ## React Hooks
 
@@ -27,19 +27,25 @@ import {
   useAlovaRequest,
   useAlovaPagination,
   useAlovaWatcher,
-} from "@pawover/kit/hooks/alova";
-import type { BeforeRequestHandler } from "@pawover/kit/hooks/alova";
+} from "@pawover/kit/hooks/alova-react";
+import type { BeforeRequestHandler } from "@pawover/kit/hooks/alova-react";
 ```
 
-Vue 3 入口（另外再导出 `useRequestGeneration`）：
+Vue 3 入口（三个 hook 与 `BeforeRequestHandler`，不导出 `useRequestGeneration`）：
 
 ```ts
 import {
   useAlovaRequest,
   useAlovaPagination,
   useAlovaWatcher,
-  useRequestGeneration,
 } from "@pawover/kit/hooks/alova-vue";
+import type { BeforeRequestHandler } from "@pawover/kit/hooks/alova-vue";
+```
+
+Vue 请求代次 helper 单独从子路径导入：
+
+```ts
+import { useRequestGeneration } from "@pawover/kit/hooks/alova-generation/vue";
 ```
 
 | 导出 | 说明 |
@@ -48,7 +54,7 @@ import {
 | `useAlovaPagination` | fork 上游分页并接入代次，`methodHandler` 接收 `(page, pageSize, ...args)` |
 | `useAlovaWatcher` | 监听状态自动发送（不默认 immediate） |
 | `BeforeRequestHandler<AG, Args>` | 请求前回调类型；`onBeforeRequest` 由包内中间件组合，helper 不对外导出 |
-| `useRequestGeneration` | 仅 Vue 入口：创建随作用域销毁而 `invalidate` 的代次 |
+| `useRequestGeneration` | 仅 `alova-generation/vue` 子路径：创建随作用域销毁而 `invalidate` 的代次 |
 
 内置请求代次：不传 `generation` 时每个 hook 自建独立代次，互不作废；显式传同一个 `generation` 才跨 hook / 跨组件共享，嵌套不继承。`send()` 返回 `Promise<GenerationResult<T>>`（`{ stale, value }`）；晚到响应不写状态、不触发回调，晚到失败按原错误对象 reject。`onSuccess` / `onError` / `onComplete` 只从 `hookOptions` 读取。
 
@@ -59,17 +65,17 @@ watcher 与 pagination 不支持 `abortLast`（已从公开类型移除，运行
 ## 请求代次原语
 
 ```ts
-import { createRequestGeneration } from "@pawover/kit/hooks/generation";
-import type { GenerationContext, GenerationResult, RequestGeneration } from "@pawover/kit/hooks/generation";
-import { useRequestGeneration } from "@pawover/kit/hooks/generation/vue";
+import { createRequestGeneration } from "@pawover/kit/hooks/alova-generation";
+import type { GenerationContext, GenerationResult, RequestGeneration } from "@pawover/kit/hooks/alova-generation";
+import { useRequestGeneration } from "@pawover/kit/hooks/alova-generation/vue";
 ```
 
-`createRequestGeneration()` 返回 `run` / `track` / `invalidate` / `dispose` / `isCurrent`；`track(async (ctx) => ...)` 让任意 async 任务加入同一代次，`ctx.set` / `ctx.commit` 提供受控写入。`/generation` 不依赖框架，Svelte / Solid 等无适配入口的场景可直接使用。
+`createRequestGeneration()` 返回 `run` / `track` / `invalidate` / `dispose` / `isCurrent`；`track(async (ctx) => ...)` 让任意 async 任务加入同一代次，`ctx.set` / `ctx.commit` 提供受控写入。`/alova-generation` 不依赖框架，Svelte / Solid 等无适配入口的场景可直接使用；`/alova-generation/vue` 单独提供 `useRequestGeneration`。
 
 > [!WARNING]
-> `/alova` 为 React 专用，需要 `alova` 与 `react`；Vue 3 用 `/alova-vue`，需要 `alova` 与 `vue`。Alova 实例由应用自行创建（`createAlova({ statesHook })` 只负责请求执行），hook 入口只消费 Method / handler 与 hook 选项；状态形态由本包对应入口决定。
+> `/alova-react` 为 React 专用，需要 `alova` 与 `react`；Vue 3 用 `/alova-vue`，需要 `alova` 与 `vue`。Alova 实例由应用自行创建（`createAlova({ statesHook })` 只负责请求执行），hook 入口只消费 Method / handler 与 hook 选项；状态形态由本包对应入口决定。
 
 ## 完整参考
 
 - [react 子路径全部导出（自动生成）](hooks/react/)
-- [alova 子路径全部导出（自动生成）](hooks/alova/)
+- [alova-react 子路径全部导出（自动生成）](hooks/alova-react/)

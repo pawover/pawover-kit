@@ -6,7 +6,7 @@
 
 ```ts
 import { useMount } from "@pawover/kit/hooks/react";
-import { useAlovaRequest } from "@pawover/kit/hooks/alova";
+import { useAlovaRequest } from "@pawover/kit/hooks/alova-react";
 ```
 
 ## 使用 Alova Hooks 报依赖错误？

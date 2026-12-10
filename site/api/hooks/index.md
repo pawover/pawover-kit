@@ -6,5 +6,5 @@
 
 ## Modules
 
-- [alova](alova/index.md)
+- [alova-react](alova-react/index.md)
 - [react](react/index.md)

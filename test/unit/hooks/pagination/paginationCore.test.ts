@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createRequestGeneration } from "../../../../packages/hooks/src/generation";
-import { createPaginationCore, type PaginationCore } from "../../../../packages/hooks/src/pagination/createPaginationCore";
-import type { PaginationAdapter, PaginationState } from "../../../../packages/hooks/src/pagination/types";
-import { findChangedIndex } from "../../../../packages/hooks/src/pagination/utils";
+import { createRequestGeneration } from "../../../../packages/hooks/src/alova/generation";
+import { createPaginationCore, type PaginationCore } from "../../../../packages/hooks/src/alova/pagination/createPaginationCore";
+import type { PaginationAdapter, PaginationState } from "../../../../packages/hooks/src/alova/pagination/types";
+import { findChangedIndex } from "../../../../packages/hooks/src/alova/pagination/utils";
 
 const cacheMocks = vi.hoisted(() => ({
   queryCache: vi.fn(),
@@ -10,7 +10,7 @@ const cacheMocks = vi.hoisted(() => ({
   invalidateCache: vi.fn(),
 }));
 
-vi.mock("../../../../packages/hooks/src/pagination/cache", () => ({
+vi.mock("../../../../packages/hooks/src/alova/pagination/cache", () => ({
   queryCache: cacheMocks.queryCache,
   setCache: cacheMocks.setCache,
   invalidateCache: cacheMocks.invalidateCache,

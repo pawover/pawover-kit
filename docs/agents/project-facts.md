@@ -17,7 +17,7 @@
 | :--- | :--- | :--- | :--- |
 | `@pawover/kit-types` | `packages/types/` | 纯类型工具包（无运行时代码），含 `AnyObject` / `PlainObject` / `TreeLike` 等与全局类型入口 | `AGENTS.md:46` |
 | `@pawover/kit-utils` | `packages/utils/` | 静态类工具集：`ArrayUtil` / `StringUtil` / `TypeUtil` / `ObjectUtil` 等 | `AGENTS.md:47` |
-| `@pawover/kit-hooks` | `packages/hooks/` | React hooks（`src/react/`）与 Alova hooks（`src/alova/`）；根导出为空 | `AGENTS.md:48` |
+| `@pawover/kit-hooks` | `packages/hooks/` | React hooks（`src/react/`）与 Alova hooks（共享实现 `src/alova/`、React 入口 `src/alova-react/`、Vue 入口 `src/alova-vue/`）；根导出为空 | `AGENTS.md:48` |
 | `@pawover/kit-eslint-rules` | `packages/eslint-rules/` | 自包含 ESLint flat config 预设工厂 `pawoverESLint(...)`（命名导出） | `AGENTS.md:49` |
 | `@pawover/kit-oxlint-rules` | `packages/oxlint-rules/` | 纯原生 Oxlint 预设：`pawoverOxlint` / `generateOxlintConfig` + `pawover-oxlint` CLI | `AGENTS.md:51` |
 | `@pawover/kit-zod` | `packages/zod/` | Zod v4 schema：id / string / number / boolean / bigint 等 | `AGENTS.md:50` |
@@ -50,14 +50,14 @@ manager 验收后统一执行的两项：`pnpm check:format` 与带 `--fix` 的 
 | 类别 | 位置 | 来源 |
 | :--- | :--- | :--- |
 | 源码 | `packages/*/src/`；各包入口 `packages/*/src/index.ts`（7 个均已核对存在） | `AGENTS.md:46-52`、`package.json:39-168` |
-| 源码子路径 | `packages/utils/src/math/`、`packages/utils/src/vite/`、`packages/hooks/src/react/`、`packages/hooks/src/alova/`、`packages/types/src/react.ts`、`packages/vite-plugins/src/naive-ui-css-layer/` 等 | `package.json:60-156`、`vitest.config.ts:12-75` |
+| 源码子路径 | `packages/utils/src/math/`、`packages/utils/src/vite/`、`packages/hooks/src/react/`、`packages/hooks/src/alova/`、`packages/hooks/src/alova-react/`、`packages/hooks/src/alova-vue/`、`packages/types/src/react.ts`、`packages/vite-plugins/src/naive-ui-css-layer/` 等 | `package.json:60-156`、`vitest.config.ts:12-75` |
 | 测试 | `test/`（普通目录，非 workspace 包），按 `test/unit/` + `test/integration/` 组织 | `AGENTS.md:69`、`vitest.config.ts:93-115` |
 | 类型测试位置 | `test/types/**`（全反向断言约定，见第 8 节）；参考 `test/types/utils/utilsApi.test.type.ts`、`test/types/types/typesApi.test.type.ts` | `AGENTS.md:77`、`docs/agents/type-tests.md:3` |
 | 测试脚本与初始化 | `test/scripts/smoke.ts`、`test/scripts/globalTypes.ts`、`test/setup/vitest.setup.ts` | `package.json:179-180`、`vitest.config.ts:80` |
 | 文档 | `docs/agents/*.md`、`docs/adr/*.md`、根 `CONTEXT-MAP.md` 与各 `packages/*/CONTEXT.md`、`site/`（VitePress） | `AGENTS.md:55,109-121`、`package.json:196-198` |
 | 构建产物 | 各包 `dist/`（tsdown 产物，含声明文件） | `turbo.json:4-18`、`AGENTS.md:63-65` |
-| 已提交 metadata | `entry/metadata.json`（数组形状）、`entry/hooks-metadata.json`（`{alova, alovaVue, generation, generationVue, react}` 五键形状），gitignore 例外，干净检出可直接 pack | `AGENTS.md:65`、`package.json:120,167` |
-| entry 目录 | `entry/index.*`、`entry/math.*`、`entry/vite.*`、`entry/types.*`、`entry/types-react.*`、`entry/types-global.d.ts`、`entry/types-react-global.d.ts`、`entry/hooks-react.*`、`entry/hooks-alova.*`、`entry/eslint-rules.*`、`entry/oxlint-rules.*`、`entry/vite-plugins.*`、`entry/vite-plugins-naive-ui-css-layer.*`、`entry/zod.*` | `entry/` 目录、`package.json:39-168` |
+| 已提交 metadata | `entry/metadata.json`（数组形状）、`entry/hooks-metadata.json`（`{alovaReact, alovaVue, alovaGeneration, alovaGenerationVue, react}` 五键形状），gitignore 例外，干净检出可直接 pack | `AGENTS.md:65`、`package.json:120,167` |
+| entry 目录 | `entry/index.*`、`entry/math.*`、`entry/vite.*`、`entry/types.*`、`entry/types-react.*`、`entry/types-global.d.ts`、`entry/types-react-global.d.ts`、`entry/hooks-react.*`、`entry/hooks-alova-react.*`、`entry/hooks-alova-vue.*`、`entry/hooks-alova-generation.*`、`entry/hooks-alova-generation-vue.*`、`entry/eslint-rules.*`、`entry/oxlint-rules.*`、`entry/vite-plugins.*`、`entry/vite-plugins-naive-ui-css-layer.*`、`entry/zod.*` | `entry/` 目录、`package.json:39-168` |
 | 构建流水线 | `tsdown (build:source) → turbo build → postbuild scripts/syncEntry.ts` | `package.json:182-183`、`turbo.json:4-18`、`AGENTS.md:57-65` |
 
 ## 4. 任务产物位置
@@ -127,7 +127,7 @@ manager 验收后统一执行的两项：`pnpm check:format` 与带 `--fix` 的 
 | 契约 | 根 `package.json#exports`、`packages/*/src/index.ts`、`entry/*.d.ts` / `entry/*.d.cts` | `package.json:39-168`、`AGENTS.md:53` |
 | 共享类型与生成物 | `packages/types/`、`packages/types/src/global.d.ts` 与 `react-global.d.ts`、`entry/types*.d.ts`、`entry/metadata.json`、`entry/hooks-metadata.json`（构建生成物） | `AGENTS.md:46,65`、`package.json:151-156,167` |
 | i18n | 不适用：本仓库为库项目，`AGENTS.md` 与 `vitest.config.ts` 均无 i18n 文案 / 资源目录或检查项；若后续引入，须同步补写本维度 | `AGENTS.md:14-132`、`vitest.config.ts` |
-| 共享 composable 与 hook | `packages/hooks/src/react/`、`packages/hooks/src/alova/`；根导出为空，须走子路径导入 | `AGENTS.md:48`、`vitest.config.ts:24-31`、`package.json:100-119` |
+| 共享 composable 与 hook | `packages/hooks/src/react/`、`packages/hooks/src/alova/`（共享实现）、`packages/hooks/src/alova-react/`、`packages/hooks/src/alova-vue/`；根导出为空，须走子路径导入 | `AGENTS.md:48`、`vitest.config.ts:24-31`、`package.json:100-119` |
 
 ## 8. 项目专项检查
 

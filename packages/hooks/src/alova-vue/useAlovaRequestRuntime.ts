@@ -19,23 +19,23 @@ import {
   type ShallowRef
 } from "vue";
 import { composeBeforeRequestMiddleware, type HookOptionsBase } from "../alova/hookOptions";
-import { createRequestGeneration, type GenerationResult, type RequestGeneration } from "../generation";
+import { createRequestGeneration, type GenerationResult, type RequestGeneration } from "../alova/generation";
 
 export type AlovaVueRuntimeOptions<AG extends AlovaGenerics, Args extends any[]>
   = RequestHookConfig<AG, Args> & HookOptionsBase<AG, Args>;
 
 export interface AlovaVueRuntimeResult<AG extends AlovaGenerics, Args extends any[]> {
-  /** 最新代次的响应数据 */
+  /** 最近一次未被取代的请求返回的数据；尚未成功时为 `undefined` */
   data: ShallowRef<AG["Responded"] | undefined>;
-  /** 最新代次是否在途 */
+  /** 是否有请求正在等待响应；更早的请求结束时不会覆盖最新请求的状态 */
   loading: Ref<boolean>;
-  /** 最新代次的错误 */
+  /** 最近一次未被取代的请求的错误；成功后退回 `undefined` */
   error: ShallowRef<Error | undefined>;
-  /** 发起请求，返回带代次结果的 Promise */
+  /** 发起请求；请求被更新的一次取代时返回 `{ stale: true }` */
   send: SendHandler<Args, GenerationResult<AG["Responded"]>>;
   /** 中断当前请求 */
   abort: () => Promise<void>;
-  /** 本 hook 使用的代次 */
+  /** 本 hook 的请求序列 */
   generation: RequestGeneration;
 }
 
@@ -46,12 +46,11 @@ function resolveInitialData<AG extends AlovaGenerics> (initialData: unknown): AG
 }
 
 /**
- * useAlovaRequest / useAlovaWatcher 共用的 Vue 发送与状态内核
+ * useAlovaRequest / useAlovaWatcher 共用的 Vue 请求与状态内核
  *
- * 只把 upstream hook 当作发送通道（保留 middleware / onBeforeRequest），
- * 状态写入与三回调由本 hook 在代次门控内完成。
- * options 在 setup 期读取一次：回调应传稳定引用，不支持跨渲染替换 options；
- * 需要随渲染变化的配置请放进响应式数据并在回调内读取。
+ * 发送交给底层 alova hook（保留 middleware / onBeforeRequest），
+ * 状态写入与三个回调由本 hook 在请求序列中完成。
+ * 配置在 setup 期读取一次：请传稳定的回调；需要随组件状态变化的配置请放入响应式数据并在回调内读取。
  */
 export function useAlovaVueRequestRuntime<AG extends AlovaGenerics, Args extends any[]> (
   methodHandler: Method<AG> | AlovaMethodHandler<AG, Args>,

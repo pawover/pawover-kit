@@ -5,7 +5,7 @@
 ```ts
 import { TypeUtil } from "@pawover/kit/utils";
 import { useMount } from "@pawover/kit/hooks/react";
-import { useAlovaRequest } from "@pawover/kit/hooks/alova";
+import { useAlovaRequest } from "@pawover/kit/hooks/alova-react";
 import type { AnyObject } from "@pawover/kit/types";
 import { pawoverESLint } from "@pawover/kit/eslint-rules";
 import { generateOxlintConfig } from "@pawover/kit/oxlint-rules";
@@ -41,7 +41,7 @@ useMount(() => {
 ## Alova 请求（React / Vue）
 
 ```tsx
-// React：@pawover/kit/hooks/alova；Vue 3 改用 @pawover/kit/hooks/alova-vue
+// React：@pawover/kit/hooks/alova-react；Vue 3 改用 @pawover/kit/hooks/alova-vue
 const { loading, data, error, send } = useAlovaRequest(handler, { immediate: false });
 const result = await send();
 if (result.stale) return; // 被更新请求取代

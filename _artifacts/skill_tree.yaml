@@ -14,10 +14,11 @@ skills:
         description: "Use when installing @pawover/kit or choosing between the root
           package, a standalone subpackage, and a subpath such as
           @pawover/kit/utils, @pawover/kit/hooks/react,
-          @pawover/kit/hooks/alova, @pawover/kit/hooks/alova-vue,
-          @pawover/kit/hooks/generation, @pawover/kit/hooks/generation/vue,
-          @pawover/kit/types/global, @pawover/kit/eslint-rules,
-          @pawover/kit/oxlint-rules, @pawover/kit/vite-plugins,
+          @pawover/kit/hooks/alova-react, @pawover/kit/hooks/alova-vue,
+          @pawover/kit/hooks/alova-generation,
+          @pawover/kit/hooks/alova-generation/vue, @pawover/kit/types/global,
+          @pawover/kit/eslint-rules, @pawover/kit/oxlint-rules,
+          @pawover/kit/vite-plugins,
           @pawover/kit/vite-plugins/naive-ui-css-layer, or @pawover/kit/zod;
           also use when an import fails because the root entry only re-exports
           @pawover/kit-utils, the hooks root export is empty, or an optional
@@ -87,31 +88,36 @@ skills:
         package: packages/hooks,
         path: skills/alova-hooks/SKILL.md,
         description: "Use when wiring Alova requests, pagination, or watcher-driven
-          requests with @pawover/kit-hooks/alova (React) or
+          requests with @pawover/kit-hooks/alova-react (React) or
           @pawover/kit-hooks/alova-vue (Vue), sharing request generations across
-          hooks and async tasks, or migrating from manual generation.run /
-          isCurrent wrappers. The two entries carry a built-in request
-          generation: each hook is independent by default, and only an
-          explicitly passed generation is shared.",
+          hooks and async tasks, or migrating from the removed /alova,
+          /generation, and /generation/vue entries. The framework entries carry
+          a built-in request generation: each hook is independent by default,
+          and only an explicitly passed generation is shared. Pure generation
+          primitives live in @pawover/kit-hooks/alova-generation, and the Vue
+          useRequestGeneration helper in
+          @pawover/kit-hooks/alova-generation/vue.",
         sources:
           [
-            src/generation/index.ts,
-            src/generation/types.ts,
-            src/generation/vue.ts,
-            src/alova/index.ts,
+            src/alova/generation/index.ts,
+            src/alova/generation/types.ts,
+            src/alova/generation/vue.ts,
+            src/alova/types.ts,
             src/alova/hookOptions.ts,
-            src/alova/useAlovaRequest.ts,
-            src/alova/useAlovaPagination.ts,
-            src/alova/useAlovaWatcher.ts,
+            src/alova-react/index.ts,
+            src/alova-react/useAlovaRequest.ts,
+            src/alova-react/useAlovaPagination.ts,
+            src/alova-react/useAlovaWatcher.ts,
             src/alova-vue/index.ts,
-            src/pagination/createPaginationCore.ts,
-            src/pagination/NOTICE.md
+            src/alova/pagination/createPaginationCore.ts,
+            src/alova/pagination/NOTICE.md
           ],
         requires: [],
         purpose: "Integrate Alova request, pagination, and watcher hooks with built-in
-          request generations through @pawover/kit-hooks; React uses /alova, Vue
-          uses /alova-vue, and the framework-agnostic generation primitives live
-          in /generation."
+          request generations through @pawover/kit-hooks; React uses
+          /alova-react, Vue uses /alova-vue, the framework-agnostic primitives
+          live in /alova-generation, and the Vue helper lives in
+          /alova-generation/vue."
       },
     {
         name: zod-schemas,

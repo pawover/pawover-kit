@@ -4,6 +4,7 @@
  * Usage: node test/scripts/smoke.ts
  */
 
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -35,16 +36,16 @@ const entries: SmokeEntry[] = [
     path: resolve(root, "packages/hooks/dist/react.js"),
   },
   {
-    name: "@pawover/kit/hooks/alova",
-    path: resolve(root, "packages/hooks/dist/alova.js"),
+    name: "@pawover/kit/hooks/alova-react",
+    path: resolve(root, "packages/hooks/dist/alova-react.js"),
   },
   {
-    name: "@pawover/kit/hooks/generation",
-    path: resolve(root, "packages/hooks/dist/generation.js"),
+    name: "@pawover/kit/hooks/alova-generation",
+    path: resolve(root, "packages/hooks/dist/alova-generation.js"),
   },
   {
-    name: "@pawover/kit/hooks/generation/vue",
-    path: resolve(root, "packages/hooks/dist/generation-vue.js"),
+    name: "@pawover/kit/hooks/alova-generation/vue",
+    path: resolve(root, "packages/hooks/dist/alova-generation-vue.js"),
   },
   {
     name: "@pawover/kit/hooks/alova-vue",
@@ -95,16 +96,16 @@ const cjsEntries: SmokeEntry[] = [
     path: resolve(root, "packages/hooks/dist/react.cjs"),
   },
   {
-    name: "@pawover/kit/hooks/alova (cjs)",
-    path: resolve(root, "packages/hooks/dist/alova.cjs"),
+    name: "@pawover/kit/hooks/alova-react (cjs)",
+    path: resolve(root, "packages/hooks/dist/alova-react.cjs"),
   },
   {
-    name: "@pawover/kit/hooks/generation (cjs)",
-    path: resolve(root, "packages/hooks/dist/generation.cjs"),
+    name: "@pawover/kit/hooks/alova-generation (cjs)",
+    path: resolve(root, "packages/hooks/dist/alova-generation.cjs"),
   },
   {
-    name: "@pawover/kit/hooks/generation/vue (cjs)",
-    path: resolve(root, "packages/hooks/dist/generation-vue.cjs"),
+    name: "@pawover/kit/hooks/alova-generation/vue (cjs)",
+    path: resolve(root, "packages/hooks/dist/alova-generation-vue.cjs"),
   },
   {
     name: "@pawover/kit/hooks/alova-vue (cjs)",
@@ -176,6 +177,17 @@ for (const entry of cjsEntries) {
       ? err.message
       : String(err))}`);
     failed = true;
+  }
+}
+
+const VUE_IMPORT_PATTERN = /(?:from|require\s*\(|import\s*\()\s*["']vue["']/;
+for (const file of ["packages/hooks/dist/alova-generation.js", "packages/hooks/dist/alova-generation.cjs"]) {
+  const source = readFileSync(resolve(root, file), "utf8");
+  if (VUE_IMPORT_PATTERN.test(source)) {
+    console.error(`  ✗ ${file} — 不应导入 vue`);
+    failed = true;
+  } else {
+    console.log(`  ✓ ${file} — 未导入 vue`);
   }
 }
 

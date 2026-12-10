@@ -8,7 +8,7 @@
 
 > **useLatest**\<`T`\>(`value`): `RefObject`\<`T`\>
 
-Defined in: [react/useLatest.ts:8](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/hooks/src/react/useLatest.ts#L8)
+Defined in: [react/useLatest.ts:8](https://github.com/pawover/pawover-kit/blob/46d315bccfa7b674b0c533e891b23a40773a16a1/packages/hooks/src/react/useLatest.ts#L8)
 
 返回当前最新值的 Hook
 

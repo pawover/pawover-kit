@@ -6,8 +6,8 @@ import type {
   GenerationStateSetter,
   RequestGeneration,
   TrackContext,
-} from "../../../packages/hooks/src/generation";
-import { createRequestGeneration } from "../../../packages/hooks/src/generation";
+} from "@pawover/kit-hooks/alova-generation";
+import { createRequestGeneration } from "@pawover/kit-hooks/alova-generation";
 
 declare const context: GenerationContext;
 declare const probe: GenerationProbe;
@@ -57,6 +57,23 @@ requestGeneration.run(async (isCurrent: boolean) => isCurrent);
 
 // @ts-expect-error — track 返回 Promise<GenerationResult<number>>，不是 Promise<number>
 const badTrack: Promise<number> = requestGeneration.track(async () => 1);
+
+// @ts-expect-error — track<T> 由任务返回值推断，结果值类型不是 string
+const badTrackInference: Promise<GenerationResult<string>> = requestGeneration.track(async () => 1);
+
+// @ts-expect-error — track 的任务参数是上下文，不是布尔判断函数
+requestGeneration.track(async (isCurrent: boolean) => isCurrent);
+
+requestGeneration.track(async (ctx) => {
+  ctx.set(ref, 2);
+  // @ts-expect-error — ctx.set 的 ref 重载要求值匹配容器元素类型
+  ctx.set(ref, "text");
+  // @ts-expect-error — ctx.set 的 setter 重载要求 updater 返回 T
+  ctx.set(setter, (prev: number) => "text");
+  // @ts-expect-error — commit 返回 boolean，不是 number
+  const badTrackCommit: number = ctx.commit(() => {});
+  return 1;
+});
 
 // @ts-expect-error — isCurrent 是方法，不是 boolean
 const badGenerationProbe: boolean = requestGeneration.isCurrent;

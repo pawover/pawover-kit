@@ -1,6 +1,6 @@
 import { createApp, effectScope, nextTick, ref, type EffectScope } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { GenerationResult } from "../../../../packages/hooks/src/generation";
+import type { GenerationResult } from "../../../../packages/hooks/src/alova/generation";
 import { useAlovaWatcher } from "../../../../packages/hooks/src/alova-vue/useAlovaWatcher";
 
 const client = vi.hoisted(() => ({

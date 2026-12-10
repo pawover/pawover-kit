@@ -22,12 +22,12 @@ export default defineConfig({
         replacement: resolve("packages/utils/src/index.ts"),
       },
       {
-        find: "@pawover/kit/hooks/generation/vue",
-        replacement: resolve("packages/hooks/src/generation/vue.ts"),
+        find: "@pawover/kit/hooks/alova-generation/vue",
+        replacement: resolve("packages/hooks/src/alova/generation/vue.ts"),
       },
       {
-        find: "@pawover/kit/hooks/generation",
-        replacement: resolve("packages/hooks/src/generation/index.ts"),
+        find: "@pawover/kit/hooks/alova-generation",
+        replacement: resolve("packages/hooks/src/alova/generation/index.ts"),
       },
       {
         find: "@pawover/kit/hooks/react",
@@ -38,8 +38,8 @@ export default defineConfig({
         replacement: resolve("packages/hooks/src/alova-vue/index.ts"),
       },
       {
-        find: "@pawover/kit/hooks/alova",
-        replacement: resolve("packages/hooks/src/alova/index.ts"),
+        find: "@pawover/kit/hooks/alova-react",
+        replacement: resolve("packages/hooks/src/alova-react/index.ts"),
       },
       {
         find: "@pawover/kit/eslint-rules",
@@ -70,12 +70,12 @@ export default defineConfig({
         replacement: resolve("packages/utils/src/index.ts"),
       },
       {
-        find: "@pawover/kit-hooks/generation/vue",
-        replacement: resolve("packages/hooks/src/generation/vue.ts"),
+        find: "@pawover/kit-hooks/alova-generation/vue",
+        replacement: resolve("packages/hooks/src/alova/generation/vue.ts"),
       },
       {
-        find: "@pawover/kit-hooks/generation",
-        replacement: resolve("packages/hooks/src/generation/index.ts"),
+        find: "@pawover/kit-hooks/alova-generation",
+        replacement: resolve("packages/hooks/src/alova/generation/index.ts"),
       },
       {
         find: "@pawover/kit-hooks/react",
@@ -86,8 +86,8 @@ export default defineConfig({
         replacement: resolve("packages/hooks/src/alova-vue/index.ts"),
       },
       {
-        find: "@pawover/kit-hooks/alova",
-        replacement: resolve("packages/hooks/src/alova/index.ts"),
+        find: "@pawover/kit-hooks/alova-react",
+        replacement: resolve("packages/hooks/src/alova-react/index.ts"),
       },
       {
         find: "@pawover/kit-types",

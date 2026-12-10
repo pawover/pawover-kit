@@ -23,10 +23,10 @@ sources:
 # Use `@pawover/kit-hooks/react`
 
 This entry provides five small React hooks. The `/react` subpath needs the
-optional `react` peer; the sibling `/alova` subpath is framework-agnostic and is
-covered by the `alova-hooks` skill. The package root is empty by design; import
-from the `/react` or `/alova` subpath, never from `@pawover/kit-hooks` or
-`@pawover/kit/hooks`.
+optional `react` peer; the sibling Alova entries (`/alova-react`, `/alova-vue`,
+`/alova-generation`, `/alova-generation/vue`) are covered by the `alova-hooks`
+skill. The package root is empty by design; import from a concrete subpath,
+never from `@pawover/kit-hooks` or `@pawover/kit/hooks`.
 
 ## Setup
 

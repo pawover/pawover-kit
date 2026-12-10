@@ -3,6 +3,7 @@
   "compilerOptions": {
     "jsx": "react-jsx",
     "noEmit": true,
+    "resolveJsonModule": true,
     "rootDir": "..",
     "erasableSyntaxOnly": false,
     "allowUnusedLabels": true,

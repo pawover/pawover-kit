@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createRequestGeneration } from "../../../../packages/hooks/src/generation";
+import { createRequestGeneration } from "../../../../packages/hooks/src/alova/generation";
 
 interface Deferred<T> {
   promise: Promise<T>;

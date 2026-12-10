@@ -6,7 +6,7 @@
  *   - types: 核心 index + react 子路径（react 不参与核心导出，需单独入口）；`./global` 与 `./react/global`
  *     为 `declare global` 注入入口（无导出），不纳入 typedoc，用法见 site/api/types.md
  *   - utils: 核心 index + math / vite 子路径（二者不在核心入口内）
- *   - hooks: react / alova 两个子路径（根导出为空）
+ *   - hooks: react / alova-react 两个子路径（根导出为空）
  *   - eslint-rules / zod: 单入口
  *   - vite-plugins: 主入口 + naive-ui-css-layer 子路径（运行时插件不在主入口）
  */
@@ -34,7 +34,7 @@ const packages = [
   {
     name: "@pawover/kit-hooks",
     out: "site/api/hooks",
-    entryPoints: ["packages/hooks/src/react/index.ts", "packages/hooks/src/alova/index.ts"],
+    entryPoints: ["packages/hooks/src/react/index.ts", "packages/hooks/src/alova-react/index.ts"],
   },
   {
     name: "@pawover/kit-eslint-rules",

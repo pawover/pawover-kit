@@ -1,6 +1,6 @@
 import { effectScope, nextTick, ref, type EffectScope } from "vue";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createRequestGeneration } from "../../../../packages/hooks/src/generation";
+import { createRequestGeneration } from "../../../../packages/hooks/src/alova/generation";
 import { useAlovaPagination } from "../../../../packages/hooks/src/alova-vue/useAlovaPagination";
 import { useAlovaRequest } from "../../../../packages/hooks/src/alova-vue/useAlovaRequest";
 
@@ -14,7 +14,7 @@ const client = vi.hoisted(() => ({
   dispatch: undefined as undefined | ((...args: any[]) => Promise<any>),
 }));
 
-vi.mock("../../../../packages/hooks/src/pagination/cache", () => ({
+vi.mock("../../../../packages/hooks/src/alova/pagination/cache", () => ({
   queryCache: cacheMocks.queryCache,
   setCache: cacheMocks.setCache,
   invalidateCache: cacheMocks.invalidateCache,

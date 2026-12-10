@@ -1,11 +1,11 @@
 # Alova 请求实战
 
-Alova Hooks 内置请求代次：默认每个 hook 独立，显式传同一个 `generation` 才共享；`send()` 返回 `{ stale, value }`，晚到响应不写 `data` / `loading` / `error`、不触发回调。`onBeforeRequest` / `onSuccess` / `onError` / `onComplete` 只从 `hookOptions` 读取。React 用 `@pawover/kit/hooks/alova`，Vue 3 用 `@pawover/kit/hooks/alova-vue`。
+Alova Hooks 内置请求代次：默认每个 hook 独立，显式传同一个 `generation` 才共享；`send()` 返回 `{ stale, value }`，晚到响应不写 `data` / `loading` / `error`、不触发回调。`onBeforeRequest` / `onSuccess` / `onError` / `onComplete` 只从 `hookOptions` 读取。React 用 `@pawover/kit/hooks/alova-react`，Vue 3 用 `@pawover/kit/hooks/alova-vue`，纯代次原语用 `@pawover/kit/hooks/alova-generation`。
 
 ## 基础请求
 
 ```tsx
-import { useAlovaRequest } from "@pawover/kit/hooks/alova";
+import { useAlovaRequest } from "@pawover/kit/hooks/alova-react";
 import { createAlova } from "alova";
 
 const alova = createAlova({ baseURL: "https://api.example.com" });
@@ -33,7 +33,7 @@ function UserProfile({ userId }: { userId: string }) {
 ## 显式共享代次
 
 ```tsx
-import { createRequestGeneration } from "@pawover/kit/hooks/generation";
+import { createRequestGeneration } from "@pawover/kit/hooks/alova-generation";
 
 const [generation] = useState(createRequestGeneration);
 useEffect(() => () => generation.invalidate(), [generation]);
@@ -71,7 +71,7 @@ if (result.stale) return;
 `onBeforeRequest` 是 hook 选项，包内会把它组合到既有 `middleware` 之前；helper 不对外导出：
 
 ```tsx
-import { useAlovaRequest } from "@pawover/kit/hooks/alova";
+import { useAlovaRequest } from "@pawover/kit/hooks/alova-react";
 
 function ProtectedData() {
   const { data } = useAlovaRequest(
@@ -90,7 +90,7 @@ function ProtectedData() {
 `useAlovaPagination` 改为 fork 上游分页实现并接入代次，`methodHandler` 接收 `(page, pageSize)` 与附加参数，用 `update({ page })` 翻页：
 
 ```tsx
-import { useAlovaPagination } from "@pawover/kit/hooks/alova";
+import { useAlovaPagination } from "@pawover/kit/hooks/alova-react";
 
 function UserList() {
   const { page, data, total, update } = useAlovaPagination(
@@ -114,7 +114,7 @@ function UserList() {
 `useAlovaWatcher` 监听状态变化自动发送（**不默认** `immediate`）：
 
 ```tsx
-import { useAlovaWatcher } from "@pawover/kit/hooks/alova";
+import { useAlovaWatcher } from "@pawover/kit/hooks/alova-react";
 
 function Search() {
   const [keyword, setKeyword] = useState("");

@@ -29,8 +29,8 @@
     "dist",
     "skills/react-hooks",
     "skills/alova-hooks",
-    "src/pagination/LICENSE",
-    "src/pagination/NOTICE.md"
+    "src/alova/pagination/LICENSE",
+    "src/alova/pagination/NOTICE.md"
   ],
   "exports": {
     ".": {
@@ -43,14 +43,14 @@
         "default": "./dist/index.cjs"
       }
     },
-    "./alova": {
+    "./alova-react": {
       "import": {
-        "types": "./src/alova/index.ts",
-        "default": "./dist/alova.js"
+        "types": "./src/alova-react/index.ts",
+        "default": "./dist/alova-react.js"
       },
       "require": {
-        "types": "./src/alova/index.ts",
-        "default": "./dist/alova.cjs"
+        "types": "./src/alova-react/index.ts",
+        "default": "./dist/alova-react.cjs"
       }
     },
     "./react": {
@@ -63,24 +63,24 @@
         "default": "./dist/react.cjs"
       }
     },
-    "./generation": {
+    "./alova-generation/vue": {
       "import": {
-        "types": "./src/generation/index.ts",
-        "default": "./dist/generation.js"
+        "types": "./src/alova/generation/vue.ts",
+        "default": "./dist/alova-generation-vue.js"
       },
       "require": {
-        "types": "./src/generation/index.ts",
-        "default": "./dist/generation.cjs"
+        "types": "./src/alova/generation/vue.ts",
+        "default": "./dist/alova-generation-vue.cjs"
       }
     },
-    "./generation/vue": {
+    "./alova-generation": {
       "import": {
-        "types": "./src/generation/vue.ts",
-        "default": "./dist/generation-vue.js"
+        "types": "./src/alova/generation/index.ts",
+        "default": "./dist/alova-generation.js"
       },
       "require": {
-        "types": "./src/generation/vue.ts",
-        "default": "./dist/generation-vue.cjs"
+        "types": "./src/alova/generation/index.ts",
+        "default": "./dist/alova-generation.cjs"
       }
     },
     "./alova-vue": {
@@ -110,14 +110,14 @@
           "default": "./dist/index.cjs"
         }
       },
-      "./alova": {
+      "./alova-react": {
         "import": {
-          "types": "./dist/alova.d.ts",
-          "default": "./dist/alova.js"
+          "types": "./dist/alova-react.d.ts",
+          "default": "./dist/alova-react.js"
         },
         "require": {
-          "types": "./dist/alova.d.cts",
-          "default": "./dist/alova.cjs"
+          "types": "./dist/alova-react.d.cts",
+          "default": "./dist/alova-react.cjs"
         }
       },
       "./react": {
@@ -130,24 +130,24 @@
           "default": "./dist/react.cjs"
         }
       },
-      "./generation": {
+      "./alova-generation/vue": {
         "import": {
-          "types": "./dist/generation.d.ts",
-          "default": "./dist/generation.js"
+          "types": "./dist/alova-generation-vue.d.ts",
+          "default": "./dist/alova-generation-vue.js"
         },
         "require": {
-          "types": "./dist/generation.d.cts",
-          "default": "./dist/generation.cjs"
+          "types": "./dist/alova-generation-vue.d.cts",
+          "default": "./dist/alova-generation-vue.cjs"
         }
       },
-      "./generation/vue": {
+      "./alova-generation": {
         "import": {
-          "types": "./dist/generation-vue.d.ts",
-          "default": "./dist/generation-vue.js"
+          "types": "./dist/alova-generation.d.ts",
+          "default": "./dist/alova-generation.js"
         },
         "require": {
-          "types": "./dist/generation-vue.d.cts",
-          "default": "./dist/generation-vue.cjs"
+          "types": "./dist/alova-generation.d.cts",
+          "default": "./dist/alova-generation.cjs"
         }
       },
       "./alova-vue": {

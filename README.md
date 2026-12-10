@@ -34,7 +34,7 @@ pawover-kit 是一个 pnpm 单体仓库（monorepo），由 7 个独立可发布
 | `@pawover/kit-zod` | Zod v4 校验器 | [![npm version](https://img.shields.io/npm/v/@pawover/kit-zod.svg)](https://www.npmjs.com/package/@pawover/kit-zod) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-zod.svg)](https://www.npmjs.com/package/@pawover/kit-zod) |
 
 <blockquote style="background: rgba(9, 105, 218, 0.05); border-left: 4px solid #0969da; border-radius: 6px; padding: 12px 16px;">
-  <b>📝 注意</b>：<code>@pawover/kit-hooks</code> 的根导出为空，请始终从 <code>@pawover/kit/hooks/react</code>、<code>@pawover/kit/hooks/alova</code>（React）、<code>@pawover/kit/hooks/alova-vue</code>（Vue）、<code>@pawover/kit/hooks/generation</code> 或 <code>@pawover/kit/hooks/generation/vue</code> 子路径导入。
+  <b>📝 注意</b>：<code>@pawover/kit-hooks</code> 的根导出为空，请始终从 <code>@pawover/kit/hooks/react</code>、<code>@pawover/kit/hooks/alova-react</code>（React）、<code>@pawover/kit/hooks/alova-vue</code>（Vue）、<code>@pawover/kit/hooks/alova-generation</code>（请求代次原语）或 <code>@pawover/kit/hooks/alova-generation/vue</code>（Vue 代次 helper）子路径导入。
 </blockquote>
 
 ## 安装
@@ -58,7 +58,7 @@ pnpm add @pawover/kit-zod
 ```
 
 <blockquote style="background: rgba(191, 135, 16, 0.05); border-left: 4px solid #bf870f; border-radius: 6px; padding: 12px 16px;">
-  <b>⚠️ 警告</b>：<code>alova</code>、<code>mathjs</code>、<code>react</code>、<code>vue</code>、<code>vite</code>、<code>zod</code> 为可选 peer 依赖：使用对应功能前需自行安装（如 <code>@pawover/kit/hooks/alova</code> 需要 <code>alova</code> 与 <code>react</code>，<code>@pawover/kit/hooks/alova-vue</code> 需要 <code>alova</code> 与 <code>vue</code>）。
+  <b>⚠️ 警告</b>：<code>alova</code>、<code>mathjs</code>、<code>react</code>、<code>vue</code>、<code>vite</code>、<code>zod</code> 为可选 peer 依赖：使用对应功能前需自行安装（如 <code>@pawover/kit/hooks/alova-react</code> 需要 <code>alova</code> 与 <code>react</code>，<code>@pawover/kit/hooks/alova-vue</code> 需要 <code>alova</code> 与 <code>vue</code>；<code>@pawover/kit/hooks/alova-generation</code> 不依赖框架）。
 </blockquote>
 
 ## 快速开始
@@ -66,7 +66,7 @@ pnpm add @pawover/kit-zod
 ```ts
 import { TypeUtil } from "@pawover/kit/utils";
 import { useMount } from "@pawover/kit/hooks/react";
-import { useAlovaRequest } from "@pawover/kit/hooks/alova";
+import { useAlovaRequest } from "@pawover/kit/hooks/alova-react";
 import type { AnyObject } from "@pawover/kit/types";
 import { pawoverESLint } from "@pawover/kit/eslint-rules";
 import { generateOxlintConfig } from "@pawover/kit/oxlint-rules";
@@ -162,5 +162,5 @@ tsdown (build:source) → metadata 提取 (build:metadata) → turbo build
 ```
 
 - **tsdown** 负责打包与类型声明生成
-- **syncEntry.ts**（根 postbuild）读取 utils / hooks 的 dist 导出名，生成 `entry/metadata.json` 与 `entry/hooks-metadata.json`
+- **syncEntry.ts**（根 postbuild）读取 utils / hooks 的 dist 导出名，生成 `entry/metadata.json` 与 `entry/hooks-metadata.json`（五键 `{alovaReact, alovaVue, alovaGeneration, alovaGenerationVue, react}`）
 - 仓库内测试（`test:types` / vitest）经 tsconfig `paths` 与 `resolve.alias` 直查源码，改源码无需先构建

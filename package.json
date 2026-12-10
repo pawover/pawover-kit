@@ -107,34 +107,34 @@
         "default": "./entry/hooks-react.cjs"
       }
     },
-    "./hooks/alova": {
+    "./hooks/alova-react": {
       "import": {
-        "types": "./entry/hooks-alova.d.ts",
-        "default": "./entry/hooks-alova.js"
+        "types": "./entry/hooks-alova-react.d.ts",
+        "default": "./entry/hooks-alova-react.js"
       },
       "require": {
-        "types": "./entry/hooks-alova.d.cts",
-        "default": "./entry/hooks-alova.cjs"
+        "types": "./entry/hooks-alova-react.d.cts",
+        "default": "./entry/hooks-alova-react.cjs"
       }
     },
-    "./hooks/generation": {
+    "./hooks/alova-generation/vue": {
       "import": {
-        "types": "./entry/hooks-generation.d.ts",
-        "default": "./entry/hooks-generation.js"
+        "types": "./entry/hooks-alova-generation-vue.d.ts",
+        "default": "./entry/hooks-alova-generation-vue.js"
       },
       "require": {
-        "types": "./entry/hooks-generation.d.cts",
-        "default": "./entry/hooks-generation.cjs"
+        "types": "./entry/hooks-alova-generation-vue.d.cts",
+        "default": "./entry/hooks-alova-generation-vue.cjs"
       }
     },
-    "./hooks/generation/vue": {
+    "./hooks/alova-generation": {
       "import": {
-        "types": "./entry/hooks-generation-vue.d.ts",
-        "default": "./entry/hooks-generation-vue.js"
+        "types": "./entry/hooks-alova-generation.d.ts",
+        "default": "./entry/hooks-alova-generation.js"
       },
       "require": {
-        "types": "./entry/hooks-generation-vue.d.cts",
-        "default": "./entry/hooks-generation-vue.cjs"
+        "types": "./entry/hooks-alova-generation.d.cts",
+        "default": "./entry/hooks-alova-generation.cjs"
       }
     },
     "./hooks/alova-vue": {

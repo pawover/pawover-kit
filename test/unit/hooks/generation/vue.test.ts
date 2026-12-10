@@ -1,6 +1,6 @@
 import { effectScope } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useRequestGeneration } from "../../../../packages/hooks/src/generation/vue";
+import { useRequestGeneration } from "../../../../packages/hooks/src/alova/generation/vue";
 
 interface Deferred<T> {
   promise: Promise<T>;

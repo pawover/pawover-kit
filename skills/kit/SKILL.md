@@ -3,9 +3,9 @@ name: kit
 description: >-
   Use when installing @pawover/kit or choosing between the root package, a
   standalone subpackage, and a subpath such as @pawover/kit/utils,
-  @pawover/kit/hooks/react, @pawover/kit/hooks/alova,
-  @pawover/kit/hooks/alova-vue, @pawover/kit/hooks/generation,
-  @pawover/kit/hooks/generation/vue, @pawover/kit/types/global,
+  @pawover/kit/hooks/react, @pawover/kit/hooks/alova-react,
+  @pawover/kit/hooks/alova-vue, @pawover/kit/hooks/alova-generation,
+  @pawover/kit/hooks/alova-generation/vue, @pawover/kit/types/global,
   @pawover/kit/eslint-rules, @pawover/kit/oxlint-rules,
   @pawover/kit/vite-plugins, @pawover/kit/vite-plugins/naive-ui-css-layer,
   or @pawover/kit/zod; also use when an import fails
@@ -16,7 +16,7 @@ metadata:
     peer dependencies, and avoid runtime import failures.
   type: lifecycle
   library: "@pawover/kit"
-  library_version: "1.4.0"
+  library_version: "1.7.0-alpha.7"
 sources:
   - package.json
   - entry/index.d.ts
@@ -52,10 +52,10 @@ feature you use:
 | Feature | Peer dependencies |
 | --- | --- |
 | React hooks (`/hooks/react`) | `react` |
-| Alova hooks (React, `/hooks/alova`) | `alova` + `react` |
+| Alova hooks (React, `/hooks/alova-react`) | `alova` + `react` |
 | Alova hooks (Vue, `/hooks/alova-vue`) | `alova` + `vue` |
-| Request generation primitives (`/hooks/generation`) | none |
-| Vue generation helper (`/hooks/generation/vue`) | `vue` |
+| Request generation primitives (`/hooks/alova-generation`) | none |
+| Vue generation helper (`/hooks/alova-generation/vue`) | `vue` |
 | Math utilities (`MathUtil`, `CurrencyUtil.toRealValue`) | `mathjs` |
 | Vite proxy utility (`ViteUtil.toProxy`) | `vite` |
 | Vite plugins (`@pawover/kit/vite-plugins`) | `vite` |
@@ -91,10 +91,10 @@ pnpm add zod
 | `@pawover/kit/types/global` | Type-only ambient entry; configure it in `tsconfig.types` |
 | `@pawover/kit/types/react/global` | Type-only React ambient entry; configure it in `tsconfig.types` |
 | `@pawover/kit/hooks/react` | React hooks |
-| `@pawover/kit/hooks/alova` | Alova request / pagination / watcher hooks (React only) |
-| `@pawover/kit/hooks/alova-vue` | Alova request / pagination / watcher hooks (Vue 3) plus `useRequestGeneration` |
-| `@pawover/kit/hooks/generation` | Framework-agnostic request generation primitives (`createRequestGeneration` and types) |
-| `@pawover/kit/hooks/generation/vue` | `useRequestGeneration` (Vue 3 scope-bound helper) |
+| `@pawover/kit/hooks/alova-react` | Alova request / pagination / watcher hooks (React only) |
+| `@pawover/kit/hooks/alova-vue` | Alova request / pagination / watcher hooks (Vue 3) |
+| `@pawover/kit/hooks/alova-generation` | Framework-agnostic request generation primitives (`createRequestGeneration` and types) |
+| `@pawover/kit/hooks/alova-generation/vue` | `useRequestGeneration` (Vue 3 scope-bound helper) |
 | `@pawover/kit/eslint-rules` | ESLint flat config preset (named export `pawoverESLint`) |
 | `@pawover/kit/oxlint-rules` | Pure-native Oxlint preset (named exports `pawoverOxlint` / `generateOxlintConfig`) |
 | `@pawover/kit/vite-plugins` | Vite plugins: CSS `@layer` order injection (`createPluginCssLayerOrder`) and asset type generation (`createPluginAutoAssets`) |
@@ -104,7 +104,7 @@ pnpm add zod
 ```ts
 import { TypeUtil, TreeUtil } from "@pawover/kit/utils";
 import { useMount } from "@pawover/kit/hooks/react";
-import { useAlovaRequest } from "@pawover/kit/hooks/alova";
+import { useAlovaRequest } from "@pawover/kit/hooks/alova-react";
 import type { AnyObject } from "@pawover/kit/types";
 import { pawoverESLint } from "@pawover/kit/eslint-rules";
 import { pawoverOxlint } from "@pawover/kit/oxlint-rules";
@@ -169,14 +169,16 @@ Use the concrete subpaths instead:
 
 ```ts
 import { useMount } from "@pawover/kit/hooks/react";
-import { useAlovaRequest } from "@pawover/kit/hooks/alova";
+import { useAlovaRequest } from "@pawover/kit/hooks/alova-react";
 ```
 
-### Using `hooks/alova` outside React
+### Using `hooks/alova-react` outside React
 
-`@pawover/kit/hooks/alova` is React-only. Vue apps import
+`@pawover/kit/hooks/alova-react` is React-only. Vue apps import
 `@pawover/kit/hooks/alova-vue`; Svelte and Solid have no adapter in this
-version, so use `@pawover/kit/hooks/generation` and wire the state yourself.
+version, so use `@pawover/kit/hooks/alova-generation` and wire the state
+yourself. The old `hooks/alova`, `hooks/generation`, and `hooks/generation/vue`
+paths are removed with no aliases.
 
 ### Expecting the root `.` entry to export everything
 

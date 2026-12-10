@@ -1,7 +1,7 @@
 {
-  "alova": ["useAlovaPagination", "useAlovaRequest", "useAlovaWatcher"],
-  "alovaVue": ["useAlovaPagination", "useAlovaRequest", "useAlovaWatcher", "useRequestGeneration"],
-  "generation": ["createRequestGeneration"],
-  "generationVue": ["useRequestGeneration"],
+  "alovaReact": ["useAlovaPagination", "useAlovaRequest", "useAlovaWatcher"],
+  "alovaVue": ["useAlovaPagination", "useAlovaRequest", "useAlovaWatcher"],
+  "alovaGeneration": ["createRequestGeneration"],
+  "alovaGenerationVue": ["useRequestGeneration"],
   "react": ["BREAK_POINT_TOKEN", "useLatest", "useMount", "useResponsive", "useTitle", "useUnmount"]
 }

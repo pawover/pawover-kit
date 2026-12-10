@@ -2,33 +2,36 @@
 name: alova-hooks
 description: >-
   Use when wiring Alova requests, pagination, or watcher-driven requests with
-  @pawover/kit-hooks/alova (React) or @pawover/kit-hooks/alova-vue (Vue),
+  @pawover/kit-hooks/alova-react (React) or @pawover/kit-hooks/alova-vue (Vue),
   sharing request generations across hooks and async tasks, or migrating from
-  manual generation.run / isCurrent wrappers. The two entries carry a built-in
-  request generation: each hook is independent by default, and only an
-  explicitly passed generation is shared.
+  the removed /alova, /generation, and /generation/vue entries. The framework
+  entries carry a built-in request generation: each hook is independent by
+  default, and only an explicitly passed generation is shared. Pure generation
+  primitives live in @pawover/kit-hooks/alova-generation, and the Vue
+  useRequestGeneration helper in @pawover/kit-hooks/alova-generation/vue.
 metadata:
   purpose: Integrate Alova request, pagination, and watcher hooks with built-in
-    request generations through @pawover/kit-hooks; React uses /alova, Vue uses
-    /alova-vue, and the framework-agnostic generation primitives live in
-    /generation.
+    request generations through @pawover/kit-hooks; React uses /alova-react,
+    Vue uses /alova-vue, the framework-agnostic primitives live in
+    /alova-generation, and the Vue helper lives in /alova-generation/vue.
   type: framework
   framework: Alova
   library: "@pawover/kit-hooks"
-  library_version: "0.1.1"
+  library_version: "0.3.0-alpha.0"
 requires: []
 sources:
-  - src/generation/index.ts
-  - src/generation/types.ts
-  - src/generation/vue.ts
-  - src/alova/index.ts
+  - src/alova/generation/index.ts
+  - src/alova/generation/types.ts
+  - src/alova/generation/vue.ts
+  - src/alova/types.ts
   - src/alova/hookOptions.ts
-  - src/alova/useAlovaRequest.ts
-  - src/alova/useAlovaPagination.ts
-  - src/alova/useAlovaWatcher.ts
+  - src/alova-react/index.ts
+  - src/alova-react/useAlovaRequest.ts
+  - src/alova-react/useAlovaPagination.ts
+  - src/alova-react/useAlovaWatcher.ts
   - src/alova-vue/index.ts
-  - src/pagination/createPaginationCore.ts
-  - src/pagination/NOTICE.md
+  - src/alova/pagination/createPaginationCore.ts
+  - src/alova/pagination/NOTICE.md
 ---
 
 # Use the Alova hooks and request generations
@@ -42,20 +45,28 @@ Entries:
 
 | Entry | Framework | Exports |
 | --- | --- | --- |
-| `@pawover/kit-hooks/alova` | React only | `useAlovaRequest`, `useAlovaPagination`, `useAlovaWatcher`, `BeforeRequestHandler` (type) |
-| `@pawover/kit-hooks/alova-vue` | Vue 3 | the same three hooks plus `useRequestGeneration` |
-| `@pawover/kit-hooks/generation` | none | `createRequestGeneration` and the `Generation*` / `RequestGeneration` / `TrackContext` types |
-| `@pawover/kit-hooks/generation/vue` | Vue 3 | `useRequestGeneration` |
+| `@pawover/kit-hooks/alova-react` | React only | `useAlovaRequest`, `useAlovaPagination`, `useAlovaWatcher`, `BeforeRequestHandler` (type) |
+| `@pawover/kit-hooks/alova-vue` | Vue 3 | the same three hooks and `BeforeRequestHandler` (type); **not** `useRequestGeneration` |
+| `@pawover/kit-hooks/alova-generation` | none | `createRequestGeneration` and the `Generation*` / `RequestGeneration` / `TrackContext` types; does not import `vue` |
+| `@pawover/kit-hooks/alova-generation/vue` | Vue 3 | `useRequestGeneration` |
 
-With the aggregate package use `@pawover/kit/hooks/alova`,
-`@pawover/kit/hooks/alova-vue`, `@pawover/kit/hooks/generation`, and
-`@pawover/kit/hooks/generation/vue`. Do not import from `@pawover/kit-hooks` or
-`@pawover/kit/hooks`; the package root is empty.
+With the aggregate package use `@pawover/kit/hooks/alova-react`,
+`@pawover/kit/hooks/alova-vue`, `@pawover/kit/hooks/alova-generation`, and
+`@pawover/kit/hooks/alova-generation/vue`. Do not import from
+`@pawover/kit-hooks` or `@pawover/kit/hooks`; the package root is empty.
 
-The React entry imports `react`; the Vue entries import `vue`. Both need
-`alova` (`^3.5.5`). Svelte and Solid are not supported by these entries in this
-version; use `generation.track` from the framework-agnostic entry plus your own
-state.
+The React entry imports `react`; the Vue framework and helper entries import
+`vue`; `alova-generation` imports neither. All request hooks need `alova`
+(`^3.5.5`). Svelte and Solid are not supported by these entries in this
+version; use `generation.track` from `alova-generation` plus your own state.
+
+The old entries `@pawover/kit-hooks/alova`, `@pawover/kit-hooks/generation`,
+and `@pawover/kit-hooks/generation/vue` are removed with no aliases. Migrate
+`/alova` to `/alova-react`, `/generation` to `/alova-generation`, and
+`/generation/vue` to `/alova-generation/vue`; on the aggregate package the
+old `/hooks/alova`, `/hooks/generation`, and `/hooks/generation/vue` paths are
+gone in the same way, replaced by `/hooks/alova-react`,
+`/hooks/alova-generation`, and `/hooks/alova-generation/vue`.
 
 ## Setup
 
@@ -63,7 +74,7 @@ state.
 import { createAlova } from "alova";
 import adapterFetch from "alova/fetch";
 import ReactHook from "alova/react";
-import { useAlovaRequest } from "@pawover/kit-hooks/alova";
+import { useAlovaRequest } from "@pawover/kit-hooks/alova-react";
 
 const alova = createAlova({
   baseURL: "https://api.example.com",
@@ -90,7 +101,9 @@ function UserProfile({ userId }: { userId: string }) {
 
 Under Vue, import from `@pawover/kit-hooks/alova-vue` and pass `VueHook` to
 `createAlova`. `data` / `error` are `ShallowRef`s and `loading` is a `Ref`, so
-read them with `.value` in script and without `.value` in the template.
+read them with `.value` in script and without `.value` in the template. To share
+a generation, take `useRequestGeneration` from
+`@pawover/kit-hooks/alova-generation/vue`; `alova-vue` does not export it.
 
 The hooks keep the Alova instance's `statesHook` for request execution, but the
 public state shape is now this package's own: `data` / `loading` / `error` are
@@ -121,6 +134,8 @@ either side becomes stale.
 
 ```ts
 // Vue: the creator owns the lifecycle.
+import { useRequestGeneration } from "@pawover/kit-hooks/alova-generation/vue";
+
 const generation = useRequestGeneration();
 
 const a = useAlovaRequest(api.A, { generation });
@@ -281,8 +296,10 @@ to a pagination hook and a request hook and they invalidate each other.
    of wrapping each request.
 5. Fixed `data` / `loading` / `error` are hook-owned; do not expect upstream
    `managedStates` passthrough.
-6. `/alova` is React-only. Vue imports `/alova-vue`. Svelte / Solid are not
-   supported by these entries.
+6. `/alova-react` is React-only. Vue imports `/alova-vue` and, for
+   `useRequestGeneration`, `/alova-generation/vue`. Svelte / Solid are not
+   supported by these entries. The old `/alova`, `/generation`, and
+   `/generation/vue` paths no longer exist.
 7. Drop `abortLast` from watcher / pagination options; call `abort()` when you
    need to cancel. On Vue, pass stable callback references (options are read at
    setup) and read reactive values inside the callback.
@@ -312,11 +329,11 @@ The fork is pinned to Alova `3.5.5` (MIT). Before bumping the `alova` peer:
 
 1. Diff the upstream `usePagination` and the snapshot-methods manager against
    the pinned version.
-2. Port the relevant changes into `src/pagination/`, keeping the generation
+2. Port the relevant changes into `src/alova/pagination/`, keeping the generation
    hooks and the adapter-injected state primitives.
-3. Update each fork file header and `src/pagination/NOTICE.md` with the new
-   version, integrity, and change summary; keep the MIT text with the original
-   copyright line.
+3. Update each fork file header and `src/alova/pagination/NOTICE.md` with the
+   new version, integrity, and change summary; keep the MIT text with the
+   original copyright line.
 
 ## Common mistakes
 
@@ -327,12 +344,13 @@ import { useAlovaRequest } from "@pawover/kit-hooks";
 import { useAlovaRequest } from "@pawover/kit/hooks";
 ```
 
-Use `@pawover/kit-hooks/alova` or `@pawover/kit/hooks/alova`.
+Use `@pawover/kit-hooks/alova-react` or `@pawover/kit/hooks/alova-react`.
 
-### Using `/alova` in Vue or expecting Svelte / Solid support
+### Using `/alova-react` in Vue or expecting Svelte / Solid support
 
-`/alova` is React-only. Vue uses `/alova-vue`. Svelte and Solid have no adapter
-in this version.
+`/alova-react` is React-only. Vue uses `/alova-vue` (and
+`/alova-generation/vue` for `useRequestGeneration`). Svelte and Solid have no
+adapter in this version.
 
 ### Assuming hooks share a generation by default
 
@@ -378,13 +396,15 @@ Use `page`, `pageSize`, `total`, `data`, `pageCount`, `isLastPage`, `update`,
 ### Forgetting the peers
 
 Install `alova` plus the framework package the entry imports: `react` for
-`/alova`, `vue` for `/alova-vue` and `/generation/vue`. Installing
-`@pawover/kit-hooks` alone is not enough.
+`/alova-react`, `vue` for `/alova-vue` and `/alova-generation/vue`. Installing
+`@pawover/kit-hooks` alone is not enough. `/alova-generation` needs neither
+`react` nor `vue`.
 
 ## Completion
 
-- The import uses `/alova` (React), `/alova-vue` (Vue), `/generation`, or
-  `/generation/vue`, never the package root.
+- The import uses `/alova-react` (React), `/alova-vue` (Vue),
+  `/alova-generation` (framework-agnostic), or `/alova-generation/vue`
+  (`useRequestGeneration`), never the package root.
 - `alova` and the matching framework package are installed.
 - `send()` results are read as `{ stale, value }`; callbacks live in
   `hookOptions`.

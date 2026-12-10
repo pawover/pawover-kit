@@ -1,6 +1,6 @@
 import { effectScope, type EffectScope } from "vue";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createRequestGeneration } from "../../../../packages/hooks/src/generation";
+import { createRequestGeneration } from "../../../../packages/hooks/src/alova/generation";
 import { useAlovaRequest } from "../../../../packages/hooks/src/alova-vue/useAlovaRequest";
 
 const client = vi.hoisted(() => ({

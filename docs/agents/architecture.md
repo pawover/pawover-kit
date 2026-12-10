@@ -17,7 +17,7 @@ packages/zod/        Zod v4 schema
 packages/internal/   内部工具包（private，不发布）：tsdown 共享插件（构建分析）
 ```
 
-导入路径：`@pawover/kit/utils`、`@pawover/kit/hooks/react`、`@pawover/kit/hooks/alova`（React）、`@pawover/kit/hooks/alova-vue`（Vue）、`@pawover/kit/hooks/generation`、`@pawover/kit/hooks/generation/vue`、`@pawover/kit/types`、`@pawover/kit/eslint-rules`、`@pawover/kit/oxlint-rules`、`@pawover/kit/vite-plugins`、`@pawover/kit/vite-plugins/naive-ui-css-layer`、`@pawover/kit/zod`。
+导入路径：`@pawover/kit/utils`、`@pawover/kit/hooks/react`、`@pawover/kit/hooks/alova-react`（React）、`@pawover/kit/hooks/alova-vue`（Vue）、`@pawover/kit/hooks/alova-generation`（原语）、`@pawover/kit/hooks/alova-generation/vue`（Vue helper）、`@pawover/kit/types`、`@pawover/kit/eslint-rules`、`@pawover/kit/oxlint-rules`、`@pawover/kit/vite-plugins`、`@pawover/kit/vite-plugins/naive-ui-css-layer`、`@pawover/kit/zod`。
 
 类型全局入口（经 tsconfig `types` 消费，不做导入）：`@pawover/kit/types/global`、`@pawover/kit/types/react/global`（`declare global` 注入；子包直引 `@pawover/kit-types/global`、`@pawover/kit-types/react/global`。决策见 ADR-0009）。
 
@@ -63,7 +63,7 @@ tsdown (build:source) → build (turbo) → 根 postbuild（scripts/syncEntry.ts
 
 - **tsdown** 打包每个包（配置在每个包目录下，如 `packages/utils/tsdown.config.ts`）。tsdown 配置（`tsdown.config.ts`）由各子包 tsconfig 检查；`packages/internal` 是纯源码包（`exports` → `./src/index.ts`，Node 24 type stripping 直跑），子包 tsconfig 开 `preserveSymlinks: true` 使 IDE/tsc 以 node_modules 路径直查其源码——改 internal 源码后**无需构建**即生效，且不触发 rootDir 检查（TS 对 node_modules 路径文件豁免），包边界守卫（TS6059/TS6307）保持完整。
 - **tsc** 仅用于类型检查；tsdown 的 `dts: true` 负责生成声明文件。
-- **syncEntry.ts**（根 postbuild）读取 utils/hooks 的 dist 导出名，生成 `entry/metadata.json`（数组形状）与 `entry/hooks-metadata.json`（`{alova, alovaVue, generation, generationVue, react}` 五键形状）；源缺失即抛错。两文件已提交（gitignore 例外），干净检出可直接 pack。
+- **syncEntry.ts**（根 postbuild）读取 utils/hooks 的 dist 导出名，生成 `entry/metadata.json`（数组形状）与 `entry/hooks-metadata.json`（`{alovaReact, alovaVue, alovaGeneration, alovaGenerationVue, react}` 五键形状）；源缺失即抛错。两文件已提交（gitignore 例外），干净检出可直接 pack。
 
 ## eslint-rules 包特殊注意
 

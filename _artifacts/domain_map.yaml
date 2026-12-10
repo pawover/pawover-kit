@@ -77,11 +77,11 @@ skills:
         status: active
         skills: [kit]
       - mistake: "Forget an optional peer dependency"
-        mechanism: "The feature fails when the corresponding module resolves alova plus react for /hooks/alova or alova plus vue for /hooks/alova-vue, mathjs, vite, or zod."
+        mechanism: "The feature fails when the corresponding module resolves alova plus react for /hooks/alova-react or alova plus vue for /hooks/alova-vue, mathjs, vite, or zod."
         wrong_pattern: |
           pnpm add @pawover/kit
         correct_pattern: |
-          pnpm add @pawover/kit alova react  # /hooks/alova (React)
+          pnpm add @pawover/kit alova react  # /hooks/alova-react (React)
           pnpm add @pawover/kit alova vue    # /hooks/alova-vue (Vue)
         source: "package.json peerDependencies; site/guide/installation.md"
         priority: HIGH
@@ -342,7 +342,7 @@ skills:
   - name: "Alova request hooks and request generations"
     slug: alova-hooks
     domain: hooks
-    description: "Alova hooks with built-in request generations: /alova for React, /alova-vue for Vue 3, and framework-agnostic /generation primitives. Hooks are independent by default and share only an explicitly passed generation; pagination is a generation-aware fork."
+    description: "Alova hooks with built-in request generations: /alova-react for React, /alova-vue for Vue 3, framework-agnostic /alova-generation primitives, and the /alova-generation/vue helper. Hooks are independent by default and share only an explicitly passed generation; pagination is a generation-aware fork."
     type: framework
     framework: Alova
     packages:
@@ -360,7 +360,7 @@ skills:
       - "options timing (React useLatest vs Vue setup capture)"
       - "no abortLast; explicit abort() / invalidate()"
     tasks:
-      - "Send an Alova request from React (/alova) or Vue 3 (/alova-vue) with a built-in generation"
+      - "Send an Alova request from React (/alova-react) or Vue 3 (/alova-vue) with a built-in generation"
       - "Share one generation across hooks, components, or async tasks explicitly"
       - "Run multi-request async work with generation.track and ctx writes"
       - "Add generation-aware pagination state to an Alova method handler"
@@ -372,7 +372,7 @@ skills:
           useAlovaWatcher(method, [keyword]);
         correct_pattern: |
           useAlovaWatcher(method, [keyword], { immediate: true });
-        source: "packages/hooks/src/alova/useAlovaWatcher.ts"
+        source: "packages/hooks/src/alova-react/useAlovaWatcher.ts"
         priority: HIGH
         status: active
         skills: [alova-hooks]
@@ -385,7 +385,7 @@ skills:
           const generation = useRequestGeneration();
           const a = useAlovaRequest(api.A, { generation });
           const b = useAlovaRequest(api.B, { generation });
-        source: "packages/hooks/src/alova/hookOptions.ts; packages/hooks/src/generation"
+        source: "packages/hooks/src/alova/hookOptions.ts; packages/hooks/src/alova/generation"
         priority: CRITICAL
         status: active
         skills: [alova-hooks]
@@ -395,7 +395,7 @@ skills:
           await generation.track(async () => { await sameHook.send(); });
         correct_pattern: |
           await generation.track(async () => { await method.send(); });
-        source: "packages/hooks/src/generation/runner.ts"
+        source: "packages/hooks/src/alova/generation/runner.ts"
         priority: HIGH
         status: active
         skills: [alova-hooks]
@@ -405,7 +405,7 @@ skills:
           ctx.set(list, next); // assume rollback after invalidate()
         correct_pattern: |
           if (ctx.isCurrent()) ctx.set(list, next);
-        source: "packages/hooks/src/generation/types.ts"
+        source: "packages/hooks/src/alova/generation/types.ts"
         priority: HIGH
         status: active
         skills: [alova-hooks]
@@ -417,7 +417,7 @@ skills:
         correct_pattern: |
           const result = await send();
           useAlovaRequest(method, { onSuccess });
-        source: "packages/hooks/src/alova/useAlovaRequest.ts"
+        source: "packages/hooks/src/alova-react/useAlovaRequest.ts"
         priority: CRITICAL
         status: active
         skills: [alova-hooks]
@@ -428,14 +428,14 @@ skills:
         correct_pattern: |
           const { page, update } = useAlovaPagination(handler);
           update({ page: page + 1 });
-        source: "packages/hooks/src/pagination/createPaginationCore.ts"
+        source: "packages/hooks/src/alova/pagination/createPaginationCore.ts"
         priority: HIGH
         status: active
         skills: [alova-hooks]
-      - mistake: "Use /alova in Vue or Svelte / Solid"
-        mechanism: "/alova is React-only; Vue uses /alova-vue and Svelte / Solid have no adapter in this version."
+      - mistake: "Use /alova-react in Vue or Svelte / Solid"
+        mechanism: "/alova-react is React-only; Vue uses /alova-vue and /alova-generation/vue, and Svelte / Solid have no adapter in this version."
         wrong_pattern: |
-          import { useAlovaRequest } from "@pawover/kit-hooks/alova"; // in Vue
+          import { useAlovaRequest } from "@pawover/kit-hooks/alova-react"; // in Vue
         correct_pattern: |
           import { useAlovaRequest } from "@pawover/kit-hooks/alova-vue";
         source: "packages/hooks/package.json; packages/hooks/src/alova-vue"
@@ -449,7 +449,7 @@ skills:
         correct_pattern: |
           const { abort } = useAlovaWatcher(method, [keyword]);
           await abort();
-        source: "packages/hooks/src/alova/useAlovaWatcher.ts; packages/hooks/src/pagination/types.ts"
+        source: "packages/hooks/src/alova-react/useAlovaWatcher.ts; packages/hooks/src/alova/pagination/types.ts"
         priority: HIGH
         status: active
         skills: [alova-hooks]
@@ -464,7 +464,7 @@ skills:
         status: active
         skills: [alova-hooks]
       - mistake: "Forget the alova peer or the framework package for the entry"
-        mechanism: "The hooks resolve alova and alova/client at runtime; /alova needs react and /alova-vue needs vue."
+        mechanism: "The hooks resolve alova and alova/client at runtime; /alova-react needs react, /alova-vue and /alova-generation/vue need vue, and /alova-generation needs neither."
         wrong_pattern: |
           pnpm add @pawover/kit-hooks
         correct_pattern: |
@@ -655,7 +655,7 @@ cross_references:
     reason: "Hooks are only available from /hooks/react, not the package root."
   - from: kit
     to: alova-hooks
-    reason: "Alova hooks require the alova peer plus react (/alova) or vue (/alova-vue); the framework-agnostic generation primitives need no peer."
+    reason: "Alova hooks require the alova peer plus react (/alova-react) or vue (/alova-vue, /alova-generation/vue); the framework-agnostic /alova-generation primitives need no peer."
   - from: kit
     to: eslint-preset
     reason: "The ESLint preset is a named export from its own subpath."
@@ -667,7 +667,7 @@ cross_references:
     reason: "TreeUtil accepts the TreeLike shapes defined by @pawover/kit-types."
   - from: react-hooks
     to: alova-hooks
-    reason: "Both live in @pawover/kit-hooks but use different subpaths; /react and /alova need the react peer, /alova-vue needs vue, /generation needs none."
+    reason: "Both live in @pawover/kit-hooks but use different subpaths; /react and /alova-react need the react peer, /alova-vue and /alova-generation/vue need vue, /alova-generation needs none."
 
 gaps:
   - skill: utils

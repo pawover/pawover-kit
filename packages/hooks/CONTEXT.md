@@ -4,6 +4,14 @@
 
 ## 词汇
 
+### 入口分层（alova-react / alova-vue / alova-generation）
+
+公共入口按「共享实现 / 框架入口」分层。`src/alova` 只放框架无关实现（代次、pagination fork、`hookOptions`、`createBeforeRequestMiddleware`、`types`），不提供公共入口。四个公共入口为 `alova-react`（React 三个 hook 与 `BeforeRequestHandler`）、`alova-vue`（Vue 三个 hook 与 `BeforeRequestHandler`，不含 `useRequestGeneration`）、`alova-generation`（`createRequestGeneration` 与 `Generation*` / `RequestGeneration` 类型，不依赖 `vue`）、`alova-generation/vue`（仅 `useRequestGeneration`）。旧入口 `/alova`、`/generation`、`/generation/vue` 已删除，无兼容别名。
+
+### 旧入口迁移（entry migration）
+
+`/alova` 迁移到 `/alova-react`，`/generation` 迁移到 `/alova-generation`，`/generation/vue` 迁移到 `/alova-generation/vue`；根包对应 `/hooks/alova-react`、`/hooks/alova-generation`、`/hooks/alova-generation/vue`。`alova-vue` 不再导出 `useRequestGeneration`。
+
 ### 请求代次（generation）
 
 一个单调递增的请求纪元。`RequestGeneration` 由 `createRequestGeneration()` 创建，或由 hook 默认自建。新任务开始时旧代次被作废；晚到的旧代次结果不再写状态、不触发回调。每次 hook / `track` / `run` 共用同一序号。
