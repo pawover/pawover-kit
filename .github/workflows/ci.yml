@@ -58,3 +58,5 @@ jobs:
 
       - name: Check package changes have changesets
         run: node scripts/verifyReleasePlan.ts
+        env:
+          PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}

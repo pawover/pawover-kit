@@ -1969,15 +1969,15 @@
       ]
     },
     "source:.github/workflows/ci.yml": {
-      "fingerprint": "be72d9560bb0ae4a1829e850d5cf6b68556eedb3525ff239965ea73372c66306",
+      "fingerprint": "b8ff4e9918046365b64a15477e318827912c0f071fb0fe69f126d97b0e5678e6",
       "snapshot": {
-        ".github/workflows/ci.yml": "99e9a14a3dac359006c2c7003659dd710e3aed63a2fe197fcb6e87b67a9c6d4d"
+        ".github/workflows/ci.yml": "e39653687eb9cc927573db447bc9614eb0532f915100dfb9b6dfd0e97ac3150d"
       },
-      "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
+      "head": "2a8f4f79354a1db4ab0e1fff57229e3e3cfe88ae",
       "outcome": "no-change",
-      "reason": "T11 workflow 改动：job 名、step 名、终端输出英文文案更新（由 T11 实施，T12 文档同步配套）。不涉及 skill 内容。",
+      "reason": "verifyReleasePlan 收紧 release-main 放行判据（base 与 head 仓库校验）并补对应单测、ci.yml 透传 PR_HEAD_REPO，属 CI 发布门禁修正，无 skill / planning 指导变化",
       "evidence": [
-        "T11 实施 workflow 改动，T12 文档同步配套"
+        "Changed: .github/workflows/ci.yml at 2a8f4f79354a1db4ab0e1fff57229e3e3cfe88ae"
       ]
     },
     "source:.github/workflows/release.yml": {
@@ -2054,15 +2054,15 @@
       ]
     },
     "source:scripts/verifyReleasePlan.ts": {
-      "fingerprint": "e648c0d733446861d2a2d30beffcdfd27a128f17e736ee96e51e968fa335371a",
+      "fingerprint": "2f2375eae318a48b09684593efbfde629a2b6b5027bf31f551d19fdfda749631",
       "snapshot": {
-        "scripts/verifyReleasePlan.ts": "8635c72c99e021133b1a1e25875859bfcc2d5077b1fc51d0a820ccc998392a07"
+        "scripts/verifyReleasePlan.ts": "2c228bde65fec751d0bd4cd2b971c3670acbd477c5ca32cc46dbb244743b2820"
       },
-      "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
+      "head": "2a8f4f79354a1db4ab0e1fff57229e3e3cfe88ae",
       "outcome": "no-change",
-      "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
+      "reason": "verifyReleasePlan 收紧 release-main 放行判据（base 与 head 仓库校验）并补对应单测、ci.yml 透传 PR_HEAD_REPO，属 CI 发布门禁修正，无 skill / planning 指导变化",
       "evidence": [
-        "Changed: scripts/verifyReleasePlan.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
+        "Changed: scripts/verifyReleasePlan.ts at 2a8f4f79354a1db4ab0e1fff57229e3e3cfe88ae"
       ]
     },
     "source:scripts/wait-ci-green.sh": {
@@ -6962,6 +6962,18 @@
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
       "evidence": [
         "Changed: .changeset/pre/hooks-entry-layout.md at 773f3b16df262e7d0a99b5e699b36d9c8b8282fc"
+      ]
+    },
+    "source:test/unit/utils/scripts/verifyReleasePlan.test.ts": {
+      "fingerprint": "2ecfaab435faa0526fc79b7a9afc03f4a70c0c8a57c6ca9f64f3b26aa347e786",
+      "snapshot": {
+        "test/unit/utils/scripts/verifyReleasePlan.test.ts": "232f52eb1e8919ebb430f05479a236a277cfde43bb0d954477ebff355ce8cccb"
+      },
+      "head": "2a8f4f79354a1db4ab0e1fff57229e3e3cfe88ae",
+      "outcome": "no-change",
+      "reason": "verifyReleasePlan 收紧 release-main 放行判据（base 与 head 仓库校验）并补对应单测、ci.yml 透传 PR_HEAD_REPO，属 CI 发布门禁修正，无 skill / planning 指导变化",
+      "evidence": [
+        "Changed: test/unit/utils/scripts/verifyReleasePlan.test.ts at 2a8f4f79354a1db4ab0e1fff57229e3e3cfe88ae"
       ]
     }
   }
