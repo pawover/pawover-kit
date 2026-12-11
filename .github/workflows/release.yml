@@ -98,6 +98,8 @@ jobs:
 
       - name: Prepare main branch reference
         run: |
+          # 基线缺失时 bumpRoot 回退当前根包基版本并告警，不阻断发布
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main || true
           if git show-ref --verify --quiet refs/remotes/origin/main; then
             git update-ref refs/heads/main refs/remotes/origin/main
           fi

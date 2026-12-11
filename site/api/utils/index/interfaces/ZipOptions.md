@@ -6,7 +6,7 @@
 
 # Interface: ZipOptions
 
-Defined in: [array/index.type.ts:7](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/index.type.ts#L7)
+Defined in: [array/index.type.ts:7](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/index.type.ts#L7)
 
 `ArrayUtil.zip` / `ArrayUtil.unzip` 的配置项
 - `truncate`: 为 `true` 时按最短数组截断
@@ -17,4 +17,4 @@ Defined in: [array/index.type.ts:7](https://github.com/pawover/pawover-kit/blob/
 
 > `optional` **truncate?**: `boolean`
 
-Defined in: [array/index.type.ts:8](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/index.type.ts#L8)
+Defined in: [array/index.type.ts:8](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/index.type.ts#L8)

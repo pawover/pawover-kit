@@ -1,7 +1,8 @@
 // @ts-nocheck
-import pawover from "@pawover/kit-eslint-rules";
+import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
-const preset = pawover({
+const preset = pawoverESLint({
+  javascript: true,
   typescript: {
     parserOptions: {
       tsconfigRootDir: import.meta.dirname,
@@ -9,7 +10,7 @@ const preset = pawover({
   },
   stylistic: true,
   antfu: true,
-  imports: true,
+  import: true,
   react: true,
 });
 
@@ -28,7 +29,7 @@ export default preset.append(
     files: ["**/*.{js,cjs,mjs,jsx,ts,tsx}"],
     rules: {
       "antfu/no-import-dist": 0,
-      "ts/no-explicit-any": 0,
+      "typescript/no-explicit-any": 0,
     },
   },
   {

@@ -1,22 +1,23 @@
-import pawover from "./config.ts";
+import { pawoverESLint } from "./config.ts";
 import { GLOB_EXCLUDE } from "./globExclude.ts";
 import { GLOB_JSX, GLOB_SOURCE, GLOB_TYPESCRIPT, GLOB_VUE } from "./globs.ts";
 
 export type {
-  ConfigLayer,
-  ConfigNames,
-  PawoverOptions,
-  PawoverUserConfig,
-  ReactOptions,
-  RuleMap,
-  RulesOverrideOptions,
-  StylisticOptions,
-  StylisticQuotes,
-  TypeScriptOptions,
-  VueNamingCasing,
-  VueOptions,
+  PawoverESLintConfigLayer,
+  PawoverESLintConfigNames,
+  PawoverESLintJavaScriptOptions,
+  PawoverESLintOptions,
+  PawoverESLintReactOptions,
+  PawoverESLintRuleMap,
+  PawoverESLintRulesOverrideOptions,
+  PawoverESLintStylisticOptions,
+  PawoverESLintStylisticQuotes,
+  PawoverESLintTypeScriptOptions,
+  PawoverESLintUserConfig,
+  PawoverESLintVueNamingCasing,
+  PawoverESLintVueOptions
 } from "./config.ts";
-export type { ReactCompilerPreset } from "./reactCompiler.ts";
+export type { PawoverESLintReactCompilerPreset } from "./reactCompiler.ts";
 
 /**
  * 规则严重级别（数字形式）
@@ -25,10 +26,12 @@ export type { ReactCompilerPreset } from "./reactCompiler.ts";
  *
  * @example
  * ```ts
- * const level: SeverityLevel = 2; // error
+ * import type { PawoverESLintSeverityLevel } from "@pawover/kit-eslint-rules";
+ *
+ * const level: PawoverESLintSeverityLevel = 2; // error
  * ```
  */
-export type SeverityLevel = 0 | 1 | 2;
+export type PawoverESLintSeverityLevel = 0 | 1 | 2;
 
 /**
  * 规则严重级别（名称形式）
@@ -37,10 +40,12 @@ export type SeverityLevel = 0 | 1 | 2;
  *
  * @example
  * ```ts
- * const name: SeverityName = "error";
+ * import type { PawoverESLintSeverityName } from "@pawover/kit-eslint-rules";
+ *
+ * const name: PawoverESLintSeverityName = "error";
  * ```
  */
-export type SeverityName = "off" | "warn" | "error";
+export type PawoverESLintSeverityName = "off" | "warn" | "error";
 
 /**
  * 规则严重级别
@@ -49,11 +54,13 @@ export type SeverityName = "off" | "warn" | "error";
  *
  * @example
  * ```ts
- * const a: Severity = 1;
- * const b: Severity = "off";
+ * import type { PawoverESLintSeverity } from "@pawover/kit-eslint-rules";
+ *
+ * const a: PawoverESLintSeverity = 1;
+ * const b: PawoverESLintSeverity = "off";
  * ```
  */
-export type Severity = SeverityName | SeverityLevel;
+export type PawoverESLintSeverity = PawoverESLintSeverityName | PawoverESLintSeverityLevel;
 
 /**
  * 规则配置
@@ -64,12 +71,16 @@ export type Severity = SeverityName | SeverityLevel;
  *
  * @example
  * ```ts
- * const a: RuleConfig = "error";
- * const b: RuleConfig<[boolean]> = [2, { allowProperties: true }];
+ * import type { PawoverESLintRuleConfig } from "@pawover/kit-eslint-rules";
+ *
+ * const a: PawoverESLintRuleConfig = "error";
+ * const b: PawoverESLintRuleConfig<[boolean]> = [2, true];
  * ```
  */
-export type RuleConfig<RuleOptions extends unknown[] = unknown[]> = Severity | [Severity, ...Partial<RuleOptions>];
+export type PawoverESLintRuleConfig<RuleOptions extends unknown[] = unknown[]> =
+  | PawoverESLintSeverity
+  | [PawoverESLintSeverity, ...Partial<RuleOptions>];
 
-export default pawover;
+export { pawoverESLint };
 
 export { GLOB_EXCLUDE, GLOB_JSX, GLOB_SOURCE, GLOB_TYPESCRIPT, GLOB_VUE };

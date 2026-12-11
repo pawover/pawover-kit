@@ -25,8 +25,8 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | `types`         | core      | `@pawover/kit-types`        | `AnyObject`, `PlainObject`, tree types, function types, `AdvancedRecord`, `ApiNameCheck`, React props, global entries                                                                                                | 4             |
 | `utils`         | core      | `@pawover/kit-utils`        | `ArrayUtil`, `StringUtil`, `ObjectUtil`, `TreeUtil`, `TypeUtil`, `ValidateUtil`, specialized classes                                                                                                                 | 6             |
 | `react-hooks`   | framework | `@pawover/kit-hooks`        | `useMount`, `useUnmount`, `useLatest`, `useResponsive`, `useTitle`                                                                                                                                                   | 4             |
-| `alova-hooks`   | framework | `@pawover/kit-hooks`        | `useAlovaRequest`, `useAlovaPagination`, `useAlovaWatcher`, lifecycle callbacks, `immediate` defaults                                                                                                                | 3             |
-| `eslint-preset` | core      | `@pawover/kit-eslint-rules` | Factory, group options, group/layer overrides, React Compiler switch, Vue parser, globs, style quick switches (`resolveStylisticShortcuts` / `resolveVueNamingShortcuts` / `mergeGroupOverrides` in `src/config.ts`) | 5             |
+| `alova-hooks`   | framework | `@pawover/kit-hooks`        | React `/alova-react` and Vue `/alova-vue` hooks, built-in request generations, explicit sharing, `track` / `ctx`, forked generation-aware pagination, `/alova-generation` primitives and the `/alova-generation/vue` helper, options timing, no `abortLast` | 9             |
+| `eslint-preset` | core      | `@pawover/kit-eslint-rules` | Factory, group options, `rules: false` switches, Vue parser switch, group/layer overrides, React Compiler switch, globs, style quick switches (`resolveStylisticShortcuts` / `resolveVueNamingShortcuts` / `mergeGroupOverrides` in `src/config.ts`) | 7             |
 | `zod-schemas`   | core      | `@pawover/kit-zod`          | Ids, scalar schemas, safe-int `int*` schemas, nullable variants, object records                                                                                                                                        | 4             |
 
 ## Failure mode inventory
@@ -37,8 +37,8 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | `types`         | 4     | Runtime import of a type-only package; required `TreeLike` children; global entries imported instead of configured; callback ref with `PropsWithRef`         |
 | `utils`         | 6     | `merge` matcher append assumption; rejected tree parent; `find` mutation; `isChineseID` checksum assumption; `MathUtil` subpath; static class instantiation  |
 | `react-hooks`   | 4     | Async `useMount` cleanup; SSR `useResponsive`; `useLatest` re-render assumption; multiple `useTitle` instances                                               |
-| `alova-hooks`   | 3     | Watcher `immediate`; pagination `onPageChange`; missing `alova` peer or `statesHook`                                                                         |
-| `eslint-preset` | 5     | `javascript` switch; factory `ignores`/`renamePlugins`; manual upstream plugins; React type-aware without TypeScript; quick switch precedence vs `overrides` |
+| `alova-hooks`   | 9     | Assuming default sharing; nesting inheriting a generation; calling `send` inside `track`; treating `ctx` as a transaction; expecting the raw `send` response or exposure callbacks; using `/alova-react` in Vue / Svelte / Solid; importing the internal middleware helper; passing `abortLast`; replacing Vue options per render |
+| `eslint-preset` | 7     | JavaScript rules default off; `rules: false` does not remove parsers; factory `ignores`/`renamePlugins`; manual upstream plugins; React type-aware without TypeScript; quick switch precedence vs `overrides` |
 | `zod-schemas`   | 4     | `AllowEmpty` naming; `id` domain; `empty` meaning; safe-int bound (`int*`)                                                                                   |
 
 ## Tensions and cross-references
@@ -70,21 +70,22 @@ non-obvious failure modes that are not visible from the type signatures alone.
   `SKILL.md`; `types` uses one reference for the ambient global entries;
   `eslint-preset` uses one reference for the full option and layer table.
 - Version claims: root `1.3.0-alpha.1`; `types` `0.1.0`; `utils` `1.0.1`;
-  `hooks` `0.0.9`; `eslint-rules` `0.2.0-alpha.1`; `zod` `0.0.4`.
+  `hooks` `0.1.1` (changeset target `0.2.0`); `eslint-rules` `0.2.0-alpha.1`; `zod` `0.0.4`.
 - Source evidence: package source, package manifests, `entry/`, `site/guide/`,
   `site/examples/`, unit tests under `test/unit/`, and type tests under
   `test/types/`.
 - Consequential decisions:
   - Split hooks into `react-hooks` and `alova-hooks` because they have different
-    peers, APIs, and developer tasks; `alova-hooks` is framework-agnostic and
-    takes its framework from the Alova instance's `statesHook`.
+    peers, APIs, and developer tasks. `alova-hooks` now has framework entries
+    (`/alova-react` for React, `/alova-vue` for Vue 3), a framework-agnostic
+    `/alova-generation` primitive entry, and a `/alova-generation/vue` helper
+    entry; Svelte and Solid are not supported.
   - Keep one `utils` skill instead of one per class; the classes are commonly
     used together and share static-class and nullish conventions.
-  - Document `createBeforeRequestMiddleware` as internal and direct consumers to
-    the public `onBeforeRequest` option; the package entry does not export the
-    helper.
-  - Document pagination with `update({ page })` because Alova 3.5.5 does not
-    expose `onPageChange`.
+  - Document `onBeforeRequest` as the public hook option and the middleware
+    helper as internal; the package entry does not export the helper.
+  - Document pagination with `update({ page })` because there is no
+    `onPageChange`; the hook is a generation-aware fork of Alova 3.5.5.
   - Treat `isChineseID` as a format/birthday check, not a checksum proof.
   - Document `useResponsive` as client-only because it reads `window.innerWidth`
     during render.
@@ -200,7 +201,7 @@ The skills reuse the repository's existing tests rather than duplicating them:
 | `types`         | `test/types/types/typesApi.test.type.ts`, `test/types/types/globalTypes.test.type.ts`, `test/scripts/globalTypes.ts` |
 | `utils`         | `test/unit/utils/*.test.ts`, `test/types/utils/utilsApi.test.type.ts`                                                |
 | `react-hooks`   | `test/unit/hooks/react/*.test.tsx`, `test/types/hooks/hooksReactApi.test.type.ts`                                    |
-| `alova-hooks`   | `test/unit/hooks/alova/*.test.ts(x)`                                                                                 |
+| `alova-hooks`   | `test/unit/hooks/alova-react/*.test.ts(x)`, `test/unit/hooks/alova-vue/*.test.ts`, `test/unit/hooks/generation/*.test.ts`, `test/unit/hooks/pagination/*.test.ts` |
 | `eslint-preset` | `test/unit/eslint-rules/eslintRules.test.ts`, `test/types/eslint-rules/eslintRulesApi.test.type.ts`                  |
 | `zod-schemas`   | `test/unit/zod/*.test.ts`, `test/types/zod/zodApi.test.type.ts`                                                      |
 
@@ -331,3 +332,63 @@ The skills reuse the repository's existing tests rather than duplicating them:
   files, the renamed `site/api/zod` pages, and both changesets have 0 pending.
 - Checks: `pnpm exec intent validate`, `pnpm check:changesets`,
   `pnpm check:skills`; unrelated pending items are reported separately.
+
+### 2026-12-09 — Alova hooks request generations (Spec #129, ticket #135)
+
+- Scope: documentation, skill, changeset, and intent records only. The
+  generation primitives, React/Vue hooks, forked pagination, and the new entries
+  were delivered by tickets #130–#134 and are the reviewed source evidence.
+- Guidance: `packages/hooks/skills/alova-hooks/SKILL.md` was rewritten around the
+  built-in request generation: `/alova` is React-only, `/alova-vue` is Vue 3,
+  `/generation` and `/generation/vue` hold the primitives; hooks are independent
+  by default and share only an explicitly passed `generation`, with no nesting
+  inheritance; `send()` returns `GenerationResult`; late responses skip state and
+  callbacks; `track` / `ctx.set` / `ctx.commit` are write gates, not
+  transactions; pagination is a generation-aware fork of Alova 3.5.5 with a
+  documented upgrade diff; the not-covered list names automatic sharing,
+  business error classification, prompts, snapshots, SSR, Vue 2 / Nuxt, and
+  network cancellation.
+- Review follow-up (D2 / D3 / D6): the skill now states React reads options
+  through `useLatest` while Vue reads them once at setup (pagination included)
+  with stable callbacks, documents the accepted decision to keep two runtimes
+  sharing only the generation runner, records that `abortLast` is removed from
+  the watcher / pagination public types and no longer aborts at runtime, and
+  corrects the five-key `hooks-metadata` shape plus the React JSDoc examples.
+- Records: `packages/hooks/CONTEXT.md` gained the generation glossary, and
+  `packages/hooks/docs/adr/0001-alova-hooks-generation.md` records the decisions.
+  `skills/kit/SKILL.md` and the README / AGENTS / site entry lists carry the four
+  entries and the React/Vue split. The changeset is `@pawover/kit-hooks` minor.
+- Version claims: `hooks` `0.1.1` before the changeset; target `0.2.0`. Root and
+  other packages unchanged.
+- Checks: `pnpm check:changesets`; `pnpm exec intent maintainer review --json`
+  and `check` after recording; see the ticket delivery record for exact output.
+
+### 2026-12-10 — Entry layout: alova-react / alova-vue / alova-generation (Spec #137, ticket #141)
+
+- Scope: documentation, skills, site, ADR, changeset, and intent records only.
+  The directory migration, four entries, five-key metadata, JSDoc rewrite, and
+  generic fixes were delivered by tickets #138–#140 and are the reviewed source
+  evidence.
+- Entry naming (supersedes ADR-0001's entry section, recorded in
+  `packages/hooks/docs/adr/0002-entry-layout-shared-alova.md`):
+  `/alova` → `/alova-react`, `/alova-vue` unchanged, `/generation` →
+  `/alova-generation`, `/generation/vue` → `/alova-generation/vue`. The old
+  three entries are removed with no aliases. `alova-vue` no longer exports
+  `useRequestGeneration`; the helper lives only in `alova-generation/vue`, and
+  `alova-generation` does not import `vue`.
+- Guidance: `packages/hooks/skills/alova-hooks/SKILL.md` and
+  `skills/kit/SKILL.md` list the four entries, peer split (`alova-generation`
+  needs neither `react` nor `vue`), and the migration path. `packages/hooks/
+  CONTEXT.md` gained entry-layout and migration terms. README / README.en /
+  AGENTS / `docs/agents/architecture.md` / `docs/agents/project-facts.md` and
+  the site guides, examples, and API pages use the new paths; `site/api/hooks/
+  alova/` was regenerated as `site/api/hooks/alova-react/` via `pnpm docs:gen`.
+- Records: `entry/hooks-metadata.json` five keys
+  `{alovaReact, alovaVue, alovaGeneration, alovaGenerationVue, react}`.
+  Changeset `.changeset/hooks-entry-layout.md` is `@pawover/kit-hooks` minor
+  (target `0.3.0-alpha.0`) and does not reference the root package.
+- Version claims: `hooks` `0.2.0-alpha.0`; target `0.3.0-alpha.0`.
+- Checks: `pnpm check:changesets`, `pnpm exec intent validate`, and
+  `pnpm exec intent maintainer review` / `check`; old live entry references are
+  cleared in the docs, skills, and site (historical ADR text and archived
+  `.changeset/pre/` excluded).

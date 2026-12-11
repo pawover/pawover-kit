@@ -6,6 +6,8 @@ const apiSidebar = [
   { text: "@pawover/kit-utils", link: "/api/utils" },
   { text: "@pawover/kit-hooks", link: "/api/hooks" },
   { text: "@pawover/kit-eslint-rules", link: "/api/eslint-rules" },
+  { text: "@pawover/kit-oxlint-rules", link: "/api/oxlint-rules" },
+  { text: "@pawover/kit-vite-plugins", link: "/api/vite-plugins" },
   { text: "@pawover/kit-zod", link: "/api/zod" },
 ];
 

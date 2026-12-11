@@ -1,0 +1,99 @@
+{
+  "name": "@pawover/kit-vite-plugins",
+  "author": {
+    "name": "pawover",
+    "email": "pawover@outlook.com",
+    "url": "https://github.com/pawover"
+  },
+  "description": "Vite plugins: CSS @layer order injection, asset type generation, and a naive-ui css-render layering runtime plugin",
+  "version": "0.1.0",
+  "type": "module",
+  "keywords": [
+    "pawover",
+    "pawover-kit-vite-plugins",
+    "tanstack-intent"
+  ],
+  "homepage": "https://github.com/pawover/pawover-kit/packages/vite-plugins#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pawover/pawover-kit.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.22.2"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./src/index.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./src/index.ts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./naive-ui-css-layer": {
+      "import": {
+        "types": "./src/naive-ui-css-layer/index.ts",
+        "default": "./dist/naive-ui-css-layer.js"
+      },
+      "require": {
+        "types": "./src/naive-ui-css-layer/index.ts",
+        "default": "./dist/naive-ui-css-layer.cjs"
+      }
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "import": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "require": {
+          "types": "./dist/index.d.cts",
+          "default": "./dist/index.cjs"
+        }
+      },
+      "./naive-ui-css-layer": {
+        "import": {
+          "types": "./dist/naive-ui-css-layer.d.ts",
+          "default": "./dist/naive-ui-css-layer.js"
+        },
+        "require": {
+          "types": "./dist/naive-ui-css-layer.d.cts",
+          "default": "./dist/naive-ui-css-layer.cjs"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build:source": "tsdown",
+    "package": "pnpm pack",
+    "public": "pnpm publish --access public --tag alpha",
+    "check:pack": "pnpm dlx @arethetypeswrong/cli --pack . --profile node16"
+  },
+  "devDependencies": {
+    "@pawover/kit-internal": "workspace:*",
+    "vite": "^8.0.13"
+  },
+  "peerDependencies": {
+    "vite": "^7 || ^8"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  }
+}

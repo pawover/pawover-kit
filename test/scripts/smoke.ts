@@ -4,6 +4,7 @@
  * Usage: node test/scripts/smoke.ts
  */
 
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -11,7 +12,13 @@ import { pathToFileURL } from "node:url";
 const root = resolve(import.meta.dirname, "../..");
 const require = createRequire(import.meta.url);
 
-const entries = [
+interface SmokeEntry {
+  name: string;
+  path: string;
+  namedExports?: string[];
+}
+
+const entries: SmokeEntry[] = [
   {
     name: "@pawover/kit/utils",
     path: resolve(root, "packages/utils/dist/index.js"),
@@ -29,12 +36,37 @@ const entries = [
     path: resolve(root, "packages/hooks/dist/react.js"),
   },
   {
-    name: "@pawover/kit/hooks/alova",
-    path: resolve(root, "packages/hooks/dist/alova.js"),
+    name: "@pawover/kit/hooks/alova-react",
+    path: resolve(root, "packages/hooks/dist/alova-react.js"),
+  },
+  {
+    name: "@pawover/kit/hooks/alova-generation",
+    path: resolve(root, "packages/hooks/dist/alova-generation.js"),
+  },
+  {
+    name: "@pawover/kit/hooks/alova-generation/vue",
+    path: resolve(root, "packages/hooks/dist/alova-generation-vue.js"),
+  },
+  {
+    name: "@pawover/kit/hooks/alova-vue",
+    path: resolve(root, "packages/hooks/dist/alova-vue.js"),
   },
   {
     name: "@pawover/kit/eslint-rules",
     path: resolve(root, "packages/eslint-rules/dist/index.js"),
+    namedExports: ["pawoverESLint", "GLOB_SOURCE"],
+  },
+  {
+    name: "@pawover/kit/oxlint-rules",
+    path: resolve(root, "packages/oxlint-rules/dist/index.js"),
+  },
+  {
+    name: "@pawover/kit/vite-plugins",
+    path: resolve(root, "packages/vite-plugins/dist/index.js"),
+  },
+  {
+    name: "@pawover/kit/vite-plugins/naive-ui-css-layer",
+    path: resolve(root, "packages/vite-plugins/dist/naive-ui-css-layer.js"),
   },
   {
     name: "@pawover/kit/types",
@@ -46,7 +78,7 @@ const entries = [
   },
 ];
 
-const cjsEntries = [
+const cjsEntries: SmokeEntry[] = [
   {
     name: "@pawover/kit/utils (cjs)",
     path: resolve(root, "packages/utils/dist/index.cjs"),
@@ -64,12 +96,37 @@ const cjsEntries = [
     path: resolve(root, "packages/hooks/dist/react.cjs"),
   },
   {
-    name: "@pawover/kit/hooks/alova (cjs)",
-    path: resolve(root, "packages/hooks/dist/alova.cjs"),
+    name: "@pawover/kit/hooks/alova-react (cjs)",
+    path: resolve(root, "packages/hooks/dist/alova-react.cjs"),
+  },
+  {
+    name: "@pawover/kit/hooks/alova-generation (cjs)",
+    path: resolve(root, "packages/hooks/dist/alova-generation.cjs"),
+  },
+  {
+    name: "@pawover/kit/hooks/alova-generation/vue (cjs)",
+    path: resolve(root, "packages/hooks/dist/alova-generation-vue.cjs"),
+  },
+  {
+    name: "@pawover/kit/hooks/alova-vue (cjs)",
+    path: resolve(root, "packages/hooks/dist/alova-vue.cjs"),
   },
   {
     name: "@pawover/kit/eslint-rules (cjs via require(esm))",
     path: resolve(root, "packages/eslint-rules/dist/index.js"),
+    namedExports: ["pawoverESLint", "GLOB_SOURCE"],
+  },
+  {
+    name: "@pawover/kit/oxlint-rules (cjs via require(esm))",
+    path: resolve(root, "packages/oxlint-rules/dist/index.js"),
+  },
+  {
+    name: "@pawover/kit/vite-plugins (cjs)",
+    path: resolve(root, "packages/vite-plugins/dist/index.cjs"),
+  },
+  {
+    name: "@pawover/kit/vite-plugins/naive-ui-css-layer (cjs)",
+    path: resolve(root, "packages/vite-plugins/dist/naive-ui-css-layer.cjs"),
   },
   {
     name: "@pawover/kit/types (cjs)",
@@ -90,6 +147,11 @@ for (const entry of entries) {
     if (Object.keys(mod).length === 0) {
       console.warn(`  ⚠ ${entry.name} — has no named exports`);
     }
+    const missing = (entry.namedExports ?? []).filter((name) => !(name in mod));
+    if (missing.length > 0) {
+      console.error(`  ✗ ${entry.name} — missing exports: ${missing.join(", ")}`);
+      failed = true;
+    }
   } catch (err) {
     console.error(`  ✗ ${entry.name} — FAILED: ${(err instanceof Error
       ? err.message
@@ -105,11 +167,27 @@ for (const entry of cjsEntries) {
     if (Object.keys(mod).length === 0) {
       console.warn(`  ⚠ ${entry.name} — has no named exports`);
     }
+    const missing = (entry.namedExports ?? []).filter((name) => !(name in mod));
+    if (missing.length > 0) {
+      console.error(`  ✗ ${entry.name} — missing exports: ${missing.join(", ")}`);
+      failed = true;
+    }
   } catch (err) {
     console.error(`  ✗ ${entry.name} — FAILED: ${(err instanceof Error
       ? err.message
       : String(err))}`);
     failed = true;
+  }
+}
+
+const VUE_IMPORT_PATTERN = /(?:from|require\s*\(|import\s*\()\s*["']vue["']/;
+for (const file of ["packages/hooks/dist/alova-generation.js", "packages/hooks/dist/alova-generation.cjs"]) {
+  const source = readFileSync(resolve(root, file), "utf8");
+  if (VUE_IMPORT_PATTERN.test(source)) {
+    console.error(`  ✗ ${file} — 不应导入 vue`);
+    failed = true;
+  } else {
+    console.log(`  ✓ ${file} — 未导入 vue`);
   }
 }
 

@@ -8,11 +8,11 @@
 
 > `const` **GLOB\_TYPESCRIPT**: `string`[]
 
-Defined in: [globs.ts:27](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/eslint-rules/src/globs.ts#L27)
+Defined in: [globs.ts:27](https://github.com/pawover/pawover-kit/blob/3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b/packages/eslint-rules/src/globs.ts#L27)
 
 TypeScript 源文件（ts / tsx）
 
-类型感知规则与 TypeScript parser 的默认作用范围；后置覆盖 `ts/*` 类型感知规则时应使用该常量限定 `files`。
+类型感知规则与 TypeScript parser 的默认作用范围；后置覆盖 `typescript/*` 类型感知规则时应使用该常量限定 `files`。
 
 ## Example
 

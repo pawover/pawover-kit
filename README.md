@@ -9,9 +9,9 @@
   [![Docs](https://img.shields.io/badge/docs-pawover--kit--docs-3B82F6.svg)](https://pawover.github.io/pawover-kit/)
 </div>
 
-> 一个基于 TypeScript 的开源工具包合集：类型工具、静态工具类、React / Alova Hooks、ESLint 规则集与 Zod Schema，开箱即用、类型完备。
+> 一个基于 TypeScript 的开源工具包合集：类型工具、静态工具类、React / Alova Hooks、ESLint / Oxlint 规则集、Vite 插件与 Zod Schema，开箱即用、类型完备。
 
-pawover-kit 是一个 pnpm 单体仓库（monorepo），由 5 个独立可发布的子包组成。根包 `@pawover/kit` 聚合重新导出所有子包，也可以按需单独安装使用。
+pawover-kit 是一个 pnpm 单体仓库（monorepo），由 7 个独立可发布的子包组成。根包 `@pawover/kit` 聚合重新导出所有子包，也可以按需单独安装使用。
 
 > 📚 **技术文档**：[https://pawover.github.io/pawover-kit/](https://pawover.github.io/pawover-kit/) —— 完整的 API 参考、指南与实战示例见文档站；本文档只保留最简介绍。
 
@@ -29,10 +29,12 @@ pawover-kit 是一个 pnpm 单体仓库（monorepo），由 5 个独立可发布
 | `@pawover/kit-utils` | 15+ 个静态工具类 | [![npm version](https://img.shields.io/npm/v/@pawover/kit-utils.svg)](https://www.npmjs.com/package/@pawover/kit-utils) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-utils.svg)](https://www.npmjs.com/package/@pawover/kit-utils) |
 | `@pawover/kit-hooks` | React + Alova Hooks | [![npm version](https://img.shields.io/npm/v/@pawover/kit-hooks.svg)](https://www.npmjs.com/package/@pawover/kit-hooks) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-hooks.svg)](https://www.npmjs.com/package/@pawover/kit-hooks) |
 | `@pawover/kit-eslint-rules` | ESLint 规则集（flat config） | [![npm version](https://img.shields.io/npm/v/@pawover/kit-eslint-rules.svg)](https://www.npmjs.com/package/@pawover/kit-eslint-rules) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-eslint-rules.svg)](https://www.npmjs.com/package/@pawover/kit-eslint-rules) |
+| `@pawover/kit-oxlint-rules` | Oxlint 纯原生预设（不加载 ESLint JS 插件） | [![npm version](https://img.shields.io/npm/v/@pawover/kit-oxlint-rules.svg)](https://www.npmjs.com/package/@pawover/kit-oxlint-rules) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-oxlint-rules.svg)](https://www.npmjs.com/package/@pawover/kit-oxlint-rules) |
+| `@pawover/kit-vite-plugins` | Vite 插件：层序注入与资源类型生成、Naive UI 样式分层 | [![npm version](https://img.shields.io/npm/v/@pawover/kit-vite-plugins.svg)](https://www.npmjs.com/package/@pawover/kit-vite-plugins) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-vite-plugins.svg)](https://www.npmjs.com/package/@pawover/kit-vite-plugins) |
 | `@pawover/kit-zod` | Zod v4 校验器 | [![npm version](https://img.shields.io/npm/v/@pawover/kit-zod.svg)](https://www.npmjs.com/package/@pawover/kit-zod) | [![npm downloads](https://img.shields.io/npm/dm/@pawover/kit-zod.svg)](https://www.npmjs.com/package/@pawover/kit-zod) |
 
 <blockquote style="background: rgba(9, 105, 218, 0.05); border-left: 4px solid #0969da; border-radius: 6px; padding: 12px 16px;">
-  <b>📝 注意</b>：<code>@pawover/kit-hooks</code> 的根导出为空，请始终从 <code>@pawover/kit/hooks/react</code> 或 <code>@pawover/kit/hooks/alova</code> 子路径导入。
+  <b>📝 注意</b>：<code>@pawover/kit-hooks</code> 的根导出为空，请始终从 <code>@pawover/kit/hooks/react</code>、<code>@pawover/kit/hooks/alova-react</code>（React）、<code>@pawover/kit/hooks/alova-vue</code>（Vue）、<code>@pawover/kit/hooks/alova-generation</code>（请求代次原语）或 <code>@pawover/kit/hooks/alova-generation/vue</code>（Vue 代次 helper）子路径导入。
 </blockquote>
 
 ## 安装
@@ -50,11 +52,13 @@ pnpm add @pawover/kit-types
 pnpm add @pawover/kit-utils
 pnpm add @pawover/kit-hooks
 pnpm add @pawover/kit-eslint-rules
+pnpm add @pawover/kit-oxlint-rules
+pnpm add @pawover/kit-vite-plugins
 pnpm add @pawover/kit-zod
 ```
 
 <blockquote style="background: rgba(191, 135, 16, 0.05); border-left: 4px solid #bf870f; border-radius: 6px; padding: 12px 16px;">
-  <b>⚠️ 警告</b>：<code>alova</code>、<code>mathjs</code>、<code>react</code>、<code>vite</code>、<code>zod</code> 为可选 peer 依赖：使用对应功能前需自行安装（如使用 <code>@pawover/kit/hooks/alova</code> 需要 <code>alova</code> 与 <code>react</code>）。
+  <b>⚠️ 警告</b>：<code>alova</code>、<code>mathjs</code>、<code>react</code>、<code>vue</code>、<code>vite</code>、<code>zod</code> 为可选 peer 依赖：使用对应功能前需自行安装（如 <code>@pawover/kit/hooks/alova-react</code> 需要 <code>alova</code> 与 <code>react</code>，<code>@pawover/kit/hooks/alova-vue</code> 需要 <code>alova</code> 与 <code>vue</code>；<code>@pawover/kit/hooks/alova-generation</code> 不依赖框架）。
 </blockquote>
 
 ## 快速开始
@@ -62,9 +66,12 @@ pnpm add @pawover/kit-zod
 ```ts
 import { TypeUtil } from "@pawover/kit/utils";
 import { useMount } from "@pawover/kit/hooks/react";
-import { useAlovaRequest } from "@pawover/kit/hooks/alova";
+import { useAlovaRequest } from "@pawover/kit/hooks/alova-react";
 import type { AnyObject } from "@pawover/kit/types";
-import pawover from "@pawover/kit/eslint-rules";
+import { pawoverESLint } from "@pawover/kit/eslint-rules";
+import { generateOxlintConfig } from "@pawover/kit/oxlint-rules";
+import { createPluginCssLayerOrder } from "@pawover/kit/vite-plugins";
+import { installNaiveUiCssLayer } from "@pawover/kit/vite-plugins/naive-ui-css-layer";
 import { id } from "@pawover/kit/zod";
 
 // 类型工具
@@ -79,11 +86,22 @@ useMount(() => {
 });
 
 // ESLint flat config 预设（自包含）
-export default pawover({ typescript: true });
+export default pawoverESLint({ javascript: true, typescript: true });
+
+// Oxlint 纯原生预设（生成带 $schema 的 .oxlintrc.json）
+generateOxlintConfig({ javascript: true, typescript: true });
+
+// Vite 插件：把层序声明内联进 HTML head
+createPluginCssLayerOrder({ cssFile: "src/styles/index.css", requiredLayers: ["vendor", "utilities"] });
+
+// 样式分层运行时（浏览器侧，从子路径导入）
+installNaiveUiCssLayer({ layerName: "vendor" });
 
 // Zod Schema
 id.parse("abc"); // "abc"
 ```
+
+> Oxlint 预设与 ESLint 预设的差异、14 组选项与关闭语义见 [site/api/oxlint-rules.md](site/api/oxlint-rules.md)；type-aware 检查需安装 `tsrs` 或 `oxlint-tsgolint`，见 [type-aware 后端说明](site/api/oxlint-rules.md)。
 
 ## 环境要求
 
@@ -102,7 +120,7 @@ pnpm install
 
 | 命令 | 说明 |
 | :--- | :--- |
-| `pnpm test` | vitest 全量运行（814 条测试 / 31 个文件，node + jsdom 双环境） |
+| `pnpm test` | vitest 全量运行（1340 条测试 / 43 个文件，node + jsdom 双环境） |
 | `pnpm test:types` | 测试文件的类型检查 |
 | `pnpm test:ci` | 完整 CI 流程：类型检查 → 测试 → 构建 → 冒烟 → pack 检查 |
 | `pnpm build` | turbo 构建全部子包（tsdown 生成 ESM/CJS 双格式与类型声明） |
@@ -144,5 +162,5 @@ tsdown (build:source) → metadata 提取 (build:metadata) → turbo build
 ```
 
 - **tsdown** 负责打包与类型声明生成
-- **syncEntry.ts**（根 postbuild）读取 utils / hooks 的 dist 导出名，生成 `entry/metadata.json` 与 `entry/hooks-metadata.json`
+- **syncEntry.ts**（根 postbuild）读取 utils / hooks 的 dist 导出名，生成 `entry/metadata.json` 与 `entry/hooks-metadata.json`（五键 `{alovaReact, alovaVue, alovaGeneration, alovaGenerationVue, react}`）
 - 仓库内测试（`test:types` / vitest）经 tsconfig `paths` 与 `resolve.alias` 直查源码，改源码无需先构建

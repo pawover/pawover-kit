@@ -57,10 +57,10 @@ skills:
       - mistake: "Expect the root entry to export zod, eslint, or types"
         mechanism: "The root `.` entry only re-exports @pawover/kit-utils; other capabilities are subpaths."
         wrong_pattern: |
-          import { id, pawover } from "@pawover/kit";
+          import { id, pawoverESLint } from "@pawover/kit";
         correct_pattern: |
           import { id } from "@pawover/kit/zod";
-          import pawover from "@pawover/kit/eslint-rules";
+          import { pawoverESLint } from "@pawover/kit/eslint-rules";
         source: "entry/index.d.ts; package.json"
         priority: HIGH
         status: active
@@ -77,12 +77,12 @@ skills:
         status: active
         skills: [kit]
       - mistake: "Forget an optional peer dependency"
-        mechanism: "The feature fails when the corresponding module resolves alova, the framework package for its statesHook (react, vue, ...), mathjs, vite, or zod."
+        mechanism: "The feature fails when the corresponding module resolves alova plus react for /hooks/alova-react or alova plus vue for /hooks/alova-vue, mathjs, vite, or zod."
         wrong_pattern: |
           pnpm add @pawover/kit
         correct_pattern: |
-          pnpm add @pawover/kit alova
-          # hooks/alova also needs the framework package matching createAlova's statesHook
+          pnpm add @pawover/kit alova react  # /hooks/alova-react (React)
+          pnpm add @pawover/kit alova vue    # /hooks/alova-vue (Vue)
         source: "package.json peerDependencies; site/guide/installation.md"
         priority: HIGH
         status: active
@@ -339,10 +339,10 @@ skills:
         status: active
         skills: [react-hooks]
 
-  - name: "Alova request hooks"
+  - name: "Alova request hooks and request generations"
     slug: alova-hooks
     domain: hooks
-    description: "Wrap Alova request, pagination, and watcher hooks with lifecycle callbacks; framework-agnostic, driven by the Alova instance's statesHook."
+    description: "Alova hooks with built-in request generations: /alova-react for React, /alova-vue for Vue 3, framework-agnostic /alova-generation primitives, and the /alova-generation/vue helper. Hooks are independent by default and share only an explicitly passed generation; pagination is a generation-aware fork."
     type: framework
     framework: Alova
     packages:
@@ -351,13 +351,19 @@ skills:
       - "useAlovaRequest"
       - "useAlovaPagination"
       - "useAlovaWatcher"
-      - "onBeforeRequest / onSuccess / onError / onComplete"
+      - "useRequestGeneration"
+      - "createRequestGeneration / generation.track / ctx.set / ctx.commit"
+      - "GenerationResult (stale, value)"
+      - "onBeforeRequest / onSuccess / onError / onComplete in hookOptions"
       - "immediate defaults"
-      - "pagination update"
-      - "statesHook (ReactHook / VueHook / SvelteHook / SolidHook)"
+      - "default independent generations and explicit sharing"
+      - "options timing (React useLatest vs Vue setup capture)"
+      - "no abortLast; explicit abort() / invalidate()"
     tasks:
-      - "Send an Alova request from a React, Vue, Svelte, or Solid component with lifecycle callbacks"
-      - "Add pagination state to an Alova method handler"
+      - "Send an Alova request from React (/alova-react) or Vue 3 (/alova-vue) with a built-in generation"
+      - "Share one generation across hooks, components, or async tasks explicitly"
+      - "Run multi-request async work with generation.track and ctx writes"
+      - "Add generation-aware pagination state to an Alova method handler"
       - "Re-run a request when watched state changes"
     failure_modes:
       - mistake: "Expect useAlovaWatcher to fetch immediately"
@@ -366,28 +372,104 @@ skills:
           useAlovaWatcher(method, [keyword]);
         correct_pattern: |
           useAlovaWatcher(method, [keyword], { immediate: true });
-        source: "packages/hooks/src/alova/useAlovaWatcher.ts"
+        source: "packages/hooks/src/alova-react/useAlovaWatcher.ts"
         priority: HIGH
         status: active
         skills: [alova-hooks]
+      - mistake: "Assume hooks or nested components share a generation by default"
+        mechanism: "Each hook creates its own generation unless the same generation object is passed explicitly; nesting does not inherit."
+        wrong_pattern: |
+          const a = useAlovaRequest(api.A);
+          const b = useAlovaRequest(api.B); // expect mutual invalidation
+        correct_pattern: |
+          const generation = useRequestGeneration();
+          const a = useAlovaRequest(api.A, { generation });
+          const b = useAlovaRequest(api.B, { generation });
+        source: "packages/hooks/src/alova/hookOptions.ts; packages/hooks/src/alova/generation"
+        priority: CRITICAL
+        status: active
+        skills: [alova-hooks]
+      - mistake: "Call the same generation's send inside track"
+        mechanism: "send starts a new epoch, invalidating the running track task."
+        wrong_pattern: |
+          await generation.track(async () => { await sameHook.send(); });
+        correct_pattern: |
+          await generation.track(async () => { await method.send(); });
+        source: "packages/hooks/src/alova/generation/runner.ts"
+        priority: HIGH
+        status: active
+        skills: [alova-hooks]
+      - mistake: "Treat ctx.set / ctx.commit as a transaction"
+        mechanism: "They only gate whether a write runs while current; a later invalidation does not roll back earlier writes."
+        wrong_pattern: |
+          ctx.set(list, next); // assume rollback after invalidate()
+        correct_pattern: |
+          if (ctx.isCurrent()) ctx.set(list, next);
+        source: "packages/hooks/src/alova/generation/types.ts"
+        priority: HIGH
+        status: active
+        skills: [alova-hooks]
+      - mistake: "Expect send() to resolve the raw response or callbacks on the exposure"
+        mechanism: "send resolves GenerationResult, and onSuccess / onError / onComplete live only in hookOptions."
+        wrong_pattern: |
+          const response = await send();
+          const { onSuccess } = useAlovaRequest(method);
+        correct_pattern: |
+          const result = await send();
+          useAlovaRequest(method, { onSuccess });
+        source: "packages/hooks/src/alova-react/useAlovaRequest.ts"
+        priority: CRITICAL
+        status: active
+        skills: [alova-hooks]
       - mistake: "Call onPageChange on the pagination exposure"
-        mechanism: "Alova 3.5.5 exposes page/pageSize plus update, not onPageChange."
+        mechanism: "The forked pagination exposes page/pageSize plus update, not onPageChange."
         wrong_pattern: |
           const { onPageChange } = useAlovaPagination(handler);
         correct_pattern: |
           const { page, update } = useAlovaPagination(handler);
           update({ page: page + 1 });
-        source: "packages/hooks/src/alova/useAlovaPagination.ts; alova usePagination types"
+        source: "packages/hooks/src/alova/pagination/createPaginationCore.ts"
         priority: HIGH
         status: active
         skills: [alova-hooks]
-      - mistake: "Forget the alova peer or the framework adapter for the chosen statesHook"
-        mechanism: "The hooks resolve alova and alova/client at runtime; the framework package is resolved by the adapter imported into createAlova."
+      - mistake: "Use /alova-react in Vue or Svelte / Solid"
+        mechanism: "/alova-react is React-only; Vue uses /alova-vue and /alova-generation/vue, and Svelte / Solid have no adapter in this version."
+        wrong_pattern: |
+          import { useAlovaRequest } from "@pawover/kit-hooks/alova-react"; // in Vue
+        correct_pattern: |
+          import { useAlovaRequest } from "@pawover/kit-hooks/alova-vue";
+        source: "packages/hooks/package.json; packages/hooks/src/alova-vue"
+        priority: CRITICAL
+        status: active
+        skills: [alova-hooks, kit]
+      - mistake: "Pass abortLast to a watcher or pagination hook"
+        mechanism: "abortLast is typed never and removed from the public option types; the runtime ignores a JS-bypassed value and does not abort automatically."
+        wrong_pattern: |
+          useAlovaWatcher(method, [keyword], { abortLast: true });
+        correct_pattern: |
+          const { abort } = useAlovaWatcher(method, [keyword]);
+          await abort();
+        source: "packages/hooks/src/alova-react/useAlovaWatcher.ts; packages/hooks/src/alova/pagination/types.ts"
+        priority: HIGH
+        status: active
+        skills: [alova-hooks]
+      - mistake: "Replace Vue callback options on every render"
+        mechanism: "Vue reads hookOptions once at setup, pagination included; callbacks must be stable references and dynamic values are read inside them."
+        wrong_pattern: |
+          useAlovaRequest(method, { onSuccess: (event) => setList(event.data) });
+        correct_pattern: |
+          useAlovaRequest(method, { onSuccess: () => { setList(listSource.value); } });
+        source: "packages/hooks/src/alova-vue/useAlovaRequestRuntime.ts"
+        priority: MEDIUM
+        status: active
+        skills: [alova-hooks]
+      - mistake: "Forget the alova peer or the framework package for the entry"
+        mechanism: "The hooks resolve alova and alova/client at runtime; /alova-react needs react, /alova-vue and /alova-generation/vue need vue, and /alova-generation needs neither."
         wrong_pattern: |
           pnpm add @pawover/kit-hooks
         correct_pattern: |
-          pnpm add @pawover/kit-hooks alova
-          # then, per framework: react + ReactHook, vue + VueHook, ...
+          pnpm add @pawover/kit-hooks alova react  # React
+          pnpm add @pawover/kit-hooks alova vue    # Vue
         source: "packages/hooks/package.json; packages/hooks/src/alova"
         priority: CRITICAL
         status: active
@@ -396,42 +478,54 @@ skills:
   - name: "Configure ESLint flat config"
     slug: eslint-preset
     domain: eslint
-    description: "Use the self-contained pawover preset, enable groups, override rules, and handle React Compiler rules."
+    description: "Use the self-contained pawoverESLint preset, enable groups, toggle rules and parsers, override rules, and handle React Compiler rules."
     type: core
     packages:
       - "@pawover/kit-eslint-rules"
     covers:
-      - "pawover factory"
+      - "pawoverESLint factory"
       - "Group options"
+      - "rules: false switches"
       - "Group and layer overrides"
       - "React Compiler switch"
-      - "Vue parser"
+      - "Vue parser switch"
       - "Glob constants"
       - "Composer operations"
       - "Style quick switches (stylistic quotes/semi, vue naming/templateNaming/attributeNaming/eventNaming)"
       - "extraFileExtensions case-sensitive de-duplication"
     tasks:
       - "Create an ESLint flat config for TypeScript and React"
+      - "Keep parsers while turning off rule layers"
       - "Override rules per group or per layer"
       - "Configure React Compiler and Vue linting"
       - "Apply stylistic or vue naming shortcuts with the documented precedence"
     failure_modes:
-      - mistake: "Pass javascript: true as a switch"
-        mechanism: "The JavaScript group is always enabled and only accepts overrides."
+      - mistake: "Expect JavaScript rules without enabling javascript"
+        mechanism: "javascript rules are opt-in; only the parser layer exists by default."
         wrong_pattern: |
-          pawover({ javascript: true });
+          pawoverESLint();
         correct_pattern: |
-          pawover({ javascript: { overrides: { "no-console": "error" } } });
+          pawoverESLint({ javascript: true });
         source: "packages/eslint-rules/src/config.ts"
         priority: MEDIUM
+        status: active
+        skills: [eslint-preset]
+      - mistake: "Expect rules: false to remove a parser"
+        mechanism: "rules: false only skips the rules layer; use javascript.parser: false or vue.parser: false to remove parsing."
+        wrong_pattern: |
+          pawoverESLint({ typescript: { rules: false } }); // expecting no TS parser
+        correct_pattern: |
+          pawoverESLint({ javascript: { parser: false }, vue: { parser: false } });
+        source: "packages/eslint-rules/src/config.ts"
+        priority: HIGH
         status: active
         skills: [eslint-preset]
       - mistake: "Pass ignores or renamePlugins to the factory"
         mechanism: "Those are composer concerns, not factory options."
         wrong_pattern: |
-          pawover({ ignores: ["dist/**"] });
+          pawoverESLint({ ignores: ["dist/**"] });
         correct_pattern: |
-          pawover({ typescript: true }).append({ ignores: ["dist/**"] });
+          pawoverESLint({ typescript: true }).append({ ignores: ["dist/**"] });
         source: "packages/eslint-rules/src/config.ts"
         priority: HIGH
         status: active
@@ -449,9 +543,9 @@ skills:
       - mistake: "Expect React type-aware rules without TypeScript"
         mechanism: "The React group disables type-aware rules unless typescript is enabled."
         wrong_pattern: |
-          pawover({ react: true });
+          pawoverESLint({ react: true });
         correct_pattern: |
-          pawover({ typescript: true, react: true });
+          pawoverESLint({ typescript: true, react: true });
         source: "packages/eslint-rules/src/config.ts"
         priority: HIGH
         status: active
@@ -459,10 +553,10 @@ skills:
       - mistake: "Expect a style quick switch to beat an explicit override"
         mechanism: "`resolveStylisticShortcuts` / `resolveVueNamingShortcuts` feed `mergeGroupOverrides`; `overrides` is merged last and wins over every shortcut key."
         wrong_pattern: |
-          pawover({ stylistic: { quotes: "single", overrides: { "stylistic/quotes": ["error", "prefer-double"] } } });
+          pawoverESLint({ stylistic: { quotes: "single", overrides: { "stylistic/quotes": ["error", "prefer-double"] } } });
           // expecting prefer-single from the shortcut
         correct_pattern: |
-          pawover({ stylistic: { quotes: "single" } });
+          pawoverESLint({ stylistic: { quotes: "single" } });
           // or, to override, drop the shortcut and drive the rule from overrides
         source: "packages/eslint-rules/src/config.ts (resolveStylisticShortcuts, resolveVueNamingShortcuts, mergeGroupOverrides)"
         priority: MEDIUM
@@ -561,10 +655,10 @@ cross_references:
     reason: "Hooks are only available from /hooks/react, not the package root."
   - from: kit
     to: alova-hooks
-    reason: "Alova hooks require the alova peer; the UI framework comes from the Alova instance's statesHook."
+    reason: "Alova hooks require the alova peer plus react (/alova-react) or vue (/alova-vue, /alova-generation/vue); the framework-agnostic /alova-generation primitives need no peer."
   - from: kit
     to: eslint-preset
-    reason: "The ESLint preset is a default export from its own subpath."
+    reason: "The ESLint preset is a named export from its own subpath."
   - from: kit
     to: zod-schemas
     reason: "Zod schemas are exposed from /zod and require the zod peer."
@@ -573,7 +667,7 @@ cross_references:
     reason: "TreeUtil accepts the TreeLike shapes defined by @pawover/kit-types."
   - from: react-hooks
     to: alova-hooks
-    reason: "Both live in @pawover/kit-hooks but use different subpaths; only /react needs the react peer."
+    reason: "Both live in @pawover/kit-hooks but use different subpaths; /react and /alova-react need the react peer, /alova-vue and /alova-generation/vue need vue, /alova-generation needs none."
 
 gaps:
   - skill: utils

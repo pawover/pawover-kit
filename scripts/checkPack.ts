@@ -3,7 +3,7 @@
  * 参考 Nuxt 的 scripts/test-attw.ts：绕开 atw `--pack` 内部调用 `npm pack` 的坑
  * （npm 读不懂 pnpm 的 workspace: 协议，在 monorepo 中不稳定），改为：
  * `pnpm pack`（pnpm 原生处理 workspace 协议）→ atw 直查生成的 tgz → 清理临时目录。
- * 覆盖根包 + 5 个子包；额外校验：exports 声明的每个目标文件必须存在于 tgz 内
+ * 覆盖根包 + 6 个子包；额外校验：exports 声明的每个目标文件必须存在于 tgz 内
  * （防止指向未打包的 src / 失效的 metadata.json 等）；attw（node16 profile）
  * 对全部 tarball 逐一检查类型解析。
  * 用法：pnpm check:pack
@@ -21,12 +21,14 @@ const root = resolve(import.meta.dirname, "..");
  * attw 规则忽略表（按包名）。
  * - eslint-rules：单 ESM 产物（依赖链含 ESM-only 插件），require 条件经 Node 的 require(esm)（>= 22.12）可达；
  *   attw 的 cjs-resolves-to-esm 判定与 Node 实际行为不符，故忽略（依据见 ADR-0008）。
+ * - oxlint-rules：同为单 ESM 产物，require 条件经 require(esm) 可达，忽略原因同上。
  * - kit / kit-types：`./types/global`（及 `./global`、`./react/global`）为 type-only 子路径（仅 types 条件、
  *   无运行时产物）；attw 在 CJS 模式会把 types 条件的类型解析视作 runtime 解析、误报 cjs-resolves-to-esm。
  *   真实 CJS require 该路径因无匹配条件而失败属预期设计，类型消费经 tsconfig types 不经此解析（见 ADR-0009）。
  */
 const ATTW_IGNORED_RULES: Record<string, string[]> = {
   "@pawover/kit-eslint-rules": ["cjs-resolves-to-esm"],
+  "@pawover/kit-oxlint-rules": ["cjs-resolves-to-esm"],
   "@pawover/kit": ["cjs-resolves-to-esm"],
   "@pawover/kit-types": ["cjs-resolves-to-esm"],
 };

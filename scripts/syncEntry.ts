@@ -25,11 +25,20 @@ async function writeJson (relativePath: string, data: unknown): Promise<void> {
 
 async function main () {
   const utilsExports = await collectKeys("packages/utils/dist/index.js");
-  const hooksAlovaExports = await collectKeys("packages/hooks/dist/alova.js");
+  const hooksAlovaReactExports = await collectKeys("packages/hooks/dist/alova-react.js");
   const hooksReactExports = await collectKeys("packages/hooks/dist/react.js");
+  const hooksAlovaGenerationExports = await collectKeys("packages/hooks/dist/alova-generation.js");
+  const hooksAlovaGenerationVueExports = await collectKeys("packages/hooks/dist/alova-generation-vue.js");
+  const hooksAlovaVueExports = await collectKeys("packages/hooks/dist/alova-vue.js");
 
   await writeJson("entry/metadata.json", utilsExports);
-  await writeJson("entry/hooks-metadata.json", { alova: hooksAlovaExports, react: hooksReactExports });
+  await writeJson("entry/hooks-metadata.json", {
+    alovaReact: hooksAlovaReactExports,
+    alovaVue: hooksAlovaVueExports,
+    alovaGeneration: hooksAlovaGenerationExports,
+    alovaGenerationVue: hooksAlovaGenerationVueExports,
+    react: hooksReactExports,
+  });
   console.log("✔ entry/metadata.json 已生成");
   console.log("✔ entry/hooks-metadata.json 已生成");
 }

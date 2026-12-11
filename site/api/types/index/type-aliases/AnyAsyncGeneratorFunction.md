@@ -8,7 +8,7 @@
 
 > **AnyAsyncGeneratorFunction**\<`P`, `T`, `R`, `N`\> = (...`args`) => `AsyncGenerator`\<`T`, `R`, `N`\>
 
-Defined in: [base.ts:175](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/types/src/base.ts#L175)
+Defined in: [base.ts:175](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/types/src/base.ts#L175)
 
 描述异步生成器函数类型
 

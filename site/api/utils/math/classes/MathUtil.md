@@ -6,7 +6,7 @@
 
 # Class: MathUtil
 
-Defined in: [math/mathUtil.ts:9](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/math/mathUtil.ts#L9)
+Defined in: [math/mathUtil.ts:22](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/math/mathUtil.ts#L22)
 
 数学工具类
 - 基于 [`mathjs`](https://mathjs.org)
@@ -23,13 +23,57 @@ Defined in: [math/mathUtil.ts:9](https://github.com/pawover/pawover-kit/blob/c99
 
 ## Methods
 
+### fromPercent()
+
+> `static` **fromPercent**(`value`, `precision?`): `number` \| `null`
+
+Defined in: [math/mathUtil.ts:157](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/math/mathUtil.ts#L157)
+
+将百分数转换为小数
+- 计算 `Number((value / 100).toFixed(precision))`，消除浮点尾巴
+- `null` / `undefined` / `NaN` / `±Infinity` 返回 `null`
+
+#### Parameters
+
+##### value
+
+`number` \| `null` \| `undefined`
+
+待换算的百分数
+
+##### precision?
+
+`number` = `6`
+
+结果小数位数，默认 `6`；负数取 `0`，超过 `20` 取 `20`，`NaN` 回退默认值
+
+#### Returns
+
+`number` \| `null`
+
+小数；空值返回 `null`
+
+#### Example
+
+```ts
+MathUtil.fromPercent(25); // 0.25
+MathUtil.fromPercent(33.3333); // 0.333333
+MathUtil.fromPercent(33.3333333, 4); // 0.3333
+MathUtil.fromPercent(null); // null
+```
+
+***
+
 ### toBignumber()
 
 > `static` **toBignumber**(`mathJsInstance`, `value`, `fallback?`): `BigNumber`
 
-Defined in: [math/mathUtil.ts:24](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/math/mathUtil.ts#L24)
+Defined in: [math/mathUtil.ts:43](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/math/mathUtil.ts#L43)
 
 将任意类型的值转换为 `math.bignumber`
+- 数字与纯数值字符串直接交给 `bignumber`，避免科学计数法被 `StringUtil.toNumber` 剥掉量级
+- 字符串先去掉首尾空白再匹配，带空白的科学计数法同样保真
+- 含货币符号、千分位等脏文本仍先经 `StringUtil.toNumber` 抽数
 
 #### Parameters
 
@@ -63,6 +107,9 @@ mathJs 实例
 import { create, all } from "mathjs";
 const math = create(all);
 MathUtil.toBignumber(math, "0.1");
+MathUtil.toBignumber(math, "1e-7");
+MathUtil.toBignumber(math, " 1e-7 ");
+MathUtil.toBignumber(math, "$1,234.56");
 ```
 
 ***
@@ -73,7 +120,7 @@ MathUtil.toBignumber(math, "0.1");
 
 > `static` **toDecimal**(`mathJsInstance`, `value`, `precision?`, `isFormat?`): `string`
 
-Defined in: [math/mathUtil.ts:55](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/math/mathUtil.ts#L55)
+Defined in: [math/mathUtil.ts:86](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/math/mathUtil.ts#L86)
 
 将任意类型的值转换为十进制数字字符串
 
@@ -123,7 +170,7 @@ MathUtil.toDecimal(math, 0.12345, 2, false); // BigNumber(0.12345)
 
 > `static` **toDecimal**(`mathJsInstance`, `value`, `precision?`, `isFormat?`): `BigNumber`
 
-Defined in: [math/mathUtil.ts:56](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/math/mathUtil.ts#L56)
+Defined in: [math/mathUtil.ts:87](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/math/mathUtil.ts#L87)
 
 将任意类型的值转换为十进制数字字符串
 
@@ -175,7 +222,7 @@ MathUtil.toDecimal(math, 0.12345, 2, false); // BigNumber(0.12345)
 
 > `static` **toEvaluate**(`mathJsInstance`, `expr`, `scope?`): `string`
 
-Defined in: [math/mathUtil.ts:80](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/math/mathUtil.ts#L80)
+Defined in: [math/mathUtil.ts:111](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/math/mathUtil.ts#L111)
 
 数学表达式求值
 
@@ -212,4 +259,45 @@ mathJs 实例
 
 ```ts
 MathUtil.toEvaluate(math, "a + b", { a: 1, b: 2 }); // "3"
+```
+
+***
+
+### toPercent()
+
+> `static` **toPercent**(`value`, `precision?`): `number` \| `null`
+
+Defined in: [math/mathUtil.ts:133](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/math/mathUtil.ts#L133)
+
+将小数转换为百分数
+- 计算 `Number((value * 100).toFixed(precision))`，消除浮点尾巴
+- `null` / `undefined` / `NaN` / `±Infinity` 返回 `null`
+
+#### Parameters
+
+##### value
+
+`number` \| `null` \| `undefined`
+
+待换算的小数
+
+##### precision?
+
+`number` = `4`
+
+结果小数位数，默认 `4`；负数取 `0`，超过 `20` 取 `20`，`NaN` 回退默认值
+
+#### Returns
+
+`number` \| `null`
+
+百分数；空值返回 `null`
+
+#### Example
+
+```ts
+MathUtil.toPercent(0.25); // 25
+MathUtil.toPercent(0.123456); // 12.3456
+MathUtil.toPercent(0.12345678, 6); // 12.345678
+MathUtil.toPercent(null); // null
 ```

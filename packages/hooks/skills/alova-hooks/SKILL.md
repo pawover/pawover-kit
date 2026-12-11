@@ -2,49 +2,79 @@
 name: alova-hooks
 description: >-
   Use when wiring Alova requests, pagination, or watcher-driven requests with
-  @pawover/kit-hooks/alova in a React, Vue, Svelte, or Solid app, especially when
-  adding onBeforeRequest, onSuccess, onError, or onComplete callbacks. The
-  framework is selected by the Alova instance's statesHook, not by this package.
+  @pawover/kit-hooks/alova-react (React) or @pawover/kit-hooks/alova-vue (Vue),
+  sharing request generations across hooks and async tasks, or migrating from
+  the removed /alova, /generation, and /generation/vue entries. The framework
+  entries carry a built-in request generation: each hook is independent by
+  default, and only an explicitly passed generation is shared. Pure generation
+  primitives live in @pawover/kit-hooks/alova-generation, and the Vue
+  useRequestGeneration helper in @pawover/kit-hooks/alova-generation/vue.
 metadata:
-  purpose: Integrate Alova request, pagination, and watcher hooks through
-    @pawover/kit-hooks; the framework adapter comes from the Alova instance's
-    statesHook.
+  purpose: Integrate Alova request, pagination, and watcher hooks with built-in
+    request generations through @pawover/kit-hooks; React uses /alova-react,
+    Vue uses /alova-vue, the framework-agnostic primitives live in
+    /alova-generation, and the Vue helper lives in /alova-generation/vue.
   type: framework
   framework: Alova
   library: "@pawover/kit-hooks"
-  library_version: "0.0.9"
+  library_version: "0.3.0-alpha.0"
 requires: []
 sources:
-  - src/alova/useAlovaRequest.ts
-  - src/alova/useAlovaPagination.ts
-  - src/alova/useAlovaWatcher.ts
-  - src/alova/createBeforeRequestMiddleware.ts
+  - src/alova/generation/index.ts
+  - src/alova/generation/types.ts
+  - src/alova/generation/vue.ts
+  - src/alova/types.ts
   - src/alova/hookOptions.ts
+  - src/alova-react/index.ts
+  - src/alova-react/useAlovaRequest.ts
+  - src/alova-react/useAlovaPagination.ts
+  - src/alova-react/useAlovaWatcher.ts
+  - src/alova-vue/index.ts
+  - src/alova/pagination/createPaginationCore.ts
+  - src/alova/pagination/NOTICE.md
 ---
 
-# Use `@pawover/kit-hooks/alova`
+# Use the Alova hooks and request generations
 
-This entry wraps Alova's `useRequest`, `usePagination`, and `useWatcher`. It adds
-four lifecycle callbacks (`onBeforeRequest`, `onSuccess`, `onError`,
-`onComplete`) and defaults request/pagination to `immediate: true`.
+The Alova hooks now own the request generation. A generation is a monotonic
+epoch: starting a new task invalidates the in-flight one, so a late response
+never writes `data` / `loading` / `error` and never fires the callbacks. You no
+longer hand-write `generation.run(async (isCurrent) => ...)` around each load.
 
-The entry is framework-agnostic: it imports only `alova` and `alova/client`.
-Alova selects the React, Vue, Svelte, or Solid state adapter from the
-`statesHook` passed to `createAlova`, so the framework is a property of the
-Alova instance, not of this package. `react` is an optional peer used only by the
-separate `/react` subpath; it is not required to use this entry from a Vue,
-Svelte, or Solid app.
+Entries:
+
+| Entry | Framework | Exports |
+| --- | --- | --- |
+| `@pawover/kit-hooks/alova-react` | React only | `useAlovaRequest`, `useAlovaPagination`, `useAlovaWatcher`, `BeforeRequestHandler` (type) |
+| `@pawover/kit-hooks/alova-vue` | Vue 3 | the same three hooks and `BeforeRequestHandler` (type); **not** `useRequestGeneration` |
+| `@pawover/kit-hooks/alova-generation` | none | `createRequestGeneration` and the `Generation*` / `RequestGeneration` / `TrackContext` types; does not import `vue` |
+| `@pawover/kit-hooks/alova-generation/vue` | Vue 3 | `useRequestGeneration` |
+
+With the aggregate package use `@pawover/kit/hooks/alova-react`,
+`@pawover/kit/hooks/alova-vue`, `@pawover/kit/hooks/alova-generation`, and
+`@pawover/kit/hooks/alova-generation/vue`. Do not import from
+`@pawover/kit-hooks` or `@pawover/kit/hooks`; the package root is empty.
+
+The React entry imports `react`; the Vue framework and helper entries import
+`vue`; `alova-generation` imports neither. All request hooks need `alova`
+(`^3.5.5`). Svelte and Solid are not supported by these entries in this
+version; use `generation.track` from `alova-generation` plus your own state.
+
+The old entries `@pawover/kit-hooks/alova`, `@pawover/kit-hooks/generation`,
+and `@pawover/kit-hooks/generation/vue` are removed with no aliases. Migrate
+`/alova` to `/alova-react`, `/generation` to `/alova-generation`, and
+`/generation/vue` to `/alova-generation/vue`; on the aggregate package the
+old `/hooks/alova`, `/hooks/generation`, and `/hooks/generation/vue` paths are
+gone in the same way, replaced by `/hooks/alova-react`,
+`/hooks/alova-generation`, and `/hooks/alova-generation/vue`.
 
 ## Setup
-
-Create the Alova instance with the `statesHook` that matches the UI framework,
-then pass a method handler to the hook.
 
 ```tsx
 import { createAlova } from "alova";
 import adapterFetch from "alova/fetch";
 import ReactHook from "alova/react";
-import { useAlovaRequest } from "@pawover/kit-hooks/alova";
+import { useAlovaRequest } from "@pawover/kit-hooks/alova-react";
 
 const alova = createAlova({
   baseURL: "https://api.example.com",
@@ -53,251 +83,334 @@ const alova = createAlova({
 });
 
 function UserProfile({ userId }: { userId: string }) {
-  const { loading, data, send } = useAlovaRequest(
+  const { loading, data, error, send } = useAlovaRequest(
     () => alova.Get(`/users/${userId}`),
     {
-      onBeforeRequest: () => console.log("before"),
-      onSuccess: (response) => console.log("success", response.data),
-      onError: (error) => console.error("error", error),
+      immediate: false,
+      onSuccess: ({ data }) => console.log("success", data),
+      onError: (err) => console.error("error", err),
       onComplete: () => console.log("complete"),
     },
   );
 
-  if (loading) {
-    return <div>Loading…</div>;
-  }
-
-  return <pre>{JSON.stringify(data, null, 2)}</pre>;
+  if (loading) return <div>Loading…</div>;
+  if (error) return <div>Failed</div>;
+  return <pre>{JSON.stringify(data)}</pre>;
 }
 ```
 
-With the aggregate package, use `@pawover/kit/hooks/alova` instead. Do not import
-from `@pawover/kit-hooks` or `@pawover/kit/hooks`; the package root is empty.
+Under Vue, import from `@pawover/kit-hooks/alova-vue` and pass `VueHook` to
+`createAlova`. `data` / `error` are `ShallowRef`s and `loading` is a `Ref`, so
+read them with `.value` in script and without `.value` in the template. To share
+a generation, take `useRequestGeneration` from
+`@pawover/kit-hooks/alova-generation/vue`; `alova-vue` does not export it.
 
-## Framework adapters
+The hooks keep the Alova instance's `statesHook` for request execution, but the
+public state shape is now this package's own: `data` / `loading` / `error` are
+maintained by the hook, and `send()` returns a generation result instead of the
+raw response.
 
-The hooks call Alova's client hooks, which read the adapter from the instance.
-Swap `statesHook` (and install the matching framework package) to reuse the same
-hooks in another framework.
+## Default: every hook is independent
 
-### Vue
+Omitting `generation` makes the hook create its own generation. Two hooks in the
+same component, in a parent and a child, or in two components never invalidate
+each other. Nesting does not inherit a parent generation.
+
+```tsx
+const a = useAlovaRequest(api.A);
+const b = useAlovaRequest(api.B);
+// a.send() and b.send() are independent; a late A never cancels B.
+```
+
+Default lifecycle: on unmount / scope dispose the hook calls `invalidate()`, not
+`dispose()`, so late responses stop writing state but the generation stays
+usable across StrictMode double mounts and re-renders (React) or effect scope
+re-registration (Vue).
+
+## Explicit sharing
+
+Pass the same `generation` object to share one epoch. The late request from
+either side becomes stale.
 
 ```ts
-import { createAlova } from "alova";
-import adapterFetch from "alova/fetch";
-import VueHook from "alova/vue";
+// Vue: the creator owns the lifecycle.
+import { useRequestGeneration } from "@pawover/kit-hooks/alova-generation/vue";
 
-const alova = createAlova({
-  baseURL: "https://api.example.com",
-  requestAdapter: adapterFetch(),
-  statesHook: VueHook,
+const generation = useRequestGeneration();
+
+const a = useAlovaRequest(api.A, { generation });
+const b = useAlovaRequest(api.B, { generation });
+// a.send() and b.send() now invalidate each other.
+```
+
+```tsx
+// React: no dedicated adapter hook; create and own it.
+const [generation] = useState(createRequestGeneration);
+useEffect(() => () => generation.invalidate(), [generation]);
+
+const a = useAlovaRequest(api.A, { generation });
+const b = useAlovaRequest(api.B, { generation });
+```
+
+When you pass `generation`, the hook does not register cleanup and never
+disposes it. The creator must call `invalidate()` (reusable) or `dispose()`
+(terminal) in its own scope. `useRequestGeneration()` creates a generation and
+calls `invalidate()` on `onScopeDispose`; outside an active scope it still
+returns a usable generation but registers no cleanup.
+
+Every hook exposes the `generation` it uses, so you can hand it to another hook
+or to `track`:
+
+```ts
+const { generation } = useAlovaRequest(api.LIST);
+const { send } = useAlovaPagination(listHandler, { generation });
+```
+
+## Options timing and callback stability
+
+The two frameworks read options differently:
+
+- React: the runtime keeps `hookOptions` in `useLatest`, so callbacks and
+  options may be replaced on every render and the latest one is used.
+- Vue: `hookOptions` is read once at setup. Pass stable callback references; for
+  values that change per render, read the reactive source inside the callback
+  instead of replacing the callback. Pagination options are captured at setup
+  the same way.
+
+The two request runtimes are intentionally not merged into one shared send /
+callback kernel: state shape (`value` vs `Ref`), cleanup (`useEffect` cleanup vs
+`onScopeDispose`), and trigger source (`useEffect` vs `onMounted` / `watch`) all
+differ. What is shared is the generation runner and its race decision, so there
+is no second race implementation. This is an accepted trade-off, not an
+omission.
+
+## `track` and `ctx`: share the epoch with any async task
+
+`generation.track(async (ctx) => ...)` joins the generation. Use it for work
+that is not a single `send()`: several requests plus business writes that must
+all be abandoned together.
+
+```ts
+const result = await generation.track(async (ctx) => {
+  const [regions, countries] = await Promise.all([
+    api.REGIONS().send(),
+    api.COUNTRIES().send(),
+  ]);
+
+  if (!ctx.isCurrent()) return;
+
+  ctx.set(regionsRef, regions.data);   // Vue ref
+  ctx.set(setCountries, countries.data); // React setter
+  ctx.commit(() => { hasLoaded.value = true; });
 });
+
+if (result.stale) {
+  // superseded by a newer send; skip the write
+}
 ```
 
-```vue
-<script setup lang="ts">
-import { useAlovaRequest } from "@pawover/kit-hooks/alova";
+- `track` returns `Promise<GenerationResult<T>>`: `{ stale: false, value }` on a
+  current success, `{ stale: true }` when a later track/send replaced it. A task
+  error rejects with the original error object (even when stale).
+- `ctx.isCurrent()` is bound to this task's epoch.
+- `ctx.set` writes a `.value` container (Vue ref) or calls a state setter
+  (React, including a function updater). It is a silent no-op when stale.
+  `computed` and `reactive` objects are not supported.
+- `ctx.commit(fn)` runs `fn` only while current and returns whether it ran;
+  exceptions from `fn` propagate.
+- `ctx.set` / `ctx.commit` are write gates, not transactions: a write that lands
+  while current stays written even if the epoch is invalidated right after.
 
-const { loading, data, send } = useAlovaRequest(
-  () => alova.Get("/users/1"),
-  { immediate: false },
+`run` is the lower-level form that only hands you `isCurrent`; `track` is the
+main API. Do not call the same generation's hook `send` or pagination `send`
+inside `track`: it starts a new epoch and invalidates the running task. Call
+`Method.send()` or your own API directly inside `track`.
+
+## `send()` and late arrivals
+
+`send()` returns `Promise<GenerationResult<Responded>>`:
+
+```ts
+const result = await send();
+if (!result.stale) {
+  // use(result.value) only for the current epoch
+}
+```
+
+- A current success resolves `{ stale: false, value: response }`; a superseded
+  success resolves `{ stale: true }`.
+- A late failure rejects with the original error object; `data` / `loading` /
+  `error` are not touched, and the three callbacks do not run.
+- `onSuccess` / `onError` / `onComplete` live only in `hookOptions`. They are not
+  on the returned object (neither runtime nor types). `onComplete` fires once for
+  the current epoch.
+- `onBeforeRequest` is a hook option, composed into `middleware` internally. The
+  middleware helper is not exported; pass `onBeforeRequest` (and `middleware`
+  when you already have one) in `hookOptions`.
+- `immediate` defaults: request `true`, pagination `true`, watcher `false`.
+
+## Cancellation
+
+`abortLast` is not supported and is removed from the public watcher and
+pagination option types (`abortLast?: never`). Passing it through a JS call is
+ignored at runtime; it never triggers an automatic abort. To cancel, call
+`abort()` explicitly, or invalidate the generation; invalidating stops state
+writes but does not cancel the network request.
+
+## Pagination (forked, generation-aware)
+
+`useAlovaPagination` does not wrap upstream `usePagination`; it forks the
+upstream 3.5.5 implementation so `send`, `update`, `refresh`, fetches, and the
+advanced methods all run through this hook's generation.
+
+Retained capabilities: `page`, `pageSize`, `total`, `data`, `pageCount`,
+`isLastPage`, `send`, `update`, `refresh`, `reload`, `insert`, `remove`,
+`replace`, `status`, `removing`, `replacing`, `fetching`, `onFetch*` callbacks,
+and the `append` / `actions` / `preload*` / `middleware` / `debounce` options.
+
+Not retained: upstream's internal state-cache sharing, `__referingObj`,
+`then` / suspense, and `managedStates`. Use the exposed fields and
+`Method.send()` / the cache APIs instead.
+
+```tsx
+const { page, data, total, update, send, generation } = useAlovaPagination(
+  (pageNumber, pageSize) =>
+    alova.Get("/users", { params: { page: pageNumber, pageSize } }),
+  { initialPage: 1, initialPageSize: 20 },
 );
-</script>
 
-<template>
-  <button @click="send()">Load</button>
-  <pre v-if="!loading">{{ data }}</pre>
-</template>
+<button onClick={() => update({ page: page + 1 })}>Next ({total})</button>
 ```
 
-`useAlovaRequest` returns refs for `loading` and `data` under `VueHook`, so read
-them in the template without `.value`. Import the same `alova` instance the app
-created above; the adapter must be the one bound to that instance.
+Explicit sharing works the same as request/watcher hooks: pass one `generation`
+to a pagination hook and a request hook and they invalidate each other.
 
-### Svelte and Solid
+## Migrating from hand-written generations
 
-Import the adapter from `alova/svelte` or `alova/solid` and pass it as
-`statesHook`. The hooks themselves are unchanged; only the returned state shape
-differs per adapter.
+1. Delete the manual `generation.run(...)` / `isCurrent` wrappers; the hook
+   already gates state and callbacks.
+2. Read `send()` as `{ stale, value }` instead of the raw response.
+3. Move `onSuccess` / `onError` / `onComplete` into `hookOptions`; they are no
+   longer attached to the exposure.
+4. Use `generation.track(async (ctx) => ...)` for multi-step async work instead
+   of wrapping each request.
+5. Fixed `data` / `loading` / `error` are hook-owned; do not expect upstream
+   `managedStates` passthrough.
+6. `/alova-react` is React-only. Vue imports `/alova-vue` and, for
+   `useRequestGeneration`, `/alova-generation/vue`. Svelte / Solid are not
+   supported by these entries. The old `/alova`, `/generation`, and
+   `/generation/vue` paths no longer exist.
+7. Drop `abortLast` from watcher / pagination options; call `abort()` when you
+   need to cancel. On Vue, pass stable callback references (options are read at
+   setup) and read reactive values inside the callback.
 
-## Core patterns
+Breaking changes: `send()` returns `GenerationResult`; the three callbacks are
+not on the exposure; `invalidate()` is reusable and `dispose()` is the terminal
+state; pagination is a fork without the internal cache sharing; `abortLast` is
+removed from the watcher / pagination public types and no longer aborts at
+runtime.
 
-### Request with lifecycle callbacks
+## Coverage boundary
 
-`useAlovaRequest` passes the method handler and options to Alova's `useRequest`
-and returns its exposure. `immediate` defaults to `true`; pass `{ immediate:
-false }` when the request should wait for `send()`.
+Covered: independent per-hook generations, explicit sharing of one generation
+across hooks / components / tasks, `track` with `ctx.set` / `ctx.commit`,
+supersede-on-newer, late responses skipping state and callbacks, and silent
+skips for stale writes.
 
-```tsx
-import { useAlovaRequest } from "@pawover/kit-hooks/alova";
+Not covered: automatic component-level or global sharing, cross-application
+sharing, business error classification, notification / prompt strategy, version
+snapshots, SSR auto-requests, Vue 2 / Nuxt, `abortLast`-style automatic network
+cancellation, and forced network cancellation (only the generation is
+invalidated; nothing aborts the request unless you call `abort()` yourself).
 
-function UserProfile({ userId }: { userId: string }) {
-  const { loading, data, send } = useAlovaRequest(
-    () => alova.Get(`/users/${userId}`),
-    { immediate: false },
-  );
+## Upgrading the pagination fork
 
-  return (
-    <div>
-      <button onClick={() => send()}>Load</button>
-      {loading ? "Loading…" : <pre>{JSON.stringify(data)}</pre>}
-    </div>
-  );
-}
-```
+The fork is pinned to Alova `3.5.5` (MIT). Before bumping the `alova` peer:
 
-The four callbacks are attached to the Alova exposure. `onBeforeRequest` is not
-an Alova option; the wrapper composes it into the request middleware. The other
-three are registered on the exposure and follow Alova's success / error /
-complete timing.
-
-### Compose `onBeforeRequest` with existing middleware
-
-`onBeforeRequest` is a wrapper option, not an Alova option. The hook composes it
-into `options.middleware` automatically. If the project already has middleware,
-pass both: the wrapper runs the callback before delegating to the existing
-middleware.
-
-```tsx
-import { useAlovaRequest } from "@pawover/kit-hooks/alova";
-
-function ProtectedData() {
-  return useAlovaRequest(
-    () => alova.Get("/me"),
-    {
-      middleware: existingMiddleware,
-      onBeforeRequest: (context) => {
-        context.config.headers = { Authorization: `Bearer ${getToken()}` };
-      },
-    },
-  );
-}
-```
-
-For multiple `onBeforeRequest` handlers, compose them in order or build one
-middleware that runs each step. The wrapper does not merge arrays of callbacks.
-
-### Pagination
-
-`useAlovaPagination` expects a method handler `(page, pageSize, ...args)`. It
-defaults to `immediate: true` and returns the Alova pagination exposure, including
-`page`, `pageSize`, `data`, `total`, `loading`, and `update`.
-
-```tsx
-import { useAlovaPagination } from "@pawover/kit-hooks/alova";
-
-function UserList() {
-  const { page, pageSize, data, total, loading, update } = useAlovaPagination(
-    (pageNumber, currentPageSize) =>
-      alova.Get("/users", { params: { page: pageNumber, pageSize: currentPageSize } }),
-    { initialPage: 1, initialPageSize: 20 },
-  );
-
-  return (
-    <div>
-      <ul>
-        {data?.list?.map((user: { id: number; name: string }) => (
-          <li key={user.id}>{user.name}</li>
-        ))}
-      </ul>
-      <button onClick={() => update({ page: page + 1 })}>
-        Next ({total} total)
-      </button>
-    </div>
-  );
-}
-```
-
-The method handler receives `page` and `pageSize` as numbers. Do not read them
-from a stale closure; use the values passed to the handler. The hook watches
-`page` and `pageSize` by default, so `update({ page })` triggers the next fetch.
-Pass `onPageChange` only if a newer Alova version exposes it; this package
-returns the upstream `usePagination` exposure unchanged.
-
-### Watcher-driven requests
-
-`useAlovaWatcher` sends a request when one of the watched states changes. It does
-**not** default `immediate` to `true`; pass `{ immediate: true }` when the first
-render should fetch.
-
-```tsx
-import { useState } from "react";
-import { useAlovaWatcher } from "@pawover/kit-hooks/alova";
-
-function Search() {
-  const [keyword, setKeyword] = useState("");
-  const { data, loading } = useAlovaWatcher(
-    () => alova.Get("/search", { params: { q: keyword } }),
-    [keyword],
-    { immediate: true },
-  );
-
-  return (
-    <div>
-      <input value={keyword} onChange={(event) => setKeyword(event.target.value)} />
-      {loading ? "Searching…" : <pre>{JSON.stringify(data)}</pre>}
-    </div>
-  );
-}
-```
-
-The watched states array is positional: Alova compares each entry between
-renders. Pass the state values themselves, not a derived object that is recreated
-on every render. Under `VueHook`, pass refs or reactive sources; under
-`ReactHook`, pass the current values.
+1. Diff the upstream `usePagination` and the snapshot-methods manager against
+   the pinned version.
+2. Port the relevant changes into `src/alova/pagination/`, keeping the generation
+   hooks and the adapter-injected state primitives.
+3. Update each fork file header and `src/alova/pagination/NOTICE.md` with the
+   new version, integrity, and change summary; keep the MIT text with the
+   original copyright line.
 
 ## Common mistakes
 
 ### Importing from the package root
-
-The root entries are empty:
 
 ```ts no-check
 import { useAlovaRequest } from "@pawover/kit-hooks";
 import { useAlovaRequest } from "@pawover/kit/hooks";
 ```
 
-Use `@pawover/kit-hooks/alova` or `@pawover/kit/hooks/alova`.
+Use `@pawover/kit-hooks/alova-react` or `@pawover/kit/hooks/alova-react`.
 
-### Installing the wrong peer for the chosen framework
+### Using `/alova-react` in Vue or expecting Svelte / Solid support
 
-The hooks resolve `alova` and `alova/client` at runtime, so `alova` is required.
-The framework package is resolved by the adapter you import into `createAlova`:
-a React app installs `react` together with `ReactHook`, a Vue app installs `vue`
-with `VueHook`. Installing `@pawover/kit-hooks` alone is never enough, and a Vue
-app does not need `react`.
+`/alova-react` is React-only. Vue uses `/alova-vue` (and
+`/alova-generation/vue` for `useRequestGeneration`). Svelte and Solid have no
+adapter in this version.
 
-### Omitting `statesHook` from `createAlova`
+### Assuming hooks share a generation by default
 
-The hooks rely on Alova's state adapter. When `statesHook` is missing, Alova
-throws at the first hook call. Pass the adapter for the UI framework explicitly
-instead of relying on a default.
+They do not. Two hooks only invalidate each other when you pass the same
+`generation`, and nesting does not inherit it.
 
-### Expecting `useAlovaWatcher` to fetch immediately
+### Calling the same hook's `send` inside `track`
 
-Unlike the request and pagination hooks, the watcher passes options through
-without setting `immediate`. Add `{ immediate: true }` if the first render
-should fetch.
+It starts a new epoch and invalidates the running `track`. Call `Method.send()`
+inside `track`.
 
-### Passing `onBeforeRequest` as an Alova option and also as middleware
+### Treating `ctx.set` / `ctx.commit` as a transaction
 
-`onBeforeRequest` is a wrapper option. It is composed into `options.middleware`
-automatically. If the project also passes `middleware`, the wrapper chains the
-callback before the existing middleware; do not duplicate the callback inside
-both places.
+They only decide whether a write runs while current; a later invalidation does
+not roll back writes already made.
 
-### Reading pagination fields from the wrong object
+### Passing `abortLast` to a watcher or pagination hook
 
-`useAlovaPagination` returns the Alova pagination exposure. Use its `data`,
-`total`, `page`, `pageSize`, and `update`; do not expect a separate pagination
-object or a `onPageChange` helper.
+It is not supported and is typed `never`. The runtime ignores a JS-bypassed
+value; call `abort()` or `generation.invalidate()` instead.
+
+### Replacing Vue callbacks on every render
+
+Vue reads `hookOptions` once at setup, including pagination options. Pass stable
+references and read reactive values inside the callback.
+
+### Importing `createBeforeRequestMiddleware` from the entry
+
+The middleware helper is internal and not exported. Pass `onBeforeRequest` in
+`hookOptions`; it is composed before any `middleware` you also pass.
+
+### Expecting `send()` to resolve the raw response or callbacks on the exposure
+
+`send()` resolves `GenerationResult`; callbacks are read from `hookOptions` only.
+
+### Expecting pagination internals
+
+Use `page`, `pageSize`, `total`, `data`, `pageCount`, `isLastPage`, `update`,
+`send`, `refresh`, `insert`, `remove`, `replace`, `reload`, `status`,
+`removing`, `replacing`, `fetching`, `onFetch*`. There is no `onPageChange`,
+`then`, suspense, or shared internal state cache.
+
+### Forgetting the peers
+
+Install `alova` plus the framework package the entry imports: `react` for
+`/alova-react`, `vue` for `/alova-vue` and `/alova-generation/vue`. Installing
+`@pawover/kit-hooks` alone is not enough. `/alova-generation` needs neither
+`react` nor `vue`.
 
 ## Completion
 
-- The hook is imported from `/alova` or `/hooks/alova`.
-- `alova` is installed, and the Alova instance uses the `statesHook` for the UI
-  framework (`ReactHook`, `VueHook`, `SvelteHook`, or `SolidHook`).
-- Request and pagination hooks set `immediate: false` when the request should be
-  manual.
-- Watcher hooks pass `immediate: true` when the first render should fetch.
-- `onBeforeRequest` is supplied once and is not duplicated in middleware.
+- The import uses `/alova-react` (React), `/alova-vue` (Vue),
+  `/alova-generation` (framework-agnostic), or `/alova-generation/vue`
+  (`useRequestGeneration`), never the package root.
+- `alova` and the matching framework package are installed.
+- `send()` results are read as `{ stale, value }`; callbacks live in
+  `hookOptions`.
+- Shared generations are passed explicitly and their lifecycle is owned by the
+  creator.
+- `track` is used for multi-request async work, and it does not call the same
+  generation's `send`.
+- No `abortLast` is passed; cancellation uses `abort()` / `invalidate()`.
+- Vue callback references are stable; dynamic values are read inside them.

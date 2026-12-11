@@ -8,4 +8,4 @@
 
 > **BreakPointTokens** = `Record`\<keyof *typeof* [`BREAK_POINT_TOKEN`](../variables/BREAK_POINT_TOKEN.md), `number`\>
 
-Defined in: [react/useResponsive.ts:9](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/hooks/src/react/useResponsive.ts#L9)
+Defined in: [react/useResponsive.ts:9](https://github.com/pawover/pawover-kit/blob/46d315bccfa7b674b0c533e891b23a40773a16a1/packages/hooks/src/react/useResponsive.ts#L9)

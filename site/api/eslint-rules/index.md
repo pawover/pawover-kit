@@ -6,26 +6,27 @@
 
 ## Interfaces
 
-- [PawoverOptions](interfaces/PawoverOptions.md)
-- [ReactOptions](interfaces/ReactOptions.md)
-- [RulesOverrideOptions](interfaces/RulesOverrideOptions.md)
-- [StylisticOptions](interfaces/StylisticOptions.md)
-- [TypeScriptOptions](interfaces/TypeScriptOptions.md)
-- [VueOptions](interfaces/VueOptions.md)
+- [PawoverESLintJavaScriptOptions](interfaces/PawoverESLintJavaScriptOptions.md)
+- [PawoverESLintOptions](interfaces/PawoverESLintOptions.md)
+- [PawoverESLintReactOptions](interfaces/PawoverESLintReactOptions.md)
+- [PawoverESLintRulesOverrideOptions](interfaces/PawoverESLintRulesOverrideOptions.md)
+- [PawoverESLintStylisticOptions](interfaces/PawoverESLintStylisticOptions.md)
+- [PawoverESLintTypeScriptOptions](interfaces/PawoverESLintTypeScriptOptions.md)
+- [PawoverESLintVueOptions](interfaces/PawoverESLintVueOptions.md)
 
 ## Type Aliases
 
-- [ConfigLayer](type-aliases/ConfigLayer.md)
-- [ConfigNames](type-aliases/ConfigNames.md)
-- [PawoverUserConfig](type-aliases/PawoverUserConfig.md)
-- [ReactCompilerPreset](type-aliases/ReactCompilerPreset.md)
-- [RuleConfig](type-aliases/RuleConfig.md)
-- [RuleMap](type-aliases/RuleMap.md)
-- [Severity](type-aliases/Severity.md)
-- [SeverityLevel](type-aliases/SeverityLevel.md)
-- [SeverityName](type-aliases/SeverityName.md)
-- [StylisticQuotes](type-aliases/StylisticQuotes.md)
-- [VueNamingCasing](type-aliases/VueNamingCasing.md)
+- [PawoverESLintConfigLayer](type-aliases/PawoverESLintConfigLayer.md)
+- [PawoverESLintConfigNames](type-aliases/PawoverESLintConfigNames.md)
+- [PawoverESLintReactCompilerPreset](type-aliases/PawoverESLintReactCompilerPreset.md)
+- [PawoverESLintRuleConfig](type-aliases/PawoverESLintRuleConfig.md)
+- [PawoverESLintRuleMap](type-aliases/PawoverESLintRuleMap.md)
+- [PawoverESLintSeverity](type-aliases/PawoverESLintSeverity.md)
+- [PawoverESLintSeverityLevel](type-aliases/PawoverESLintSeverityLevel.md)
+- [PawoverESLintSeverityName](type-aliases/PawoverESLintSeverityName.md)
+- [PawoverESLintStylisticQuotes](type-aliases/PawoverESLintStylisticQuotes.md)
+- [PawoverESLintUserConfig](type-aliases/PawoverESLintUserConfig.md)
+- [PawoverESLintVueNamingCasing](type-aliases/PawoverESLintVueNamingCasing.md)
 
 ## Variables
 
@@ -37,4 +38,4 @@
 
 ## Functions
 
-- [default](functions/default.md)
+- [pawoverESLint](functions/pawoverESLint.md)

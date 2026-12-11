@@ -8,7 +8,7 @@
 
 > **AnyGeneratorFunction**\<`P`, `T`, `R`, `N`\> = (...`args`) => `Generator`\<`T`, `R`, `N`\>
 
-Defined in: [base.ts:156](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/types/src/base.ts#L156)
+Defined in: [base.ts:156](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/types/src/base.ts#L156)
 
 描述生成器函数类型
 

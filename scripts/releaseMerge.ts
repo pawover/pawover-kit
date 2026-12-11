@@ -36,8 +36,8 @@ const HEAD_BRANCH = "release-main";
 
 /** 正式版合并的版本改动写入 review-state 的统一理由 */
 const RELEASE_REVIEW_REASON
-  = "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据变更，"
-    + "无源码实现、skill 内容、exports 或 planning 记录变动。";
+  = "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据与 typedoc 生成文档变更，"
+    + "无源码实现、skill 或 planning 记录变动。";
 
 function isAncestor (ancestor: string, descendant: string) {
   try {

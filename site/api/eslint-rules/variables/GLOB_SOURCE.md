@@ -8,7 +8,7 @@
 
 > `const` **GLOB\_SOURCE**: `string`[]
 
-Defined in: [globs.ts:13](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/eslint-rules/src/globs.ts#L13)
+Defined in: [globs.ts:13](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/globs.ts#L13)
 
 全部源文件（js / cjs / mjs / jsx / ts / tsx）
 

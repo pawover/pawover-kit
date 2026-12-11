@@ -31,3 +31,7 @@ minimumReleaseAgeExclude:
   - "@typescript-eslint/utils@8.73.0"
   - "@typescript-eslint/visitor-keys@8.73.0"
   - typescript-eslint@8.73.0
+
+# packages/*/tsconfig.json 开启 preserveSymlinks，vue 的类型需从根 node_modules 解析 @vue/*
+publicHoistPattern:
+  - '@vue/*'

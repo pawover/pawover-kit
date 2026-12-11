@@ -8,7 +8,7 @@
 
 > **useMount**(`effect`): `void`
 
-Defined in: [react/useMount.ts:24](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/hooks/src/react/useMount.ts#L24)
+Defined in: [react/useMount.ts:24](https://github.com/pawover/pawover-kit/blob/46d315bccfa7b674b0c533e891b23a40773a16a1/packages/hooks/src/react/useMount.ts#L24)
 
 在组件初始化时执行的 Hook
 - 即使在严格模式（React StrictMode）也只执行一次

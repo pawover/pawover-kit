@@ -1,23 +1,29 @@
 import type { AlovaGenerics } from "alova";
 import type { AlovaFrontMiddleware, CompleteHandler, ErrorHandler, SuccessHandler } from "alova/client";
-import type { BeforeRequestHandler } from ".";
+import type { RequestGeneration } from "./generation";
+import type { BeforeRequestHandler } from "./types";
 import { createBeforeRequestMiddleware } from "./createBeforeRequestMiddleware";
 
 /**
- * 三个 Alova hook 共享的 handler 选项（包内部使用，不导出）
+ * 三个 Alova hook 共用的请求回调与请求序列选项。
+ *
+ * 这些字段会出现在 hook 的 `hookOptions` 参数里；不传 `generation` 时每个 hook 各自管理请求序列。
  */
 export interface HookOptionsBase<AG extends AlovaGenerics, Args extends any[] = any[]> {
-  /** 请求前中间件处理 */
+  /** 请求发出前调用；可修改即将发送的请求或记录状态 */
   onBeforeRequest?: BeforeRequestHandler<AG, Args> | undefined;
-  /** 请求成功回调 */
+  /** 请求成功且未被更新请求取代时调用；参数含 `data`、`method`、`args` 与是否来自缓存 */
   onSuccess?: SuccessHandler<AG, Args> | undefined;
-  /** 请求失败回调 */
+  /** 请求失败且未被更新请求取代时调用；参数含 `error`、`method` 与 `args` */
   onError?: ErrorHandler<AG, Args> | undefined;
-  /** 请求完成回调 */
+  /** 请求结束（无论成功或失败）且未被更新请求取代时调用；参数含 `status`、`data` 或 `error` */
   onComplete?: CompleteHandler<AG, Args> | undefined;
+  /** 与其他 hook 共享的请求序列；不传时由 hook 自建 */
+  generation?: RequestGeneration | undefined;
 }
 
-type ComposableOptions<AG extends AlovaGenerics, Args extends any[]> = HookOptionsBase<AG, Args> & {
+/** 三个 Alova hook 的请求选项，额外接收 `middleware` */
+export type ComposableOptions<AG extends AlovaGenerics, Args extends any[]> = HookOptionsBase<AG, Args> & {
   middleware?: AlovaFrontMiddleware<AG, Args> | undefined;
 };
 
@@ -30,34 +36,4 @@ export function composeBeforeRequestMiddleware<AG extends AlovaGenerics = AlovaG
   if (options.onBeforeRequest) {
     options.middleware = createBeforeRequestMiddleware(options.middleware, options.onBeforeRequest);
   }
-}
-
-interface AttachableExposure<AG extends AlovaGenerics, Args extends any[]> {
-  onSuccess: (handler: SuccessHandler<AG, Args>) => unknown;
-  onError: (handler: ErrorHandler<AG, Args>) => unknown;
-  onComplete: (handler: CompleteHandler<AG, Args>) => unknown;
-}
-
-/**
- * 将 onSuccess / onError / onComplete 挂载到 alova exposure 上，返回原 exposure
- */
-export function attachExposureHandlers<
-  AG extends AlovaGenerics = AlovaGenerics,
-  Args extends any[] = any[],
-  TExposure extends AttachableExposure<AG, Args> = AttachableExposure<AG, Args>,
-> (
-  exposure: TExposure,
-  options: HookOptionsBase<AG, Args>,
-): TExposure {
-  if (options.onSuccess) {
-    exposure.onSuccess(options.onSuccess);
-  }
-  if (options.onError) {
-    exposure.onError(options.onError);
-  }
-  if (options.onComplete) {
-    exposure.onComplete(options.onComplete);
-  }
-
-  return exposure;
 }

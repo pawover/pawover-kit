@@ -6,7 +6,7 @@
 
 # Class: ArrayUtil
 
-Defined in: [array/arrayUtil.ts:8](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L8)
+Defined in: [array/arrayUtil.ts:8](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L8)
 
 数组工具类
 
@@ -28,7 +28,7 @@ Defined in: [array/arrayUtil.ts:8](https://github.com/pawover/pawover-kit/blob/c
 
 > `static` **cast**\<`T`\>(`candidate`, `checkNullish?`): `NonNullable`\<`T`\>[]
 
-Defined in: [array/arrayUtil.ts:28](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L28)
+Defined in: [array/arrayUtil.ts:28](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L28)
 
 构造数组
 
@@ -77,7 +77,7 @@ ArrayUtil.cast(undefined); // []
 
 > `static` **cast**\<`T`\>(`candidate`, `checkNullish`): `T`[]
 
-Defined in: [array/arrayUtil.ts:29](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L29)
+Defined in: [array/arrayUtil.ts:29](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L29)
 
 构造数组
 
@@ -128,7 +128,7 @@ ArrayUtil.cast(undefined); // []
 
 > `static` **compete**\<`T`\>(`initialList`, `match`): `T` \| `null`
 
-Defined in: [array/arrayUtil.ts:106](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L106)
+Defined in: [array/arrayUtil.ts:106](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L106)
 
 数组竞选
 - 返回在匹配函数的比较条件中获胜的最终项目，适用于更复杂的最小值/最大值计算
@@ -173,7 +173,7 @@ ArrayUtil.compete(list, (a, b) => (a < b ? a : b)); // 1
 
 > `static` **count**\<`T`, `K`\>(`initialList`, `match`): `Record`\<`string`, `number`\>
 
-Defined in: [array/arrayUtil.ts:130](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L130)
+Defined in: [array/arrayUtil.ts:130](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L130)
 
 统计数组的项目出现次数
 - 通过给定的标识符匹配函数，返回一个对象，其中键是回调函数返回的 key 值，每个值是一个整数，表示该 key 出现的次数
@@ -224,7 +224,7 @@ ArrayUtil.count(users, (u) => u.group); // { A: 2, B: 1 }
 
 > `static` **difference**\<`T`\>(`initialList`, `diffList`, `match?`): `T`[]
 
-Defined in: [array/arrayUtil.ts:162](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L162)
+Defined in: [array/arrayUtil.ts:162](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L162)
 
 获取数组差集
 - 返回在 `initialList` 中存在，但在 `diffList` 中不存在的元素
@@ -281,7 +281,7 @@ ArrayUtil.difference([{ id: 1 }, { id: 1 }], [{ id: 2 }], (x) => x.id); // [{ id
 
 > `static` **first**\<`T`\>(`initialList`): `T` \| `undefined`
 
-Defined in: [array/arrayUtil.ts:56](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L56)
+Defined in: [array/arrayUtil.ts:56](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L56)
 
 获取数组第一项
 
@@ -320,7 +320,7 @@ ArrayUtil.first([], 0); // 0
 
 > `static` **first**\<`T`\>(`initialList`, `fallback`): `T`
 
-Defined in: [array/arrayUtil.ts:57](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L57)
+Defined in: [array/arrayUtil.ts:57](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L57)
 
 获取数组第一项
 
@@ -367,7 +367,7 @@ ArrayUtil.first([], 0); // 0
 
 > `static` **fork**\<`T`\>(`initialList`, `match`): \[`T`[], `T`[]\]
 
-Defined in: [array/arrayUtil.ts:457](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L457)
+Defined in: [array/arrayUtil.ts:502](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L502)
 
 数组分组过滤
 - 给定一个数组和一个条件，返回一个由两个数组组成的元组，其中第一个数组包含所有满足条件的项，第二个数组包含所有不满足条件的项
@@ -412,7 +412,7 @@ ArrayUtil.fork([1, 2, 3, 4], (n) => n % 2 === 0); // [[2, 4], [1, 3]]
 
 > `static` **intersection**\<`T`\>(`initialList`, `diffList`): `T`[]
 
-Defined in: [array/arrayUtil.ts:204](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L204)
+Defined in: [array/arrayUtil.ts:204](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L204)
 
 获取数组交集
 - 返回在 `initialList` 和 `diffList` 中都存在的元素
@@ -457,7 +457,7 @@ ArrayUtil.intersection([{ id: 1 }, { id: 2 }], [{ id: 2 }], (x) => x.id); // [{ 
 
 > `static` **intersection**\<`T`, `D`\>(`initialList`, `diffList`, `match`): `T`[]
 
-Defined in: [array/arrayUtil.ts:205](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L205)
+Defined in: [array/arrayUtil.ts:205](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L205)
 
 获取数组交集
 - 返回在 `initialList` 和 `diffList` 中都存在的元素
@@ -516,7 +516,7 @@ ArrayUtil.intersection([{ id: 1 }, { id: 2 }], [{ id: 2 }], (x) => x.id); // [{ 
 
 > `static` **last**\<`T`\>(`initialList`): `T` \| `undefined`
 
-Defined in: [array/arrayUtil.ts:82](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L82)
+Defined in: [array/arrayUtil.ts:82](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L82)
 
 获取数组最后一项
 
@@ -555,7 +555,7 @@ ArrayUtil.last([], 0); // 0
 
 > `static` **last**\<`T`\>(`initialList`, `fallback`): `T`
 
-Defined in: [array/arrayUtil.ts:83](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L83)
+Defined in: [array/arrayUtil.ts:83](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L83)
 
 获取数组最后一项
 
@@ -604,7 +604,7 @@ ArrayUtil.last([], 0); // 0
 
 > `static` **merge**\<`T`\>(`initialList`, `mergeList`): `T`[]
 
-Defined in: [array/arrayUtil.ts:246](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L246)
+Defined in: [array/arrayUtil.ts:246](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L246)
 
 数组合并
 - 如果未提供 `match` 函数，则合并两个数组并去重（Union）
@@ -653,7 +653,7 @@ ArrayUtil.merge(source, update, (x) => x.id); // [{ id: 1, val: "a" }, { id: 2, 
 
 > `static` **merge**\<`T`, `D`\>(`initialList`, `mergeList`, `match`): (`T` \| `D`)[]
 
-Defined in: [array/arrayUtil.ts:247](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L247)
+Defined in: [array/arrayUtil.ts:247](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L247)
 
 数组合并
 - 如果未提供 `match` 函数，则合并两个数组并去重（Union）
@@ -714,12 +714,145 @@ ArrayUtil.merge(source, update, (x) => x.id); // [{ id: 1, val: "a" }, { id: 2, 
 
 #### Call Signature
 
-> `static` **pick**\<`T`\>(`initialList`, `filter`): `T`[]
+> `static` **pick**\<`T`, `S`\>(`initialList`, `filter`): `S`[]
 
-Defined in: [array/arrayUtil.ts:295](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L295)
+Defined in: [array/arrayUtil.ts:338](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L338)
 
 数组选择
 - 一次性应用 `filter` 和 `map` 操作
+- `filter` 为类型谓词时，返回类型与 `mapper` 入参收窄为谓词目标类型
+
+##### Type Parameters
+
+###### T
+
+`T`
+
+###### S
+
+`S`
+
+##### Parameters
+
+###### initialList
+
+readonly `T`[]
+
+初始数组
+
+###### filter
+
+(`row`, `index`) => `row is S`
+
+filter 函数
+
+##### Returns
+
+`S`[]
+
+处理后的新数组
+
+##### Example
+
+```ts
+const list = [1, 2, 3, 4];
+const animals = [{ kind: "cat" as const, meows: true }, { kind: "dog" as const, barks: true }];
+
+// 重载 1: 类型谓词，无 mapper，返回收窄后的类型
+ArrayUtil.pick(animals, (row): row is { kind: "cat"; meows: boolean } => row.kind === "cat");
+// [{ kind: "cat", meows: true }]
+
+// 重载 2: 类型谓词 + mapper，mapper 入参为收窄后的类型
+ArrayUtil.pick(animals, (row): row is { kind: "cat"; meows: boolean } => row.kind === "cat", (row) => row.meows);
+// [true]
+
+// 重载 3: 普通条件，无 mapper
+ArrayUtil.pick(list, (n) => n % 2 === 0); // [2, 4]
+
+// 重载 4: 普通条件 + mapper
+ArrayUtil.pick(list, (n) => n % 2 === 0, (n) => n * 2); // [4, 8]
+```
+
+#### Call Signature
+
+> `static` **pick**\<`T`, `S`, `K`\>(`initialList`, `filter`, `mapper`): `K`[]
+
+Defined in: [array/arrayUtil.ts:339](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L339)
+
+数组选择
+- 一次性应用 `filter` 和 `map` 操作
+- `filter` 为类型谓词时，返回类型与 `mapper` 入参收窄为谓词目标类型
+
+##### Type Parameters
+
+###### T
+
+`T`
+
+###### S
+
+`S`
+
+###### K
+
+`K`
+
+##### Parameters
+
+###### initialList
+
+readonly `T`[]
+
+初始数组
+
+###### filter
+
+(`row`, `index`) => `row is S`
+
+filter 函数
+
+###### mapper
+
+(`row`, `index`) => `K`
+
+map 函数
+
+##### Returns
+
+`K`[]
+
+处理后的新数组
+
+##### Example
+
+```ts
+const list = [1, 2, 3, 4];
+const animals = [{ kind: "cat" as const, meows: true }, { kind: "dog" as const, barks: true }];
+
+// 重载 1: 类型谓词，无 mapper，返回收窄后的类型
+ArrayUtil.pick(animals, (row): row is { kind: "cat"; meows: boolean } => row.kind === "cat");
+// [{ kind: "cat", meows: true }]
+
+// 重载 2: 类型谓词 + mapper，mapper 入参为收窄后的类型
+ArrayUtil.pick(animals, (row): row is { kind: "cat"; meows: boolean } => row.kind === "cat", (row) => row.meows);
+// [true]
+
+// 重载 3: 普通条件，无 mapper
+ArrayUtil.pick(list, (n) => n % 2 === 0); // [2, 4]
+
+// 重载 4: 普通条件 + mapper
+ArrayUtil.pick(list, (n) => n % 2 === 0, (n) => n * 2); // [4, 8]
+```
+
+#### Call Signature
+
+> `static` **pick**\<`T`\>(`initialList`, `filter`): `T`[]
+
+Defined in: [array/arrayUtil.ts:340](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L340)
+
+数组选择
+- 一次性应用 `filter` 和 `map` 操作
+- `filter` 为类型谓词时，返回类型与 `mapper` 入参收窄为谓词目标类型
 
 ##### Type Parameters
 
@@ -751,11 +884,20 @@ filter 函数
 
 ```ts
 const list = [1, 2, 3, 4];
+const animals = [{ kind: "cat" as const, meows: true }, { kind: "dog" as const, barks: true }];
 
-// 重载 1: 仅过滤
+// 重载 1: 类型谓词，无 mapper，返回收窄后的类型
+ArrayUtil.pick(animals, (row): row is { kind: "cat"; meows: boolean } => row.kind === "cat");
+// [{ kind: "cat", meows: true }]
+
+// 重载 2: 类型谓词 + mapper，mapper 入参为收窄后的类型
+ArrayUtil.pick(animals, (row): row is { kind: "cat"; meows: boolean } => row.kind === "cat", (row) => row.meows);
+// [true]
+
+// 重载 3: 普通条件，无 mapper
 ArrayUtil.pick(list, (n) => n % 2 === 0); // [2, 4]
 
-// 重载 2: 过滤 + 映射
+// 重载 4: 普通条件 + mapper
 ArrayUtil.pick(list, (n) => n % 2 === 0, (n) => n * 2); // [4, 8]
 ```
 
@@ -763,10 +905,11 @@ ArrayUtil.pick(list, (n) => n % 2 === 0, (n) => n * 2); // [4, 8]
 
 > `static` **pick**\<`T`, `K`\>(`initialList`, `filter`, `mapper`): `K`[]
 
-Defined in: [array/arrayUtil.ts:296](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L296)
+Defined in: [array/arrayUtil.ts:341](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L341)
 
 数组选择
 - 一次性应用 `filter` 和 `map` 操作
+- `filter` 为类型谓词时，返回类型与 `mapper` 入参收窄为谓词目标类型
 
 ##### Type Parameters
 
@@ -808,11 +951,20 @@ map 函数
 
 ```ts
 const list = [1, 2, 3, 4];
+const animals = [{ kind: "cat" as const, meows: true }, { kind: "dog" as const, barks: true }];
 
-// 重载 1: 仅过滤
+// 重载 1: 类型谓词，无 mapper，返回收窄后的类型
+ArrayUtil.pick(animals, (row): row is { kind: "cat"; meows: boolean } => row.kind === "cat");
+// [{ kind: "cat", meows: true }]
+
+// 重载 2: 类型谓词 + mapper，mapper 入参为收窄后的类型
+ArrayUtil.pick(animals, (row): row is { kind: "cat"; meows: boolean } => row.kind === "cat", (row) => row.meows);
+// [true]
+
+// 重载 3: 普通条件，无 mapper
 ArrayUtil.pick(list, (n) => n % 2 === 0); // [2, 4]
 
-// 重载 2: 过滤 + 映射
+// 重载 4: 普通条件 + mapper
 ArrayUtil.pick(list, (n) => n % 2 === 0, (n) => n * 2); // [4, 8]
 ```
 
@@ -824,7 +976,7 @@ ArrayUtil.pick(list, (n) => n % 2 === 0, (n) => n * 2); // [4, 8]
 
 > `static` **replace**\<`T`\>(`initialList`, `newItem`, `match`): `T`[]
 
-Defined in: [array/arrayUtil.ts:339](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L339)
+Defined in: [array/arrayUtil.ts:384](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L384)
 
 数组项替换
 - 在给定的数组中，替换符合匹配函数结果的项目
@@ -876,7 +1028,7 @@ ArrayUtil.replace([1, 2, 3], "X", (n) => n === 2); // [1, "X", 3]
 
 > `static` **replace**\<`T`, `K`\>(`initialList`, `newItem`, `match`): `T`[]
 
-Defined in: [array/arrayUtil.ts:340](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L340)
+Defined in: [array/arrayUtil.ts:385](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L385)
 
 数组项替换
 - 在给定的数组中，替换符合匹配函数结果的项目
@@ -932,7 +1084,7 @@ ArrayUtil.replace([1, 2, 3], "X", (n) => n === 2); // [1, "X", 3]
 
 > `static` **replace**\<`T`, `K`\>(`initialList`, `newItem`, `match`): (`T` \| `K`)[]
 
-Defined in: [array/arrayUtil.ts:341](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L341)
+Defined in: [array/arrayUtil.ts:386](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L386)
 
 数组项替换
 - 在给定的数组中，替换符合匹配函数结果的项目
@@ -990,7 +1142,7 @@ ArrayUtil.replace([1, 2, 3], "X", (n) => n === 2); // [1, "X", 3]
 
 > `static` **replaceMove**\<`T`\>(`initialList`, `newItem`, `match`, `position?`): `T`[]
 
-Defined in: [array/arrayUtil.ts:387](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L387)
+Defined in: [array/arrayUtil.ts:432](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L432)
 
 数组项替换并移动
 - 在给定的数组中，替换并移动符合匹配函数结果的项目
@@ -1052,7 +1204,7 @@ ArrayUtil.replaceMove([1, 2, 3, 4], 5, (n) => n === 2, -1); // [1, 3, 4, 5]
 
 > `static` **split**\<`T`\>(`initialList`, `size?`): `T`[][]
 
-Defined in: [array/arrayUtil.ts:428](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L428)
+Defined in: [array/arrayUtil.ts:473](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L473)
 
 数组切分
 - 将数组以指定的长度切分后，组合在高维数组中
@@ -1091,11 +1243,59 @@ ArrayUtil.split([1, 2, 3, 4, 5], 2); // [[1, 2], [3, 4], [5]]
 
 ***
 
+### uniqueBy()
+
+> `static` **uniqueBy**\<`T`, `K`\>(`initialList`, `keyFn`): `T`[]
+
+Defined in: [array/arrayUtil.ts:289](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L289)
+
+按标识去重
+- 通过 `keyFn` 的返回值判重，保留首次出现的元素与原顺序
+
+#### Type Parameters
+
+##### T
+
+`T`
+
+##### K
+
+`K` = `T`
+
+#### Parameters
+
+##### initialList
+
+readonly `T`[]
+
+初始数组
+
+##### keyFn
+
+(`row`, `index`) => `K`
+
+标识函数，`index` 为去重前原数组的下标
+
+#### Returns
+
+`T`[]
+
+去重后的新数组
+
+#### Example
+
+```ts
+ArrayUtil.uniqueBy([{ id: 1 }, { id: 2 }, { id: 1 }], (row) => row.id); // [{ id: 1 }, { id: 2 }]
+ArrayUtil.uniqueBy([3, 1, 3, 2], (n) => n); // [3, 1, 2]
+```
+
+***
+
 ### unzip()
 
 > `static` **unzip**\<`T`\>(`arrayList`, `options?`): `T`[][]
 
-Defined in: [array/arrayUtil.ts:490](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L490)
+Defined in: [array/arrayUtil.ts:535](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L535)
 
 数组解压
 - `ArrayUtil.zip` 的反向操作
@@ -1147,7 +1347,7 @@ ArrayUtil.unzip([[1, 2], [3]], { truncate: true }); // [[1, 3]]
 
 > `static` **zip**\<`T1`, `T2`, `T3`, `T4`, `T5`\>(`array1`, `array2`, `array3`, `array4`, `array5`, `options`): \[`T1`, `T2`, `T3`, `T4`, `T5`\][]
 
-Defined in: [array/arrayUtil.ts:548](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L548)
+Defined in: [array/arrayUtil.ts:593](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L593)
 
 数组压缩
 - 将多个数组的元素按索引组合成元组
@@ -1246,7 +1446,7 @@ ArrayUtil.zip([1], ["a"], [true], ["x"], [9], { truncate: true }); // [[1, "a", 
 
 > `static` **zip**\<`T1`, `T2`, `T3`, `T4`\>(`array1`, `array2`, `array3`, `array4`, `options`): \[`T1`, `T2`, `T3`, `T4`\][]
 
-Defined in: [array/arrayUtil.ts:549](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L549)
+Defined in: [array/arrayUtil.ts:594](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L594)
 
 数组压缩
 - 将多个数组的元素按索引组合成元组
@@ -1337,7 +1537,7 @@ ArrayUtil.zip([1], ["a"], [true], ["x"], [9], { truncate: true }); // [[1, "a", 
 
 > `static` **zip**\<`T1`, `T2`, `T3`\>(`array1`, `array2`, `array3`, `options`): \[`T1`, `T2`, `T3`\][]
 
-Defined in: [array/arrayUtil.ts:550](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L550)
+Defined in: [array/arrayUtil.ts:595](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L595)
 
 数组压缩
 - 将多个数组的元素按索引组合成元组
@@ -1420,7 +1620,7 @@ ArrayUtil.zip([1], ["a"], [true], ["x"], [9], { truncate: true }); // [[1, "a", 
 
 > `static` **zip**\<`T1`, `T2`\>(`array1`, `array2`, `options`): \[`T1`, `T2`\][]
 
-Defined in: [array/arrayUtil.ts:551](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L551)
+Defined in: [array/arrayUtil.ts:596](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L596)
 
 数组压缩
 - 将多个数组的元素按索引组合成元组
@@ -1495,7 +1695,7 @@ ArrayUtil.zip([1], ["a"], [true], ["x"], [9], { truncate: true }); // [[1, "a", 
 
 > `static` **zip**\<`T1`, `T2`, `T3`, `T4`, `T5`\>(`array1`, `array2`, `array3`, `array4`, `array5`): \[`T1`, `T2`, `T3`, `T4`, `T5`\][]
 
-Defined in: [array/arrayUtil.ts:552](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L552)
+Defined in: [array/arrayUtil.ts:597](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L597)
 
 数组压缩
 - 将多个数组的元素按索引组合成元组
@@ -1588,7 +1788,7 @@ ArrayUtil.zip([1], ["a"], [true], ["x"], [9], { truncate: true }); // [[1, "a", 
 
 > `static` **zip**\<`T1`, `T2`, `T3`, `T4`\>(`array1`, `array2`, `array3`, `array4`): \[`T1`, `T2`, `T3`, `T4`\][]
 
-Defined in: [array/arrayUtil.ts:553](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L553)
+Defined in: [array/arrayUtil.ts:598](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L598)
 
 数组压缩
 - 将多个数组的元素按索引组合成元组
@@ -1673,7 +1873,7 @@ ArrayUtil.zip([1], ["a"], [true], ["x"], [9], { truncate: true }); // [[1, "a", 
 
 > `static` **zip**\<`T1`, `T2`, `T3`\>(`array1`, `array2`, `array3`): \[`T1`, `T2`, `T3`\][]
 
-Defined in: [array/arrayUtil.ts:554](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L554)
+Defined in: [array/arrayUtil.ts:599](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L599)
 
 数组压缩
 - 将多个数组的元素按索引组合成元组
@@ -1750,7 +1950,7 @@ ArrayUtil.zip([1], ["a"], [true], ["x"], [9], { truncate: true }); // [[1, "a", 
 
 > `static` **zip**\<`T1`, `T2`\>(`array1`, `array2`): \[`T1`, `T2`\][]
 
-Defined in: [array/arrayUtil.ts:555](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L555)
+Defined in: [array/arrayUtil.ts:600](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L600)
 
 数组压缩
 - 将多个数组的元素按索引组合成元组
@@ -1819,7 +2019,7 @@ ArrayUtil.zip([1], ["a"], [true], ["x"], [9], { truncate: true }); // [[1, "a", 
 
 > `static` **zip**(): \[\]
 
-Defined in: [array/arrayUtil.ts:556](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L556)
+Defined in: [array/arrayUtil.ts:601](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L601)
 
 数组压缩
 - 将多个数组的元素按索引组合成元组
@@ -1872,7 +2072,7 @@ ArrayUtil.zip([1], ["a"], [true], ["x"], [9], { truncate: true }); // [[1, "a", 
 
 > `static` **zipToObject**\<`K`, `V`\>(`keys`, `array`): `Record`\<`K`, `V`\>
 
-Defined in: [array/arrayUtil.ts:588](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L588)
+Defined in: [array/arrayUtil.ts:633](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L633)
 
 数组压缩为对象
 - 将键数组和值（数组、函数或静态值）组合成对象
@@ -1922,7 +2122,7 @@ ArrayUtil.zipToObject(["a", "b"], 1); // { a: 1, b: 1 }
 
 > `static` **zipToObject**\<`K`, `V`\>(`keys`, `match`): `Record`\<`K`, `V`\>
 
-Defined in: [array/arrayUtil.ts:589](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L589)
+Defined in: [array/arrayUtil.ts:634](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L634)
 
 数组压缩为对象
 - 将键数组和值（数组、函数或静态值）组合成对象
@@ -1972,7 +2172,7 @@ ArrayUtil.zipToObject(["a", "b"], 1); // { a: 1, b: 1 }
 
 > `static` **zipToObject**\<`K`, `V`\>(`keys`, `value`): `Record`\<`K`, `V`\>
 
-Defined in: [array/arrayUtil.ts:590](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/array/arrayUtil.ts#L590)
+Defined in: [array/arrayUtil.ts:635](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/array/arrayUtil.ts#L635)
 
 数组压缩为对象
 - 将键数组和值（数组、函数或静态值）组合成对象

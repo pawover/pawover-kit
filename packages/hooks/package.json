@@ -6,7 +6,7 @@
     "url": "https://github.com/pawover"
   },
   "description": "React hooks (mount, unmount, latest, title, responsive) and Alova request hooks",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
   "keywords": [
     "pawover",
@@ -28,7 +28,9 @@
   "files": [
     "dist",
     "skills/react-hooks",
-    "skills/alova-hooks"
+    "skills/alova-hooks",
+    "src/alova/pagination/LICENSE",
+    "src/alova/pagination/NOTICE.md"
   ],
   "exports": {
     ".": {
@@ -41,14 +43,14 @@
         "default": "./dist/index.cjs"
       }
     },
-    "./alova": {
+    "./alova-react": {
       "import": {
-        "types": "./src/alova/index.ts",
-        "default": "./dist/alova.js"
+        "types": "./src/alova-react/index.ts",
+        "default": "./dist/alova-react.js"
       },
       "require": {
-        "types": "./src/alova/index.ts",
-        "default": "./dist/alova.cjs"
+        "types": "./src/alova-react/index.ts",
+        "default": "./dist/alova-react.cjs"
       }
     },
     "./react": {
@@ -59,6 +61,36 @@
       "require": {
         "types": "./src/react/index.ts",
         "default": "./dist/react.cjs"
+      }
+    },
+    "./alova-generation/vue": {
+      "import": {
+        "types": "./src/alova/generation/vue.ts",
+        "default": "./dist/alova-generation-vue.js"
+      },
+      "require": {
+        "types": "./src/alova/generation/vue.ts",
+        "default": "./dist/alova-generation-vue.cjs"
+      }
+    },
+    "./alova-generation": {
+      "import": {
+        "types": "./src/alova/generation/index.ts",
+        "default": "./dist/alova-generation.js"
+      },
+      "require": {
+        "types": "./src/alova/generation/index.ts",
+        "default": "./dist/alova-generation.cjs"
+      }
+    },
+    "./alova-vue": {
+      "import": {
+        "types": "./src/alova-vue/index.ts",
+        "default": "./dist/alova-vue.js"
+      },
+      "require": {
+        "types": "./src/alova-vue/index.ts",
+        "default": "./dist/alova-vue.cjs"
       }
     }
   },
@@ -78,14 +110,14 @@
           "default": "./dist/index.cjs"
         }
       },
-      "./alova": {
+      "./alova-react": {
         "import": {
-          "types": "./dist/alova.d.ts",
-          "default": "./dist/alova.js"
+          "types": "./dist/alova-react.d.ts",
+          "default": "./dist/alova-react.js"
         },
         "require": {
-          "types": "./dist/alova.d.cts",
-          "default": "./dist/alova.cjs"
+          "types": "./dist/alova-react.d.cts",
+          "default": "./dist/alova-react.cjs"
         }
       },
       "./react": {
@@ -96,6 +128,36 @@
         "require": {
           "types": "./dist/react.d.cts",
           "default": "./dist/react.cjs"
+        }
+      },
+      "./alova-generation/vue": {
+        "import": {
+          "types": "./dist/alova-generation-vue.d.ts",
+          "default": "./dist/alova-generation-vue.js"
+        },
+        "require": {
+          "types": "./dist/alova-generation-vue.d.cts",
+          "default": "./dist/alova-generation-vue.cjs"
+        }
+      },
+      "./alova-generation": {
+        "import": {
+          "types": "./dist/alova-generation.d.ts",
+          "default": "./dist/alova-generation.js"
+        },
+        "require": {
+          "types": "./dist/alova-generation.d.cts",
+          "default": "./dist/alova-generation.cjs"
+        }
+      },
+      "./alova-vue": {
+        "import": {
+          "types": "./dist/alova-vue.d.ts",
+          "default": "./dist/alova-vue.js"
+        },
+        "require": {
+          "types": "./dist/alova-vue.d.cts",
+          "default": "./dist/alova-vue.cjs"
         }
       }
     }
@@ -118,7 +180,8 @@
   "peerDependencies": {
     "@types/react": "^19.2.14",
     "alova": "^3.5.5",
-    "react": "^19.2.0"
+    "react": "^19.2.0",
+    "vue": "^3.5.0"
   },
   "peerDependenciesMeta": {
     "@types/react": {
@@ -128,6 +191,9 @@
       "optional": true
     },
     "react": {
+      "optional": true
+    },
+    "vue": {
       "optional": true
     }
   }

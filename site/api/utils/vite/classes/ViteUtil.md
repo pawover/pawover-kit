@@ -6,7 +6,7 @@
 
 # Class: ViteUtil
 
-Defined in: [vite/viteUtil.ts:6](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/vite/viteUtil.ts#L6)
+Defined in: [vite/viteUtil.ts:6](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/vite/viteUtil.ts#L6)
 
 Vite 工具类
 
@@ -26,7 +26,7 @@ Vite 工具类
 
 > `static` **toProxy**\<`L`\>(`proxyList`, `options?`): `Record`\<`string`, `ProxyOptions`\>
 
-Defined in: [vite/viteUtil.ts:25](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/utils/src/vite/viteUtil.ts#L25)
+Defined in: [vite/viteUtil.ts:25](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/vite/viteUtil.ts#L25)
 
 开发服务器反向代理配置
 

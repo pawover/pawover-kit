@@ -1,5 +1,56 @@
 # @pawover/kit-eslint-rules
 
+## 0.3.0-alpha.3
+
+### Minor Changes
+
+- 99a870a: `stylistic` 组的 `stylistic/comma-dangle` 由统一 `"always-multiline"` 改为按语法位置分别配置：
+
+  - 数组、对象、函数参数、`enum`、元组保持 `always-multiline`。
+  - `imports` / `exports` / `importAttributes` / `dynamicImports` / `generics` 改为 `never`。
+
+  升级提示：多行 `import` / `export` 语句中尾随逗号将由不报错变为报错，升级后需移除这些位置的尾随逗号；其余位置的写法不变。需要在项目内保留旧行为时，可通过 `stylistic.overrides` 覆盖 `stylistic/comma-dangle`。
+
+## 0.3.0-alpha.2
+
+### Minor Changes
+
+- 1383d1b: `javascript` 组改为默认关闭并支持独立规则开关：
+
+  - `PawoverESLintOptions.javascript` 改为 `boolean | PawoverESLintJavaScriptOptions`，默认 `false`；基础 JS parser 层独立常驻，`{ parser: false }` 关闭，`parserOptions` 与默认值浅合并。
+  - `PawoverESLintRulesOverrideOptions` 新增 `rules?: boolean`（默认 `true`）；所有组传 `false` 时只跳过规则层（typescript / react 的 type-aware 层一并跳过），parser / setup 保留。
+  - `PawoverESLintVueOptions` 新增 `parser?: boolean`（默认 `true`）：`vue.parser: false` 时 `.vue` 不进入文件范围与 `extraFileExtensions`，script / template 规则均不生效；`vue: { rules: false }` 保留 parser / processor。
+  - 新增并导出 `PawoverESLintJavaScriptOptions`。
+
+  升级提示：`javascript` 规则不再默认启用，升级后需显式传入 `javascript: true` 才会写入核心 JS 规则；仅需解析能力时保持默认或使用 `{ rules: false }`。
+
+## 0.3.0-alpha.1
+
+### Minor Changes
+
+- c18e389: 统一 ESLint 预设的规则命名空间、插件注册名、选项键与层名，与 Oxlint 预设对齐。破坏性变更，不保留旧名别名：
+
+  | 旧                            | 新                      |
+  | :---------------------------- | :---------------------- |
+  | 规则 id `ts/*`                | `typescript/*`          |
+  | 规则 id `imports/*`           | `import/*`              |
+  | 规则 id `importsSort/*`       | `import-sort/*`         |
+  | 插件注册名 `ts`               | `typescript`            |
+  | 插件注册名 `imports`          | `import`                |
+  | 插件注册名 `importsSort`      | `import-sort`           |
+  | 选项键 `imports`              | `import`                |
+  | 选项键 `importsSort`          | `importSort`            |
+  | 层名 `pawover/imports/*`      | `pawover/import/*`      |
+  | 层名 `pawover/imports-sort/*` | `pawover/import-sort/*` |
+
+  `react/`、`react-hooks/`、`vue/`、`stylistic/`、`antfu/` 与 ESLint 核心规则裸名保持不变；`typescript` 选项键原本已一致。
+
+## 0.3.0-alpha.0
+
+### Minor Changes
+
+- 03ba9b6: 破坏性 API 变更：配置工厂改为命名导出 `pawoverESLint`，删除默认导出（CJS 改用 `require("@pawover/kit/eslint-rules").pawoverESLint`）；全部公共类型统一 `PawoverESLint` 前缀，旧类型名（`PawoverOptions`、`RuleMap`、`ConfigLayer`、`ConfigNames`、`PawoverUserConfig`、`RulesOverrideOptions`、`TypeScriptOptions`、`ReactOptions`、`ReactCompilerPreset`、`Severity` 族等）删除且不保留别名。新增 `vueTemplate` 选项，把原 `vue` 组拆为 script / 模板两层：`vueTemplate` 默认跟随 `vue`，允许 `vue: false, vueTemplate: true`；`vue.overrides` 按规则归属分区，`vueTemplate.overrides` 不过滤。同步仓库自身 `eslint.config.js`、测试、文档与 skills。
+
 ## 0.2.1-alpha.4
 
 ### Patch Changes

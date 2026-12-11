@@ -8,7 +8,7 @@
 
 > **useResponsive**(`options?`): `object`
 
-Defined in: [react/useResponsive.ts:72](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/hooks/src/react/useResponsive.ts#L72)
+Defined in: [react/useResponsive.ts:72](https://github.com/pawover/pawover-kit/blob/46d315bccfa7b674b0c533e891b23a40773a16a1/packages/hooks/src/react/useResponsive.ts#L72)
 
 屏幕响应式 Hook，监听窗口尺寸变化并返回各断点命中状态
 - 全局仅注册一个 resize 监听器，按「断点 token 签名」共享计算结果：token 相同的实例共享一次计算与状态

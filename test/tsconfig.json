@@ -3,6 +3,7 @@
   "compilerOptions": {
     "jsx": "react-jsx",
     "noEmit": true,
+    "resolveJsonModule": true,
     "rootDir": "..",
     "erasableSyntaxOnly": false,
     "allowUnusedLabels": true,
@@ -28,6 +29,8 @@
     "../packages/utils/src/**/*.ts",
     "../packages/hooks/src/**/*.ts",
     "../packages/eslint-rules/src/**/*.ts",
+    "../packages/oxlint-rules/src/**/*.ts",
+    "../packages/vite-plugins/src/**/*.ts",
     "../packages/zod/src/**/*.ts"
   ],
   "exclude": ["**/node_modules", "**/dist", "../node_modules", "../dist"]

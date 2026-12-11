@@ -6,7 +6,7 @@
     "url": "https://github.com/pawover"
   },
   "description": "一个基于 TypeScript 的开发工具包",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "type": "module",
   "packageManager": "pnpm@12.16.1",
   "engines": {
@@ -107,14 +107,44 @@
         "default": "./entry/hooks-react.cjs"
       }
     },
-    "./hooks/alova": {
+    "./hooks/alova-react": {
       "import": {
-        "types": "./entry/hooks-alova.d.ts",
-        "default": "./entry/hooks-alova.js"
+        "types": "./entry/hooks-alova-react.d.ts",
+        "default": "./entry/hooks-alova-react.js"
       },
       "require": {
-        "types": "./entry/hooks-alova.d.cts",
-        "default": "./entry/hooks-alova.cjs"
+        "types": "./entry/hooks-alova-react.d.cts",
+        "default": "./entry/hooks-alova-react.cjs"
+      }
+    },
+    "./hooks/alova-generation/vue": {
+      "import": {
+        "types": "./entry/hooks-alova-generation-vue.d.ts",
+        "default": "./entry/hooks-alova-generation-vue.js"
+      },
+      "require": {
+        "types": "./entry/hooks-alova-generation-vue.d.cts",
+        "default": "./entry/hooks-alova-generation-vue.cjs"
+      }
+    },
+    "./hooks/alova-generation": {
+      "import": {
+        "types": "./entry/hooks-alova-generation.d.ts",
+        "default": "./entry/hooks-alova-generation.js"
+      },
+      "require": {
+        "types": "./entry/hooks-alova-generation.d.cts",
+        "default": "./entry/hooks-alova-generation.cjs"
+      }
+    },
+    "./hooks/alova-vue": {
+      "import": {
+        "types": "./entry/hooks-alova-vue.d.ts",
+        "default": "./entry/hooks-alova-vue.js"
+      },
+      "require": {
+        "types": "./entry/hooks-alova-vue.d.cts",
+        "default": "./entry/hooks-alova-vue.cjs"
       }
     },
     "./hooks/metadata.json": "./entry/hooks-metadata.json",
@@ -162,6 +192,36 @@
       "require": {
         "types": "./entry/eslint-rules.d.cts",
         "default": "./entry/eslint-rules.cjs"
+      }
+    },
+    "./oxlint-rules": {
+      "import": {
+        "types": "./entry/oxlint-rules.d.ts",
+        "default": "./entry/oxlint-rules.js"
+      },
+      "require": {
+        "types": "./entry/oxlint-rules.d.cts",
+        "default": "./entry/oxlint-rules.cjs"
+      }
+    },
+    "./vite-plugins": {
+      "import": {
+        "types": "./entry/vite-plugins.d.ts",
+        "default": "./entry/vite-plugins.js"
+      },
+      "require": {
+        "types": "./entry/vite-plugins.d.cts",
+        "default": "./entry/vite-plugins.cjs"
+      }
+    },
+    "./vite-plugins/naive-ui-css-layer": {
+      "import": {
+        "types": "./entry/vite-plugins-naive-ui-css-layer.d.ts",
+        "default": "./entry/vite-plugins-naive-ui-css-layer.js"
+      },
+      "require": {
+        "types": "./entry/vite-plugins-naive-ui-css-layer.d.cts",
+        "default": "./entry/vite-plugins-naive-ui-css-layer.cjs"
       }
     },
     "./metadata.json": "./entry/metadata.json"
@@ -217,8 +277,10 @@
   "dependencies": {
     "@pawover/kit-eslint-rules": "workspace:*",
     "@pawover/kit-hooks": "workspace:*",
+    "@pawover/kit-oxlint-rules": "workspace:*",
     "@pawover/kit-types": "workspace:*",
     "@pawover/kit-utils": "workspace:*",
+    "@pawover/kit-vite-plugins": "workspace:*",
     "@pawover/kit-zod": "workspace:*"
   },
   "devDependencies": {
@@ -245,6 +307,7 @@
     "jsdom": "^31.0.1",
     "lint-staged": "^17.6.3",
     "mathjs": "^15.3.0",
+    "oxlint": "1.96.0",
     "prettier": "^3.10.1",
     "react-dom": "19.2.6",
     "rimraf": "^6.1.4",
@@ -255,13 +318,15 @@
     "typedoc-plugin-markdown": "^4.14.1",
     "typescript": "^6.0.3",
     "vitepress": "^1.6.4",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "vue": "^3.5.41"
   },
   "peerDependencies": {
     "alova": "^3.5.5",
     "mathjs": "^15.0.0",
     "react": "^19.2.0",
     "vite": "^7 || ^8",
+    "vue": "^3.5.0",
     "zod": "^4.1.0"
   },
   "peerDependenciesMeta": {
@@ -275,6 +340,9 @@
       "optional": true
     },
     "vite": {
+      "optional": true
+    },
+    "vue": {
       "optional": true
     },
     "zod": {

@@ -10,8 +10,14 @@
 | `@pawover/kit/utils/math` | `MathUtil`（等价 `@pawover/kit/math`） | [utils](utils) |
 | `@pawover/kit/utils/vite` | `ViteUtil`（等价 `@pawover/kit/vite`） | [utils](utils) |
 | `@pawover/kit/hooks/react` | React Hooks（5 个） | [hooks](hooks) |
-| `@pawover/kit/hooks/alova` | Alova Hooks（4 个） | [hooks](hooks) |
+| `@pawover/kit/hooks/alova-react` | Alova Hooks（React） | [hooks](hooks) |
+| `@pawover/kit/hooks/alova-vue` | Alova Hooks（Vue 3） | [hooks](hooks) |
+| `@pawover/kit/hooks/alova-generation` | 请求代次原语 | [hooks](hooks) |
+| `@pawover/kit/hooks/alova-generation/vue` | `useRequestGeneration`（Vue 3） | [hooks](hooks) |
 | `@pawover/kit/eslint-rules` | ESLint 规则集 | [eslint-rules](eslint-rules) |
+| `@pawover/kit/oxlint-rules` | Oxlint 纯原生预设 | [oxlint-rules](oxlint-rules) |
+| `@pawover/kit/vite-plugins` | Vite 插件：层序注入与资源类型生成 | [vite-plugins](vite-plugins) |
+| `@pawover/kit/vite-plugins/naive-ui-css-layer` | Naive UI 样式分层运行时 | [vite-plugins](vite-plugins) |
 | `@pawover/kit/zod` | Zod v4 Schema | [zod](zod) |
 
 > [!WARNING]
@@ -24,7 +30,9 @@
 | `@pawover/kit-types` | 纯类型工具包 | `import type { AnyObject } from "@pawover/kit-types"` |
 | `@pawover/kit-utils` | 静态工具类 | `import { TypeUtil } from "@pawover/kit-utils"` |
 | `@pawover/kit-hooks` | React / Alova Hooks | `import { useMount } from "@pawover/kit-hooks/react"` |
-| `@pawover/kit-eslint-rules` | ESLint 规则集 | `import eslintRules from "@pawover/kit-eslint-rules"` |
+| `@pawover/kit-eslint-rules` | ESLint 规则集 | `import { pawoverESLint } from "@pawover/kit-eslint-rules"` |
+| `@pawover/kit-oxlint-rules` | Oxlint 纯原生预设 | `import { pawoverOxlint } from "@pawover/kit-oxlint-rules"` |
+| `@pawover/kit-vite-plugins` | Vite 插件 | `import { createPluginCssLayerOrder } from "@pawover/kit-vite-plugins"` |
 | `@pawover/kit-zod` | Zod v4 Schema | `import { id } from "@pawover/kit-zod"` |
 
 ## 双格式与源码直查

@@ -1,5 +1,5 @@
 import type { Linter } from "eslint";
-import type { RuleMap } from "./config.ts";
+import type { PawoverESLintRuleMap } from "./config.ts";
 import { plugins } from "./plugins.ts";
 
 /**
@@ -10,10 +10,10 @@ import { plugins } from "./plugins.ts";
  *
  * @example
  * ```ts
- * const preset: ReactCompilerPreset = "latest";
+ * const preset: PawoverESLintReactCompilerPreset = "latest";
  * ```
  */
-export type ReactCompilerPreset = "recommended" | "latest";
+export type PawoverESLintReactCompilerPreset = "recommended" | "latest";
 
 /**
  * `react-hooks` 与 `@eslint-react` 共享的 Compiler 规则映射
@@ -48,7 +48,7 @@ const REACT_COMPILER_DISABLED_REACT_RULES = ["no-unstable-context-value"] as con
 const REACT_COMPILER_LATEST_ONLY_RULES = ["void-use-memo"] as const;
 
 /** 官方 flat config 预设名。 */
-const REACT_HOOKS_FLAT_CONFIG_NAMES: Record<ReactCompilerPreset, string> = {
+const REACT_HOOKS_FLAT_CONFIG_NAMES: Record<PawoverESLintReactCompilerPreset, string> = {
   recommended: "recommended",
   latest: "recommended-latest",
 };
@@ -69,9 +69,9 @@ function normalizeRuleLevel (level: Linter.RuleEntry): Linter.RuleEntry {
 }
 
 /** 读取官方 `eslint-plugin-react-hooks` 预设的规则表。 */
-function getReactHooksPresetRules (preset: ReactCompilerPreset): RuleMap {
+function getReactHooksPresetRules (preset: PawoverESLintReactCompilerPreset): PawoverESLintRuleMap {
   const configs = (plugins.reactHooks as unknown as {
-    configs: { flat: Record<string, { rules?: RuleMap }> };
+    configs: { flat: Record<string, { rules?: PawoverESLintRuleMap }> };
   }).configs.flat;
   const configName = REACT_HOOKS_FLAT_CONFIG_NAMES[preset];
   const rules = configs[configName]?.rules;
@@ -89,10 +89,10 @@ function getReactHooksPresetRules (preset: ReactCompilerPreset): RuleMap {
  * 返回 `off`（需关闭的 `@eslint-react` 等价规则）与 `on`（需开启的 `react-hooks` 规则）：
  * 严重级别直接取官方预设，避免与上游版本漂移。
  */
-function getReactCompilerRuleMap (preset: ReactCompilerPreset): { off: RuleMap; on: RuleMap } {
+function getReactCompilerRuleMap (preset: PawoverESLintReactCompilerPreset): { off: PawoverESLintRuleMap; on: PawoverESLintRuleMap } {
   const presetRules = getReactHooksPresetRules(preset);
-  const off: RuleMap = {};
-  const on: RuleMap = {};
+  const off: PawoverESLintRuleMap = {};
+  const on: PawoverESLintRuleMap = {};
 
   for (const [hooksRule, eslintReactRule] of Object.entries(REACT_COMPILER_RULE_MAP)) {
     const ruleId = `react-hooks/${hooksRule}`;
@@ -127,7 +127,7 @@ function getReactCompilerRuleMap (preset: ReactCompilerPreset): { off: RuleMap; 
 }
 
 /** 关闭全部 10 条重叠规则（`compiler: false` 回退到 `@eslint-react` 时使用）。 */
-function getReactCompilerDisabledRuleMap (): RuleMap {
+function getReactCompilerDisabledRuleMap (): PawoverESLintRuleMap {
   return Object.fromEntries(
     Object.keys(REACT_COMPILER_RULE_MAP).map((rule) => [`react-hooks/${rule}`, 0] as const),
   );
@@ -141,5 +141,5 @@ export {
   REACT_COMPILER_DISABLED_REACT_RULES,
   REACT_COMPILER_LATEST_ONLY_RULES,
   REACT_COMPILER_RULE_MAP,
-  REACT_HOOKS_CORE_RULES,
+  REACT_HOOKS_CORE_RULES
 };

@@ -13,8 +13,10 @@
 export const SUB_PACKAGES = [
   ["eslint-rules", "@pawover/kit-eslint-rules"],
   ["hooks", "@pawover/kit-hooks"],
+  ["oxlint-rules", "@pawover/kit-oxlint-rules"],
   ["types", "@pawover/kit-types"],
   ["utils", "@pawover/kit-utils"],
+  ["vite-plugins", "@pawover/kit-vite-plugins"],
   ["zod", "@pawover/kit-zod"],
 ] as const;
 

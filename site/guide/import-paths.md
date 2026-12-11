@@ -9,7 +9,8 @@
 import { TypeUtil } from "@pawover/kit/utils";
 import { useMount } from "@pawover/kit/hooks/react";
 import type { AnyObject } from "@pawover/kit/types";
-import pawover from "@pawover/kit/eslint-rules";
+import { pawoverESLint } from "@pawover/kit/eslint-rules";
+import { generateOxlintConfig } from "@pawover/kit/oxlint-rules";
 import { id } from "@pawover/kit/zod";
 
 // 子包直引（按需安装单个子包时）
@@ -29,8 +30,13 @@ import type { PlainObject } from "@pawover/kit-types";
 | `@pawover/kit/utils/math` | `MathUtil`（别名 `@pawover/kit/math`） |
 | `@pawover/kit/utils/vite` | `ViteUtil`（别名 `@pawover/kit/vite`） |
 | `@pawover/kit/hooks/react` | React Hooks（`useMount`、`useResponsive`…） |
-| `@pawover/kit/hooks/alova` | Alova Hooks（`useAlovaRequest`、`useAlovaPagination`…） |
-| `@pawover/kit/eslint-rules` | ESLint flat config 预设（默认导出工厂 `pawover(options?, ...userConfigs)`，返回 `FlatConfigComposer`） |
+| `@pawover/kit/hooks/alova-react` | Alova Hooks（React，`useAlovaRequest`、`useAlovaPagination`…） |
+| `@pawover/kit/hooks/alova-vue` | Alova Hooks（Vue 3） |
+| `@pawover/kit/hooks/alova-generation` | 请求代次原语（`createRequestGeneration` 与 `Generation*` 类型） |
+| `@pawover/kit/hooks/alova-generation/vue` | `useRequestGeneration`（Vue 3 作用域绑定） |
+| `@pawover/kit/eslint-rules` | ESLint flat config 预设（命名导出工厂 `pawoverESLint(options?, ...userConfigs)`，返回 `FlatConfigComposer`） |
+| `@pawover/kit/oxlint-rules` | Oxlint 纯原生预设（命名导出 `pawoverOxlint` / `generateOxlintConfig`，无默认导出） |
+| `@pawover/kit/vite-plugins` | Vite 插件：层序注入与资源类型生成（另有 `./vite-plugins/naive-ui-css-layer` 子路径） |
 | `@pawover/kit/zod` | Zod v4 Schema（30 个） |
 
 > [!WARNING]
@@ -38,12 +44,12 @@ import type { PlainObject } from "@pawover/kit-types";
 
 ## ESM / CJS
 
-除 `@pawover/kit-eslint-rules`（单 ESM 产物，依赖链含 ESM-only 插件）外，其余包均为双格式：
+除 `@pawover/kit-eslint-rules`、`@pawover/kit-oxlint-rules`（单 ESM 产物）外，其余包均为双格式：
 
 - `import` 条件 → ESM（`.js` / `.d.ts`）
 - `require` 条件 → CJS（`.cjs` / `.d.cts`）
 
-`@pawover/kit-eslint-rules` 的 `require` 条件指向 ESM 文件，CJS 消费场景经 Node 的 `require(esm)`（Node >= 22.12）加载。
+`@pawover/kit-eslint-rules` 与 `@pawover/kit-oxlint-rules` 的 `require` 条件指向 ESM 文件，CJS 消费场景经 Node 的 `require(esm)`（Node >= 22.12）加载。命名导出经 `require("@pawover/kit/eslint-rules").pawoverESLint` 取得。
 
 ## 仓库内源码直查
 

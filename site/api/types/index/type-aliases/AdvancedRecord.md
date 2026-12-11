@@ -8,7 +8,7 @@
 
 > **AdvancedRecord**\<`K`, `A`, `mode`\> = `object`\[`mode`\[`0`\]\]\[`mode`\[`1`\]\]
 
-Defined in: [advancedRecord.ts:36](https://github.com/pawover/pawover-kit/blob/c993ccd3f70eda776a13d0570a89ef052016849b/packages/types/src/advancedRecord.ts#L36)
+Defined in: [advancedRecord.ts:36](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/types/src/advancedRecord.ts#L36)
 
 高级记录（Advanced Record）
 

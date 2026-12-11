@@ -2,10 +2,12 @@
 name: eslint-preset
 description: >-
   Use when configuring ESLint flat config with @pawover/kit-eslint-rules,
-  including enabling TypeScript, React, Vue, stylistic, antfu, imports, or
-  importsSort groups; overriding rules per group or per layer; handling React
-  Compiler rules; and applying stylistic (quotes / semi) or vue (naming /
-  templateNaming / attributeNaming / eventNaming) quick switches.
+  including enabling TypeScript, React, Vue, stylistic, antfu, import, or
+  importSort groups; turning off a group's rules while keeping its parser
+  (rules: false), controlling the Vue parser, overriding rules per group or per
+  layer, handling React Compiler rules, and applying stylistic (quotes / semi)
+  or vue (naming / templateNaming / attributeNaming / eventNaming) quick
+  switches.
 metadata:
   purpose: >-
     Configure ESLint flat config with the self-contained
@@ -35,33 +37,35 @@ register the preset's plugins manually. It also depends on
 `@pawover/kit-utils` (shared internal utilities, used at assembly time for
 array de-duplication when merging parser options).
 
-The default export is `pawover(options?, ...userConfigs)`. It returns an
-`eslint-flat-config-utils` `FlatConfigComposer`, which extends `Promise` and can
-be exported directly from `eslint.config.js`.
+`pawoverESLint(options?, ...userConfigs)` is a named export; the package has no
+default export. It returns an `eslint-flat-config-utils` `FlatConfigComposer`,
+which extends `Promise` and can be exported directly from `eslint.config.js`.
 
 ## Setup
 
 ```ts
 // eslint.config.js
-import pawover from "@pawover/kit-eslint-rules";
+import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
-export default pawover();
+export default pawoverESLint();
 ```
 
-With no options, the preset returns the global ignore layer, the JavaScript
-parser layer, and the JavaScript rules layer. `javascript` is always enabled.
-Every other group is opt-in.
+With no options, the preset returns the global ignore layer and the always-on
+JavaScript parser layer. Every rule group — including `javascript` — is opt-in.
+Pass `javascript: true` to add the JavaScript rule map; pass
+`javascript: { parser: false }` to drop the parser layer entirely.
 
 ```ts
 // eslint.config.js
-import pawover from "@pawover/kit-eslint-rules";
+import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
-const fullConfig = pawover({
+const fullConfig = pawoverESLint({
+  javascript: true,
   typescript: true,
   stylistic: true,
   antfu: true,
-  imports: true,
-  importsSort: true,
+  import: true,
+  importSort: true,
   react: true,
 });
 ```
@@ -72,22 +76,24 @@ const fullConfig = pawover({
 
 | Option        | Enables                                       | Files                                                                                                                   |
 | ------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `typescript`  | TypeScript plugin, parser, and rules          | `**/*.{ts,tsx}`; adds `*.vue` when `vue` is enabled                                                                     |
+| `javascript`  | JavaScript core rules (parser is on by default) | source files; `{ parser: false }` removes the parser layer                                                              |
+| `typescript`  | TypeScript plugin, parser, and rules          | `**/*.{ts,tsx}`; adds `*.vue` when the Vue parser is enabled                                                            |
 | `stylistic`   | Stylistic rules                               | source files                                                                                                            |
 | `antfu`       | `eslint-plugin-antfu` rules                   | source files                                                                                                            |
-| `imports`     | `eslint-plugin-import-lite` rules             | source files                                                                                                            |
-| `importsSort` | `eslint-plugin-simple-import-sort` rules      | source files                                                                                                            |
+| `import`      | `eslint-plugin-import-lite` rules             | source files                                                                                                            |
+| `importSort`  | `eslint-plugin-simple-import-sort` rules      | source files                                                                                                            |
 | `react`       | `@eslint-react` + `eslint-plugin-react-hooks` | source files; type-aware rules also cover `*.jsx`                                                                       |
-| `vue`         | Vue parser, `vue/vue` processor, and rules    | `**/*.vue`; when `typescript` is also enabled, the TypeScript parser's `extraFileExtensions` additionally admits `.vue` |
+| `vue`         | Vue parser, `vue/vue` processor, and script rules | `**/*.vue`; when `typescript` is also enabled, the TypeScript parser's `extraFileExtensions` additionally admits `.vue` |
+| `vueTemplate` | Vue template rules                            | `**/*.vue`; follows `vue` by default (`vue: false, vueTemplate: true` is allowed)                                       |
 
 `typescript` defaults the parser to `projectService: true`. Pass parser options
 to match the project:
 
 ```ts
 // eslint.config.js
-import pawover from "@pawover/kit-eslint-rules";
+import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
-const parserConfig = pawover({
+const parserConfig = pawoverESLint({
   typescript: {
     parserOptions: { tsconfigRootDir: process.cwd() },
   },
@@ -102,6 +108,26 @@ passed through unchanged — the preset neither trims nor rewrites it.
 Use `filesTypeAware` to narrow the type-aware file range; the default is
 `GLOB_TYPESCRIPT` (`**/*.{ts,tsx}`).
 
+### Turn off rules without removing parsers
+
+Every group accepts `rules: false`. For ESLint that drops only the rules layer
+(and the `typescript` / `react` type-aware layer); setup and parser layers stay.
+For Vue, `vue: { rules: false }` keeps the parser/processor and the template
+layer.
+
+```ts
+pawoverESLint({
+  javascript: { rules: false }, // parser only
+  typescript: { rules: false }, // plugin + parser only
+  vue: { rules: false }, // parser + processor, template still follows vue
+  vueTemplate: { rules: false },
+});
+```
+
+`vue: { parser: false }` is stronger: `.vue` leaves `sourceFiles` and
+`extraFileExtensions`, the parser/processor is not mounted, and neither script
+nor template rules run even when `vueTemplate: true`.
+
 ### Override rules at the group level
 
 Every group accepts `{ overrides }`. The override is merged into the preset's
@@ -111,12 +137,12 @@ a later config layer uses a rule without registering its plugin.
 
 ```ts
 // eslint.config.js
-import pawover from "@pawover/kit-eslint-rules";
+import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
-const overrideConfig = pawover({
+const overrideConfig = pawoverESLint({
   typescript: {
     overrides: {
-      "ts/consistent-type-definitions": ["error", "interface"],
+      "typescript/consistent-type-definitions": ["error", "interface"],
     },
   },
   react: {
@@ -131,13 +157,13 @@ Type-aware rules use `overridesTypeAware`. They only apply inside
 `filesTypeAware`; React's type-aware layer also includes `GLOB_JSX`:
 
 ```ts
-import pawover, { GLOB_TYPESCRIPT } from "@pawover/kit-eslint-rules";
+import { GLOB_TYPESCRIPT, pawoverESLint } from "@pawover/kit-eslint-rules";
 
-const typeAwareConfig = pawover({
+const typeAwareConfig = pawoverESLint({
   typescript: {
     filesTypeAware: GLOB_TYPESCRIPT,
     overridesTypeAware: {
-      "ts/no-unsafe-assignment": "warn",
+      "typescript/no-unsafe-assignment": "warn",
     },
   },
 });
@@ -150,9 +176,9 @@ overrides at assembly time. They sit between the rule map defaults and
 `overrides`:
 
 ```ts
-import pawover from "@pawover/kit-eslint-rules";
+import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
-const config = pawover({
+const config = pawoverESLint({
   stylistic: { quotes: "single", semi: false },
   vue: { naming: "kebab-case" },
 });
@@ -177,6 +203,30 @@ Precedence (highest first): `overrides` > per-item shortcut > group shortcut >
 rule map default. Both shortcut sets remain fully compatible with the existing
 `{ overrides }` shape.
 
+### Split Vue script and template rules
+
+`vue` controls the script rules and mounts the `vue/vue` processor; `vueTemplate`
+controls the template rule layer (`pawover/vue/template-rules`). When
+`vueTemplate` is omitted it follows `vue`.
+
+```ts
+pawoverESLint({ vue: true }); // script + template
+pawoverESLint({ vue: true, vueTemplate: false }); // script only
+pawoverESLint({ vue: false, vueTemplate: true }); // template only
+```
+
+- `vue.overrides` is split by rule ownership: template rule keys route to the
+  template layer and do nothing when `vueTemplate: false`.
+- `vueTemplate.overrides` is not filtered; pass template rules only.
+- `vue.parser` defaults to `true` and controls both `vue-eslint-parser` and the
+  `vue/vue` processor. `vue: { parser: false }` removes `.vue` from the shared
+  file ranges and disables script and template rules; `vue: false,
+  vueTemplate: true` turns the parser back on for template-only checks.
+- Extension Rules are measured at 34 script / 6 template; script-layer rules
+  can still touch template expressions when `vueTemplate: false`.
+- The `naming` shortcuts need the template layer; `vueTemplate: false` produces no
+  naming overrides.
+
 ### Control React Compiler rules
 
 When `react` is enabled, the preset switches ten overlapping rules from
@@ -187,13 +237,13 @@ context values.
 
 ```ts
 // Default: official recommended Compiler rules
-const recommendedConfig = pawover({ typescript: true, react: true });
+const recommendedConfig = pawoverESLint({ typescript: true, react: true });
 
 // Keep the @eslint-react implementations instead
-const legacyConfig = pawover({ typescript: true, react: { compiler: false } });
+const legacyConfig = pawoverESLint({ typescript: true, react: { compiler: false } });
 
 // Add the experimental void-use-memo rule
-const latestConfig = pawover({ typescript: true, react: { compiler: "latest" } });
+const latestConfig = pawoverESLint({ typescript: true, react: { compiler: "latest" } });
 ```
 
 `react.overrides` is applied last, so it can override any switched rule. The
@@ -212,19 +262,19 @@ Each layer has a unique name. Use the composer's `override(name, config)` to
 target it precisely:
 
 ```ts
-import pawover from "@pawover/kit-eslint-rules";
+import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
-const layerConfig = pawover({ typescript: true }).override("pawover/typescript/rules", {
+const layerConfig = pawoverESLint({ typescript: true }).override("pawover/typescript/rules", {
   rules: {
-    "ts/consistent-type-definitions": ["error", "interface"],
+    "typescript/consistent-type-definitions": ["error", "interface"],
   },
 });
 ```
 
-Layer names are `pawover/<group>/<setup|parser|rules|type-aware>`; group names use
-kebab-case (`importsSort` → `imports-sort`). The global ignore layer is
-`pawover/ignores`. See
-[the options reference](references/options.md) for the complete layer list.
+Layer names are `pawover/<group>/<setup|parser|rules|type-aware>`; the Vue
+template layer is `pawover/vue/template-rules`. Group names use kebab-case
+(`importSort` → `import-sort`). The global ignore layer is `pawover/ignores`.
+See [the options reference](references/options.md) for the complete layer list.
 
 ### Append or prepend your own config
 
@@ -233,12 +283,12 @@ single object, an array, a composer, or a Promise of an array. You can also use
 the composer methods directly.
 
 ```ts
-import pawover from "@pawover/kit-eslint-rules";
+import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
-const appendedConfig = pawover({ typescript: true }, { rules: { "no-console": "error" } });
+const appendedConfig = pawoverESLint({ typescript: true }, { rules: { "no-console": "error" } });
 
 // Equivalent composition style
-const composerConfig = pawover({ typescript: true }).append({
+const composerConfig = pawoverESLint({ typescript: true }).append({
   rules: { "no-console": "error" },
 });
 ```
@@ -249,9 +299,9 @@ const composerConfig = pawover({ typescript: true }).append({
 available for custom layers and overrides.
 
 ```ts
-import pawover, { GLOB_JSX, GLOB_TYPESCRIPT } from "@pawover/kit-eslint-rules";
+import { GLOB_JSX, GLOB_TYPESCRIPT, pawoverESLint } from "@pawover/kit-eslint-rules";
 
-const globConfig = pawover({ typescript: true }).append({
+const globConfig = pawoverESLint({ typescript: true }).append({
   files: [...GLOB_TYPESCRIPT, GLOB_JSX],
   rules: {
     "no-console": "warn",
@@ -266,17 +316,16 @@ appending a layer or overriding `pawover/ignores`; the factory does not accept a
 
 ## Common mistakes
 
-### Passing `javascript: true`
+### Expecting JavaScript rules by default
 
-The JavaScript group is always on and is not a switch. Use its option object only
-for overrides:
-
-```ts no-check
-pawover({ javascript: true }); // javascript is always enabled
-```
+`javascript` rules are opt-in. The parser layer exists without the option; pass
+`javascript: true` to add the rule map, or `{ rules: false }` to keep only the
+parser:
 
 ```ts
-pawover({ javascript: { overrides: { "no-console": "error" } } });
+pawoverESLint(); // ignores + javascript parser
+pawoverESLint({ javascript: true }); // rules enabled
+pawoverESLint({ javascript: { rules: false } }); // parser only
 ```
 
 ### Passing `ignores` or `renamePlugins` to the factory
@@ -285,18 +334,18 @@ The factory does not accept these options. Append a config layer for ignores, or
 use the composer's `.renamePlugins()`:
 
 ```ts no-check
-pawover({ ignores: ["dist/**"] });
-pawover({ renamePlugins: { ts: "typescript" } });
+pawoverESLint({ ignores: ["dist/**"] });
+pawoverESLint({ renamePlugins: { typescript: "ts" } });
 ```
 
 Use:
 
 ```ts
-import pawover from "@pawover/kit-eslint-rules";
+import { pawoverESLint } from "@pawover/kit-eslint-rules";
 
-const customConfig = pawover({ typescript: true })
+const customConfig = pawoverESLint({ typescript: true })
   .append({ ignores: ["dist/**"] })
-  .renamePlugins({ ts: "typescript" });
+  .renamePlugins({ typescript: "ts" });
 ```
 
 ### Installing the preset's plugins manually
@@ -322,8 +371,9 @@ them. Files outside the project are reported as "not in the project".
 
 ## Completion
 
-- `pawover()` is the default export of `eslint.config.js`.
-- Only the needed groups are enabled; `javascript` is left implicit.
+- The package exposes `pawoverESLint` as a named export; `eslint.config.js` re-exports it (there is no default export).
+- Only the needed groups are enabled; `javascript` rules are opted into explicitly.
+- Groups that must keep parsing but not lint use `rules: false`; `vue.parser: false` is only for removing Vue parsing entirely.
 - Group overrides use `overrides` / `overridesTypeAware`, not a separate layer
   that lacks plugin registration.
 - Layer overrides use the exact generated layer name.

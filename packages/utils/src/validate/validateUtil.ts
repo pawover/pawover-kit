@@ -1,4 +1,4 @@
-/* eslint-disable ts/member-ordering */
+/* eslint-disable typescript/member-ordering */
 /**
  * 验证工具类
  */

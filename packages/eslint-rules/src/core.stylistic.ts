@@ -5,7 +5,7 @@ import preset from "./preset.ts";
  *
  * 规则名 → 严重级别/配置的映射：`stylistic` 组经预设工厂（`src/config.ts`）装配进 flat config，注册名 `stylistic`。
  */
-const rules = {
+export const stylisticRules = {
   /**
    * @desc 统一强制数组/对象/函数参数等列表结构的括号间距与换行风格（取代原分散的 7 条规则）
    * @descEN Enforce consistent spacing and line break styles inside brackets (arrays, objects, function arguments)
@@ -53,7 +53,21 @@ const rules = {
    * @descEN Require or disallow trailing commas
    * @see https://eslint.style/rules/comma-dangle
    */
-  "stylistic/comma-dangle": [2, "always-multiline"],
+  "stylistic/comma-dangle": [
+    2,
+    {
+      arrays: "always-multiline",
+      objects: "always-multiline",
+      imports: "never",
+      exports: "never",
+      functions: "always-multiline",
+      importAttributes: "never",
+      dynamicImports: "never",
+      enums: "always-multiline",
+      generics: "never",
+      tuples: "always-multiline",
+    },
+  ],
   /**
    * @desc 强制逗号前后间距一致
    * @descEN Enforce consistent spacing before and after commas
@@ -591,6 +605,3 @@ const rules = {
    */
   "stylistic/yield-star-spacing": 0,
 };
-
-export { rules };
-export default rules;
