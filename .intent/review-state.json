@@ -141,31 +141,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "57b67da9fc47c32d9e2a4e9dcf9804bf0821aea893166ffe76dc1e20a2b6808a",
+      "fingerprint": "d08b84fbb29de09a5764bd5105e8905dfa6b5668f3c7109abfe5f393981f0399",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "b912c077cf74a1a3fe80f01bf1ea6d4295cb171e66937c463f3acfe2bea7e613",
+        "package.json": "f77757d289174c10f70d3cfd3c9e9be02805daa96c33bda75edf77ae6d6ac9ba",
         "site/guide/import-paths.md": "ec49f4accb8baf3c05cb26624e76912ff372c2999c909fc3bbd86d7f1424675e",
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "773f3b16df262e7d0a99b5e699b36d9c8b8282fc",
+      "head": "08b4b235c70df55d21b49ee9bbd66c35a69cd14b",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at 773f3b16df262e7d0a99b5e699b36d9c8b8282fc"
+        "Changed: package.json at 08b4b235c70df55d21b49ee9bbd66c35a69cd14b"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "0e8152bdfe5ee66d56c05b973b6c2ea7998d6d02820e6c130e51c07d8eb4bcbb",
+      "fingerprint": "35e8888b1739172c9b9618f19a514ce2c4dd356c3077baea22c037015d05b157",
       "snapshot": {
         "_artifacts/domain_map.yaml": "d8d20d0d2e7adc0e9261b1ec4dfb6c692b4a291fdde24e92f67f5bb85e42c949",
         "_artifacts/skill_spec.md": "c6c9d31773d3a2736560afa25d154b1048a4ad60d0609d1749de85000e302ec9",
         "_artifacts/skill_tree.yaml": "7e44144f9bd57a5822a4f6c37b5334beeee436929b879cc0bb79429e87ec7c3e",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "b912c077cf74a1a3fe80f01bf1ea6d4295cb171e66937c463f3acfe2bea7e613",
+        "package.json": "f77757d289174c10f70d3cfd3c9e9be02805daa96c33bda75edf77ae6d6ac9ba",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
         "packages/eslint-rules/src/config.ts": "4ed0be65f1588bca39dcdbafed5b9ba986d0ffb5aa74d1c721b8da0746f6d2aa",
@@ -235,11 +235,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "773f3b16df262e7d0a99b5e699b36d9c8b8282fc",
+      "head": "08b4b235c70df55d21b49ee9bbd66c35a69cd14b",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at 773f3b16df262e7d0a99b5e699b36d9c8b8282fc"
+        "Changed: package.json at 08b4b235c70df55d21b49ee9bbd66c35a69cd14b"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -1755,51 +1755,51 @@
       ]
     },
     "source:site/api/eslint-rules/interfaces/StylisticOptions.md": {
-      "fingerprint": "dd9a2e4afe496abb7ba810bedc1ff30e69cd95f9a2c730946a565d801583f146",
+      "fingerprint": "3cd2687068d74d4a145b19c9aa731a7c11b5546d1d7793502a65d15536857e63",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/StylisticOptions.md": "75fa06d1adf8490439bd073723f0eb9b77d488ef9d77789ddec9596dc2fa33b4"
+        "site/api/eslint-rules/interfaces/StylisticOptions.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "08b4b235c70df55d21b49ee9bbd66c35a69cd14b",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; the underlying type is now source-grounded in the skill references.",
+      "reason": "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "regenerated from updated source"
+        "Changed: site/api/eslint-rules/interfaces/StylisticOptions.md at 08b4b235c70df55d21b49ee9bbd66c35a69cd14b"
       ]
     },
     "source:site/api/eslint-rules/interfaces/VueOptions.md": {
-      "fingerprint": "8fa53df3a617e8bf3a840f0200ec18974a57aac7886902417ba54fe3525eaee0",
+      "fingerprint": "ac132e85695bd746fdc320207f3dd5085b0d6ac24c3e17feab76adee13b7f16e",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/VueOptions.md": "ff6322bbf11941f62dca317a1998dc54646ce8d2399a6888efa0081efcc7ac60"
+        "site/api/eslint-rules/interfaces/VueOptions.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "08b4b235c70df55d21b49ee9bbd66c35a69cd14b",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; the underlying type is now source-grounded in the skill references.",
+      "reason": "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "regenerated from updated source"
+        "Changed: site/api/eslint-rules/interfaces/VueOptions.md at 08b4b235c70df55d21b49ee9bbd66c35a69cd14b"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/StylisticQuotes.md": {
-      "fingerprint": "fabac45d635064207e58379acb6693a34c2e0e1ca4f7f6ccc5c5a6ef3e1ae3ee",
+      "fingerprint": "40357ed8106456b580f2d69f5c86402715b2a8d3fe028235a48469c4cf2fc7c1",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/StylisticQuotes.md": "92c45fd332a63f46103809fe8c329801abd5d1f3663c5f5c803d7ae076000131"
+        "site/api/eslint-rules/type-aliases/StylisticQuotes.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "08b4b235c70df55d21b49ee9bbd66c35a69cd14b",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; the underlying type is now source-grounded in the skill references.",
+      "reason": "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "regenerated from updated source"
+        "Changed: site/api/eslint-rules/type-aliases/StylisticQuotes.md at 08b4b235c70df55d21b49ee9bbd66c35a69cd14b"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/VueNamingCasing.md": {
-      "fingerprint": "ae9a60a6654389f19d02ff703c9677356fc375a9078caf6b29b0465d5ae22bbe",
+      "fingerprint": "985f77c26eb9ac39c9721bf0a4997819ad700824d819c2b71eb1cf3fd6d42455",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/VueNamingCasing.md": "bf1956a0e8dec01015ae53780f101f4e16b1941fed50d1df54c5ecd24fde9efb"
+        "site/api/eslint-rules/type-aliases/VueNamingCasing.md": null
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "08b4b235c70df55d21b49ee9bbd66c35a69cd14b",
       "outcome": "no-change",
-      "reason": "Auto-generated API doc; the underlying type is now source-grounded in the skill references.",
+      "reason": "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "regenerated from updated source"
+        "Changed: site/api/eslint-rules/type-aliases/VueNamingCasing.md at 08b4b235c70df55d21b49ee9bbd66c35a69cd14b"
       ]
     },
     "source:site/examples/eslint-config.md": {
