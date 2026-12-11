@@ -78,6 +78,89 @@ describe("filterWhitelisted", () => {
     expect(outside.map((item) => item.path)).toEqual(["pnpm-lock.yaml"]);
   });
 
+  it("should keep generated API docs under site/api", () => {
+    const report = createReport([
+      createItem("site/api/eslint-rules/interfaces/StylisticOptions.md"),
+      createItem("site/api/eslint-rules/index.md"),
+    ]);
+
+    const { whitelisted, outside } = filterWhitelisted(report, RELEASE_METADATA_PATHS);
+
+    expect(outside).toEqual([]);
+    expect(whitelisted.map((item) => item.path)).toEqual([
+      "site/api/eslint-rules/interfaces/StylisticOptions.md",
+      "site/api/eslint-rules/index.md",
+    ]);
+  });
+
+  it("should reject hand-written pages outside site/api", () => {
+    const report = createReport([
+      createItem("site/guide/introduction.md"),
+      createItem("site/index.md"),
+    ]);
+
+    const { whitelisted, outside } = filterWhitelisted(report, RELEASE_METADATA_PATHS);
+
+    expect(whitelisted).toEqual([]);
+    expect(outside.map((item) => item.path)).toEqual([
+      "site/guide/introduction.md",
+      "site/index.md",
+    ]);
+  });
+
+  it("should not whitelist paths that only share the site/api prefix", () => {
+    const report = createReport([
+      createItem("site/api"),
+      createItem("site/apiX"),
+      createItem("site/apix/foo.md"),
+    ]);
+
+    const { whitelisted, outside } = filterWhitelisted(report, RELEASE_METADATA_PATHS);
+
+    expect(whitelisted).toEqual([]);
+    expect(outside.map((item) => item.path)).toEqual(["site/api", "site/apiX", "site/apix/foo.md"]);
+  });
+
+  it("should keep only generated package subdirectories under site/api", () => {
+    const report = createReport([
+      createItem("site/api/hooks/index.md"),
+      createItem("site/api/eslint-rules/interfaces/StylisticOptions.md"),
+    ]);
+
+    const { whitelisted, outside } = filterWhitelisted(report, RELEASE_METADATA_PATHS);
+
+    expect(outside).toEqual([]);
+    expect(whitelisted.map((item) => item.path)).toEqual([
+      "site/api/hooks/index.md",
+      "site/api/eslint-rules/interfaces/StylisticOptions.md",
+    ]);
+  });
+
+  it("should reject hand-written overview pages at the root of site/api", () => {
+    const report = createReport([
+      createItem("site/api/eslint-rules.md"),
+      createItem("site/api/import-map.md"),
+    ]);
+
+    const { whitelisted, outside } = filterWhitelisted(report, RELEASE_METADATA_PATHS);
+
+    expect(whitelisted).toEqual([]);
+    expect(outside.map((item) => item.path)).toEqual([
+      "site/api/eslint-rules.md",
+      "site/api/import-map.md",
+    ]);
+  });
+
+  it("should reject an item that mixes generated API docs with source changes", () => {
+    const report = createReport([
+      createItem("site/api/eslint-rules/index.md", ["site/api/eslint-rules/index.md", "packages/utils/src/index.ts"]),
+    ]);
+
+    const { outside } = filterWhitelisted(report, RELEASE_METADATA_PATHS);
+
+    expect(outside.map((item) => item.id)).toEqual(["source:site/api/eslint-rules/index.md"]);
+  });
+
   it("should reject an item whose changed files mix whitelisted and other paths", () => {
     const report = createReport([createItem("skills/kit/SKILL.md", ["skills/kit/SKILL.md", "package.json"])]);
 

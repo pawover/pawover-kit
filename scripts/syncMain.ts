@@ -39,8 +39,8 @@ const HEAD_BRANCH = "sync-main";
 
 /** 同步的版本改动写入 review-state 的统一理由 */
 const SYNC_REVIEW_REASON
-  = "main 同步：剔除 .changeset/pre 归档并将版本号还原为 origin/main 侧，仅同步元数据变更，"
-    + "无源码实现、skill 内容、exports 或 planning 记录变动。";
+  = "main 同步：剔除 .changeset/pre 归档并将版本号还原为 origin/main 侧，仅发布元数据与 typedoc 生成文档变更，"
+    + "无源码实现、skill 或 planning 记录变动。";
 
 function isAncestor (ancestor: string, descendant: string) {
   try {

@@ -9,8 +9,8 @@
 import { recordReviewOutcomes } from "./intentReview.ts";
 
 const VERSION_REVIEW_REASON
-  = "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，"
-    + "无源码实现、skill 内容或 planning 记录变动。";
+  = "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，"
+    + "无源码实现、skill 或 planning 记录变动。";
 
 const reviewBase = process.env["INTENT_REVIEW_BASE"]?.trim();
 

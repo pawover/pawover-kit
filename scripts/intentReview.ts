@@ -15,7 +15,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-/** 发版元数据白名单：版本发布流程的 package.json、子包 CHANGELOG 与 changeset 归档 */
+/** 发版元数据白名单：版本发布流程的 package.json、子包 CHANGELOG、changeset 归档与 typedoc 生成的包子目录文档 */
 export const RELEASE_METADATA_PATHS = [
   /^package\.json$/,
   /^packages\/[^/]+\/package\.json$/,
@@ -23,6 +23,8 @@ export const RELEASE_METADATA_PATHS = [
   /^\.changeset\/pre\.json$/,
   /^\.changeset\/pre\//,
   /^\.changeset\/[^/]+\.md$/,
+  // 只含 typedoc 输出的包子目录；site/api/*.md 是手写概览页，须人工审查
+  /^site\/api\/[^/]+\//,
 ];
 
 export interface ReviewItem {

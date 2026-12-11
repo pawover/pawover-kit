@@ -1920,39 +1920,39 @@
       ]
     },
     "source:scripts/intentReview.ts": {
-      "fingerprint": "19f7ae5f78ba42fff63a74c2d271f385deca256f237dc2701e5eee7dd43fd5e8",
+      "fingerprint": "013d21183a3b95699e8cda9c89be0fcac4ce5d1efd66876e76f90f35711ba156",
       "snapshot": {
-        "scripts/intentReview.ts": "aa4a8032a999435805b0b925c4c0947cb1555a9d70a8853362b7a66ce3f344a6"
+        "scripts/intentReview.ts": "5ae60d8b50a7f744565da3d54061cafc3a3d38eebf5f71ffa4bea4f3f2ca8feb"
       },
-      "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
+      "head": "72cab7eb9b8e33acb48fbb24e6069f06e5f4057a",
       "outcome": "no-change",
-      "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
+      "reason": "intent 发版白名单收紧与 reason 文案同步，属工具链修正，无 skill / planning 指导变化",
       "evidence": [
-        "Changed: scripts/intentReview.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
+        "Changed: scripts/intentReview.ts at 72cab7eb9b8e33acb48fbb24e6069f06e5f4057a"
       ]
     },
     "source:scripts/releaseMerge.ts": {
-      "fingerprint": "3d8cf94eb9e85c62b5125d39923dcc6a9672118b10eaf5b066667850c0e7e5d1",
+      "fingerprint": "079035fd794b617bf619cb41f9f0d05de959d5b771313387fbdf76e46ca09ae8",
       "snapshot": {
-        "scripts/releaseMerge.ts": "a5c84a9dbceae3c48eec4fac5d71e730599bd0abfb1d100f69ba6e8837563ddf"
+        "scripts/releaseMerge.ts": "7503ba3a77039ab64dc715b3b67c64ecce62d5a38a3c23ccfe8c20b34ee9c8d4"
       },
-      "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
+      "head": "72cab7eb9b8e33acb48fbb24e6069f06e5f4057a",
       "outcome": "no-change",
-      "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
+      "reason": "intent 发版白名单收紧与 reason 文案同步，属工具链修正，无 skill / planning 指导变化",
       "evidence": [
-        "Changed: scripts/releaseMerge.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
+        "Changed: scripts/releaseMerge.ts at 72cab7eb9b8e33acb48fbb24e6069f06e5f4057a"
       ]
     },
     "source:scripts/syncMain.ts": {
-      "fingerprint": "db9065b6532a139fb0f1a3150fb5781008fd4803cd32bc7d3899cfa4e2022f35",
+      "fingerprint": "72dff7501e258aec0702751944f32c4beb7ab97d7c1bbb7611686adf0b94e162",
       "snapshot": {
-        "scripts/syncMain.ts": "206429d5cf4fde0a33c8519b3918a4e77980eba8c1b3aa2ca55a8d56f3cc1e3c"
+        "scripts/syncMain.ts": "7b78c5cd4cb2a0ee56dda31dfb70d8d3145ebab3050dee2c704225bcfa7e8536"
       },
-      "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
+      "head": "72cab7eb9b8e33acb48fbb24e6069f06e5f4057a",
       "outcome": "no-change",
-      "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
+      "reason": "intent 发版白名单收紧与 reason 文案同步，属工具链修正，无 skill / planning 指导变化",
       "evidence": [
-        "Changed: scripts/syncMain.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
+        "Changed: scripts/syncMain.ts at 72cab7eb9b8e33acb48fbb24e6069f06e5f4057a"
       ]
     },
     "source:.changeset/README.md": {
@@ -2006,15 +2006,15 @@
       ]
     },
     "source:docs/agents/intent-baseline-flow.md": {
-      "fingerprint": "b408b255620e50154da33426537d978a75990805512763393cbf98f89ee84949",
+      "fingerprint": "6e137bc3c83a75dccb073c660bc2acc71a8e9be2418397ab2c8bb1af5a03ec21",
       "snapshot": {
-        "docs/agents/intent-baseline-flow.md": "f53396101cc0cf8fe34b70583cac83dc868dbfa074af9840d7e90dd5c1d861ab"
+        "docs/agents/intent-baseline-flow.md": "27025e4fbb21eff4c5801cdddfa2d145c23c3cadc3e0a404fff84179579d1821"
       },
-      "head": "02fe96550587b8757ef3b1940a1f79956a2863d7",
+      "head": "72cab7eb9b8e33acb48fbb24e6069f06e5f4057a",
       "outcome": "no-change",
-      "reason": "T5 第 3 轮事实修正：release-app.md 修正步骤名（Merge version PR and dispatch → Wait for version PR CI, merge and trigger publish）；intent-baseline-flow.md 修正常量名（AUTO_RECORD_PATHS → RELEASE_METADATA_PATHS）并将第七节四个待确认问题标记为已确认（方案 A）。未改变任何 skill 的对外行为。",
+      "reason": "docs/agents/intent-baseline-flow.md 同步 intent 发版白名单与固定理由描述、更新行号引用，仅文档一致性修正，无 skill / planning 指导变化",
       "evidence": [
-        "Documentation wording fixes at T5 round 3"
+        "Changed: docs/agents/intent-baseline-flow.md at 72cab7eb9b8e33acb48fbb24e6069f06e5f4057a"
       ]
     },
     "source:docs/agents/release-app.md": {
@@ -2042,15 +2042,15 @@
       ]
     },
     "source:scripts/recordVersionReview.ts": {
-      "fingerprint": "f3879555fe508f875afd9336c50365c802db85d8475e707243aad40bb10ee69e",
+      "fingerprint": "89b27c24ee384497642e60e000fb2e6135c0be0c1b4857ba9e05ab4472c09d62",
       "snapshot": {
-        "scripts/recordVersionReview.ts": "a81b0a8884b9490bda87f8003df368ef17af02fc87c62bd50e973c362155c4c4"
+        "scripts/recordVersionReview.ts": "fbc96d82176220abb438f8405b09867d7898b04c0c2507c922c4669d8b68850c"
       },
-      "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
+      "head": "72cab7eb9b8e33acb48fbb24e6069f06e5f4057a",
       "outcome": "no-change",
-      "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
+      "reason": "intent 发版白名单收紧与 reason 文案同步，属工具链修正，无 skill / planning 指导变化",
       "evidence": [
-        "Changed: scripts/recordVersionReview.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
+        "Changed: scripts/recordVersionReview.ts at 72cab7eb9b8e33acb48fbb24e6069f06e5f4057a"
       ]
     },
     "source:scripts/verifyReleasePlan.ts": {
@@ -2078,15 +2078,15 @@
       ]
     },
     "source:test/unit/utils/scripts/intentReview.test.ts": {
-      "fingerprint": "eeef2ab0d1578848e146a0e02338d0863bae8c25c8e000bd39dd3bbe44de017f",
+      "fingerprint": "2b0e022c8380f5e93fcdae5d7001efd22e3119a1c628af6b2bd445468e8e3108",
       "snapshot": {
-        "test/unit/utils/scripts/intentReview.test.ts": "9f9f2c5f444ae3824c5209f4189079687092638abe2b9d7a090040cd6143f8ef"
+        "test/unit/utils/scripts/intentReview.test.ts": "7bf5f9fbe2ddcdf66368fc562707989011a766eb9119b1dfe617d5d9e10e6edc"
       },
-      "head": "02fe96550587b8757ef3b1940a1f79956a2863d7",
+      "head": "72cab7eb9b8e33acb48fbb24e6069f06e5f4057a",
       "outcome": "no-change",
-      "reason": "CI/发布链路修复：新增 scripts/intentReview.ts 的单测（白名单过滤、注解构造）。属于测试代码，非 skill 或 planning 内容。",
+      "reason": "intent 发版白名单收紧与 reason 文案同步，属工具链修正，无 skill / planning 指导变化",
       "evidence": [
-        "Changed: test/unit/utils/scripts/intentReview.test.ts at 02fe965"
+        "Changed: test/unit/utils/scripts/intentReview.test.ts at 72cab7eb9b8e33acb48fbb24e6069f06e5f4057a"
       ]
     },
     "source:.changeset/pre/close-no-unstable-context-value.md": {
