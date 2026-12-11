@@ -3163,15 +3163,15 @@
       ]
     },
     "source:.prettierignore": {
-      "fingerprint": "a4840bb23824913ca4d756461308e382451605c081b36cf92aa5ae76f9c2f6b3",
+      "fingerprint": "ff05ef30d60b8fb15a65e9b5efd19df19ccaf79ab4c94fc0f72ae27225784eeb",
       "snapshot": {
-        ".prettierignore": "b3892ccde32f1a1ee7308f7a6959aedf2bc7c78a64f00583fbe55373bb769312"
+        ".prettierignore": "bbe6a6a62086e3ab5bc8b606918bb437d0480913e409ff6c4b86eabe8902aaa1"
       },
-      "head": "0fda7ddeb9396d9983fa7e4d20d8dc7ae6842b1d",
+      "head": "2fe4d0a30fe337ca3d730559609362fc6ef2c446",
       "outcome": "no-change",
-      "reason": "发布准备：.prettierignore 收尾忽略 .intent 与 _artifacts，已核对，无技能指导变更",
+      "reason": ".prettierignore 变更来自 main 分支合并（收窄 intent 忽略范围并加注释），仅影响 prettier 忽略配置，不涉及 intent skill 或指导内容",
       "evidence": [
-        "Changed: .prettierignore at 0fda7ddeb9396d9983fa7e4d20d8dc7ae6842b1d"
+        "Changed: .prettierignore at 2fe4d0a30fe337ca3d730559609362fc6ef2c446"
       ]
     },
     "source:test/unit/utils/scripts/bumpRoot.test.ts": {
