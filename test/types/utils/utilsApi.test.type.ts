@@ -1,5 +1,6 @@
 import { ArrayUtil, CurrencyUtil, I18nUtil, NumberUtil, StringUtil, TreeUtil, TypeUtil } from "@pawover/kit/utils";
 import type { CountryCode } from "@pawover/kit/utils";
+import type { TreeLike } from "@pawover/kit/types";
 import { MathUtil } from "@pawover/kit/utils/math";
 import { all, create } from "mathjs";
 
@@ -305,6 +306,47 @@ TreeUtil.map(prunableTree, (node) => node, { prune: () => true });
 
 // @ts-expect-error — treeToRows 的 options 由 TreeForeachOptions Omit 掉 prune
 TreeUtil.treeToRows(prunableTree, { prune: () => true });
+
+// TreeUtil.map / filter — 返回 optional 子节点形态，不可当必填树使用
+interface TreeRow {
+  id: number;
+  name: string;
+}
+
+type RequiredTree = TreeLike<TreeRow>;
+
+const treeRows: RequiredTree[] = [{ id: 1, name: "root", children: [{ id: 2, name: "leaf", children: [] }] }];
+
+const mappedTree = TreeUtil.map(treeRows, (row) => row);
+const filteredTree = TreeUtil.filter(treeRows, (row) => row.id > 0);
+
+// @ts-expect-error — map 返回 optional 形态，不可赋给必填树数组
+const mappedRequired: RequiredTree[] = mappedTree;
+
+// @ts-expect-error — filter 返回 optional 形态，不可赋给必填树数组
+const filteredRequired: RequiredTree[] = filteredTree;
+
+// @ts-expect-error — children 可选，未判空不可取子节点
+const mappedChildId: number = mappedTree[0]!.children[0]!.id;
+
+// @ts-expect-error — filter 结果的 children 同样可选
+const filteredChildId: number = filteredTree[0]!.children[0]!.id;
+
+// @ts-expect-error — forEach 的 callback 参数不可显式标注必填树
+TreeUtil.forEach(mappedTree, (node: RequiredTree) => node.id);
+
+// 非树字段仍可读
+mappedTree[0]!.id;
+filteredTree[0]!.name;
+
+// 自定义子节点键：结果使用 items 键，不写 children
+const mappedByItems = TreeUtil.map(treeRows, (row) => ({ id: row.id, name: row.name }), { childrenKey: "items" as const });
+
+// @ts-expect-error — 自定义 childrenKey 后结果不含 children 键
+const mappedDefaultKey: number = mappedByItems[0]!.children[0]!.id;
+
+// @ts-expect-error — items 为可选键，未判空不可取子节点
+const mappedCustomKey: number = mappedByItems[0]!.items[0]!.id;
 
 // TreeUtil.rowsToTree orphan — 只接受 promote / drop
 // @ts-expect-error — orphan 不接受 "keep"

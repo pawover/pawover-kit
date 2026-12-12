@@ -1,4 +1,4 @@
-import type { AnyObject, TreeLike, TreeLikeOptionalChildren } from "@pawover/kit-types";
+import type { AnyObject, TreeLike } from "@pawover/kit-types";
 import { TypeUtil } from "../type";
 import { treeFilterStrategies } from "./filter";
 import { treeFindStrategies } from "./find";
@@ -150,7 +150,7 @@ export class TreeUtil {
   static treeToRows<
     T extends AnyObject,
     CK extends string = ChildrenKey,
-    R extends AnyObject = TreeLikeOptionalChildren<T, CK>
+    R extends AnyObject = TreeLike<T, CK, "optional">
   > (
     tree: T | T[],
     options: TreeToRowsOptions<T, CK> = {},
@@ -241,11 +241,12 @@ export class TreeUtil {
    * 过滤树节点
    * - 返回新的树结构，包含所有回调返回 true 的节点
    * - 如果父节点被过滤，则其子节点也会被过滤 (pre 策略下)
+   * - 返回节点的子节点键为可选形态：叶子节点可能写入 `undefined`，访问前需判空
    *
    * @param tree 树结构数据
    * @param callback 回调函数
    * @param options 配置项 (childrenKey, strategy等)
-   * @returns 过滤后的树结构数组
+   * @returns 过滤后的树结构；每个节点的子节点键可省略
    * @example
    * ```ts
    * const tree = [{ id: 1, visible: true, children: [{ id: 2, visible: false }] }];
@@ -257,9 +258,9 @@ export class TreeUtil {
    * TreeUtil.filter(tree[0], (node) => node.visible); // { id: 1, visible: true, children: [] }
    * ```
    */
-  static filter<T extends AnyObject, CK extends string = ChildrenKey> (tree: readonly T[], callback: TreeFilterCallback<T>, options?: TreeFilterOptions<T, CK>): T[];
-  static filter<T extends AnyObject, CK extends string = ChildrenKey> (tree: T, callback: TreeFilterCallback<T>, options?: TreeFilterOptions<T, CK>): T;
-  static filter<T extends AnyObject, CK extends string = ChildrenKey> (tree: T | readonly T[], callback: TreeFilterCallback<T>, options: TreeFilterOptions<T, CK> = {}): T | T[] {
+  static filter<T extends AnyObject, CK extends string = ChildrenKey> (tree: readonly T[], callback: TreeFilterCallback<T>, options?: TreeFilterOptions<T, CK>): TreeLike<T, CK, "optional">[];
+  static filter<T extends AnyObject, CK extends string = ChildrenKey> (tree: T, callback: TreeFilterCallback<T>, options?: TreeFilterOptions<T, CK>): TreeLike<T, CK, "optional">;
+  static filter<T extends AnyObject, CK extends string = ChildrenKey> (tree: T | readonly T[], callback: TreeFilterCallback<T>, options: TreeFilterOptions<T, CK> = {}): TreeLike<T, CK, "optional"> | TreeLike<T, CK, "optional">[] {
     const { childrenKey = "children", strategy = "pre", getChildrenKey } = options;
     const traversalMethod = treeFilterStrategies[strategy];
     const innerOptions = { childrenKey: childrenKey as CK, depth: 0, parents: [], getChildrenKey };
@@ -272,11 +273,12 @@ export class TreeUtil {
   /**
    * 映射树节点
    * - 返回新的树结构，保持层级关系
+   * - 返回节点的子节点键为可选形态：叶子节点可能写入 `undefined`，访问前需判空
    *
    * @param tree 树结构数据
    * @param callback 回调函数 (返回映射后的节点内容)
    * @param options 配置项
-   * @returns 映射后的树结构数组
+   * @returns 映射后的树结构；每个节点的子节点键可省略
    * @example
    * ```ts
    * const tree = [{ id: 1, val: 10, children: [{ id: 2, val: 20 }] }];
@@ -290,9 +292,9 @@ export class TreeUtil {
    * // { id: 1, val: 20, children: [{ id: 2, val: 40 }] }
    * ```
    */
-  static map<R extends AnyObject, T extends AnyObject, CK extends string = ChildrenKey> (tree: readonly T[], callback: TreeMapCallback<R, T>, options?: TreeMapOptions<T, CK>): TreeLike<R, CK>[];
-  static map<R extends AnyObject, T extends AnyObject, CK extends string = ChildrenKey> (tree: T, callback: TreeMapCallback<R, T>, options?: TreeMapOptions<T, CK>): TreeLike<R, CK>;
-  static map<R extends AnyObject, T extends AnyObject, CK extends string = ChildrenKey> (tree: T | readonly T[], callback: TreeMapCallback<R, T>, options: TreeMapOptions<T, CK> = {}): TreeLike<R, CK> | TreeLike<R, CK>[] {
+  static map<R extends AnyObject, T extends AnyObject, CK extends string = ChildrenKey> (tree: readonly T[], callback: TreeMapCallback<R, T>, options?: TreeMapOptions<T, CK>): TreeLike<R, CK, "optional">[];
+  static map<R extends AnyObject, T extends AnyObject, CK extends string = ChildrenKey> (tree: T, callback: TreeMapCallback<R, T>, options?: TreeMapOptions<T, CK>): TreeLike<R, CK, "optional">;
+  static map<R extends AnyObject, T extends AnyObject, CK extends string = ChildrenKey> (tree: T | readonly T[], callback: TreeMapCallback<R, T>, options: TreeMapOptions<T, CK> = {}): TreeLike<R, CK, "optional"> | TreeLike<R, CK, "optional">[] {
     const { childrenKey = "children", strategy = "pre", getChildrenKey } = options;
     const traversalMethod = treeMapStrategies[strategy];
     const innerOptions = { childrenKey: childrenKey as CK, depth: 0, parents: [], getChildrenKey };

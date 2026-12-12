@@ -36,7 +36,6 @@ import type {
   AnyObject,
   PlainObject,
   TreeLike,
-  TreeLikeOptionalChildren,
 } from "@pawover/kit-types";
 ```
 
@@ -77,14 +76,15 @@ const numberMap: AnyObject<"id", number> = { id: 1 };
 const stringMap: PlainObject<string, string> = { key: "value" };
 ```
 
-### Model a tree with required or optional children
+### Model a tree with a children shape
 
-`TreeLike<T>` requires the children key on every node. `TreeLikeOptionalChildren<T>`
-allows leaves to omit it. Both default the key to `"children"` and accept a
-custom key.
+`TreeLike<T, CK, Shape>` is the single tree type. `Shape` defaults to
+`"required"` and accepts `"optional"` (leaves may omit the children key) or
+`"nullable"` (the children key is required, and its value may be `null`).
+`nullable` does not imply omission: a leaf still needs the key.
 
 ```ts
-import type { TreeLike, TreeLikeOptionalChildren } from "@pawover/kit-types";
+import type { TreeLike } from "@pawover/kit-types";
 
 interface Node {
   id: number;
@@ -97,16 +97,23 @@ const required: TreeLike<Node> = {
   children: [{ id: 2, name: "leaf", children: [] }],
 };
 
-const optional: TreeLikeOptionalChildren<Node> = {
+const optional: TreeLike<Node, "children", "optional"> = {
   id: 1,
   name: "root",
   children: [{ id: 2, name: "leaf" }],
 };
+
+const nullable: TreeLike<Node, "children", "nullable"> = {
+  id: 1,
+  name: "root",
+  children: null,
+};
 ```
 
-Use `TreeLike` for normalized trees whose nodes always have a children array
-(for example, the output of `TreeUtil.rowsToTree`). Use
-`TreeLikeOptionalChildren` for sparse input data.
+Use `"required"` for normalized trees whose nodes always have a children array
+(for example, the output of `TreeUtil.rowsToTree`), `"optional"` for sparse
+input data, and `"nullable"` when the source uses `null` for empty children.
+The shape parameter owns the children key even when `T` declares its own.
 
 ### Type functions, async functions, and generators
 
@@ -199,8 +206,8 @@ callback-ref type when the component needs callback refs.
 
 The package ships two type-only entries:
 
-- `@pawover/kit-types/global`: 15 base types (`Primitive`, `Nullish`,
-  `AnyObject`, `PlainObject`, `TreeLike`, `TreeLikeOptionalChildren`,
+- `@pawover/kit-types/global`: 16 base types (`Primitive`, `Nullish`,
+  `AnyObject`, `PlainObject`, `TreeChildrenShape`, `WithoutKey`, `TreeLike`,
   `AnyFunction`, `AnyAsyncFunction`, `AnyGeneratorFunction`,
   `AnyAsyncGeneratorFunction`, `IsPrimitive`, `HasStringIndex`,
   `AdvancedRecordMode`, `AdvancedRecord`, `ApiNameCheck`).
@@ -251,13 +258,15 @@ import type { AnyObject } from "@pawover/kit-types";
 `AnyObject` uses `any` values. Prefer `PlainObject` and narrow with
 `TypeUtil.isPlainObject` or a schema before accessing properties.
 
-### Making `TreeLike` children optional
+### Expecting `TreeLike` children to be optional
 
-`TreeLike` requires `children` on every node. Use
-`TreeLikeOptionalChildren` for input data where leaves omit the key.
+`TreeLike` requires `children` on every node by default. Use the third parameter
+`"optional"` for input data where leaves omit the key; use `"nullable"` when the
+key must exist but may hold `null`.
 
 ```ts no-check
 const leaf: TreeLike<{ id: number }> = { id: 2 }; // missing children
+const sparse: TreeLike<{ id: number }, "children", "optional"> = { id: 2 };
 ```
 
 ### Assuming `Props` is deeply readonly
@@ -274,8 +283,8 @@ mutable unless their types are also readonly.
 
 - Type-only imports are used for `@pawover/kit-types`.
 - Object maps choose `PlainObject` unless `any` values are intentional.
-- Trees use `TreeLike` for normalized data and `TreeLikeOptionalChildren` for
-  sparse input.
+- Trees use `TreeLike` with `"required"` for normalized data, `"optional"` for
+  sparse input, and `"nullable"` for empty-children `null` values.
 - Global entries appear in `tsconfig.types`, not in runtime imports.
 - React props use the `/react` subpath and `PropsWithRef` only with
   `RefObject`.

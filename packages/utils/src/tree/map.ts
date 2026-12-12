@@ -4,40 +4,41 @@ import { TypeUtil } from "../type";
 import type { ChildrenKey, Queue, TreeMapCallback, TreeMapInnerOption } from "./index.type";
 import { getChildren, nextLevelOptions } from "./utils";
 
+// TreeLike 的 Omit 屏蔽在泛型参数上无法被编译器证明，节点结构由运行时构造保证
 // 前置遍历
-function preImpl<R extends AnyObject, T extends AnyObject, CK extends string = ChildrenKey> (row: T, callback: TreeMapCallback<R, T>, options: TreeMapInnerOption<T, CK>): TreeLike<R, CK> {
+function preImpl<R extends AnyObject, T extends AnyObject, CK extends string = ChildrenKey> (row: T, callback: TreeMapCallback<R, T>, options: TreeMapInnerOption<T, CK>): TreeLike<R, CK, "optional"> {
   const { childrenKey, children } = getChildren(row, options);
   const result = callback(row, options);
-  let newChildren: TreeLike<R, CK>[] | undefined;
+  let newChildren: TreeLike<R, CK, "optional">[] | undefined;
 
   if (TypeUtil.isArray(children)) {
     newChildren = children.map((c) => preImpl(c, callback, nextLevelOptions(row, options)));
   }
 
-  return { ...result, [childrenKey]: newChildren };
+  return { ...result, [childrenKey]: newChildren } as TreeLike<R, CK, "optional">;
 }
 
 // 子节点优先遍历
-function postImpl<R extends AnyObject, T extends AnyObject, CK extends string = ChildrenKey> (row: T, callback: TreeMapCallback<R, T>, options: TreeMapInnerOption<T, CK>): TreeLike<R, CK> {
+function postImpl<R extends AnyObject, T extends AnyObject, CK extends string = ChildrenKey> (row: T, callback: TreeMapCallback<R, T>, options: TreeMapInnerOption<T, CK>): TreeLike<R, CK, "optional"> {
   const { childrenKey, children } = getChildren(row, options);
-  let newChildren: TreeLike<R, CK>[] | undefined;
+  let newChildren: TreeLike<R, CK, "optional">[] | undefined;
 
   if (TypeUtil.isArray(children)) {
     newChildren = children.map((c) => postImpl(c, callback, nextLevelOptions(row, options)));
   }
   const result = callback(row, options);
 
-  return { ...result, [childrenKey]: newChildren };
+  return { ...result, [childrenKey]: newChildren } as TreeLike<R, CK, "optional">;
 }
 
 // 广度优先遍历
-function breadthImpl<R extends AnyObject, T extends AnyObject, CK extends string = ChildrenKey> (row: T, callback: TreeMapCallback<R, T>, options: TreeMapInnerOption<T, CK>): TreeLike<R, CK> {
+function breadthImpl<R extends AnyObject, T extends AnyObject, CK extends string = ChildrenKey> (row: T, callback: TreeMapCallback<R, T>, options: TreeMapInnerOption<T, CK>): TreeLike<R, CK, "optional"> {
   const queue: Queue<T, CK>[] = [
     { queueRow: row, queueOptions: options },
   ];
-  const cache = new WeakMap<T, TreeLike<R, CK>>();
+  const cache = new WeakMap<T, TreeLike<R, CK, "optional">>();
   const childrenKeyCache = new WeakMap<T, CK>();
-  let result: TreeLike<R, CK>;
+  let result: TreeLike<R, CK, "optional">;
 
   const runQueue = () => {
     if (queue.length === 0) {
@@ -53,7 +54,7 @@ function breadthImpl<R extends AnyObject, T extends AnyObject, CK extends string
       }));
       queue.push(...subQueueItems);
     }
-    const res = callback(queueRow, queueOptions);
+    const res = callback(queueRow, queueOptions) as TreeLike<R, CK, "optional">;
     cache.set(queueRow, res);
     childrenKeyCache.set(queueRow, childrenKey);
 
@@ -64,10 +65,12 @@ function breadthImpl<R extends AnyObject, T extends AnyObject, CK extends string
       const parentChildrenKey = childrenKeyCache.get(parent);
 
       if (newParent && parentChildrenKey) {
-        if (newParent[parentChildrenKey]) {
-          newParent[parentChildrenKey].push(res);
+        const siblings = newParent[parentChildrenKey];
+
+        if (siblings) {
+          siblings.push(res);
         } else {
-          (newParent[parentChildrenKey] as TreeLike<R, CK>[]) = [res];
+          (newParent[parentChildrenKey] as TreeLike<R, CK, "optional">[]) = [res];
         }
       }
     }

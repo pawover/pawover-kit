@@ -71,32 +71,32 @@
       ]
     },
     "skill:packages/types/skills/types/SKILL.md": {
-      "fingerprint": "b4d61d3c2bc66f54305d014c6b78736ffddab8d0feea590ccdeee1c9ef3a4605",
+      "fingerprint": "08878d382f27397ecacf4326c7144c1c0f239099b92536613bf1a14c28750dcc",
       "snapshot": {
-        "packages/types/skills/types/SKILL.md": "d97520ba13484355bb6f7d26a4bb669f170f9acdcd4f86a774cfd4628bc64343",
-        "packages/types/skills/types/references/global-entries.md": "c35f709bad8e313466571c1219523fa9b10ec8dd92564fdd52245d4358e36657",
+        "packages/types/skills/types/SKILL.md": "91ffd15c6d9f33e8bddc0d6bbc643cae34f9685d7480812a933ab50e18952037",
+        "packages/types/skills/types/references/global-entries.md": "88f525ea28ebe4a79967924eb9c10fa824baab6bfe25e69d65749277044c8625",
         "packages/types/src/advancedRecord.ts": "8d94ef620eb9f3c22b11f6f0ff53e0d4acb461962b59b6a86c18971f14208209",
         "packages/types/src/api.ts": "9a9462d60c348178bbe79c54d023ed6cbe3ee68d5d5ccee9fbb4aa0a3229c117",
-        "packages/types/src/base.ts": "07c3138822fd041743e5865a70540972c041b6ed91970bbb9b226a29c922bd61",
-        "packages/types/src/global.d.ts": "0869a57c80ba8dc0f9a8e141c7fba1ff7333843a659db807038d947f2c6c932e",
+        "packages/types/src/base.ts": "9bb2bce39038b91bfd08530de4f2525471b657c4aa756451924772e6533b4a97",
+        "packages/types/src/global.d.ts": "51854980826ee34c9046dec9c62f33f8135fc1b070bfb40f6142f62e5d7280b8",
         "packages/types/src/index.ts": "095bb65ae649db21da5773c8cdb1cb1c9538ea9460013e78fafabd721b6f6acd",
         "packages/types/src/react-global.d.ts": "8eb42020b7caf561d703b98e4485e928c1b9d35b1bc822da199e7393322a0343",
         "packages/types/src/react.ts": "b9e814cf3c9e688af92b632b88bb565ec709bbb096989de54d644b84d0a5b07d"
       },
-      "head": "948686cbd56793d76e9585d18b4c63fe33073070",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
       "outcome": "updated",
-      "reason": "Authored the type utilities skill: object/tree/function/React-prop shapes and the global tsconfig entries are covered with source-backed pitfalls.",
+      "reason": "审查修复：kit-utils 破坏性返回类型收窄的 changeset bump 由 patch 改为 minor；WithoutKey 的两处 JSDoc 按描述与索引签名限制在前、@example 收尾的结构重排，全局入口补齐联合分发示例。实现与测试未变，test:types、check:types、check:changesets 与只读 lint 通过。",
       "evidence": [
-        "head 948686c; intent validate passed 7 skills; examples compile; pnpm test:ci passed (33 test files, 910 tests, build, smoke, global-type consumer checks, pack checks); pnpm test:types and pnpm check:types passed."
+        "Changed: packages/types/src/base.ts, packages/types/src/global.d.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "skill:packages/utils/skills/utils/SKILL.md": {
-      "fingerprint": "f7e51e7f45f155b2240eb3e20b008f17af2ed263b304d974cef7771080ad158c",
+      "fingerprint": "2279c624147aa28ca7bc85d658b0fe5962c6616da97c0f83368867fa6662efb0",
       "snapshot": {
-        "packages/utils/skills/utils/SKILL.md": "ccb5b3cdd12aeec801ff0526c2769495ee953c42d93e35d9995c116ef31b3dd7",
+        "packages/utils/skills/utils/SKILL.md": "d41bcaf9dc1056a306bb1076a405c8e0276a3ad514782010aa6248fd5bb498c9",
         "packages/utils/skills/utils/references/array-object-string.md": "dd0f7cdc7219aa2807fd588c161dc6f636b08c85663f0e8082f1d9ac178a8654",
         "packages/utils/skills/utils/references/specialized.md": "9055e2fa37d976f5edf644982bd73b975f591a66fa38ce49fb2938a3bf92a7b9",
-        "packages/utils/skills/utils/references/tree.md": "b32dd052826820ddb80dabd916f0095c757f817c93ea4d356865a6f9894c8f32",
+        "packages/utils/skills/utils/references/tree.md": "ed1fdf65885b47c9350f41f81c0e5161453db35bf677177fbc8b6339e28b9f7a",
         "packages/utils/src/array/arrayUtil.ts": "475b85944493787c340cb7c362a466309518749dee605ab826ecfe591062af84",
         "packages/utils/src/currency/currencyUtil.ts": "dfa3c1588fae99bcb9657ca46e3d531d282ef11ad4ebc6f9eef3ec274598885d",
         "packages/utils/src/dateTime/dateTimeUtil.ts": "3dfab7fb064994b61752525a3ca19e9f70689579ee3ca09b9c40c76183ecb9b2",
@@ -110,16 +110,16 @@
         "packages/utils/src/object/objectUtil.ts": "89116e79d13110398639f572bf731a8e70fbb8132bf2b8a68795d808cd233952",
         "packages/utils/src/string/stringUtil.ts": "60faa41ea3d2def95d6d3981d1bb1518888ef230942841497c90cf498d22d3c9",
         "packages/utils/src/theme/themeUtil.ts": "e9e8d4bcace5f727377762287f6f3eb3cb2f7bba0c891aa2e700987cf366d6a8",
-        "packages/utils/src/tree/treeUtil.ts": "836ce41dfa1ce96491ebf9959a9b2357a9ac4924fd7d3745a35c0e0f671adcf1",
+        "packages/utils/src/tree/treeUtil.ts": "3abf0fb0b9b8dd5e9683a143b66ce30e85dc43568cf7754819de7fc978e4786e",
         "packages/utils/src/type/typeUtil.ts": "35a62814c9146a731e334126791ae6049f9bab099f2981dda2587f5c6487a2d2",
         "packages/utils/src/validate/validateUtil.ts": "a884e3747bbc40c537dfa6196ce42e6863d65ca01a9eced2add0091b02f8889f",
         "packages/utils/src/vite/viteUtil.ts": "343eead87f17bdd153d552e9c7dc0973418a2a0040c4c8b60a7350f208757fcf"
       },
-      "head": "b3925531300f7f9dda3413cb5e5fd3c62f03962c",
-      "outcome": "no-change",
-      "reason": "eslint-rules comma-dangle 细化配置与仓库内尾随逗号同步，不改变 skills/kit 引导",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "Changed: packages/utils/src/tree/treeUtil.ts at b3925531300f7f9dda3413cb5e5fd3c62f03962c"
+        "Changed: packages/utils/skills/utils/SKILL.md, packages/utils/skills/utils/references/tree.md, packages/utils/src/tree/treeUtil.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "skill:packages/zod/skills/zod-schemas/SKILL.md": {
@@ -158,10 +158,10 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "0e8152bdfe5ee66d56c05b973b6c2ea7998d6d02820e6c130e51c07d8eb4bcbb",
+      "fingerprint": "9d1c5a0a77c8b7233d374de2b6a0f9c6b6632f3981793477abb6cd7ab6fa12f9",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "d8d20d0d2e7adc0e9261b1ec4dfb6c692b4a291fdde24e92f67f5bb85e42c949",
-        "_artifacts/skill_spec.md": "c6c9d31773d3a2736560afa25d154b1048a4ad60d0609d1749de85000e302ec9",
+        "_artifacts/domain_map.yaml": "9bffa5dff254843652f7b776c34650951e42c876b1af0e32146c49a528698c2e",
+        "_artifacts/skill_spec.md": "8dba5c5faf1a429aec50b88888b347ea3cdc3b2a9c7868fabc120d8aad73ae54",
         "_artifacts/skill_tree.yaml": "7e44144f9bd57a5822a4f6c37b5334beeee436929b879cc0bb79429e87ec7c3e",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
@@ -197,19 +197,19 @@
         "packages/hooks/src/react/useResponsive.ts": "8973b933c253160661dc59a19c7962cf4922d4b6b39126f5ad5a763b06e44062",
         "packages/hooks/src/react/useTitle.ts": "e349d196acd3e42ae49a1b0efed386589224752b7215a6039bdb53fd1d8d021b",
         "packages/hooks/src/react/useUnmount.ts": "d5d813dfe2a89ae070adfd1f6a37094ff00311e8df3437b3963b73fc75c75266",
-        "packages/types/skills/types/SKILL.md": "d97520ba13484355bb6f7d26a4bb669f170f9acdcd4f86a774cfd4628bc64343",
-        "packages/types/skills/types/references/global-entries.md": "c35f709bad8e313466571c1219523fa9b10ec8dd92564fdd52245d4358e36657",
+        "packages/types/skills/types/SKILL.md": "91ffd15c6d9f33e8bddc0d6bbc643cae34f9685d7480812a933ab50e18952037",
+        "packages/types/skills/types/references/global-entries.md": "88f525ea28ebe4a79967924eb9c10fa824baab6bfe25e69d65749277044c8625",
         "packages/types/src/advancedRecord.ts": "8d94ef620eb9f3c22b11f6f0ff53e0d4acb461962b59b6a86c18971f14208209",
         "packages/types/src/api.ts": "9a9462d60c348178bbe79c54d023ed6cbe3ee68d5d5ccee9fbb4aa0a3229c117",
-        "packages/types/src/base.ts": "07c3138822fd041743e5865a70540972c041b6ed91970bbb9b226a29c922bd61",
-        "packages/types/src/global.d.ts": "0869a57c80ba8dc0f9a8e141c7fba1ff7333843a659db807038d947f2c6c932e",
+        "packages/types/src/base.ts": "9bb2bce39038b91bfd08530de4f2525471b657c4aa756451924772e6533b4a97",
+        "packages/types/src/global.d.ts": "51854980826ee34c9046dec9c62f33f8135fc1b070bfb40f6142f62e5d7280b8",
         "packages/types/src/index.ts": "095bb65ae649db21da5773c8cdb1cb1c9538ea9460013e78fafabd721b6f6acd",
         "packages/types/src/react-global.d.ts": "8eb42020b7caf561d703b98e4485e928c1b9d35b1bc822da199e7393322a0343",
         "packages/types/src/react.ts": "b9e814cf3c9e688af92b632b88bb565ec709bbb096989de54d644b84d0a5b07d",
-        "packages/utils/skills/utils/SKILL.md": "ccb5b3cdd12aeec801ff0526c2769495ee953c42d93e35d9995c116ef31b3dd7",
+        "packages/utils/skills/utils/SKILL.md": "d41bcaf9dc1056a306bb1076a405c8e0276a3ad514782010aa6248fd5bb498c9",
         "packages/utils/skills/utils/references/array-object-string.md": "dd0f7cdc7219aa2807fd588c161dc6f636b08c85663f0e8082f1d9ac178a8654",
         "packages/utils/skills/utils/references/specialized.md": "9055e2fa37d976f5edf644982bd73b975f591a66fa38ce49fb2938a3bf92a7b9",
-        "packages/utils/skills/utils/references/tree.md": "b32dd052826820ddb80dabd916f0095c757f817c93ea4d356865a6f9894c8f32",
+        "packages/utils/skills/utils/references/tree.md": "ed1fdf65885b47c9350f41f81c0e5161453db35bf677177fbc8b6339e28b9f7a",
         "packages/utils/src/array/arrayUtil.ts": "475b85944493787c340cb7c362a466309518749dee605ab826ecfe591062af84",
         "packages/utils/src/currency/currencyUtil.ts": "dfa3c1588fae99bcb9657ca46e3d531d282ef11ad4ebc6f9eef3ec274598885d",
         "packages/utils/src/dateTime/dateTimeUtil.ts": "3dfab7fb064994b61752525a3ca19e9f70689579ee3ca09b9c40c76183ecb9b2",
@@ -223,7 +223,7 @@
         "packages/utils/src/object/objectUtil.ts": "89116e79d13110398639f572bf731a8e70fbb8132bf2b8a68795d808cd233952",
         "packages/utils/src/string/stringUtil.ts": "60faa41ea3d2def95d6d3981d1bb1518888ef230942841497c90cf498d22d3c9",
         "packages/utils/src/theme/themeUtil.ts": "e9e8d4bcace5f727377762287f6f3eb3cb2f7bba0c891aa2e700987cf366d6a8",
-        "packages/utils/src/tree/treeUtil.ts": "836ce41dfa1ce96491ebf9959a9b2357a9ac4924fd7d3745a35c0e0f671adcf1",
+        "packages/utils/src/tree/treeUtil.ts": "3abf0fb0b9b8dd5e9683a143b66ce30e85dc43568cf7754819de7fc978e4786e",
         "packages/utils/src/type/typeUtil.ts": "35a62814c9146a731e334126791ae6049f9bab099f2981dda2587f5c6487a2d2",
         "packages/utils/src/validate/validateUtil.ts": "a884e3747bbc40c537dfa6196ce42e6863d65ca01a9eced2add0091b02f8889f",
         "packages/utils/src/vite/viteUtil.ts": "343eead87f17bdd153d552e9c7dc0973418a2a0040c4c8b60a7350f208757fcf",
@@ -235,11 +235,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "773f3b16df262e7d0a99b5e699b36d9c8b8282fc",
-      "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "审查修复：kit-utils 破坏性返回类型收窄的 changeset bump 由 patch 改为 minor；WithoutKey 的两处 JSDoc 按描述与索引签名限制在前、@example 收尾的结构重排，全局入口补齐联合分发示例。实现与测试未变，test:types、check:types、check:changesets 与只读 lint 通过。",
       "evidence": [
-        "Changed: package.json at 773f3b16df262e7d0a99b5e699b36d9c8b8282fc"
+        "Changed: packages/types/src/base.ts, packages/types/src/global.d.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -903,27 +903,27 @@
       ]
     },
     "source:site/api/types/index/type-aliases/TreeLike.md": {
-      "fingerprint": "4d06f8a2a4320f10c5d675d674254390191995b9af0ab5150b4299e5c9f2ce9b",
+      "fingerprint": "7ce9c7bc7d25bba1ebb5e39523b0c267e27cd66c52380911dda2b698cba79e61",
       "snapshot": {
-        "site/api/types/index/type-aliases/TreeLike.md": "4211539bbe712699ecc21a9d61fb13568e534e214feac88a1bd0d9f216876be3"
+        "site/api/types/index/type-aliases/TreeLike.md": "23e4b22a7b234cdd10c27b713545bff4759760b6154ad99c77d85628ca58d347"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/TreeLike.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/types/index/type-aliases/TreeLike.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:site/api/types/index/type-aliases/TreeLikeOptionalChildren.md": {
-      "fingerprint": "eb300f47b7b53145136c4fdf08b3ffe20e587d749b18ab4ecded40d12289b27f",
+      "fingerprint": "c6b1dc3d59597ddccf585084f954819fd7241d26dd446c9fbead11330a22c1ad",
       "snapshot": {
-        "site/api/types/index/type-aliases/TreeLikeOptionalChildren.md": "bc01f8ac9092a54034fe21a40227fd0d8808f6d9a5d7f2ef056b40f271647339"
+        "site/api/types/index/type-aliases/TreeLikeOptionalChildren.md": null
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/TreeLikeOptionalChildren.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/types/index/type-aliases/TreeLikeOptionalChildren.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:site/api/types/react/type-aliases/Props.md": {
@@ -1095,15 +1095,15 @@
       ]
     },
     "source:site/api/utils/index/classes/TreeUtil.md": {
-      "fingerprint": "4937c8350f076e894da761d073b900fbceeb02824db16964592698f5984de74d",
+      "fingerprint": "5500aff888528eed1aea0c29e1e4550869980c759cfae2154c5c58b9770711d4",
       "snapshot": {
-        "site/api/utils/index/classes/TreeUtil.md": "3ef20550622732e61ae347dbbb7d6a6d03f56f745288e64f99978baef5f8750a"
+        "site/api/utils/index/classes/TreeUtil.md": "a9657f4a3690a7f4708a946ba609656cb4a7f20a4d275b65602b1819eda3b49f"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/TreeUtil.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/utils/index/classes/TreeUtil.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:site/api/utils/index/classes/TypeUtil.md": {
@@ -2308,15 +2308,15 @@
       ]
     },
     "source:packages/utils/src/tree/filter.ts": {
-      "fingerprint": "8af67d7ec35e4c31a3b1609d0a969d82c8fe5f08ddbaac2af9207c8efb533815",
+      "fingerprint": "5b57fba807bf6dd79b3bb74d6855ed1aa5150857e2afd4da70ba8c6332ba125e",
       "snapshot": {
-        "packages/utils/src/tree/filter.ts": "e7f5101022bf01571eb843371853ffb665f3fd5ad72d17f2f8c71af42b58c20c"
+        "packages/utils/src/tree/filter.ts": "567363f86788a575f76dabca2f3c242f5a44264ae75be619dd8771f354bdcb83"
       },
-      "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
-      "outcome": "no-change",
-      "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "Changed: packages/utils/src/tree/filter.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
+        "Changed: packages/utils/src/tree/filter.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:packages/utils/src/tree/find.ts": {
@@ -2344,15 +2344,15 @@
       ]
     },
     "source:packages/utils/src/tree/map.ts": {
-      "fingerprint": "e5a82d29e42d92658081d4b2860b22fd2474295044f399149de651c29e3cce7b",
+      "fingerprint": "e9e8ef92f5446b2ca3bc9da2fd62932ef036dc045bd86a4c566dd6e48f3bd788",
       "snapshot": {
-        "packages/utils/src/tree/map.ts": "7dba40c4509ccc477fcaf30fab8ee3d288fd316e3523eca2fdc7d6ce4d72bc93"
+        "packages/utils/src/tree/map.ts": "c2b8b7db43c2fa1d234b6f0fe4d2b6ccf69c42b83475596f1ae6b3ce0fb6c586"
       },
-      "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
-      "outcome": "no-change",
-      "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "Changed: packages/utils/src/tree/map.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
+        "Changed: packages/utils/src/tree/map.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:packages/utils/src/tree/utils.ts": {
@@ -2455,15 +2455,15 @@
       ]
     },
     "source:test/scripts/globalTypes.ts": {
-      "fingerprint": "18b2808ebed8473e96e18cb064becece8a5fcaf686698f394f3db3e570987408",
+      "fingerprint": "ca926368e48fdc6f8133c472a2d5230abbc618ef9462d26dd9dbb41aaca25544",
       "snapshot": {
-        "test/scripts/globalTypes.ts": "c2455fd72c263b2c8d43e1da7435cbc9f2a57bc461210cd497500f727084ea1d"
+        "test/scripts/globalTypes.ts": "68e40ff9f3167d4b8c63d8db42999ca0ce6f69bc35f208c4fa9ac1010371ea01"
       },
-      "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
-      "outcome": "no-change",
-      "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "Changed: test/scripts/globalTypes.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
+        "Changed: test/scripts/globalTypes.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:test/scripts/smoke.ts": {
@@ -2607,15 +2607,15 @@
       ]
     },
     "source:test/types/utils/utilsApi.test.type.ts": {
-      "fingerprint": "35fe6def4e26049c85baf3a74a5a566fd0bb9a84f319c79a7070e555d32c2f35",
+      "fingerprint": "9a39b226a2a68e29057fc5cd7dbbb153a23cd06c47c3e02a11af501ff1c2b326",
       "snapshot": {
-        "test/types/utils/utilsApi.test.type.ts": "5423d45bb52389afa3ae147e5d04b62868381ad29a4166b38668ffe75b9e7330"
+        "test/types/utils/utilsApi.test.type.ts": "cd9bb558cf2c009ea6a59f0837588c49b6b57af4c7808f5fc34fedd8db8209b1"
       },
-      "head": "4ff4bd16e2f00f0a781561cf4726c62666d4e233",
-      "outcome": "no-change",
-      "reason": "Reverse assertion for Intl.Locale positional input matches the documented guard.",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "test/types/utils/utilsApi.test.type.ts Intl.Locale case"
+        "Changed: test/types/utils/utilsApi.test.type.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:test/unit/utils/currencyUtil.test.ts": {
@@ -2787,15 +2787,15 @@
       ]
     },
     "source:test/unit/utils/treeUtil.test.ts": {
-      "fingerprint": "4db105f256f81b9c0ad7d325ae3742f73cdbf64f2e62a1c5ae5330d31855c5b8",
+      "fingerprint": "600c0256c9cee389176382d6fdcd38ae0b4e8b7e6722904757f7a42f92e29405",
       "snapshot": {
-        "test/unit/utils/treeUtil.test.ts": "bc8aa31347f60097b880800aec7774d009d35a385116aad7da25da735b66a479"
+        "test/unit/utils/treeUtil.test.ts": "a10c5f42ff7ef7068ed487ddbae114457ab87c4c2a2da440831aba475baca7c2"
       },
-      "head": "4ff4bd16e2f00f0a781561cf4726c62666d4e233",
-      "outcome": "no-change",
-      "reason": "Frozen-array runtime case backs the documented readonly input support.",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "test/unit/utils/treeUtil.test.ts readonly input case"
+        "Changed: test/unit/utils/treeUtil.test.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:.changeset/add-clamp-unique-and-tree-options.md": {
@@ -2825,17 +2825,15 @@
       ]
     },
     "source:site/guide/faq.md": {
-      "fingerprint": "949f8409508c92fffbb0267b69582366ae9479c2c23c7e49b70a6c0df9407ffe",
+      "fingerprint": "9ea9c3f9fb12f46dcf522144ef87520520c14484e8fee8bd9fb1e0d3b6cc6922",
       "snapshot": {
-        "site/guide/faq.md": "1afe477f9a6979a329b3091e5ce73dd333b5743b733a13e920a45c0e7cb12ee2"
+        "site/guide/faq.md": "c5072f1893de77426239d880d65836bc10bac1ee089ec996fd9b33948e6207f6"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "Changed files: site/guide/faq.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: site/guide/faq.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:.changeset/pre/add-clamp-unique-and-tree-options.md": {
@@ -4681,15 +4679,15 @@
       ]
     },
     "source:site/examples/tree.md": {
-      "fingerprint": "8ce80e9f9764add3e11827caa3fe06e5929a50a3e85d959bdb37380ef3cecf94",
+      "fingerprint": "6de334a005a4d14df373f3953fa94335d2bffaa58d56d30347325f6f415ae811",
       "snapshot": {
-        "site/examples/tree.md": "9a5e0e8a20c95b655ad1c478b6cdf9071b95b4cc43b9d020b00f16adf168c98e"
+        "site/examples/tree.md": "12e68b5dd132241246fd160fd9af561ecf9339d66f9569eca56fb72faae25cfb"
       },
-      "head": "6d0ed61bb1759bf4232032affbe1d587d6f8e27f",
-      "outcome": "no-change",
-      "reason": "仅中文数字写法统一（6 个方法 → 六个方法），不改变技术结论或 API 描述。",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "site/examples/tree.md:3 文案变更，无 API 或示例调整"
+        "Changed: site/examples/tree.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:.changeset/pre/eslint-rules-named-export.md": {
@@ -6974,6 +6972,126 @@
       "reason": "verifyReleasePlan 收紧 release-main 放行判据（base 与 head 仓库校验）并补对应单测、ci.yml 透传 PR_HEAD_REPO，属 CI 发布门禁修正，无 skill / planning 指导变化",
       "evidence": [
         "Changed: test/unit/utils/scripts/verifyReleasePlan.test.ts at 2a8f4f79354a1db4ab0e1fff57229e3e3cfe88ae"
+      ]
+    },
+    "source:.changeset/tree-like-shape-parameter.md": {
+      "fingerprint": "483c9342a7ed800eb3ee03fb084a9f5b2098ce8f43b1cc6bc4a57ef25c543caa",
+      "snapshot": {
+        ".changeset/tree-like-shape-parameter.md": "331ac923bd876ce9d18a12c6ff0be336c42ec41cb7d6f9cd897cb559a658b123"
+      },
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "evidence": [
+        "Changed: .changeset/tree-like-shape-parameter.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+      ]
+    },
+    "source:.changeset/tree-util-optional-return.md": {
+      "fingerprint": "e232c9837359092632753213f342b6f9bdec922566d401e2d3a78db89b7e5247",
+      "snapshot": {
+        ".changeset/tree-util-optional-return.md": "b33c3ebed79ced6cc99aab947b5b82018e08146a0c8c63655038745e636b44f6"
+      },
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "审查修复：kit-utils 破坏性返回类型收窄的 changeset bump 由 patch 改为 minor；WithoutKey 的两处 JSDoc 按描述与索引签名限制在前、@example 收尾的结构重排，全局入口补齐联合分发示例。实现与测试未变，test:types、check:types、check:changesets 与只读 lint 通过。",
+      "evidence": [
+        "Changed: .changeset/tree-util-optional-return.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+      ]
+    },
+    "source:docs/adr/0012-tree-like-shape-parameter.md": {
+      "fingerprint": "4004e370e489461db3d01c8f0e989d57b09b7d35bbac75e5c278a099810bb903",
+      "snapshot": {
+        "docs/adr/0012-tree-like-shape-parameter.md": "79552786f5f77402dc78050e96070016f3c132893f70c641ca50c408b2f13456"
+      },
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "evidence": [
+        "Changed: docs/adr/0012-tree-like-shape-parameter.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+      ]
+    },
+    "source:packages/types/CONTEXT.md": {
+      "fingerprint": "9a315029cccf99d0114f374bfbe8c54161cda2774e9627ab33068944b15febc0",
+      "snapshot": {
+        "packages/types/CONTEXT.md": "8a2612d0dccb3dfabf94083960b8eec44d3c40aee0600251c47b8b01e23985f5"
+      },
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "evidence": [
+        "Changed: packages/types/CONTEXT.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+      ]
+    },
+    "source:site/api/types.md": {
+      "fingerprint": "17876b851e371f82dd5f4b2ce3d226feaa211400b3c6d9ef5241b9095cea436f",
+      "snapshot": {
+        "site/api/types.md": "de35a0c45aa977826f98068b0d27beb95a3cc1b7f80a6fa81b66300f45bcd45c"
+      },
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "evidence": [
+        "Changed: site/api/types.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+      ]
+    },
+    "source:site/api/types/index/index.md": {
+      "fingerprint": "dfe1c97e350be7f887194ac76bb0c62105ebc47d67a02085cb6326288abd0c2c",
+      "snapshot": {
+        "site/api/types/index/index.md": "be98110ae8ea894f433aca70b9f0d3aeab89cb6dad90985924f4d76b38c56ae1"
+      },
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "evidence": [
+        "Changed: site/api/types/index/index.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+      ]
+    },
+    "source:site/api/types/index/type-aliases/TreeChildrenShape.md": {
+      "fingerprint": "0c4b411945f11483d7258a9320aa96dfd0b5a7adc8201134df9ff286a86e1c7e",
+      "snapshot": {
+        "site/api/types/index/type-aliases/TreeChildrenShape.md": "42962a8613f3b3ff5920483c02dc97240fbef2e6a8ac3a355489aed6d7c7fc98"
+      },
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "evidence": [
+        "Changed: site/api/types/index/type-aliases/TreeChildrenShape.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+      ]
+    },
+    "source:site/api/types/index/type-aliases/WithoutKey.md": {
+      "fingerprint": "0364539ebcf8b17d8e20d7e1f0fe1ed5a554a36e616607c318e860bbd8f7bc3b",
+      "snapshot": {
+        "site/api/types/index/type-aliases/WithoutKey.md": "97d8fabc8d484b874c288da75021bc6705730f722d4cd20ac80ebb5ff7f2964b"
+      },
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "evidence": [
+        "Changed: site/api/types/index/type-aliases/WithoutKey.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+      ]
+    },
+    "source:test/types/types/globalTypes.test.type.ts": {
+      "fingerprint": "ea489cbf603e01782fdc970f1c77cc3dc087dec0083e61ba14f981f3d7a8e168",
+      "snapshot": {
+        "test/types/types/globalTypes.test.type.ts": "68f9198745a8b7961cf8f1a1168c547db550fd17e07ae21a8f02f1939e737ca1"
+      },
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "evidence": [
+        "Changed: test/types/types/globalTypes.test.type.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
+      ]
+    },
+    "source:test/types/types/typesApi.test.type.ts": {
+      "fingerprint": "ee276ff7de32445003da15dff7e0071a9a3584d22c4774812c50bc6fc0d58420",
+      "snapshot": {
+        "test/types/types/typesApi.test.type.ts": "657569a1a5c24b5bb68d7f1c32b5a79c86848a4ab80a455269459fdc0e7b1b1b"
+      },
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "evidence": [
+        "Changed: test/types/types/typesApi.test.type.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     }
   }

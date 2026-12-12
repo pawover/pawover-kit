@@ -147,6 +147,10 @@ const renamed = TreeUtil.map(tree, (row) => ({ ...row, name: row.name.toUpperCas
 children. Returning a node without the original fields is allowed, but the
 children key is set by `TreeUtil`.
 
+Both `map` and `filter` are typed with an optional children key
+(`TreeLike<R, CK, "optional">` / `TreeLike<T, CK, "optional">`): the result is
+not assignable to a required tree, and children must be guarded before indexing.
+
 ## Custom children keys and dynamic children
 
 Use `childrenKey` when the tree uses a different field. `getChildrenKey` is
@@ -170,6 +174,8 @@ TreeUtil.find(tree, (row) => row.id === 4, {
   required cleanup in a filter callback when the parent may be rejected.
 - `filter` sets the children key on returned nodes; when the source had no
   children key, the result may have `children: undefined` rather than `[]`.
+- `map` / `filter` results use an optional children key; assigning them to a
+  required tree type or indexing `children` without a guard is a type error.
 - `rowsToTree` uses the first row for a duplicate id and only emits each root
   once; do not rely on later duplicates to replace earlier data.
 - The input rows are shallow-copied. Nested objects are shared with the input.

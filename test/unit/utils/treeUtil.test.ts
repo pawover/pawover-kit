@@ -718,6 +718,12 @@ describe("TreeUtil", () => {
       const filtered = TreeUtil.filter({ id: 1, visible: false } as never, (node) => node.visible);
       expect(filtered).toEqual([]);
     });
+
+    it("should keep children key as undefined on surviving leaves", () => {
+      const tree = [{ id: 1, visible: true, children: [{ id: 2, visible: true }] }];
+      const filtered = TreeUtil.filter(tree, (node) => node.visible);
+      expect(filtered[0]!.children![0]).toHaveProperty("children", undefined);
+    });
   });
 
   describe("map", () => {

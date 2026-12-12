@@ -1,30 +1,31 @@
-import type { AnyObject } from "@pawover/kit-types";
+import type { AnyObject, TreeLike } from "@pawover/kit-types";
 import { ArrayUtil } from "../array";
 import { TypeUtil } from "../type";
 import type { ChildrenKey, Queue, TreeFilterCallback, TreeFilterInnerOption } from "./index.type";
 import { getChildren, nextLevelOptions } from "./utils";
 
+// TreeLike 的 Omit 屏蔽在泛型参数上无法被编译器证明，节点结构由运行时构造保证
 // 前置遍历
-function preImpl<T extends AnyObject, CK extends string = ChildrenKey> (row: T, callback: TreeFilterCallback<T>, options: TreeFilterInnerOption<T, CK>): T | undefined {
+function preImpl<T extends AnyObject, CK extends string = ChildrenKey> (row: T, callback: TreeFilterCallback<T>, options: TreeFilterInnerOption<T, CK>): TreeLike<T, CK, "optional"> | undefined {
   const result = callback(row, options);
   if (!result) {
     return undefined;
   }
 
   const { childrenKey, children } = getChildren(row, options);
-  let newChildren: T[] | undefined;
+  let newChildren: TreeLike<T, CK, "optional">[] | undefined;
 
   if (TypeUtil.isArray(children)) {
     newChildren = children.map((c) => preImpl(c, callback, nextLevelOptions(row, options))).filter((c) => !!c);
   }
 
-  return { ...row, [childrenKey]: newChildren };
+  return { ...row, [childrenKey]: newChildren } as TreeLike<T, CK, "optional">;
 }
 
 // 子节点优先遍历
-function postImpl<T extends AnyObject, CK extends string = ChildrenKey> (row: T, callback: TreeFilterCallback<T>, options: TreeFilterInnerOption<T, CK>): T | undefined {
+function postImpl<T extends AnyObject, CK extends string = ChildrenKey> (row: T, callback: TreeFilterCallback<T>, options: TreeFilterInnerOption<T, CK>): TreeLike<T, CK, "optional"> | undefined {
   const { childrenKey, children } = getChildren(row, options);
-  let newChildren: T[] | undefined;
+  let newChildren: TreeLike<T, CK, "optional">[] | undefined;
 
   if (TypeUtil.isArray(children)) {
     newChildren = children.map((c) => postImpl(c, callback, nextLevelOptions(row, options))).filter((c) => !!c);
@@ -35,19 +36,19 @@ function postImpl<T extends AnyObject, CK extends string = ChildrenKey> (row: T,
     return undefined;
   }
 
-  return { ...row, [childrenKey]: newChildren };
+  return { ...row, [childrenKey]: newChildren } as TreeLike<T, CK, "optional">;
 }
 
 // 广度优先遍历
-function breadthImpl<T extends AnyObject, CK extends string = ChildrenKey> (row: T, callback: TreeFilterCallback<T>, options: TreeFilterInnerOption<T, CK>): T | undefined {
+function breadthImpl<T extends AnyObject, CK extends string = ChildrenKey> (row: T, callback: TreeFilterCallback<T>, options: TreeFilterInnerOption<T, CK>): TreeLike<T, CK, "optional"> | undefined {
   const queue: Queue<T, CK>[] = [
     { queueRow: row, queueOptions: options },
   ];
   const resultCache = new WeakMap<T, boolean>();
-  const newNodeCache = new WeakMap<T, T>();
+  const newNodeCache = new WeakMap<T, TreeLike<T, CK, "optional">>();
   const childrenKeyCache = new WeakMap<T, CK>();
-  let result: T;
-  const runQueue = (): T | undefined => {
+  let result: TreeLike<T, CK, "optional">;
+  const runQueue = (): TreeLike<T, CK, "optional"> | undefined => {
     if (queue.length === 0) {
       return result;
     }
@@ -76,7 +77,7 @@ function breadthImpl<T extends AnyObject, CK extends string = ChildrenKey> (row:
       return undefined;
     }
 
-    const newNode = { ...queueRow, [childrenKey]: undefined };
+    const newNode = { ...queueRow, [childrenKey]: undefined } as TreeLike<T, CK, "optional">;
     if (isTopNode) {
       result = newNode;
     }
@@ -90,10 +91,13 @@ function breadthImpl<T extends AnyObject, CK extends string = ChildrenKey> (row:
       const parentChildrenKey = childrenKeyCache.get(parent);
 
       if (parentNewNode && parentChildrenKey) {
-        if (!parentNewNode[parentChildrenKey]) {
-          (parentNewNode[parentChildrenKey] as T[]) = [];
+        const siblings = parentNewNode[parentChildrenKey];
+
+        if (!siblings) {
+          (parentNewNode[parentChildrenKey] as TreeLike<T, CK, "optional">[]) = [newNode];
+        } else {
+          siblings.push(newNode);
         }
-        parentNewNode[parentChildrenKey].push(newNode);
       }
     }
 

@@ -13,8 +13,9 @@ import type {
   IsPrimitive,
   PlainObject,
   Primitive,
+  TreeChildrenShape,
   TreeLike,
-  TreeLikeOptionalChildren,
+  WithoutKey,
 } from "@pawover/kit/types";
 
 interface TreeNode {
@@ -60,12 +61,84 @@ const badTreeNarrowChildren: { id: number; name: string; children: [] } = {
 // @ts-expect-error — TreeLike requires children key
 const badTree: TreeLike<{ id: number }> = { id: 1 };
 
-// TreeLikeOptionalChildren — node field types must not narrow
-// @ts-expect-error — TreeLikeOptionalChildren<TreeNode> must keep id: number
-const badOptTreeId: { id: string } = { id: 2, name: "leaf" } as TreeLikeOptionalChildren<TreeNode>;
+// TreeLike 形态参数 — required / optional / nullable 互不等价
+// @ts-expect-error — required 形态不接受 children: null
+const badRequiredNull: TreeLike<TreeNode> = { id: 1, name: "root", children: null };
 
-// @ts-expect-error — child node is missing required id
-const badOptTree: TreeLikeOptionalChildren<{ id: number }> = { id: 1, children: [{}] };
+// @ts-expect-error — optional 不等于 nullable，children 不可为 null
+const badOptionalNull: TreeLike<TreeNode, "children", "optional"> = { id: 1, name: "root", children: null };
+
+// @ts-expect-error — nullable 不等于可省略，叶子必须保留 children
+const badNullableLeaf: TreeLike<TreeNode, "children", "nullable"> = { id: 1, name: "root" };
+
+// @ts-expect-error — nullable 的值只能是子节点数组或 null
+const badNullableChild: TreeLike<TreeNode, "children", "nullable"> = { id: 1, name: "root", children: ["x"] };
+
+// @ts-expect-error — 形态参数只接受 required / optional / nullable
+const badShape: TreeChildrenShape = "bogus";
+
+// @ts-expect-error — TreeLike 的形态参数受 TreeChildrenShape 约束
+type BadShapeTree = TreeLike<TreeNode, "children", "bogus">;
+
+// TreeLike optional shape — node field types must not narrow
+// @ts-expect-error — optional 形态必须保持 id: number
+const badOptTreeId: { id: string } = { id: 2, name: "leaf" } as TreeLike<TreeNode, "children", "optional">;
+
+// @ts-expect-error — optional 形态的子节点缺 id
+const badOptTree: TreeLike<{ id: number }, "children", "optional"> = { id: 1, children: [{}] };
+
+// TreeLike 联合节点 — 分发后各成员字段保留
+type UnionTreeNode = { kind: "a"; a: number } | { kind: "b"; b: string };
+
+// @ts-expect-error — 联合成员缺各自特有字段
+const badUnionMember: TreeLike<UnionTreeNode> = { kind: "a", children: [] };
+
+// @ts-expect-error — 联合成员的 required 形态缺 children
+const badUnionChildren: TreeLike<UnionTreeNode> = { kind: "a", a: 1 };
+
+// TreeLike 自定义子节点键
+// @ts-expect-error — 子节点键为 nodes 时不接受 children
+const badCustomKey: TreeLike<{ id: number }, "nodes"> = { id: 1, children: [] };
+
+// @ts-expect-error — nullable 形态下自定义子节点键仍必填
+const badCustomNullable: TreeLike<{ id: number }, "nodes", "nullable"> = { id: 1 };
+
+// TreeLike 索引签名 — 形态字段接管节点自有 children
+interface LooseTreeNode {
+  [key: string]: unknown;
+  children?: string[] | null;
+}
+
+// @ts-expect-error — required 形态接管自有 children，不接受 null
+const badLooseRequiredNull: TreeLike<LooseTreeNode> = { id: 1, children: null };
+
+// @ts-expect-error — 形态接管自有 children，元素必须是树节点
+const badLooseChild: TreeLike<LooseTreeNode, "children", "nullable"> = { id: 1, children: ["x"] };
+
+// TreeLike — children 必须是可变数组
+declare const readonlyTreeChildren: readonly TreeLike<{ id: number }>[];
+
+// @ts-expect-error — readonly 数组不能作为 children
+const badReadonlyChildren: TreeLike<{ id: number }> = { id: 1, children: readonlyTreeChildren };
+
+// WithoutKey — 普通对象精确移除自有键
+type NodeWithChildren = { id: number; children: string[] };
+
+// @ts-expect-error — WithoutKey 已移除 children
+const badWithoutKey: WithoutKey<NodeWithChildren, "children"> = { id: 1, children: [] };
+
+// WithoutKey — 联合类型逐成员分发
+type WithoutKeyUnion = { kind: "a"; a: number } | { kind: "b"; b: string };
+
+// @ts-expect-error — 分发后成员字段 a 仍必填
+const badWithoutKeyUnion: WithoutKey<WithoutKeyUnion, "b"> = { kind: "a" };
+
+// TreeLike 旧名已删除，optional 形态只经第三参数表达
+// @ts-expect-error — TreeLikeOptionalChildren 不再是模块导出
+import type { TreeLikeOptionalChildren } from "@pawover/kit/types";
+
+// @ts-expect-error — 不提供 TreeLikeNullableChildren
+import type { TreeLikeNullableChildren } from "@pawover/kit/types";
 
 // Function types — generic bounds must not collapse to any
 // @ts-expect-error — AnyFunction<[string], string> must not collapse to AnyFunction<[number], number>

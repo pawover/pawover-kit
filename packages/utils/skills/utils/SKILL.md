@@ -244,7 +244,9 @@ const renamed = TreeUtil.map(tree, (row) => ({ ...row, name: row.name.toUpperCas
 ```
 
 `filter` and `map` return new trees. With the default `pre` strategy, rejecting a
-parent removes its whole subtree. `find` and `forEach` use the original nodes.
+parent removes its whole subtree. Both return nodes typed with an optional
+children key: leaves may carry `children: undefined`, so guard before reading
+children. `find` and `forEach` use the original nodes.
 
 ### Guard types before touching values
 

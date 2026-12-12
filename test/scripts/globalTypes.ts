@@ -27,7 +27,14 @@ const nullish: Nullish = null;
 const anyObj: AnyObject<"id", number> = { id: 1 };
 const plainObj: PlainObject = { a: 1 };
 const tree: TreeLike<{ id: number }> = { id: 1, children: [{ id: 2, children: [] }] };
-const treeOpt: TreeLikeOptionalChildren<{ id: number }> = { id: 1 };
+const treeOpt: TreeLike<{ id: number }, "children", "optional"> = { id: 1 };
+const treeNullable: TreeLike<{ id: number }, "children", "nullable"> = { id: 1, children: null };
+const treeShape: TreeChildrenShape = "optional";
+const withoutChildren: WithoutKey<{ id: number; children: string[] }, "children"> = { id: 1 };
+const customKey: TreeLike<{ id: number }, "nodes", "optional"> = { id: 1 };
+const selfChildren: TreeLike<{ id: number; children?: string[] }> = { id: 1, children: [{ id: 2, children: [] }] };
+const looseNode: TreeLike<{ [key: string]: unknown; children?: string[] | null }> = { id: 1, children: [{ id: 2, children: [] }] };
+const looseNullable: TreeLike<{ [key: string]: unknown; children?: string[] | null }, "children", "nullable"> = { id: 1, children: null };
 const fn: AnyFunction = () => 1;
 const asyncFn: AnyAsyncFunction = async () => 1;
 const genFn: AnyGeneratorFunction = function* () {

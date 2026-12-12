@@ -71,7 +71,7 @@ TreeUtil.find(tree, (row) => row.id === 4, { strategy: "breadth" });
 
 ## 过滤
 
-输出新树，不修改原树。`pre` 策略下父节点被过滤则整个子树被过滤：
+输出新树，不修改原树。`pre` 策略下父节点被过滤则整个子树被过滤。返回节点的 `children` 为可选键：叶子可能为 `undefined`，读取前需判空。
 
 ```ts
 const kept = TreeUtil.filter(tree, (row) => row.name !== "业务开发");
@@ -79,7 +79,7 @@ const kept = TreeUtil.filter(tree, (row) => row.name !== "业务开发");
 
 ## 映射
 
-保持层级关系地改写节点内容：
+保持层级关系地改写节点内容。返回值同样是 `children` 可选的树，不能直接当作 `TreeLike<..., "required">` 使用：
 
 ```ts
 const renamed = TreeUtil.map(tree, (row) => ({ ...row, name: `${row.name} (2026)` }));

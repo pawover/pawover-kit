@@ -22,7 +22,7 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | Skill           | Type      | Package                     | What it covers                                                                                                                                                                                                       | Failure modes |
 | --------------- | --------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
 | `kit`           | lifecycle | `@pawover/kit`              | Root vs subpackage imports, subpath map, optional peers, global type entries, ESM/CJS                                                                                                                                | 4             |
-| `types`         | core      | `@pawover/kit-types`        | `AnyObject`, `PlainObject`, tree types, function types, `AdvancedRecord`, `ApiNameCheck`, React props, global entries                                                                                                | 4             |
+| `types`         | core      | `@pawover/kit-types`        | `AnyObject`, `PlainObject`, `TreeLike` with children shapes, `TreeChildrenShape`, `WithoutKey`, function types, `AdvancedRecord`, `ApiNameCheck`, React props, global entries                                                                | 4             |
 | `utils`         | core      | `@pawover/kit-utils`        | `ArrayUtil`, `StringUtil`, `ObjectUtil`, `TreeUtil`, `TypeUtil`, `ValidateUtil`, specialized classes                                                                                                                 | 6             |
 | `react-hooks`   | framework | `@pawover/kit-hooks`        | `useMount`, `useUnmount`, `useLatest`, `useResponsive`, `useTitle`                                                                                                                                                   | 4             |
 | `alova-hooks`   | framework | `@pawover/kit-hooks`        | React `/alova-react` and Vue `/alova-vue` hooks, built-in request generations, explicit sharing, `track` / `ctx`, forked generation-aware pagination, `/alova-generation` primitives and the `/alova-generation/vue` helper, options timing, no `abortLast` | 9             |
@@ -34,8 +34,8 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | Skill           | Count | Highest-priority examples                                                                                                                                    |
 | --------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `kit`           | 4     | Empty hooks root; root entry only re-exports utils; `MathUtil`/`ViteUtil` subpaths; missing peers                                                            |
-| `types`         | 4     | Runtime import of a type-only package; required `TreeLike` children; global entries imported instead of configured; callback ref with `PropsWithRef`         |
-| `utils`         | 6     | `merge` matcher append assumption; rejected tree parent; `find` mutation; `isChineseID` checksum assumption; `MathUtil` subpath; static class instantiation  |
+| `types`         | 4     | Runtime import of a type-only package; `TreeLike` shape misuse (optional vs nullable); global entries imported instead of configured; callback ref with `PropsWithRef`         |
+| `utils`         | 7     | `merge` matcher append assumption; rejected tree parent; `map` / `filter` result treated as a required tree; `find` mutation; `isChineseID` checksum assumption; `MathUtil` subpath; static class instantiation  |
 | `react-hooks`   | 4     | Async `useMount` cleanup; SSR `useResponsive`; `useLatest` re-render assumption; multiple `useTitle` instances                                               |
 | `alova-hooks`   | 9     | Assuming default sharing; nesting inheriting a generation; calling `send` inside `track`; treating `ctx` as a transaction; expecting the raw `send` response or exposure callbacks; using `/alova-react` in Vue / Svelte / Solid; importing the internal middleware helper; passing `abortLast`; replacing Vue options per render |
 | `eslint-preset` | 7     | JavaScript rules default off; `rules: false` does not remove parsers; factory `ignores`/`renamePlugins`; manual upstream plugins; React type-aware without TypeScript; quick switch precedence vs `overrides` |
@@ -392,3 +392,31 @@ The skills reuse the repository's existing tests rather than duplicating them:
   `pnpm exec intent maintainer review` / `check`; old live entry references are
   cleared in the docs, skills, and site (historical ADR text and archived
   `.changeset/pre/` excluded).
+
+### 2026-12-12 — `TreeLike` children shape parameter and optional tree results
+
+- Scope: `TreeLike` collapses to a single type with a third `Shape` parameter
+  (`"required"` default, `"optional"`, `"nullable"`). `TreeLikeOptionalChildren`
+  is removed with no alias and `TreeLikeNullableChildren` is not added;
+  `TreeChildrenShape` and `WithoutKey` are new public names (the latter also in
+  the global entry). `TreeUtil.map` / `filter` return
+  `TreeLike<..., "optional">`; runtime writes stay unchanged.
+- Guidance: `packages/types/skills/types/SKILL.md` and
+  `references/global-entries.md` document the three shapes and the 16 base
+  global types; `packages/utils/skills/utils/SKILL.md` and
+  `references/tree.md` state that `map` / `filter` results carry an optional
+  children key and must be guarded. `site/api/types.md`, `site/examples/tree.md`,
+  `site/guide/faq.md`, and `AGENTS.md` are updated. `domain_map.yaml` gains the
+  tree-shape and optional-result failure modes, and `packages/types/CONTEXT.md`
+  records the children-shape term.
+- Decisions: `nullable` means `T[] | null` only (`undefined` belongs to
+  `optional`); `WithoutKey` distributes over unions and does not guarantee
+  removal on index-signature types; the shape parameter owns the children key
+  when `T` declares its own.
+- Source evidence: `packages/types/src/{base.ts,global.d.ts}`,
+  `packages/utils/src/tree/{treeUtil,map,filter}.ts`,
+  `test/types/types/{typesApi,globalTypes}.test.type.ts`,
+  `test/types/utils/utilsApi.test.type.ts`, `test/unit/utils/treeUtil.test.ts`,
+  `test/scripts/globalTypes.ts`.
+- Checks: `pnpm test:types`, `pnpm check:types`, `pnpm check:types:packages`,
+  targeted `vitest` run for `treeUtil`, and `pnpm check:skills` after recording.

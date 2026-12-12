@@ -74,12 +74,52 @@ declare global {
   type PlainObject<K extends PropertyKey = PropertyKey, T = unknown> = KitTypes.PlainObject<K, T>;
 
   /**
+   * 子节点形态
+   *
+   * `TreeLike` 第三泛型参数的取值集合：
+   * - `"required"`：每个节点都必须包含子节点键，值为子节点数组
+   * - `"optional"`：子节点键可省略；允许的取值不含 `null`
+   * - `"nullable"`：子节点键必须存在，值可为子节点数组或 `null`；不可省略
+   *
+   * @example
+   * ```ts
+   * const requiredShape: TreeChildrenShape = "required";
+   * const optionalShape: TreeChildrenShape = "optional";
+   * const nullableShape: TreeChildrenShape = "nullable";
+   * ```
+   */
+  type TreeChildrenShape = KitTypes.TreeChildrenShape;
+
+  /**
+   * 移除对象自有键
+   *
+   * 在联合类型上逐成员分发 `Omit`，成员各自的键得以保留。不会移除索引签名类型上的键：
+   * `keyof` 退化为 `string` 时 `Omit` 无法定位字面量键；需从产生该类型的显式键集合重建：
+   * `Pick<typeof schema.shape, Exclude<keyof typeof schema.shape, CK>>`。
+   *
+   * @template T 目标对象类型
+   * @template CK 待移除的键名
+   *
+   * @example
+   * ```ts
+   * type Node = { id: number; children: string[] };
+   * type WithoutChildren = WithoutKey<Node, "children">; // { id: number }
+   *
+   * type Union = { kind: "a"; a: number } | { kind: "b"; b: string };
+   * type WithoutB = WithoutKey<Union, "b">; // { kind: "a"; a: number } | { kind: "b" }
+   * ```
+   */
+  type WithoutKey<T, CK extends string> = KitTypes.WithoutKey<T, CK>;
+
+  /**
    * 描述树类型
    *
-   * 递归结构：每个节点都包含子树节点数组（子节点键名默认为 `children`）。
+   * 递归结构：每个节点的子节点键由形态参数决定是否必填、是否可为 `null`（子节点键名默认为 `children`）。
+   * 节点基础类型自带子节点键时由形态参数接管，不再产生交叉冲突。
    *
    * @template T 节点基础类型（需为对象类型）
    * @template CK 子节点键名
+   * @template Shape 子节点形态，取值为 `TreeChildrenShape`，默认为 `"required"`
    *
    * @example
    * ```ts
@@ -87,38 +127,22 @@ declare global {
    *   id: number;
    *   name: string;
    * }
+   *
+   * // 默认 required：每个节点都包含 children 数组
    * const tree: TreeLike<Node> = {
    *   id: 1,
    *   name: "root",
    *   children: [{ id: 2, name: "leaf", children: [] }],
    * };
+   *
+   * // optional：叶子可省略 children
+   * const sparse: TreeLike<Node, "children", "optional"> = { id: 2, name: "leaf" };
+   *
+   * // nullable：children 必须存在，值可为 null
+   * const empty: TreeLike<Node, "children", "nullable"> = { id: 3, name: "empty", children: null };
    * ```
    */
-  type TreeLike<T extends AnyObject, CK extends string = "children"> = KitTypes.TreeLike<T, CK>;
-
-  /**
-   * 描述可选子节点树类型
-   *
-   * 递归结构：每个节点都可省略子节点键（子节点键名默认为 `children`）。
-   *
-   * @template T 节点基础类型（需为对象类型）
-   * @template CK 子节点键名
-   *
-   * @example
-   * ```ts
-   * interface Node {
-   *   id: number;
-   *   name: string;
-   * }
-   * const leaf: TreeLikeOptionalChildren<Node> = { id: 2, name: "leaf" };
-   * const root: TreeLikeOptionalChildren<Node> = {
-   *   id: 1,
-   *   name: "root",
-   *   children: [leaf],
-   * };
-   * ```
-   */
-  type TreeLikeOptionalChildren<T extends AnyObject, CK extends string = "children"> = KitTypes.TreeLikeOptionalChildren<T, CK>;
+  type TreeLike<T extends AnyObject, CK extends string = "children", Shape extends TreeChildrenShape = "required"> = KitTypes.TreeLike<T, CK, Shape>;
 
   /**
    * 描述函数类型

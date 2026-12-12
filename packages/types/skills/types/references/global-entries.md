@@ -47,8 +47,8 @@ The React entry requires `react` and `@types/react` in the consuming project.
 
 `@pawover/kit-types/global` adds:
 
-`Primitive`, `Nullish`, `AnyObject`, `PlainObject`, `TreeLike`,
-`TreeLikeOptionalChildren`, `AnyFunction`, `AnyAsyncFunction`,
+`Primitive`, `Nullish`, `AnyObject`, `PlainObject`, `TreeChildrenShape`,
+`WithoutKey`, `TreeLike`, `AnyFunction`, `AnyAsyncFunction`,
 `AnyGeneratorFunction`, `AnyAsyncGeneratorFunction`, `IsPrimitive`,
 `HasStringIndex`, `AdvancedRecordMode`, `AdvancedRecord`, `ApiNameCheck`.
 

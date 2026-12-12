@@ -104,8 +104,9 @@ skills:
     covers:
       - "AnyObject"
       - "PlainObject"
-      - "TreeLike"
-      - "TreeLikeOptionalChildren"
+      - "TreeLike (required / optional / nullable children shapes)"
+      - "TreeChildrenShape"
+      - "WithoutKey"
       - "AnyFunction family"
       - "AdvancedRecord"
       - "ApiNameCheck"
@@ -127,11 +128,11 @@ skills:
         status: active
         skills: [types]
       - mistake: "Expect TreeLike children to be optional"
-        mechanism: "TreeLike requires the children key; sparse input should use TreeLikeOptionalChildren."
+        mechanism: "TreeLike requires the children key by default; the third type parameter selects the optional or nullable shape, and there is no separate optional type name."
         wrong_pattern: |
           const leaf: TreeLike<{ id: number }> = { id: 1 };
         correct_pattern: |
-          const leaf: TreeLikeOptionalChildren<{ id: number }> = { id: 1 };
+          const leaf: TreeLike<{ id: number }, "children", "optional"> = { id: 1 };
         source: "packages/types/src/base.ts"
         priority: HIGH
         status: active
@@ -224,6 +225,17 @@ skills:
           // Keep the parent when its descendants must remain, or filter rows before building the tree.
           TreeUtil.filter(tree, (row) => row.visible || hasVisibleDescendant(row));
         source: "packages/utils/src/tree/filter.ts"
+        priority: HIGH
+        status: active
+        skills: [utils]
+      - mistake: "Treat TreeUtil.map / filter results as a required tree"
+        mechanism: "All strategies may write children: undefined on leaves, so the return type uses optional children and is not assignable to a required tree."
+        wrong_pattern: |
+          const tree: TreeLike<Node>[] = TreeUtil.map(rows, (row) => row);
+        correct_pattern: |
+          const tree: TreeLike<Node, "children", "optional">[] = TreeUtil.map(rows, (row) => row);
+          // or guard children before reading: if (node.children) { ... }
+        source: "packages/utils/src/tree/treeUtil.ts; packages/utils/src/tree/map.ts; packages/utils/src/tree/filter.ts"
         priority: HIGH
         status: active
         skills: [utils]
