@@ -903,15 +903,15 @@
       ]
     },
     "source:site/api/types/index/type-aliases/TreeLike.md": {
-      "fingerprint": "7ce9c7bc7d25bba1ebb5e39523b0c267e27cd66c52380911dda2b698cba79e61",
+      "fingerprint": "210ca88e2b28d24564733e84439a53ff7d2dc13b3aa75486f63a4602874a7132",
       "snapshot": {
-        "site/api/types/index/type-aliases/TreeLike.md": "23e4b22a7b234cdd10c27b713545bff4759760b6154ad99c77d85628ca58d347"
+        "site/api/types/index/type-aliases/TreeLike.md": "fd5a94a7d1aca288705094b6fcd2c49092a3ee692ed59d2fa0586074b5060f27"
       },
-      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
-      "outcome": "updated",
-      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "head": "c047b440de49f1c8180047dcc73fd341f9716e59",
+      "outcome": "no-change",
+      "reason": "site/api 为 typedoc 生成的 API 文档，随 TreeLike 源码 JSDoc 重新生成，无独立指导变化",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/TreeLike.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+        "Changed: site/api/types/index/type-aliases/TreeLike.md at c047b440de49f1c8180047dcc73fd341f9716e59"
       ]
     },
     "source:site/api/types/index/type-aliases/TreeLikeOptionalChildren.md": {
@@ -1095,15 +1095,15 @@
       ]
     },
     "source:site/api/utils/index/classes/TreeUtil.md": {
-      "fingerprint": "5500aff888528eed1aea0c29e1e4550869980c759cfae2154c5c58b9770711d4",
+      "fingerprint": "b91c8d14c9ba2e998c134764768bb33ebce0fc18970db9f131a717fae2610c7e",
       "snapshot": {
-        "site/api/utils/index/classes/TreeUtil.md": "a9657f4a3690a7f4708a946ba609656cb4a7f20a4d275b65602b1819eda3b49f"
+        "site/api/utils/index/classes/TreeUtil.md": "003b7cb42ea5b38a95d47024cdef223b19c9553046ce7b9ba0f65b1478ed2944"
       },
-      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
-      "outcome": "updated",
-      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "head": "c047b440de49f1c8180047dcc73fd341f9716e59",
+      "outcome": "no-change",
+      "reason": "site/api 为 typedoc 生成的 API 文档，随 TreeLike 源码 JSDoc 重新生成，无独立指导变化",
       "evidence": [
-        "Changed: site/api/utils/index/classes/TreeUtil.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+        "Changed: site/api/utils/index/classes/TreeUtil.md at c047b440de49f1c8180047dcc73fd341f9716e59"
       ]
     },
     "source:site/api/utils/index/classes/TypeUtil.md": {
@@ -7047,27 +7047,27 @@
       ]
     },
     "source:site/api/types/index/type-aliases/TreeChildrenShape.md": {
-      "fingerprint": "0c4b411945f11483d7258a9320aa96dfd0b5a7adc8201134df9ff286a86e1c7e",
+      "fingerprint": "245d2f4b83828673c5ec3a598a30dfdfca2714042991b3e57988f4cc1d49179b",
       "snapshot": {
-        "site/api/types/index/type-aliases/TreeChildrenShape.md": "42962a8613f3b3ff5920483c02dc97240fbef2e6a8ac3a355489aed6d7c7fc98"
+        "site/api/types/index/type-aliases/TreeChildrenShape.md": "226d743bc5e637a0213c66fe6f2f0d53009897639e64b96a4b7b8413cbfe1546"
       },
-      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
-      "outcome": "updated",
-      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "head": "c047b440de49f1c8180047dcc73fd341f9716e59",
+      "outcome": "no-change",
+      "reason": "site/api 为 typedoc 生成的 API 文档，随 TreeLike 源码 JSDoc 重新生成，无独立指导变化",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/TreeChildrenShape.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+        "Changed: site/api/types/index/type-aliases/TreeChildrenShape.md at c047b440de49f1c8180047dcc73fd341f9716e59"
       ]
     },
     "source:site/api/types/index/type-aliases/WithoutKey.md": {
-      "fingerprint": "0364539ebcf8b17d8e20d7e1f0fe1ed5a554a36e616607c318e860bbd8f7bc3b",
+      "fingerprint": "0debcb053612e60410870900de43084ff6fe46d4f6f15e48e5c7c1b06c9cb120",
       "snapshot": {
-        "site/api/types/index/type-aliases/WithoutKey.md": "97d8fabc8d484b874c288da75021bc6705730f722d4cd20ac80ebb5ff7f2964b"
+        "site/api/types/index/type-aliases/WithoutKey.md": "3b8f4092c7fff885533eae6db762e96547ee14de2556fbb3d0e2cc9559e7c369"
       },
-      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
-      "outcome": "updated",
-      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "head": "c047b440de49f1c8180047dcc73fd341f9716e59",
+      "outcome": "no-change",
+      "reason": "site/api 为 typedoc 生成的 API 文档，随 TreeLike 源码 JSDoc 重新生成，无独立指导变化",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/WithoutKey.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+        "Changed: site/api/types/index/type-aliases/WithoutKey.md at c047b440de49f1c8180047dcc73fd341f9716e59"
       ]
     },
     "source:test/types/types/globalTypes.test.type.ts": {
