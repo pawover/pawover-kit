@@ -906,15 +906,15 @@
       ]
     },
     "source:site/api/types/index/type-aliases/TreeLike.md": {
-      "fingerprint": "210ca88e2b28d24564733e84439a53ff7d2dc13b3aa75486f63a4602874a7132",
+      "fingerprint": "b884eed6b55abb712c06470380d075b16917c5a0df904f6f4899670c512b449f",
       "snapshot": {
-        "site/api/types/index/type-aliases/TreeLike.md": "fd5a94a7d1aca288705094b6fcd2c49092a3ee692ed59d2fa0586074b5060f27"
+        "site/api/types/index/type-aliases/TreeLike.md": "5ea00c51183a1bd466f2352e61cf4c78a19c3a8eead6148da920e73667dfac69"
       },
-      "head": "c047b440de49f1c8180047dcc73fd341f9716e59",
+      "head": "fb6a08b2891d66ec44fb016b431db971c6515993",
       "outcome": "no-change",
-      "reason": "site/api 为 typedoc 生成的 API 文档，随 TreeLike 源码 JSDoc 重新生成，无独立指导变化",
+      "reason": "site/api TreeLike 页随源码 JSDoc 与第四泛型重新生成，无独立指导变化",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/TreeLike.md at c047b440de49f1c8180047dcc73fd341f9716e59"
+        "Changed: site/api/types/index/type-aliases/TreeLike.md at fb6a08b2891d66ec44fb016b431db971c6515993"
       ]
     },
     "source:site/api/types/index/type-aliases/TreeLikeOptionalChildren.md": {
