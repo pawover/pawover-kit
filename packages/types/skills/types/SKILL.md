@@ -115,6 +115,52 @@ Use `"required"` for normalized trees whose nodes always have a children array
 input data, and `"nullable"` when the source uses `null` for empty children.
 The shape parameter owns the children key even when `T` declares its own.
 
+### Mark a whole tree as readonly
+
+Pass `true` as the fourth parameter when the tree must not be mutated. Every
+node's children array becomes `readonly`, recursively; the `children` property
+itself stays assignable, which matches a hand-written
+`children: readonly X[]`.
+
+```ts
+import type { TreeLike } from "@pawover/kit-types";
+
+interface MenuOption {
+  key: string;
+  label: string;
+  children: readonly MenuOption[];
+}
+
+const menu: TreeLike<MenuOption, "children", "required", true> = {
+  key: "root",
+  label: "Root",
+  children: [{ key: "child", label: "Child", children: [] }],
+};
+
+const sparseMenu: TreeLike<MenuOption, "children", "optional", true> = {
+  key: "leaf",
+  label: "Leaf",
+};
+```
+
+Pass the literal `true` or `false`. A wide `boolean` distributes and produces a
+union of the readonly and mutable children arrays. The package exports no
+`ReadonlyTreeLike` alias; declare one locally when the position argument hurts
+readability:
+
+```ts
+import type { AnyObject, TreeChildrenShape, TreeLike } from "@pawover/kit-types";
+
+type ReadonlyTreeLike<
+  T extends AnyObject,
+  CK extends string = "children",
+  Shape extends TreeChildrenShape = "required"
+> = TreeLike<T, CK, Shape, true>;
+```
+
+Omitting the fourth parameter keeps the mutable children arrays of the three
+shapes, so existing annotations need no changes.
+
 ### Type functions, async functions, and generators
 
 The function types carry parameter tuples and return types. They are useful for
@@ -285,6 +331,8 @@ mutable unless their types are also readonly.
 - Object maps choose `PlainObject` unless `any` values are intentional.
 - Trees use `TreeLike` with `"required"` for normalized data, `"optional"` for
   sparse input, and `"nullable"` for empty-children `null` values.
+- Trees shared as immutable data use the fourth parameter `true`, which makes
+  every children array readonly; node fields stay mutable.
 - Global entries appear in `tsconfig.types`, not in runtime imports.
 - React props use the `/react` subpath and `PropsWithRef` only with
   `RefObject`.

@@ -35,6 +35,12 @@ const badGlobalTreeLikeOptional: TreeLike<{ id: number }, "children", "optional"
 // @ts-expect-error — 全局 nullable 形态叶子必须保留 children
 const badGlobalTreeLikeNullable: TreeLike<{ id: number }, "children", "nullable"> = { id: 1 };
 
+// TreeLike 只读轴 — 全局声明的第四参数生效
+declare const globalReadonlyTree: TreeLike<{ id: number }, "children", "required", true>;
+
+// @ts-expect-error — 全局只读树的子节点数组不可 push
+globalReadonlyTree.children.push({ id: 2, children: [] });
+
 // TreeLike 旧名已删除
 // @ts-expect-error — 全局入口不再声明 TreeLikeOptionalChildren
 const badGlobalRemovedOptional: TreeLikeOptionalChildren<{ id: number }> = { id: 1 };

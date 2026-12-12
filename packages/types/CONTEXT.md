@@ -18,3 +18,8 @@ _Avoid_: 自足声明（旧形态，已撤销）
 
 `TreeLike` 第三泛型参数 `Shape` 表达子节点键的三种形态：`required` 必填数组、`optional` 可省略、`nullable` 必填但值可为 `null`。形态字段接管节点基类型自带的同名键；`nullable` 不含 `undefined`，「缺键」只由 `optional` 表达。
 _Avoid_: children 模式、树模式、可选树 / 可空树（同一形态的多个类型名已删除）
+
+### 只读子节点（readonly children）
+
+`TreeLike` 第四泛型参数 `RO extends boolean = false` 控制子节点数组的读写权限：`true` 时每个节点的子节点槽位为 `readonly TreeLike<..., RO>[]` 并沿整棵树递归传递，`false`（默认）保持可变数组。只读作用于子节点数组，子节点属性本身仍可赋值，与手写 `children: readonly X[]` 一致；不导出 `ReadonlyTreeLike` 别名，消费端按需本地起别名。
+_Avoid_: 只读树类型、深只读（`Readonly<TreeLike>` 只冻结顶层，语义不等价）

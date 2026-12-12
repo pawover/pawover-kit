@@ -121,6 +121,35 @@ declare const readonlyTreeChildren: readonly TreeLike<{ id: number }>[];
 // @ts-expect-error — readonly 数组不能作为 children
 const badReadonlyChildren: TreeLike<{ id: number }> = { id: 1, children: readonlyTreeChildren };
 
+// TreeLike 只读轴 — 第四参数为 true 时子节点数组只读并递归传递
+declare const readonlyTree: TreeLike<TreeNode, "children", "required", true>;
+
+// @ts-expect-error — 只读子节点数组没有 push
+readonlyTree.children.push({ id: 2, name: "leaf", children: [] });
+
+// @ts-expect-error — 只读子节点数组不可按下标写入
+readonlyTree.children[0] = { id: 2, name: "leaf", children: [] };
+
+// @ts-expect-error — 递归子节点的 children 仍是只读数组
+readonlyTree.children[0].children.push({ id: 3, name: "leaf", children: [] });
+
+// @ts-expect-error — 只读树不可赋给可变树
+const badReadonlyToMutable: TreeLike<TreeNode> = readonlyTree;
+
+// @ts-expect-error — optional × readonly 仍不接受 children: null
+const badReadonlyOptionalNull: TreeLike<TreeNode, "children", "optional", true> = { id: 1, name: "root", children: null };
+
+declare const readonlyNullableTree: TreeLike<TreeNode, "children", "nullable", true>;
+
+// @ts-expect-error — nullable × readonly 的非空分支同样是只读数组
+readonlyNullableTree.children?.push({ id: 2, name: "leaf", children: null });
+
+// @ts-expect-error — nullable × readonly 叶子仍必须保留 children 键
+const badReadonlyNullableLeaf: TreeLike<TreeNode, "children", "nullable", true> = { id: 1, name: "root" };
+
+// @ts-expect-error — 第四参数受 boolean 约束
+type BadReadonlyAxis = TreeLike<TreeNode, "children", "required", "readonly">;
+
 // WithoutKey — 普通对象精确移除自有键
 type NodeWithChildren = { id: number; children: string[] };
 

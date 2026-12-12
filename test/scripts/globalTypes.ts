@@ -29,6 +29,11 @@ const plainObj: PlainObject = { a: 1 };
 const tree: TreeLike<{ id: number }> = { id: 1, children: [{ id: 2, children: [] }] };
 const treeOpt: TreeLike<{ id: number }, "children", "optional"> = { id: 1 };
 const treeNullable: TreeLike<{ id: number }, "children", "nullable"> = { id: 1, children: null };
+const treeReadonly: TreeLike<{ id: number }, "children", "required", true> = { id: 1, children: [{ id: 2, children: [] }] };
+const treeReadonlyOptional: TreeLike<{ id: number }, "children", "optional", true> = { id: 1 };
+const treeReadonlyNullable: TreeLike<{ id: number }, "children", "nullable", true> = { id: 1, children: null };
+// @ts-expect-error — 只读子节点数组不可 push
+treeReadonly.children.push({ id: 2, children: [] });
 const treeShape: TreeChildrenShape = "optional";
 const withoutChildren: WithoutKey<{ id: number; children: string[] }, "children"> = { id: 1 };
 const customKey: TreeLike<{ id: number }, "nodes", "optional"> = { id: 1 };

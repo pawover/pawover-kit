@@ -71,23 +71,25 @@
       ]
     },
     "skill:packages/types/skills/types/SKILL.md": {
-      "fingerprint": "08878d382f27397ecacf4326c7144c1c0f239099b92536613bf1a14c28750dcc",
+      "fingerprint": "0dad124ae1d3cea97e8e23393eba71387ee8fbaac01339ff6c5f98a46b9515fa",
       "snapshot": {
-        "packages/types/skills/types/SKILL.md": "91ffd15c6d9f33e8bddc0d6bbc643cae34f9685d7480812a933ab50e18952037",
+        "packages/types/skills/types/SKILL.md": "8018fbac98f2e73e9aae8868e1eee147f3435f3c4e40239cac1fc61fde4767e5",
         "packages/types/skills/types/references/global-entries.md": "88f525ea28ebe4a79967924eb9c10fa824baab6bfe25e69d65749277044c8625",
         "packages/types/src/advancedRecord.ts": "8d94ef620eb9f3c22b11f6f0ff53e0d4acb461962b59b6a86c18971f14208209",
         "packages/types/src/api.ts": "9a9462d60c348178bbe79c54d023ed6cbe3ee68d5d5ccee9fbb4aa0a3229c117",
-        "packages/types/src/base.ts": "9bb2bce39038b91bfd08530de4f2525471b657c4aa756451924772e6533b4a97",
-        "packages/types/src/global.d.ts": "51854980826ee34c9046dec9c62f33f8135fc1b070bfb40f6142f62e5d7280b8",
+        "packages/types/src/base.ts": "d1e075039f8ea50c972d644563301905ada0221b581230feb1da40448707ac8c",
+        "packages/types/src/global.d.ts": "3126367eaaaee09729038d4b84d100b83b08348337166247105a44e18ca42e27",
         "packages/types/src/index.ts": "095bb65ae649db21da5773c8cdb1cb1c9538ea9460013e78fafabd721b6f6acd",
         "packages/types/src/react-global.d.ts": "8eb42020b7caf561d703b98e4485e928c1b9d35b1bc822da199e7393322a0343",
         "packages/types/src/react.ts": "b9e814cf3c9e688af92b632b88bb565ec709bbb096989de54d644b84d0a5b07d"
       },
-      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "head": "392ebddb044850fd034ba8ae1f7e0aa5f22207ed",
       "outcome": "updated",
-      "reason": "审查修复：kit-utils 破坏性返回类型收窄的 changeset bump 由 patch 改为 minor；WithoutKey 的两处 JSDoc 按描述与索引签名限制在前、@example 收尾的结构重排，全局入口补齐联合分发示例。实现与测试未变，test:types、check:types、check:changesets 与只读 lint 通过。",
+      "reason": "`TreeLike` 新增第四泛型参数 `RO extends boolean = false`：SKILL.md 新增「Mark a whole tree as readonly」节与 Completion 条目，说明只读沿子树递归、`children` 属性本身仍可赋值、需传字面量、不导出 `ReadonlyTreeLike`，并给出本地别名写法；`base.ts` / `global.d.ts` 的 JSDoc 同步 `@template RO` 与只读示例。",
       "evidence": [
-        "Changed: packages/types/src/base.ts, packages/types/src/global.d.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
+        "Changed: packages/types/skills/types/SKILL.md, packages/types/src/base.ts, packages/types/src/global.d.ts",
+        "pnpm test:types、pnpm check:types、pnpm check:types:packages、pnpm test:global-types 均通过",
+        "pnpm exec eslint packages/types/src/base.ts packages/types/src/global.d.ts test/types/types/typesApi.test.type.ts test/types/types/globalTypes.test.type.ts test/scripts/globalTypes.ts --no-fix：0 problem"
       ]
     },
     "skill:packages/utils/skills/utils/SKILL.md": {
@@ -158,7 +160,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "5990fca5fcfb6fa0d20e1e07e2c5e12ea53c576fd1377dc1eeb83f0a71e2ef8c",
+      "fingerprint": "e0af2d7c755d371fd9c61affed325e5fbb604a20c42ac27b8a3df55c24854628",
       "snapshot": {
         "_artifacts/domain_map.yaml": "9bffa5dff254843652f7b776c34650951e42c876b1af0e32146c49a528698c2e",
         "_artifacts/skill_spec.md": "8dba5c5faf1a429aec50b88888b347ea3cdc3b2a9c7868fabc120d8aad73ae54",
@@ -197,12 +199,12 @@
         "packages/hooks/src/react/useResponsive.ts": "8973b933c253160661dc59a19c7962cf4922d4b6b39126f5ad5a763b06e44062",
         "packages/hooks/src/react/useTitle.ts": "e349d196acd3e42ae49a1b0efed386589224752b7215a6039bdb53fd1d8d021b",
         "packages/hooks/src/react/useUnmount.ts": "d5d813dfe2a89ae070adfd1f6a37094ff00311e8df3437b3963b73fc75c75266",
-        "packages/types/skills/types/SKILL.md": "91ffd15c6d9f33e8bddc0d6bbc643cae34f9685d7480812a933ab50e18952037",
+        "packages/types/skills/types/SKILL.md": "8018fbac98f2e73e9aae8868e1eee147f3435f3c4e40239cac1fc61fde4767e5",
         "packages/types/skills/types/references/global-entries.md": "88f525ea28ebe4a79967924eb9c10fa824baab6bfe25e69d65749277044c8625",
         "packages/types/src/advancedRecord.ts": "8d94ef620eb9f3c22b11f6f0ff53e0d4acb461962b59b6a86c18971f14208209",
         "packages/types/src/api.ts": "9a9462d60c348178bbe79c54d023ed6cbe3ee68d5d5ccee9fbb4aa0a3229c117",
-        "packages/types/src/base.ts": "9bb2bce39038b91bfd08530de4f2525471b657c4aa756451924772e6533b4a97",
-        "packages/types/src/global.d.ts": "51854980826ee34c9046dec9c62f33f8135fc1b070bfb40f6142f62e5d7280b8",
+        "packages/types/src/base.ts": "d1e075039f8ea50c972d644563301905ada0221b581230feb1da40448707ac8c",
+        "packages/types/src/global.d.ts": "3126367eaaaee09729038d4b84d100b83b08348337166247105a44e18ca42e27",
         "packages/types/src/index.ts": "095bb65ae649db21da5773c8cdb1cb1c9538ea9460013e78fafabd721b6f6acd",
         "packages/types/src/react-global.d.ts": "8eb42020b7caf561d703b98e4485e928c1b9d35b1bc822da199e7393322a0343",
         "packages/types/src/react.ts": "b9e814cf3c9e688af92b632b88bb565ec709bbb096989de54d644b84d0a5b07d",
@@ -235,11 +237,12 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
+      "head": "392ebddb044850fd034ba8ae1f7e0aa5f22207ed",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "本次未新增 skill、未新增域，也未改 skill_tree.yaml / domain_map.yaml / skill_spec.md；只读轴是既有 types skill 的用法扩展，planning 记录无需变动。",
       "evidence": [
-        "Changed: package.json at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
+        "Changed: packages/types/skills/types/SKILL.md",
+        "pnpm check:skills 报告 7 skill(s), 0 file(s) to sync, 0 authoring issue(s)"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -2453,15 +2456,16 @@
       ]
     },
     "source:test/scripts/globalTypes.ts": {
-      "fingerprint": "ca926368e48fdc6f8133c472a2d5230abbc618ef9462d26dd9dbb41aaca25544",
+      "fingerprint": "a7e74cf4e4ee9afeca4220c45b83dfcd55551b258cb69f78ba9e74fad53fe61b",
       "snapshot": {
-        "test/scripts/globalTypes.ts": "68e40ff9f3167d4b8c63d8db42999ca0ce6f69bc35f208c4fa9ac1010371ea01"
+        "test/scripts/globalTypes.ts": "e221111b2c45cd08846694e84ce9d0da90c317f59d12d93ac14d5b515d9c4534"
       },
-      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
-      "outcome": "updated",
-      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "head": "392ebddb044850fd034ba8ae1f7e0aa5f22207ed",
+      "outcome": "no-change",
+      "reason": "补充第四参数在严格消费场景的正向使用点（required / optional / nullable × readonly）与一条只读 push 反向断言，属全局入口回归证据，不承载 skill 指引。",
       "evidence": [
-        "Changed: test/scripts/globalTypes.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
+        "Changed: test/scripts/globalTypes.ts",
+        "pnpm test:global-types：源码级与产物级场景全部通过"
       ]
     },
     "source:test/scripts/smoke.ts": {
@@ -7008,15 +7012,16 @@
       ]
     },
     "source:packages/types/CONTEXT.md": {
-      "fingerprint": "9a315029cccf99d0114f374bfbe8c54161cda2774e9627ab33068944b15febc0",
+      "fingerprint": "2d6aad152389bde3f427501c515dddc6dba521b7f233ab1879fadc9c3baad323",
       "snapshot": {
-        "packages/types/CONTEXT.md": "8a2612d0dccb3dfabf94083960b8eec44d3c40aee0600251c47b8b01e23985f5"
+        "packages/types/CONTEXT.md": "84716bd2aafb941c007caedd741a07646b7da83a420df05a49c55624202c3ce2"
       },
-      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "head": "392ebddb044850fd034ba8ae1f7e0aa5f22207ed",
       "outcome": "updated",
-      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "reason": "新增「只读子节点（readonly children）」词条，定义 `TreeLike` 第四泛型参数 `RO`、只读只作用于子节点数组、不导出别名，并给出避免词。",
       "evidence": [
-        "Changed: packages/types/CONTEXT.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+        "Changed: packages/types/CONTEXT.md",
+        "词条与 ADR-0013、SKILL.md 的只读语义一致"
       ]
     },
     "source:site/api/types.md": {
@@ -7068,27 +7073,29 @@
       ]
     },
     "source:test/types/types/globalTypes.test.type.ts": {
-      "fingerprint": "ea489cbf603e01782fdc970f1c77cc3dc087dec0083e61ba14f981f3d7a8e168",
+      "fingerprint": "4a755ea50f0a290a2af64fb970b0b6f878fb397f0be0d2f00e2523da8e12fbad",
       "snapshot": {
-        "test/types/types/globalTypes.test.type.ts": "68f9198745a8b7961cf8f1a1168c547db550fd17e07ae21a8f02f1939e737ca1"
+        "test/types/types/globalTypes.test.type.ts": "b7345447dcbc98be65cd42327cd7360e40ec7782f6b1651234ca50cb760c40a3"
       },
-      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
-      "outcome": "updated",
-      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "head": "392ebddb044850fd034ba8ae1f7e0aa5f22207ed",
+      "outcome": "no-change",
+      "reason": "补充全局 `TreeLike` 第四参数生效的反向断言（只读子节点数组不可 push），属类型回归证据，不承载 skill 指引。",
       "evidence": [
-        "Changed: test/types/types/globalTypes.test.type.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
+        "Changed: test/types/types/globalTypes.test.type.ts",
+        "pnpm test:types 通过"
       ]
     },
     "source:test/types/types/typesApi.test.type.ts": {
-      "fingerprint": "ee276ff7de32445003da15dff7e0071a9a3584d22c4774812c50bc6fc0d58420",
+      "fingerprint": "4c9464fc75df6a879b08b4837e20ad268dc68d166d98a13df93964674cedd858",
       "snapshot": {
-        "test/types/types/typesApi.test.type.ts": "657569a1a5c24b5bb68d7f1c32b5a79c86848a4ab80a455269459fdc0e7b1b1b"
+        "test/types/types/typesApi.test.type.ts": "6dbe532b41c9c2b8e150501a63a7d855fb2a57f14091b5b7e880b3dba1481e55"
       },
-      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
-      "outcome": "updated",
-      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "head": "392ebddb044850fd034ba8ae1f7e0aa5f22207ed",
+      "outcome": "no-change",
+      "reason": "补充只读轴反向断言（push、下标写、孙节点只读、只读不可赋可变、optional × readonly 拒绝 null、nullable × readonly 缺键与 push、`RO` 受 boolean 约束），属类型回归证据，不承载 skill 指引。",
       "evidence": [
-        "Changed: test/types/types/typesApi.test.type.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
+        "Changed: test/types/types/typesApi.test.type.ts",
+        "pnpm test:types 通过；变异 `TreeLikeChildren` 退回可变数组后 6 条断言变红"
       ]
     },
     "source:.changeset/pre/tree-like-shape-parameter.md": {
@@ -7113,6 +7120,32 @@
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
         "Changed: .changeset/pre/tree-util-optional-return.md at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
+      ]
+    },
+    "source:.changeset/tree-like-readonly.md": {
+      "fingerprint": "e9932cceee87fc169b2960f14f5b834654bee247434fe7ab08c686fb6a50db1f",
+      "snapshot": {
+        ".changeset/tree-like-readonly.md": "67ac1a71a04b3a723699b4c3c3218880827c8e371f7405c62555b7dbef67f266"
+      },
+      "head": "392ebddb044850fd034ba8ae1f7e0aa5f22207ed",
+      "outcome": "no-change",
+      "reason": "changeset 是发布元数据（`@pawover/kit-types` minor），不承载 skill 指引。",
+      "evidence": [
+        "Changed: .changeset/tree-like-readonly.md",
+        "pnpm check:changesets 通过"
+      ]
+    },
+    "source:docs/adr/0013-tree-like-readonly.md": {
+      "fingerprint": "e39349c42c9684b6f77884fd56b544438fc15f3d20f3b0e28bbcea0b42a3ddb8",
+      "snapshot": {
+        "docs/adr/0013-tree-like-readonly.md": "385f10ffa992d96fb8db157cc8174c4fb3e524e67c63cffd0c0e8b0f797fbbd4"
+      },
+      "head": "392ebddb044850fd034ba8ae1f7e0aa5f22207ed",
+      "outcome": "updated",
+      "reason": "新增 ADR-0013 记录只读轴的取舍（第四泛型 vs 独立别名 vs 形态组合 vs 深只读），说明 `RO` 只作用于子节点数组、宽 `boolean` 会分发；技能与 CONTEXT 已同步该决策。",
+      "evidence": [
+        "Changed: docs/adr/0013-tree-like-readonly.md",
+        "ADR-0013 与 packages/types/CONTEXT.md、packages/types/skills/types/SKILL.md 表述一致"
       ]
     }
   }

@@ -103,25 +103,41 @@ export type WithoutKey<T, CK extends string> = T extends unknown ? Omit<T, CK> :
 type TreeLikeBase<T extends AnyObject, CK extends string> = T extends unknown ? Omit<T, CK> & { [K in CK]?: unknown } : never;
 
 /**
- * 按形态生成子节点字段
+ * 按读写轴生成子节点数组
+ *
+ * `RO` 为 `true` 时生成只读数组，并把 `RO` 递归传给每个子节点；为 `false` 时与可变数组一致。
+ */
+type TreeLikeChildren<T extends AnyObject, CK extends string, Shape extends TreeChildrenShape, RO extends boolean>
+  = RO extends true ? readonly TreeLike<T, CK, Shape, RO>[] : TreeLike<T, CK, Shape, RO>[];
+
+/**
+ * 按形态与读写轴生成子节点字段
  *
  * `unknown` 与形态字段交叉时由形态字段决定最终类型。
  */
-type TreeLikeSlot<T extends AnyObject, CK extends string, Shape extends TreeChildrenShape> = Shape extends "required"
-  ? { [K in CK]: TreeLike<T, CK, Shape>[] }
+type TreeLikeSlot<
+  T extends AnyObject,
+  CK extends string,
+  Shape extends TreeChildrenShape,
+  RO extends boolean = false
+> = Shape extends "required"
+  ? { [K in CK]: TreeLikeChildren<T, CK, Shape, RO> }
   : Shape extends "nullable"
-    ? { [K in CK]: TreeLike<T, CK, Shape>[] | null }
-    : { [K in CK]?: TreeLike<T, CK, Shape>[] };
+    ? { [K in CK]: TreeLikeChildren<T, CK, Shape, RO> | null }
+    : { [K in CK]?: TreeLikeChildren<T, CK, Shape, RO> };
 
 /**
  * 描述树类型
  *
  * 递归结构：每个节点的子节点键由形态参数决定是否必填、是否可为 `null`（子节点键名默认为 `children`）。
- * 节点基础类型自带子节点键时由形态参数接管，不再产生交叉冲突。
+ * 节点基础类型自带子节点键时由形态参数接管，不再产生交叉冲突。读写轴只作用于子节点数组：
+ * `RO` 为 `true` 时整棵树的子节点数组只读，子节点属性自身仍可赋值（与手写 `children: readonly X[]` 一致）。
+ * `RO` 传字面量 `true` / `false`；传宽 `boolean` 会按条件类型分发，得到两种子节点数组的联合。
  *
  * @template T 节点基础类型（需为对象类型）
  * @template CK 子节点键名
  * @template Shape 子节点形态，取值为 `TreeChildrenShape`，默认为 `"required"`
+ * @template RO 是否只读子节点数组，默认为 `false`
  *
  * @example
  * ```ts
@@ -142,10 +158,27 @@ type TreeLikeSlot<T extends AnyObject, CK extends string, Shape extends TreeChil
  *
  * // nullable：children 必须存在，值可为 null
  * const empty: TreeLike<Node, "children", "nullable"> = { id: 3, name: "empty", children: null };
+ *
+ * // required + readonly：整棵树的 children 均为只读数组
+ * const readonlyTree: TreeLike<Node, "children", "required", true> = {
+ *   id: 1,
+ *   name: "root",
+ *   children: [{ id: 2, name: "leaf", children: [] }],
+ * };
+ *
+ * // optional + readonly：叶子可省略 children
+ * const readonlySparse: TreeLike<Node, "children", "optional", true> = { id: 2, name: "leaf" };
+ *
+ * // nullable + readonly：children 必须存在，值可为只读数组或 null
+ * const readonlyEmpty: TreeLike<Node, "children", "nullable", true> = { id: 3, name: "empty", children: null };
  * ```
  */
-export type TreeLike<T extends AnyObject, CK extends string = "children", Shape extends TreeChildrenShape = "required">
-  = TreeLikeBase<T, CK> & TreeLikeSlot<T, CK, Shape>;
+export type TreeLike<
+  T extends AnyObject,
+  CK extends string = "children",
+  Shape extends TreeChildrenShape = "required",
+  RO extends boolean = false
+> = TreeLikeBase<T, CK> & TreeLikeSlot<T, CK, Shape, RO>;
 
 /**
  * 描述函数类型
