@@ -141,31 +141,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "57b67da9fc47c32d9e2a4e9dcf9804bf0821aea893166ffe76dc1e20a2b6808a",
+      "fingerprint": "8ec59e137dd7c4fca0d9403c6210205120408037d9e5b91d96cf00268702cda9",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "b912c077cf74a1a3fe80f01bf1ea6d4295cb171e66937c463f3acfe2bea7e613",
+        "package.json": "f7f8ac77d728f861fc561f33b21488342c2da8f77ff1cd71939e979a25ed8af1",
         "site/guide/import-paths.md": "ec49f4accb8baf3c05cb26624e76912ff372c2999c909fc3bbd86d7f1424675e",
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "773f3b16df262e7d0a99b5e699b36d9c8b8282fc",
+      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at 773f3b16df262e7d0a99b5e699b36d9c8b8282fc"
+        "Changed: package.json at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9d1c5a0a77c8b7233d374de2b6a0f9c6b6632f3981793477abb6cd7ab6fa12f9",
+      "fingerprint": "5990fca5fcfb6fa0d20e1e07e2c5e12ea53c576fd1377dc1eeb83f0a71e2ef8c",
       "snapshot": {
         "_artifacts/domain_map.yaml": "9bffa5dff254843652f7b776c34650951e42c876b1af0e32146c49a528698c2e",
         "_artifacts/skill_spec.md": "8dba5c5faf1a429aec50b88888b347ea3cdc3b2a9c7868fabc120d8aad73ae54",
         "_artifacts/skill_tree.yaml": "7e44144f9bd57a5822a4f6c37b5334beeee436929b879cc0bb79429e87ec7c3e",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "b912c077cf74a1a3fe80f01bf1ea6d4295cb171e66937c463f3acfe2bea7e613",
+        "package.json": "f7f8ac77d728f861fc561f33b21488342c2da8f77ff1cd71939e979a25ed8af1",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
         "packages/eslint-rules/src/config.ts": "4ed0be65f1588bca39dcdbafed5b9ba986d0ffb5aa74d1c721b8da0746f6d2aa",
@@ -235,11 +235,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
-      "outcome": "updated",
-      "reason": "审查修复：kit-utils 破坏性返回类型收窄的 changeset bump 由 patch 改为 minor；WithoutKey 的两处 JSDoc 按描述与索引签名限制在前、@example 收尾的结构重排，全局入口补齐联合分发示例。实现与测试未变，test:types、check:types、check:changesets 与只读 lint 通过。",
+      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/types/src/base.ts, packages/types/src/global.d.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
+        "Changed: package.json at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -279,51 +279,51 @@
       ]
     },
     "source:packages/eslint-rules/CHANGELOG.md": {
-      "fingerprint": "e4766f77c167c2f8d4ffec4044e8a7cb65872ca979fd70ed9e44b0f7f354a55f",
+      "fingerprint": "58c41450ffe28c415ae411803f67abcb514f8e03ba23a577ee7e1ea35a0608d7",
       "snapshot": {
-        "packages/eslint-rules/CHANGELOG.md": "3ce50647df2833161465a650f6279c31ee9f101f73f449a32f04629ff941ac71"
+        "packages/eslint-rules/CHANGELOG.md": "79bac141a3508b38e5df80699ce744769a98430b6bb26b9c592b15f49b0ccba7"
       },
-      "head": "99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1",
+      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/eslint-rules/CHANGELOG.md at 99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1"
+        "Changed: packages/eslint-rules/CHANGELOG.md at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
       ]
     },
     "source:packages/hooks/CHANGELOG.md": {
-      "fingerprint": "e4d8fbe66fd699765fad9e222012fe558450e6553ee485e0b26ca68ad8508591",
+      "fingerprint": "6854732091288431da48577c30616a94d3c40ca68737cd8ed158dbc2beb096dd",
       "snapshot": {
-        "packages/hooks/CHANGELOG.md": "86f81dcb30ad7a7f184468629491c9b8b3d370e8ff0544e8ea576876baeb47c7"
+        "packages/hooks/CHANGELOG.md": "26e8f17c306d186f9de3387a796562a6e39b38028919e8d123eedad205b1a4ca"
       },
-      "head": "773f3b16df262e7d0a99b5e699b36d9c8b8282fc",
+      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/hooks/CHANGELOG.md at 773f3b16df262e7d0a99b5e699b36d9c8b8282fc"
+        "Changed: packages/hooks/CHANGELOG.md at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
       ]
     },
     "source:packages/types/CHANGELOG.md": {
-      "fingerprint": "b07a8fced50c636d66e6a5f162fd3fd784ec45b763e407f0c872bb41b4649898",
+      "fingerprint": "ad69eaadfb24be51cadfc79c91cfde921c36978ee5f755ad2707899c9f1200ab",
       "snapshot": {
-        "packages/types/CHANGELOG.md": "54e20e6196b0e126fdec62885228b2a28d0eb6efb39367773123edcfa286aae2"
+        "packages/types/CHANGELOG.md": "fafac210aa9aa10fc3d9460847b8fb5d87416ab2165c43370cd6e8014c4c73f8"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/types/CHANGELOG.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "Changed: packages/types/CHANGELOG.md at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
       ]
     },
     "source:packages/utils/CHANGELOG.md": {
-      "fingerprint": "de1b33124bfd6ad15b3d8c807d4ccac0c7a5390f9829fe205a1cb99c26dd25bb",
+      "fingerprint": "63d2b5e373253c4cf5701fa1a99e27174ea4cb26b056ba7eb7a582cce8d99d47",
       "snapshot": {
-        "packages/utils/CHANGELOG.md": "32deb45eb084565906398dec0c5f2ac5d685e94c1cd29fa1e0b95d14cfe73b04"
+        "packages/utils/CHANGELOG.md": "8417849ee6427ef74a839babb8f0e7d7edea5be9aad0d34eb80d857d5949a95b"
       },
-      "head": "940ac3cda89fc802418a9421a43215bb5dea2c8a",
+      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/utils/CHANGELOG.md at 940ac3cda89fc802418a9421a43215bb5dea2c8a"
+        "Changed: packages/utils/CHANGELOG.md at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
       ]
     },
     "source:packages/zod/CHANGELOG.md": {
@@ -6975,27 +6975,27 @@
       ]
     },
     "source:.changeset/tree-like-shape-parameter.md": {
-      "fingerprint": "483c9342a7ed800eb3ee03fb084a9f5b2098ce8f43b1cc6bc4a57ef25c543caa",
+      "fingerprint": "7c8a2f5e720f679aa52c5b6eb9f9d875cee08adf1bb174484579012b86f18e2a",
       "snapshot": {
-        ".changeset/tree-like-shape-parameter.md": "331ac923bd876ce9d18a12c6ff0be336c42ec41cb7d6f9cd897cb559a658b123"
+        ".changeset/tree-like-shape-parameter.md": null
       },
-      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
-      "outcome": "updated",
-      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/tree-like-shape-parameter.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+        "Changed: .changeset/tree-like-shape-parameter.md at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
       ]
     },
     "source:.changeset/tree-util-optional-return.md": {
-      "fingerprint": "e232c9837359092632753213f342b6f9bdec922566d401e2d3a78db89b7e5247",
+      "fingerprint": "9914fd19f1990ed45a62f51f535764d2510a9494819d62b579abba9290f63d60",
       "snapshot": {
-        ".changeset/tree-util-optional-return.md": "b33c3ebed79ced6cc99aab947b5b82018e08146a0c8c63655038745e636b44f6"
+        ".changeset/tree-util-optional-return.md": null
       },
-      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
-      "outcome": "updated",
-      "reason": "审查修复：kit-utils 破坏性返回类型收窄的 changeset bump 由 patch 改为 minor；WithoutKey 的两处 JSDoc 按描述与索引签名限制在前、@example 收尾的结构重排，全局入口补齐联合分发示例。实现与测试未变，test:types、check:types、check:changesets 与只读 lint 通过。",
+      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/tree-util-optional-return.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+        "Changed: .changeset/tree-util-optional-return.md at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
       ]
     },
     "source:docs/adr/0012-tree-like-shape-parameter.md": {
@@ -7092,6 +7092,30 @@
       "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
         "Changed: test/types/types/typesApi.test.type.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
+      ]
+    },
+    "source:.changeset/pre/tree-like-shape-parameter.md": {
+      "fingerprint": "dcf3ba5bb38a05f676b31d7a40daba0e991c6ab9f73e1223fbf81fc7656125cd",
+      "snapshot": {
+        ".changeset/pre/tree-like-shape-parameter.md": "331ac923bd876ce9d18a12c6ff0be336c42ec41cb7d6f9cd897cb559a658b123"
+      },
+      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/tree-like-shape-parameter.md at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
+      ]
+    },
+    "source:.changeset/pre/tree-util-optional-return.md": {
+      "fingerprint": "674a1c30f81b8f1660c9053fb96b71efd97485e2889850d3baf1c01a6ed66211",
+      "snapshot": {
+        ".changeset/pre/tree-util-optional-return.md": "b33c3ebed79ced6cc99aab947b5b82018e08146a0c8c63655038745e636b44f6"
+      },
+      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/tree-util-optional-return.md at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
       ]
     }
   }
