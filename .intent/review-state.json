@@ -1956,16 +1956,15 @@
       ]
     },
     "source:.changeset/README.md": {
-      "fingerprint": "aa0932a2aafcaef6fb881c7907ccc8c4ef9626239347ad01687c747f9b5da88f",
+      "fingerprint": "a067a6eec9fddf6e66981ee47af128e2033ff1e15c2138298ffe8f335161c463",
       "snapshot": {
-        ".changeset/README.md": "e2b2357a75cfb59b47973736f54bb86457f1ebd391c9d56f23f7adc7e4dc07cc"
+        ".changeset/README.md": "5a2c98e2e0a8387d985a9d0c957556517a24a84550912a631b95fcd695ef9952"
       },
-      "head": "7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
-      "outcome": "updated",
-      "reason": "Release documentation now states the root version is computed once against the main stable baseline and that the prerelease counter never resets, including major bumps.",
+      "head": "d52d296d08a056fe26fbd9d4ae3b0c274c69dedd",
+      "outcome": "no-change",
+      "reason": "bumpRoot 的 pre 计数规则调整（基版本变化归零）与 .changeset/README 同步，属发布脚本行为修正，无 skill / planning 指导变化",
       "evidence": [
-        "Changed: .changeset/README.md at 7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
-        "Scoped to the root-version release fix; unrelated pending items are handled by their own task"
+        "Changed: .changeset/README.md at d52d296d08a056fe26fbd9d4ae3b0c274c69dedd"
       ]
     },
     "source:.github/workflows/ci.yml": {
@@ -2380,16 +2379,15 @@
       ]
     },
     "source:scripts/bumpRoot.ts": {
-      "fingerprint": "da570629dfe6b1977afc21c3fb07bdcf3c9b7d490cbb05a8d01a31537272c977",
+      "fingerprint": "891a2246a8b3bbe98cc5a95dc0653af4a18968cf13d9ca1ec1e525ac5644690f",
       "snapshot": {
-        "scripts/bumpRoot.ts": "e438f8cb7639f681256241fa460cf26b5ab976046a5b6153cb4eac87b226d848"
+        "scripts/bumpRoot.ts": "b51a776defc40d7f1dabb99f951d71fe1a2623c80b934311218dbc37498d00e9"
       },
-      "head": "e594b261a8f9a662f43da88ffc099c2150a6bbe8",
+      "head": "d52d296d08a056fe26fbd9d4ae3b0c274c69dedd",
       "outcome": "no-change",
-      "reason": "Graduation path now returns max(current base, main baseline) so a stable release never lands below main. Release tooling only; no skill guidance or package runtime behavior changes.",
+      "reason": "bumpRoot 的 pre 计数规则调整（基版本变化归零）与 .changeset/README 同步，属发布脚本行为修正，无 skill / planning 指导变化",
       "evidence": [
-        "Changed: scripts/bumpRoot.ts at e594b261a8f9a662f43da88ffc099c2150a6bbe8",
-        "Scoped to scripts/bumpRoot.ts and its unit tests"
+        "Changed: scripts/bumpRoot.ts at d52d296d08a056fe26fbd9d4ae3b0c274c69dedd"
       ]
     },
     "source:scripts/checkPack.ts": {
@@ -3173,16 +3171,15 @@
       ]
     },
     "source:test/unit/utils/scripts/bumpRoot.test.ts": {
-      "fingerprint": "75ad487e7afd74527ab33c28eba37b4ea441ad897c9307e30921ba26f2347deb",
+      "fingerprint": "e7c22574d65e7ca8d318c0be71e8e6f81959eec8df4e542bb706149f4f267c53",
       "snapshot": {
-        "test/unit/utils/scripts/bumpRoot.test.ts": "2a0d423bd37731422745d0b0b158bd9f7197a77c7e816ec802ea1d3b47d9918f"
+        "test/unit/utils/scripts/bumpRoot.test.ts": "62271287e0d8ceb40612453598c0ef92b7305077376fcf6e882ffb7b0a5b5191"
       },
-      "head": "e594b261a8f9a662f43da88ffc099c2150a6bbe8",
+      "head": "d52d296d08a056fe26fbd9d4ae3b0c274c69dedd",
       "outcome": "no-change",
-      "reason": "Graduation path now returns max(current base, main baseline) so a stable release never lands below main. Release tooling only; no skill guidance or package runtime behavior changes.",
+      "reason": "bumpRoot 的 pre 计数规则调整（基版本变化归零）与 .changeset/README 同步，属发布脚本行为修正，无 skill / planning 指导变化",
       "evidence": [
-        "Changed: test/unit/utils/scripts/bumpRoot.test.ts at e594b261a8f9a662f43da88ffc099c2150a6bbe8",
-        "Scoped to scripts/bumpRoot.ts and its unit tests"
+        "Changed: test/unit/utils/scripts/bumpRoot.test.ts at d52d296d08a056fe26fbd9d4ae3b0c274c69dedd"
       ]
     },
     "source:.changeset/eslint-rules-named-export.md": {

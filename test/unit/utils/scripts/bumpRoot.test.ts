@@ -28,20 +28,29 @@ describe("computeRootVersion", () => {
     expect(rootVersion("1.5.0-alpha.1", "minor")).toBe("1.5.0-alpha.2");
   });
 
-  it("does not reset the count when a minor raises the base after a patch", () => {
-    expect(rootVersion("1.4.1-alpha.1", "minor")).toBe("1.5.0-alpha.2");
+  it("resets the count when a minor raises the base after a patch", () => {
+    expect(rootVersion("1.4.1-alpha.1", "minor")).toBe("1.5.0-alpha.0");
+  });
+
+  it("resets the count when a minor raises the main baseline", () => {
+    expect(computeRootVersion({
+      mainBase: "1.7.0",
+      currentRoot: "1.7.0-alpha.8",
+      bump: "minor",
+      preTag: "alpha",
+    })).toBe("1.8.0-alpha.0");
   });
 
   it("keeps the raised base when a patch follows a minor", () => {
     expect(rootVersion("1.5.0-alpha.2", "patch")).toBe("1.5.0-alpha.3");
   });
 
-  it("keeps incrementing the count when a major raises the base", () => {
-    expect(rootVersion("1.5.0-alpha.3", "major")).toBe("2.0.0-alpha.4");
+  it("resets the count when a major raises the base", () => {
+    expect(rootVersion("1.5.0-alpha.3", "major")).toBe("2.0.0-alpha.0");
   });
 
-  it("continues the pre count when a major raises the base at alpha.0", () => {
-    expect(rootVersion("1.5.0-alpha.0", "major")).toBe("2.0.0-alpha.1");
+  it("resets the count when a major raises the base from alpha.0", () => {
+    expect(rootVersion("1.5.0-alpha.0", "major")).toBe("2.0.0-alpha.0");
   });
 
   it("resets the count when the pre tag changes", () => {
@@ -108,8 +117,8 @@ describe("computeRootVersion", () => {
     expect(rootVersion("1.5.0-alpha.2", "none")).toBe("1.5.0-alpha.2");
   });
 
-  it("strips a prerelease main baseline and continues the current series", () => {
-    expect(computeRootVersion({ mainBase: "1.4.0-alpha.2", currentRoot: "1.4.0-alpha.2", bump: "minor", preTag: "alpha" })).toBe("1.5.0-alpha.3");
+  it("strips a prerelease main baseline and resets when the base rises", () => {
+    expect(computeRootVersion({ mainBase: "1.4.0-alpha.2", currentRoot: "1.4.0-alpha.2", bump: "minor", preTag: "alpha" })).toBe("1.5.0-alpha.0");
   });
 
   it("keeps three successive minors inside one minor of the main baseline", () => {
@@ -120,8 +129,7 @@ describe("computeRootVersion", () => {
     expect([first, second, third]).toEqual(["1.5.0-alpha.0", "1.5.0-alpha.1", "1.5.0-alpha.2"]);
   });
 
-  // 旧算法把每次 bump 叠加在 1.5.0-alpha.4 上，同一序列会得到 1.6.0-alpha.5（见 #84）。
-  it("replays patch, patch, minor, patch, patch, minor to 1.5.0-alpha.5", () => {
+  it("replays patch, patch, minor, patch, patch, minor resetting the count per base", () => {
     const bumps: BumpType[] = ["patch", "patch", "minor", "patch", "patch", "minor"];
     let current = "1.4.0";
 
@@ -129,7 +137,7 @@ describe("computeRootVersion", () => {
       current = rootVersion(current, bump);
     }
 
-    expect(current).toBe("1.5.0-alpha.5");
+    expect(current).toBe("1.5.0-alpha.3");
     expect(rootVersion(current, "minor", null)).toBe("1.5.0");
   });
 });

@@ -11,7 +11,7 @@
  *  - 稳定基线 mainBase 按 refs/remotes/origin/main → refs/heads/main → 当前
  *    根包基版本读取，回退时打印警告但不阻断；
  *  - 目标基版本 = max(applyBump(mainBase, bump), 当前根包基版本)，只升不降；
- *  - pre 系列内计数单调 +1 且基版本升高不归零，正式版直接输出目标基版本；
+ *  - pre 系列内计数单调 +1，基版本变化时从 0 起，正式版直接输出目标基版本；
  *  - 强制校验「子包版本变化 ⇒ 根包必变」，不一致时以退出码 1 结束。
  *
  * 用法（在 ci:version 中，changeset version 之后）：
@@ -124,8 +124,8 @@ export function applyBump (base: string, type: BumpType): string {
  * - 正式版：当前版本带 prerelease 时只剥离后缀（毕业不因 bump 再升），
  *   当前版本已稳定时才按目标基版本递增；
  * - 毕业结果与稳定版递增结果都不低于 main 基线；
- * - pre 版本在同一 pre 系列内计数单调递增（基版本升高也不归零），
- *   换 tag 或当前无计数时从 0 起。
+ * - pre 版本在基版本与 pre tag 均未变时计数单调递增；基版本变化或换 tag 时从 0 起，
+ *   使新基版本系列独立计数。
  */
 export function computeRootVersion (input: RootVersionInput): string {
   const { mainBase, currentRoot, bump, preTag } = input;
@@ -146,7 +146,8 @@ export function computeRootVersion (input: RootVersionInput): string {
   const targetBase = maxVersion(applyBump(stripPrerelease(mainBase), bump), currentBase);
 
   const currentCount = getPreCount(currentRoot);
-  const sameSeries = currentCount !== null && tagOf(currentRoot) === preTag;
+  // 基版本变化即进入新系列：计数独立从 0 起，避免旧系列计数延续到新版本号
+  const sameSeries = currentCount !== null && tagOf(currentRoot) === preTag && currentBase === targetBase;
 
   return sameSeries
     ? `${targetBase}-${preTag}.${currentCount + 1}`
