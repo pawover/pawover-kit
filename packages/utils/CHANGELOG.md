@@ -1,5 +1,18 @@
 # @pawover/kit-utils
 
+## 1.3.0-alpha.0
+
+### Minor Changes
+
+- c512d2a: `TreeUtil.map` / `TreeUtil.filter` 的返回类型收窄为 `TreeLike<..., "optional">`。
+
+  破坏性变更：结果不可再赋给必填树类型，未判空读取子节点会报错。运行时写入行为不变（叶子节点仍写入 `children: undefined`）。
+
+### Patch Changes
+
+- Updated dependencies [c512d2a]
+  - @pawover/kit-types@0.3.0-alpha.0
+
 ## 1.2.0-alpha.3
 
 ### Minor Changes
