@@ -1,6 +1,6 @@
 # @pawover/kit-types
 
-纯类型工具包，无运行时代码。18 个导出类型，全部经 `export type *` 导出。
+纯类型工具包，无运行时代码。19 个导出类型，全部经 `export type *` 导出。
 
 ## 核心类型
 
@@ -10,8 +10,9 @@
 | `Nullish` | `null \| undefined` |
 | `AnyObject<K, T>` | 任意键值对对象（值默认 `any`） |
 | `PlainObject<K, T>` | 普通对象（值默认 `unknown`，比 `AnyObject` 更严格） |
-| `TreeLike<T, CK>` | 递归树类型，子节点键必选（默认 `children`） |
-| `TreeLikeOptionalChildren<T, CK>` | 递归树类型，子节点键可选 |
+| `TreeLike<T, CK, Shape>` | 递归树类型；`Shape` 取 `required`（默认）/ `optional` / `nullable` |
+| `TreeChildrenShape` | 子节点形态取值集合 |
+| `WithoutKey<T, CK>` | 在联合类型上分发地移除自有键；索引签名类型不保证移除 |
 | `AnyFunction` 族 | `AnyFunction` / `AnyAsyncFunction` / `AnyGeneratorFunction` / `AnyAsyncGeneratorFunction` |
 | `IsPrimitive<T>` | 条件类型：`T` 为原始类型则 `true` |
 | `HasStringIndex<T>` | 条件类型：`T` 具 string 索引签名则 `true` |
@@ -54,7 +55,7 @@ interface TreeNode extends TreeLike<TreeNode> {
 
 | 全局入口 | 内容 | 子包直引等价形式 |
 | :--- | :--- | :--- |
-| `@pawover/kit/types/global` | 全部 15 个基础类型 | `@pawover/kit-types/global` |
+| `@pawover/kit/types/global` | 全部 16 个基础类型 | `@pawover/kit-types/global` |
 | `@pawover/kit/types/react/global` | `Props` / `PropsWithChildren` / `PropsWithRef` | `@pawover/kit-types/react/global` |
 
 - 全局入口只做注入，不替代模块导入；两者可共存（`import` 的局部名会遮蔽同名全局类型）
