@@ -143,31 +143,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "d16330a30a7064c69ae5895055466e09a22c2d67c9a94cfd71564bcc628e5c1c",
+      "fingerprint": "2764cb6e2fc3ea618152b873d51ebf21e6131d9866937f672cf51c345c5ccd6e",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "1d4fc0bdf4a5c45c33ebf06741ed735defde4073ac3446609fb99bcd95e59b02",
+        "package.json": "4dddca54b57bb0e48f63e4ce7038c967a89479bae4435fab2a5407e036aa8d8a",
         "site/guide/import-paths.md": "ec49f4accb8baf3c05cb26624e76912ff372c2999c909fc3bbd86d7f1424675e",
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "41d8a5d8fdcaad584513f7da5c6f0568072b7da1",
+      "head": "90a74e107b7deccca960e3ca45da23704f224b08",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at 41d8a5d8fdcaad584513f7da5c6f0568072b7da1"
+        "Changed: package.json at 90a74e107b7deccca960e3ca45da23704f224b08"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "30fd9c55e11acd2ec108ebe70f367985bd7b4a401c9a1b0bab37ba274428b84c",
+      "fingerprint": "578408e9eb6a16a39219ea0ceb735aa9bde609aa1a563eec70bf639390c70209",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b7ccd344119ace23ac4cd6298754f6837dcc457acbfd7ba333879068506ced92",
         "_artifacts/skill_spec.md": "c541970c35a646c236b50f953b9503fd0776a0d4cd749f909c9bfcae2d7f35f6",
         "_artifacts/skill_tree.yaml": "7e44144f9bd57a5822a4f6c37b5334beeee436929b879cc0bb79429e87ec7c3e",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "1d4fc0bdf4a5c45c33ebf06741ed735defde4073ac3446609fb99bcd95e59b02",
+        "package.json": "4dddca54b57bb0e48f63e4ce7038c967a89479bae4435fab2a5407e036aa8d8a",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
         "packages/eslint-rules/src/config.ts": "4ed0be65f1588bca39dcdbafed5b9ba986d0ffb5aa74d1c721b8da0746f6d2aa",
@@ -237,11 +237,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "9760114538fa18e2c7b80233da9001fda5388437",
-      "outcome": "updated",
-      "reason": "domain_map.yaml adds toBignumberOrNull coverage and the \"toBignumber treated as strict parser\" failure mode with wrong/correct patterns; skill_spec.md adds the 2026-12-13 batch entry and reconciles the utils failure-mode counts with domain_map (10). skill_tree.yaml was checked and needs no change: sources, references, description, and purpose are unaffected.",
+      "head": "90a74e107b7deccca960e3ca45da23704f224b08",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "_artifacts/domain_map.yaml, _artifacts/skill_spec.md; pnpm exec intent maintainer check validated 7 skill files, 0 authoring issues, 0 files to sync."
+        "Changed: package.json at 90a74e107b7deccca960e3ca45da23704f224b08"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -281,27 +281,27 @@
       ]
     },
     "source:packages/eslint-rules/CHANGELOG.md": {
-      "fingerprint": "dd78bf7dc736ef8772fb67b391925b5bd6d16d38032dee997ce6315f36df4f62",
+      "fingerprint": "a25d131daa018ce3fb17d3004aa01477728791cfdd0845f3babac982f8e72426",
       "snapshot": {
-        "packages/eslint-rules/CHANGELOG.md": "543aa1fa0751ce3e8b211e7d2239323d0f13c4f5cff632b876311226275e51af"
+        "packages/eslint-rules/CHANGELOG.md": "6facb91f7bb45d81d7636455ebf51a37304048a6e46b654e10c0861c57578e0f"
       },
-      "head": "41d8a5d8fdcaad584513f7da5c6f0568072b7da1",
+      "head": "90a74e107b7deccca960e3ca45da23704f224b08",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/eslint-rules/CHANGELOG.md at 41d8a5d8fdcaad584513f7da5c6f0568072b7da1"
+        "Changed: packages/eslint-rules/CHANGELOG.md at 90a74e107b7deccca960e3ca45da23704f224b08"
       ]
     },
     "source:packages/hooks/CHANGELOG.md": {
-      "fingerprint": "da2f34e6895c0cc7708c5bc1843936da5236e8f0166751a354bba3703148c931",
+      "fingerprint": "e55761d835393c1a51645c3aad70e3c940dd2e7cfa5d734d17739cfed1abb3eb",
       "snapshot": {
-        "packages/hooks/CHANGELOG.md": "1b7ed109e53fbc742b2004ac27b4a1dfd591dbdd4ec462e00420389da8e28c34"
+        "packages/hooks/CHANGELOG.md": "91d79a3e718b7a8974cad6063241d5b6a0d78c5d5ec6e0f6544669adeeadb7d4"
       },
-      "head": "41d8a5d8fdcaad584513f7da5c6f0568072b7da1",
+      "head": "90a74e107b7deccca960e3ca45da23704f224b08",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/hooks/CHANGELOG.md at 41d8a5d8fdcaad584513f7da5c6f0568072b7da1"
+        "Changed: packages/hooks/CHANGELOG.md at 90a74e107b7deccca960e3ca45da23704f224b08"
       ]
     },
     "source:packages/types/CHANGELOG.md": {
@@ -317,15 +317,15 @@
       ]
     },
     "source:packages/utils/CHANGELOG.md": {
-      "fingerprint": "4c4f8e8c58393647ece0caf4bc1554500c48647e6f3f2f88b5b93af497ec886e",
+      "fingerprint": "49835632c98d722289ab255f378d52d0ea73e25610ef180485ab76c181ca97ee",
       "snapshot": {
-        "packages/utils/CHANGELOG.md": "6453a1094901d2a2bc277af333f8048aeaf6db88135cb2424ce8fff6cfc4f8f5"
+        "packages/utils/CHANGELOG.md": "57826e085a877cabd5cb7e98112d9fa238b8ddfdf2dad0e971095223d3ce446f"
       },
-      "head": "41d8a5d8fdcaad584513f7da5c6f0568072b7da1",
+      "head": "90a74e107b7deccca960e3ca45da23704f224b08",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/utils/CHANGELOG.md at 41d8a5d8fdcaad584513f7da5c6f0568072b7da1"
+        "Changed: packages/utils/CHANGELOG.md at 90a74e107b7deccca960e3ca45da23704f224b08"
       ]
     },
     "source:packages/zod/CHANGELOG.md": {
@@ -7159,15 +7159,15 @@
       ]
     },
     "source:.changeset/strict-bignumber-parse.md": {
-      "fingerprint": "b5e57dfc9d41908f431105266ec653e1259de1efcf6d4dbd416b40cbcaf9d15f",
+      "fingerprint": "3859cc0e716b8dfc0fd4683bb866f71fe71de8bcb799297bb2bf4d6b06cdf7df",
       "snapshot": {
-        ".changeset/strict-bignumber-parse.md": "75a461349fae53bd98218600c21a05cf68731a281d5569a804e34abb19042b0c"
+        ".changeset/strict-bignumber-parse.md": null
       },
-      "head": "9760114538fa18e2c7b80233da9001fda5388437",
+      "head": "90a74e107b7deccca960e3ca45da23704f224b08",
       "outcome": "no-change",
-      "reason": "The changeset only restates the public API behavior already documented in the skill reference and JSDoc; it adds no guidance that the skill does not own.",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        ".changeset/strict-bignumber-parse.md; pnpm check:changesets passed."
+        "Changed: .changeset/strict-bignumber-parse.md at 90a74e107b7deccca960e3ca45da23704f224b08"
       ]
     },
     "source:docs/adr/0014-strict-bignumber-parse-dual-track.md": {
@@ -7180,6 +7180,18 @@
       "reason": "The ADR belongs to the separate docs batch (#163) and records the dual-track decision; the utils skill reference points to it but no guidance text in this batch derives from its wording, so this round only records that the docs revision leaves the skill coverage valid.",
       "evidence": [
         "docs/adr/0014-strict-bignumber-parse-dual-track.md (working tree, owned by #163); packages/utils/skills/utils/references/specialized.md already documents toBignumber vs toBignumberOrNull."
+      ]
+    },
+    "source:.changeset/pre/strict-bignumber-parse.md": {
+      "fingerprint": "1786a116b23d6ca6c7c8b9b57c48e1ffc91f211700a78ee4b2e4e8f647addbcd",
+      "snapshot": {
+        ".changeset/pre/strict-bignumber-parse.md": "75a461349fae53bd98218600c21a05cf68731a281d5569a804e34abb19042b0c"
+      },
+      "head": "90a74e107b7deccca960e3ca45da23704f224b08",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/strict-bignumber-parse.md at 90a74e107b7deccca960e3ca45da23704f224b08"
       ]
     }
   }
