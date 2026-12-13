@@ -1289,15 +1289,15 @@
       ]
     },
     "source:site/api/utils/math/classes/MathUtil.md": {
-      "fingerprint": "016c893fe46fb65f64ba33d64c26a62a1c2ba5fcd2a437c20676e6df8d92794e",
+      "fingerprint": "81bed1699d5ab3915226cd3f79cfb4443043f0ced81751f6d29cc13f9a935d0f",
       "snapshot": {
-        "site/api/utils/math/classes/MathUtil.md": "981a8cc96b2b53385879a03ab7364435d522b53d8520e988bcf722585a1a2a51"
+        "site/api/utils/math/classes/MathUtil.md": "d3cc5c61d91cd28a4eb07fe42b883a11f101ce6d9382f2bb6393fa801467d363"
       },
-      "head": "9760114538fa18e2c7b80233da9001fda5388437",
+      "head": "ce3c06f1a8bb85c5fa2d8952f3cd74b41674a9f0",
       "outcome": "no-change",
-      "reason": "Generated Typedoc output mirrors the new JSDoc that the reference already explains; regenerating changed only this API page (the rest of site/api was reverted to avoid unrelated commit-pin churn).",
+      "reason": "Regenerating Typedoc at ce3c06f only re-pins the eight Defined in links to that commit and keeps the same declarations; the new toBignumberOrNull page content was already documented by the JSDoc and the skill reference, so no guidance changes.",
       "evidence": [
-        "site/api/utils/math/classes/MathUtil.md; pnpm docs:gen."
+        "site/api/utils/math/classes/MathUtil.md; verified all 8 anchors point to ce3c06f with line numbers 22/43/86/129/130/154/176/200 matching declarations in git show ce3c06f:packages/utils/src/math/mathUtil.ts; pnpm docs:gen."
       ]
     },
     "source:site/api/utils/vite/classes/ViteUtil.md": {
@@ -2632,15 +2632,15 @@
       ]
     },
     "source:test/unit/utils/mathUtil.test.ts": {
-      "fingerprint": "31869e406c12521f938102dd3eedb52b35154bcd9e1a7598c193fb41fd6c6b5d",
+      "fingerprint": "82b33bed351658fd963d16cff9c947cb029d37a7ed1e62b2d436441d295dd17a",
       "snapshot": {
-        "test/unit/utils/mathUtil.test.ts": "75877a013a4170a8d3af8457237da505d5e0b33a2bb2bc107aea65f79b5e88be"
+        "test/unit/utils/mathUtil.test.ts": "da414cf58283e268567dfa7551f7bcedf61e32013e98adeafd1650ae873766cd"
       },
-      "head": "9760114538fa18e2c7b80233da9001fda5388437",
+      "head": "ce3c06f1a8bb85c5fa2d8952f3cd74b41674a9f0",
       "outcome": "no-change",
-      "reason": "Test additions cover the documented boundary table; they introduce no behavior or guidance the updated reference does not state.",
+      "reason": "Adds the number -0 zero case, the +.5 / -.5 shorthand cases, and the missing-bignumber fallback case; these cover behavior the reference already states, so the guidance itself is unchanged.",
       "evidence": [
-        "test/unit/utils/mathUtil.test.ts; 40 passed in the target file."
+        "test/unit/utils/mathUtil.test.ts; pnpm exec vitest run test/unit/utils/mathUtil.test.ts -> 41 passed; pnpm test:types passed."
       ]
     },
     "source:test/unit/utils/typeUtil.test.ts": {
@@ -7171,15 +7171,15 @@
       ]
     },
     "source:docs/adr/0014-strict-bignumber-parse-dual-track.md": {
-      "fingerprint": "ab0c38307a59d933ab8bb544d8255e21945a6afcd90db463aad7b20d16eea9ef",
+      "fingerprint": "49230a98e65eb040078809c33b96247de16a54c5c806b4cb2735dfab706cd4bd",
       "snapshot": {
-        "docs/adr/0014-strict-bignumber-parse-dual-track.md": "700701b636a780397463a885cac68b5ea1c4aec831236424b870b9b105c618a9"
+        "docs/adr/0014-strict-bignumber-parse-dual-track.md": "51b931758f0e87c01219602f4636ec2bef30a372633cdc51bd905ec0f673bfe6"
       },
-      "head": "9760114538fa18e2c7b80233da9001fda5388437",
+      "head": "ce3c06f1a8bb85c5fa2d8952f3cd74b41674a9f0",
       "outcome": "out-of-scope",
-      "reason": "The ADR is authored by the separate ADR batch (#163) that shares this acceptance point; it records the dual-track decision rather than utils skill guidance, and no skill reference text derives from it.",
+      "reason": "The ADR belongs to the separate docs batch (#163) and records the dual-track decision; the utils skill reference points to it but no guidance text in this batch derives from its wording, so this round only records that the docs revision leaves the skill coverage valid.",
       "evidence": [
-        "docs/adr/0014-strict-bignumber-parse-dual-track.md (untracked, owned by #163); Spec #161 Further Notes defers ADR authoring to that batch."
+        "docs/adr/0014-strict-bignumber-parse-dual-track.md (working tree, owned by #163); packages/utils/skills/utils/references/specialized.md already documents toBignumber vs toBignumberOrNull."
       ]
     }
   }

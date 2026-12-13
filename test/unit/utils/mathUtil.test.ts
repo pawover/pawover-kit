@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { MathJsInstance } from "mathjs";
 import { create, all } from "mathjs";
 import { MathUtil } from "@pawover/kit/utils/math";
 
@@ -100,7 +101,7 @@ describe("MathUtil", () => {
     });
 
     it("should keep real zeros distinct from parse failures", () => {
-      for (const value of [0, "0", "0.0", "00", "-0"]) {
+      for (const value of [0, -0, "0", "0.0", "00", "-0"]) {
         const result = MathUtil.toBignumberOrNull(math, value);
 
         expect(math.isBigNumber(result)).toBe(true);
@@ -119,6 +120,8 @@ describe("MathUtil", () => {
       expect(MathUtil.toBignumberOrNull(math, "1.234e21")?.toString()).toBe("1.234e+21");
       expect(MathUtil.toBignumberOrNull(math, "1E+3")?.toString()).toBe("1000");
       expect(MathUtil.toBignumberOrNull(math, ".5")?.toString()).toBe("0.5");
+      expect(MathUtil.toBignumberOrNull(math, "+.5")?.toString()).toBe("0.5");
+      expect(MathUtil.toBignumberOrNull(math, "-.5")?.toString()).toBe("-0.5");
       expect(MathUtil.toBignumberOrNull(math, "+1")?.toString()).toBe("1");
       expect(MathUtil.toBignumberOrNull(math, "1.")?.toString()).toBe("1");
       expect(MathUtil.toBignumberOrNull(math, " 1e-7 ")?.toString()).toBe("1e-7");
@@ -148,6 +151,14 @@ describe("MathUtil", () => {
       expect(MathUtil.toBignumberOrNull(math, "abc-123")).toBeNull();
       expect(MathUtil.toBignumberOrNull(math, "1,2")).toBeNull();
       expect(MathUtil.toBignumberOrNull(math, "0x10")).toBeNull();
+    });
+
+    it("should return null when the instance cannot build a BigNumber", () => {
+      const brokenMath = {} as MathJsInstance;
+
+      expect(() => MathUtil.toBignumberOrNull(brokenMath, "1")).not.toThrow();
+      expect(MathUtil.toBignumberOrNull(brokenMath, "1")).toBeNull();
+      expect(MathUtil.toBignumberOrNull(brokenMath, 1)).toBeNull();
     });
   });
 
