@@ -23,7 +23,7 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | --------------- | --------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
 | `kit`           | lifecycle | `@pawover/kit`              | Root vs subpackage imports, subpath map, optional peers, global type entries, ESM/CJS                                                                                                                                | 4             |
 | `types`         | core      | `@pawover/kit-types`        | `AnyObject`, `PlainObject`, `TreeLike` with children shapes, `TreeChildrenShape`, `WithoutKey`, function types, `AdvancedRecord`, `ApiNameCheck`, React props, global entries                                                                | 4             |
-| `utils`         | core      | `@pawover/kit-utils`        | `ArrayUtil`, `StringUtil`, `ObjectUtil`, `TreeUtil`, `TypeUtil`, `ValidateUtil`, specialized classes                                                                                                                 | 6             |
+| `utils`         | core      | `@pawover/kit-utils`        | `ArrayUtil`, `StringUtil`, `ObjectUtil`, `TreeUtil`, `TypeUtil`, `ValidateUtil`, specialized classes                                                                                                                 | 10            |
 | `react-hooks`   | framework | `@pawover/kit-hooks`        | `useMount`, `useUnmount`, `useLatest`, `useResponsive`, `useTitle`                                                                                                                                                   | 4             |
 | `alova-hooks`   | framework | `@pawover/kit-hooks`        | React `/alova-react` and Vue `/alova-vue` hooks, built-in request generations, explicit sharing, `track` / `ctx`, forked generation-aware pagination, `/alova-generation` primitives and the `/alova-generation/vue` helper, options timing, no `abortLast` | 9             |
 | `eslint-preset` | core      | `@pawover/kit-eslint-rules` | Factory, group options, `rules: false` switches, Vue parser switch, group/layer overrides, React Compiler switch, globs, style quick switches (`resolveStylisticShortcuts` / `resolveVueNamingShortcuts` / `mergeGroupOverrides` in `src/config.ts`) | 7             |
@@ -35,7 +35,7 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | --------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `kit`           | 4     | Empty hooks root; root entry only re-exports utils; `MathUtil`/`ViteUtil` subpaths; missing peers                                                            |
 | `types`         | 4     | Runtime import of a type-only package; `TreeLike` shape misuse (optional vs nullable); global entries imported instead of configured; callback ref with `PropsWithRef`         |
-| `utils`         | 7     | `merge` matcher append assumption; rejected tree parent; `map` / `filter` result treated as a required tree; `find` mutation; `isChineseID` checksum assumption; `MathUtil` subpath; static class instantiation  |
+| `utils`         | 10    | `merge` matcher append assumption; rejected tree parent; `map` / `filter` result treated as a required tree; `find` mutation; `isChineseID` checksum assumption; `MathUtil` subpath; static class instantiation; `MathUtil.toBignumber` treated as strict  |
 | `react-hooks`   | 4     | Async `useMount` cleanup; SSR `useResponsive`; `useLatest` re-render assumption; multiple `useTitle` instances                                               |
 | `alova-hooks`   | 9     | Assuming default sharing; nesting inheriting a generation; calling `send` inside `track`; treating `ctx` as a transaction; expecting the raw `send` response or exposure callbacks; using `/alova-react` in Vue / Svelte / Solid; importing the internal middleware helper; passing `abortLast`; replacing Vue options per render |
 | `eslint-preset` | 7     | JavaScript rules default off; `rules: false` does not remove parsers; factory `ignores`/`renamePlugins`; manual upstream plugins; React type-aware without TypeScript; quick switch precedence vs `overrides` |
@@ -190,6 +190,30 @@ non-obvious failure modes that are not visible from the type signatures alone.
   `test/unit/utils/{mathUtil,currencyUtil}.test.ts`.
 - Checks: `pnpm vitest run` on the two unit files — 131 passed;
   `pnpm check:skills` after recording.
+
+### 2026-12-13 — `MathUtil.toBignumberOrNull` strict parsing
+
+- Scope: `MathUtil.toBignumberOrNull(math, value)` added; `toBignumber`,
+  `toDecimal`, and `toEvaluate` are unchanged, as is every existing caller.
+- Guidance: `references/specialized.md` documents the strict variant: finite
+  numbers and numeric strings that still match after trimming return a
+  `BigNumber` (`0` / `"0"` / `"0.0"` / `"00"` / `"-0"` are real zeros), and
+  everything else returns `null` (`null`, `undefined`, `""`, `" "`, `"false"`,
+  `"NaN"`, `"Infinity"`, `NaN`, `±Infinity`, symbols, booleans, `BigNumber`
+  instances, objects). Dirty text is never extracted, so `"$1,234.56"`,
+  `"abc-123"`, `"1,2"`, and `"0x10"` return `null`. `domain_map.yaml` records
+  the `toBignumber`-as-strict-parser mistake with both patterns.
+- Source evidence: `packages/utils/src/math/mathUtil.ts`,
+  `test/unit/utils/mathUtil.test.ts`,
+  `docs/adr/0014-strict-bignumber-parse-dual-track.md`.
+- Failure mode counts for `utils` reconciled with `domain_map.yaml` (10 active
+  entries); `skill_tree.yaml` needs no change because the skill's sources,
+  references, description, and purpose are unaffected.
+- Checks: `pnpm exec vitest run test/unit/utils/mathUtil.test.ts` — 40 passed;
+  `pnpm check:types` passed; read-only ESLint clean; two mutations
+  (`Number.isFinite` removed, string branch routed through `StringUtil.toNumber`)
+  each turned their cases red and green again on revert; `pnpm check:skills`
+  after recording.
 
 ### Existing executable evidence
 

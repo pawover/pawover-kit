@@ -93,11 +93,11 @@
       ]
     },
     "skill:packages/utils/skills/utils/SKILL.md": {
-      "fingerprint": "2279c624147aa28ca7bc85d658b0fe5962c6616da97c0f83368867fa6662efb0",
+      "fingerprint": "18e6de06206e19c6818edda4654f4a188aa77cecefc8ce3128ef3c09175f6fdf",
       "snapshot": {
         "packages/utils/skills/utils/SKILL.md": "d41bcaf9dc1056a306bb1076a405c8e0276a3ad514782010aa6248fd5bb498c9",
         "packages/utils/skills/utils/references/array-object-string.md": "dd0f7cdc7219aa2807fd588c161dc6f636b08c85663f0e8082f1d9ac178a8654",
-        "packages/utils/skills/utils/references/specialized.md": "9055e2fa37d976f5edf644982bd73b975f591a66fa38ce49fb2938a3bf92a7b9",
+        "packages/utils/skills/utils/references/specialized.md": "e35a4986ab066fb1fce6709d863ae1f50dd39fc97ee4e305ddf912bbdc444215",
         "packages/utils/skills/utils/references/tree.md": "ed1fdf65885b47c9350f41f81c0e5161453db35bf677177fbc8b6339e28b9f7a",
         "packages/utils/src/array/arrayUtil.ts": "475b85944493787c340cb7c362a466309518749dee605ab826ecfe591062af84",
         "packages/utils/src/currency/currencyUtil.ts": "dfa3c1588fae99bcb9657ca46e3d531d282ef11ad4ebc6f9eef3ec274598885d",
@@ -106,7 +106,7 @@
         "packages/utils/src/function/functionUtil.ts": "db02ff82dde16c794882661798a221cbbe7d40ecc363fa0c0cf0a084ef38a5de",
         "packages/utils/src/i18n/i18nUtil.ts": "0eb51c87d024c4b3f4f041fb2924e165eb4be6e557b230e107163fb93b307f2b",
         "packages/utils/src/index.ts": "e8a53823442f10d08157fbade8c75e8fd4fa2d4ff9b03470f5d34b3316173f2e",
-        "packages/utils/src/math/mathUtil.ts": "deda21808bcaba4a9a34a32897e600feee812fab75c84dc66cbb82974c36e37d",
+        "packages/utils/src/math/mathUtil.ts": "73685fd11a7c35803ce6634ebba1b1c35645e08663adb0d1df903e7d50b3a1d2",
         "packages/utils/src/mime/mimeUtil.ts": "1ef24061e78355b324ec592096da4d27346ac455dcabbdf85eeec6465f5b819a",
         "packages/utils/src/number/numberUtil.ts": "731f4d95a8f8444254340baa5879c445a84412a90b7ba48099444e8c0548f8f6",
         "packages/utils/src/object/objectUtil.ts": "89116e79d13110398639f572bf731a8e70fbb8132bf2b8a68795d808cd233952",
@@ -117,11 +117,11 @@
         "packages/utils/src/validate/validateUtil.ts": "a884e3747bbc40c537dfa6196ce42e6863d65ca01a9eced2add0091b02f8889f",
         "packages/utils/src/vite/viteUtil.ts": "343eead87f17bdd153d552e9c7dc0973418a2a0040c4c8b60a7350f208757fcf"
       },
-      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "head": "9760114538fa18e2c7b80233da9001fda5388437",
       "outcome": "updated",
-      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "reason": "Added toBignumberOrNull to the MathUtil section of references/specialized.md: strict variant accepts finite numbers and trimmed numeric strings only, returns null otherwise, never extracts dirty text, and keeps 0 / \"0\" / \"0.0\" / \"00\" / \"-0\" as BigNumber(0); toBignumber stays the lenient fallback-0 variant. The SKILL.md activation text and sources already cover the math subpath, so no further edit was needed there.",
       "evidence": [
-        "Changed: packages/utils/skills/utils/SKILL.md, packages/utils/skills/utils/references/tree.md, packages/utils/src/tree/treeUtil.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
+        "packages/utils/skills/utils/references/specialized.md (MathUtil section); source packages/utils/src/math/mathUtil.ts; pnpm exec vitest run test/unit/utils/mathUtil.test.ts -> 40 passed; pnpm check:types passed; read-only eslint clean; mutations AC-9 (drop Number.isFinite) and AC-10 (string branch via StringUtil.toNumber) each failed their cases and passed again after revert."
       ]
     },
     "skill:packages/zod/skills/zod-schemas/SKILL.md": {
@@ -160,10 +160,10 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "f4eac8a8565646054d6439cbd938c241910220d29521a6c371b0f081b3fb20cc",
+      "fingerprint": "30fd9c55e11acd2ec108ebe70f367985bd7b4a401c9a1b0bab37ba274428b84c",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "9bffa5dff254843652f7b776c34650951e42c876b1af0e32146c49a528698c2e",
-        "_artifacts/skill_spec.md": "8dba5c5faf1a429aec50b88888b347ea3cdc3b2a9c7868fabc120d8aad73ae54",
+        "_artifacts/domain_map.yaml": "b7ccd344119ace23ac4cd6298754f6837dcc457acbfd7ba333879068506ced92",
+        "_artifacts/skill_spec.md": "c541970c35a646c236b50f953b9503fd0776a0d4cd749f909c9bfcae2d7f35f6",
         "_artifacts/skill_tree.yaml": "7e44144f9bd57a5822a4f6c37b5334beeee436929b879cc0bb79429e87ec7c3e",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
@@ -210,7 +210,7 @@
         "packages/types/src/react.ts": "b9e814cf3c9e688af92b632b88bb565ec709bbb096989de54d644b84d0a5b07d",
         "packages/utils/skills/utils/SKILL.md": "d41bcaf9dc1056a306bb1076a405c8e0276a3ad514782010aa6248fd5bb498c9",
         "packages/utils/skills/utils/references/array-object-string.md": "dd0f7cdc7219aa2807fd588c161dc6f636b08c85663f0e8082f1d9ac178a8654",
-        "packages/utils/skills/utils/references/specialized.md": "9055e2fa37d976f5edf644982bd73b975f591a66fa38ce49fb2938a3bf92a7b9",
+        "packages/utils/skills/utils/references/specialized.md": "e35a4986ab066fb1fce6709d863ae1f50dd39fc97ee4e305ddf912bbdc444215",
         "packages/utils/skills/utils/references/tree.md": "ed1fdf65885b47c9350f41f81c0e5161453db35bf677177fbc8b6339e28b9f7a",
         "packages/utils/src/array/arrayUtil.ts": "475b85944493787c340cb7c362a466309518749dee605ab826ecfe591062af84",
         "packages/utils/src/currency/currencyUtil.ts": "dfa3c1588fae99bcb9657ca46e3d531d282ef11ad4ebc6f9eef3ec274598885d",
@@ -219,7 +219,7 @@
         "packages/utils/src/function/functionUtil.ts": "db02ff82dde16c794882661798a221cbbe7d40ecc363fa0c0cf0a084ef38a5de",
         "packages/utils/src/i18n/i18nUtil.ts": "0eb51c87d024c4b3f4f041fb2924e165eb4be6e557b230e107163fb93b307f2b",
         "packages/utils/src/index.ts": "e8a53823442f10d08157fbade8c75e8fd4fa2d4ff9b03470f5d34b3316173f2e",
-        "packages/utils/src/math/mathUtil.ts": "deda21808bcaba4a9a34a32897e600feee812fab75c84dc66cbb82974c36e37d",
+        "packages/utils/src/math/mathUtil.ts": "73685fd11a7c35803ce6634ebba1b1c35645e08663adb0d1df903e7d50b3a1d2",
         "packages/utils/src/mime/mimeUtil.ts": "1ef24061e78355b324ec592096da4d27346ac455dcabbdf85eeec6465f5b819a",
         "packages/utils/src/number/numberUtil.ts": "731f4d95a8f8444254340baa5879c445a84412a90b7ba48099444e8c0548f8f6",
         "packages/utils/src/object/objectUtil.ts": "89116e79d13110398639f572bf731a8e70fbb8132bf2b8a68795d808cd233952",
@@ -237,11 +237,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "41d8a5d8fdcaad584513f7da5c6f0568072b7da1",
-      "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "head": "9760114538fa18e2c7b80233da9001fda5388437",
+      "outcome": "updated",
+      "reason": "domain_map.yaml adds toBignumberOrNull coverage and the \"toBignumber treated as strict parser\" failure mode with wrong/correct patterns; skill_spec.md adds the 2026-12-13 batch entry and reconciles the utils failure-mode counts with domain_map (10). skill_tree.yaml was checked and needs no change: sources, references, description, and purpose are unaffected.",
       "evidence": [
-        "Changed: package.json at 41d8a5d8fdcaad584513f7da5c6f0568072b7da1"
+        "_artifacts/domain_map.yaml, _artifacts/skill_spec.md; pnpm exec intent maintainer check validated 7 skill files, 0 authoring issues, 0 files to sync."
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -1289,15 +1289,15 @@
       ]
     },
     "source:site/api/utils/math/classes/MathUtil.md": {
-      "fingerprint": "30aee6464ccfc8c937ddac334404f724c7ab0f57f5ba091fabfec9e2b8119b0b",
+      "fingerprint": "016c893fe46fb65f64ba33d64c26a62a1c2ba5fcd2a437c20676e6df8d92794e",
       "snapshot": {
-        "site/api/utils/math/classes/MathUtil.md": "44e44a12df613c8680766f7a555b9e087b281ef6bdf9ac9e766ab97027b6b0d6"
+        "site/api/utils/math/classes/MathUtil.md": "981a8cc96b2b53385879a03ab7364435d522b53d8520e988bcf722585a1a2a51"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "9760114538fa18e2c7b80233da9001fda5388437",
       "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "reason": "Generated Typedoc output mirrors the new JSDoc that the reference already explains; regenerating changed only this API page (the rest of site/api was reverted to avoid unrelated commit-pin churn).",
       "evidence": [
-        "Changed: site/api/utils/math/classes/MathUtil.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/utils/math/classes/MathUtil.md; pnpm docs:gen."
       ]
     },
     "source:site/api/utils/vite/classes/ViteUtil.md": {
@@ -2632,15 +2632,15 @@
       ]
     },
     "source:test/unit/utils/mathUtil.test.ts": {
-      "fingerprint": "52be37fe020fb9a4945263dcf1b9d871de291e9f36f6af02fb872304eb8421e9",
+      "fingerprint": "31869e406c12521f938102dd3eedb52b35154bcd9e1a7598c193fb41fd6c6b5d",
       "snapshot": {
-        "test/unit/utils/mathUtil.test.ts": "ca5c388ba2b43ab7f6a8ef21ac054bda28cfc03858e11730b2824434fbbf5c63"
+        "test/unit/utils/mathUtil.test.ts": "75877a013a4170a8d3af8457237da505d5e0b33a2bb2bc107aea65f79b5e88be"
       },
-      "head": "16b228fcd9f0ff110b566ca3876fd8ba7f1f3f34",
+      "head": "9760114538fa18e2c7b80233da9001fda5388437",
       "outcome": "no-change",
-      "reason": "Tests assert exact scientific-notation conversion for numbers and numeric strings, matching the documented behavior.",
+      "reason": "Test additions cover the documented boundary table; they introduce no behavior or guidance the updated reference does not state.",
       "evidence": [
-        "pnpm vitest run test/unit/utils/mathUtil.test.ts — passed"
+        "test/unit/utils/mathUtil.test.ts; 40 passed in the target file."
       ]
     },
     "source:test/unit/utils/typeUtil.test.ts": {
@@ -7156,6 +7156,30 @@
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
         "Changed: .changeset/pre/tree-like-readonly.md at 41d8a5d8fdcaad584513f7da5c6f0568072b7da1"
+      ]
+    },
+    "source:.changeset/strict-bignumber-parse.md": {
+      "fingerprint": "b5e57dfc9d41908f431105266ec653e1259de1efcf6d4dbd416b40cbcaf9d15f",
+      "snapshot": {
+        ".changeset/strict-bignumber-parse.md": "75a461349fae53bd98218600c21a05cf68731a281d5569a804e34abb19042b0c"
+      },
+      "head": "9760114538fa18e2c7b80233da9001fda5388437",
+      "outcome": "no-change",
+      "reason": "The changeset only restates the public API behavior already documented in the skill reference and JSDoc; it adds no guidance that the skill does not own.",
+      "evidence": [
+        ".changeset/strict-bignumber-parse.md; pnpm check:changesets passed."
+      ]
+    },
+    "source:docs/adr/0014-strict-bignumber-parse-dual-track.md": {
+      "fingerprint": "ab0c38307a59d933ab8bb544d8255e21945a6afcd90db463aad7b20d16eea9ef",
+      "snapshot": {
+        "docs/adr/0014-strict-bignumber-parse-dual-track.md": "700701b636a780397463a885cac68b5ea1c4aec831236424b870b9b105c618a9"
+      },
+      "head": "9760114538fa18e2c7b80233da9001fda5388437",
+      "outcome": "out-of-scope",
+      "reason": "The ADR is authored by the separate ADR batch (#163) that shares this acceptance point; it records the dual-track decision rather than utils skill guidance, and no skill reference text derives from it.",
+      "evidence": [
+        "docs/adr/0014-strict-bignumber-parse-dual-track.md (untracked, owned by #163); Spec #161 Further Notes defers ADR authoring to that batch."
       ]
     }
   }

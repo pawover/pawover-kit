@@ -184,6 +184,7 @@ skills:
       - "I18nUtil"
       - "MimeUtil"
       - "ThemeUtil"
+      - "MathUtil.toBignumberOrNull strict parsing (finite numbers and trimmed numeric strings only; null for everything else; no dirty-text extraction)"
       - "MathUtil / ViteUtil subpaths"
     tasks:
       - "Transform arrays and objects without mutating the input"
@@ -287,6 +288,18 @@ skills:
           new Intl.NumberFormat("en-US", { notation: "compact" }).format(1234567); // "1.2M"
         source: "packages/utils/src/currency/currencyUtil.ts"
         priority: MEDIUM
+        status: active
+        skills: [utils]
+      - mistake: "Treat MathUtil.toBignumber as a strict parser"
+        mechanism: "toBignumber returns BigNumber(0) when parsing fails and still extracts digits from dirty text, so real zeros and failures are indistinguishable."
+        wrong_pattern: |
+          const amount = MathUtil.toBignumber(math, "$1,234.56"); // 1234.56
+          const invalid = MathUtil.toBignumber(math, "abc"); // BigNumber(0), not a failure signal
+        correct_pattern: |
+          const amount = MathUtil.toBignumberOrNull(math, "$1,234.56"); // null
+          const zero = MathUtil.toBignumberOrNull(math, "0"); // BigNumber(0)
+        source: "packages/utils/src/math/mathUtil.ts"
+        priority: HIGH
         status: active
         skills: [utils]
 

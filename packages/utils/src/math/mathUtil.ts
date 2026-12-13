@@ -67,6 +67,49 @@ export class MathUtil {
   }
 
   /**
+   * 将有限数值或纯数值字符串转换为 `math.bignumber`，无法解析时返回 `null`
+   * - 只接受有限 `number` 与 `trim` 后匹配数值格式的字符串，两者直接交给 `bignumber`
+   * - 不从不合规文本抽数，`"$1,234.56"`、`"abc-123"` 返回 `null`
+   *
+   * @param mathJsInstance mathJs 实例
+   * @param value 待转换的值
+   * @returns 转换后的 BigNumber；无法解析时返回 `null`
+   * @example
+   * ```ts
+   * import { create, all } from "mathjs";
+   * const math = create(all);
+   * MathUtil.toBignumberOrNull(math, "0.1"); // BigNumber(0.1)
+   * MathUtil.toBignumberOrNull(math, "0"); // BigNumber(0)
+   * MathUtil.toBignumberOrNull(math, "abc"); // null
+   * ```
+   */
+  static toBignumberOrNull (mathJsInstance: MathJsInstance, value: unknown): BigNumber | null {
+    try {
+      if (typeof value === "number") {
+        if (!Number.isFinite(value)) {
+          return null;
+        }
+
+        return mathJsInstance.bignumber(value);
+      }
+
+      if (typeof value === "string") {
+        const trimmed = value.trim();
+
+        if (!NUMERIC_STRING_REGEX.test(trimmed)) {
+          return null;
+        }
+
+        return mathJsInstance.bignumber(trimmed);
+      }
+    } catch {
+      return null;
+    }
+
+    return null;
+  }
+
+  /**
    * 将任意类型的值转换为十进制数字字符串
    *
    * @param mathJsInstance mathJs 实例
