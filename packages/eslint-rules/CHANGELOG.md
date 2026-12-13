@@ -1,5 +1,12 @@
 # @pawover/kit-eslint-rules
 
+## 0.3.0-alpha.6
+
+### Patch Changes
+
+- Updated dependencies [ce3c06f]
+  - @pawover/kit-utils@1.3.0-alpha.2
+
 ## 0.3.0-alpha.5
 
 ### Patch Changes
