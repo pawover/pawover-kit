@@ -603,7 +603,7 @@ export const vueTemplateRules = {
    * @descEN disallow object, array, and function literals in template
    * @see https://eslint.vuejs.org/rules/no-literals-in-template.html
    */
-  "vue/no-literals-in-template": 1,
+  "vue/no-literals-in-template": 0,
   /**
    * @desc 禁止在 class 中以数组形式传入多个对象
    * @descEN disallow passing multiple objects in an array to class
