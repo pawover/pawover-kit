@@ -1,5 +1,12 @@
 # @pawover/kit-utils
 
+## 1.3.0-alpha.3
+
+### Patch Changes
+
+- Updated dependencies [07e1c1c]
+  - @pawover/kit-types@0.3.0-alpha.2
+
 ## 1.3.0-alpha.2
 
 ### Minor Changes

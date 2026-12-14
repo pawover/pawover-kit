@@ -142,31 +142,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "2b9d894ee7bd88c076dd87f27aee15fa3dfc4c2a136e6ee2269ee1f483d30847",
+      "fingerprint": "d8bff308975dcff8da2da48bc5e606614af01ff9e32801624b868c8d41c5341d",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "6e6b75faaac5cf2be4ce64e7c227b228eecceb1e9b4979bf34656e00bc483894",
+        "package.json": "7333418d2478b921e49de29a15163dd05eb0c1d36a58958ec509e9ded889ad3f",
         "site/guide/import-paths.md": "ec49f4accb8baf3c05cb26624e76912ff372c2999c909fc3bbd86d7f1424675e",
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "5a252293487d6a7db3565978bb75c40218981f44",
+      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at 5a252293487d6a7db3565978bb75c40218981f44"
+        "Changed: package.json at f8e405a62be21073b444d6edc8b48d961a00ffa2"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "261a1f50667ce083003ec3c45c49531eb0ea5a0ef26e19fb1bedf6a6f033e1b5",
+      "fingerprint": "e86852292045bca550104a6b0c009d45d897cc9b21070106c3163ed0a95a659b",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b7ccd344119ace23ac4cd6298754f6837dcc457acbfd7ba333879068506ced92",
         "_artifacts/skill_spec.md": "9ba95401f3f63fe36035266e5d1488a3fbfb6fbd3a5082f6ce4c5bd32e09130c",
         "_artifacts/skill_tree.yaml": "7e44144f9bd57a5822a4f6c37b5334beeee436929b879cc0bb79429e87ec7c3e",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "6e6b75faaac5cf2be4ce64e7c227b228eecceb1e9b4979bf34656e00bc483894",
+        "package.json": "7333418d2478b921e49de29a15163dd05eb0c1d36a58958ec509e9ded889ad3f",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
         "packages/eslint-rules/src/config.ts": "4ed0be65f1588bca39dcdbafed5b9ba986d0ffb5aa74d1c721b8da0746f6d2aa",
@@ -236,12 +236,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
+      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
       "outcome": "no-change",
-      "reason": "三份 planning 文档仍准确：本批覆盖记录（2026-12-14 批次节）已含 Scope / Guidance / Decisions / Checks；D2 补全局断言、D3 补 JSDoc 支持范围属实现细节与措辞，未改变任务集合、覆盖或决策，无需新增历史条目。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "`_artifacts/skill_spec.md` 末尾 2026-12-14 节内容与当前实现一致（`pnpm exec intent maintainer sync` 输出 `Nothing to synchronize.`）。",
-        "`Select-String _artifacts/domain_map.yaml -Pattern 'RequiredNullable'` 无匹配（未新增独立任务或失败模式）。"
+        "Changed: package.json at f8e405a62be21073b444d6edc8b48d961a00ffa2"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -281,51 +280,51 @@
       ]
     },
     "source:packages/eslint-rules/CHANGELOG.md": {
-      "fingerprint": "cea0572341aa9b0988e0f2d8f6035c7b0137740cab3ace729a2b93cc2cbb4723",
+      "fingerprint": "1d927c2bf0a622d30299593b7fcc754a1b2d6840f7b857d5d01a453c48153cf8",
       "snapshot": {
-        "packages/eslint-rules/CHANGELOG.md": "778c2b31c7e36ccb581204133c01b6a05f10294369de2baac7311091e1ac2801"
+        "packages/eslint-rules/CHANGELOG.md": "04d8104872ea0db4e00f2878f35fcdb62221d3e578ec56c9bc26b615d53e4d37"
       },
-      "head": "5a252293487d6a7db3565978bb75c40218981f44",
+      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/eslint-rules/CHANGELOG.md at 5a252293487d6a7db3565978bb75c40218981f44"
+        "Changed: packages/eslint-rules/CHANGELOG.md at f8e405a62be21073b444d6edc8b48d961a00ffa2"
       ]
     },
     "source:packages/hooks/CHANGELOG.md": {
-      "fingerprint": "e55761d835393c1a51645c3aad70e3c940dd2e7cfa5d734d17739cfed1abb3eb",
+      "fingerprint": "97e041c1691de37f9bf3c1b9fc57b165d9a0a0b223b4802b7e0ef71657539288",
       "snapshot": {
-        "packages/hooks/CHANGELOG.md": "91d79a3e718b7a8974cad6063241d5b6a0d78c5d5ec6e0f6544669adeeadb7d4"
+        "packages/hooks/CHANGELOG.md": "741c061a7f053adfa9c86dc1a0937fca412b0f03111de7fec35fbc739ea88474"
       },
-      "head": "90a74e107b7deccca960e3ca45da23704f224b08",
+      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/hooks/CHANGELOG.md at 90a74e107b7deccca960e3ca45da23704f224b08"
+        "Changed: packages/hooks/CHANGELOG.md at f8e405a62be21073b444d6edc8b48d961a00ffa2"
       ]
     },
     "source:packages/types/CHANGELOG.md": {
-      "fingerprint": "0602c5b5ae7b33b4c9a8423bf6bc146f64fff9a061a8ce6dc80331e80d868916",
+      "fingerprint": "21b3e257f8b2d0869931fe09cda398b50fdcf4a0a5e9fa6b81d10864c024f5ef",
       "snapshot": {
-        "packages/types/CHANGELOG.md": "27e74c68b84c812f77777006e665a968c827bb753fe72d374b9771a7ad299e32"
+        "packages/types/CHANGELOG.md": "b0461af2ef420c6e4b1e19f25a74819d1e916e83ba6d422cef45c594c0210526"
       },
-      "head": "41d8a5d8fdcaad584513f7da5c6f0568072b7da1",
+      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/types/CHANGELOG.md at 41d8a5d8fdcaad584513f7da5c6f0568072b7da1"
+        "Changed: packages/types/CHANGELOG.md at f8e405a62be21073b444d6edc8b48d961a00ffa2"
       ]
     },
     "source:packages/utils/CHANGELOG.md": {
-      "fingerprint": "49835632c98d722289ab255f378d52d0ea73e25610ef180485ab76c181ca97ee",
+      "fingerprint": "4215093beabadade3ee0371fb2f43b73d00cf7d833cef6cad2c99ada11c1d1bb",
       "snapshot": {
-        "packages/utils/CHANGELOG.md": "57826e085a877cabd5cb7e98112d9fa238b8ddfdf2dad0e971095223d3ce446f"
+        "packages/utils/CHANGELOG.md": "4e21244f6c3fa4c6af76948553540fff84733140c15c5d9a1eb55fe15d799cf1"
       },
-      "head": "90a74e107b7deccca960e3ca45da23704f224b08",
+      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/utils/CHANGELOG.md at 90a74e107b7deccca960e3ca45da23704f224b08"
+        "Changed: packages/utils/CHANGELOG.md at f8e405a62be21073b444d6edc8b48d961a00ffa2"
       ]
     },
     "source:packages/zod/CHANGELOG.md": {
@@ -7229,15 +7228,15 @@
       ]
     },
     "source:.changeset/required-nullable-shallow.md": {
-      "fingerprint": "6898943f77b3a8ba396b68929d941c7ee9f342765cd1bb1c4e9b3575c402992d",
+      "fingerprint": "b9d82cbb82465df76e12f7395df9a590bee9ea6e1d8cb1ee39a5a9dec1e3475f",
       "snapshot": {
-        ".changeset/required-nullable-shallow.md": "e714b977dac0886fd01d031df56a4d0b6cc91265786064d77854c01344f8a0f0"
+        ".changeset/required-nullable-shallow.md": null
       },
-      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
+      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
       "outcome": "no-change",
-      "reason": "changeset 只声明 `@pawover/kit-types` minor 与升级面（新增导出、全局入口新增一个类型名、浅层语义），属发布说明；skill 指导已在该 skill 项中更新，changeset 本身不承载指导。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "`pnpm check:changesets` 通过；`pnpm exec changeset status` 列出 `minor @pawover/kit-types`；frontmatter 未引用根包 `@pawover/kit`。"
+        "Changed: .changeset/required-nullable-shallow.md at f8e405a62be21073b444d6edc8b48d961a00ffa2"
       ]
     },
     "source:site/api/types/index/type-aliases/RequiredNullable.md": {
@@ -7250,6 +7249,18 @@
       "reason": "typedoc 生成页随 JSDoc 增行把 `Defined in` 更新为 base.ts:308；内容仍是签名 + 四条 example，非手写指导。其它包页面因 commit SHA 变化被重写，已在生成后回退，只保留该页。",
       "evidence": [
         "页面 `Defined in: base.ts:308` 与 `packages/types/src/base.ts:308`（`export type RequiredNullable` 行）一致；`git status` 中 site/api 下仅该页与 index 索引行保留。"
+      ]
+    },
+    "source:.changeset/pre/required-nullable-shallow.md": {
+      "fingerprint": "466dc16c1940d3fb2ceb075374555e4276f96ce59a1dba0f0c736230a49e37c5",
+      "snapshot": {
+        ".changeset/pre/required-nullable-shallow.md": "e714b977dac0886fd01d031df56a4d0b6cc91265786064d77854c01344f8a0f0"
+      },
+      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/required-nullable-shallow.md at f8e405a62be21073b444d6edc8b48d961a00ffa2"
       ]
     }
   }
