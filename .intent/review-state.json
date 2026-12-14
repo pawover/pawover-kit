@@ -71,25 +71,24 @@
       ]
     },
     "skill:packages/types/skills/types/SKILL.md": {
-      "fingerprint": "0dad124ae1d3cea97e8e23393eba71387ee8fbaac01339ff6c5f98a46b9515fa",
+      "fingerprint": "4c4c2d3574353dbe1e1f8a501a9ac6b40a7ff31770238196f572d3476f8ec63f",
       "snapshot": {
-        "packages/types/skills/types/SKILL.md": "8018fbac98f2e73e9aae8868e1eee147f3435f3c4e40239cac1fc61fde4767e5",
-        "packages/types/skills/types/references/global-entries.md": "88f525ea28ebe4a79967924eb9c10fa824baab6bfe25e69d65749277044c8625",
+        "packages/types/skills/types/SKILL.md": "42e876594b1764481cf9fca628b8661b1cd1dca1b59688008ddf3c934613f1d5",
+        "packages/types/skills/types/references/global-entries.md": "77a95628a974a37b91f651c699ba10a963c34cefdbb9c990b0490f98231898b4",
         "packages/types/src/advancedRecord.ts": "8d94ef620eb9f3c22b11f6f0ff53e0d4acb461962b59b6a86c18971f14208209",
         "packages/types/src/api.ts": "9a9462d60c348178bbe79c54d023ed6cbe3ee68d5d5ccee9fbb4aa0a3229c117",
-        "packages/types/src/base.ts": "d1e075039f8ea50c972d644563301905ada0221b581230feb1da40448707ac8c",
-        "packages/types/src/global.d.ts": "3126367eaaaee09729038d4b84d100b83b08348337166247105a44e18ca42e27",
+        "packages/types/src/base.ts": "95449090d64f9cede8c54449522dc207da065abf8570b994c2f65942e096154b",
+        "packages/types/src/global.d.ts": "95e694f38dffead1b64df5e2a1c49da891262fe91b144d5092825ab9f314432b",
         "packages/types/src/index.ts": "095bb65ae649db21da5773c8cdb1cb1c9538ea9460013e78fafabd721b6f6acd",
         "packages/types/src/react-global.d.ts": "8eb42020b7caf561d703b98e4485e928c1b9d35b1bc822da199e7393322a0343",
         "packages/types/src/react.ts": "b9e814cf3c9e688af92b632b88bb565ec709bbb096989de54d644b84d0a5b07d"
       },
-      "head": "392ebddb044850fd034ba8ae1f7e0aa5f22207ed",
-      "outcome": "updated",
-      "reason": "`TreeLike` 新增第四泛型参数 `RO extends boolean = false`：SKILL.md 新增「Mark a whole tree as readonly」节与 Completion 条目，说明只读沿子树递归、`children` 属性本身仍可赋值、需传字面量、不导出 `ReadonlyTreeLike`，并给出本地别名写法；`base.ts` / `global.d.ts` 的 JSDoc 同步 `@template RO` 与只读示例。",
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
+      "outcome": "no-change",
+      "reason": "本轮只改 `base.ts` / `global.d.ts` 的 JSDoc 首段：补一句「支持用例为对象字面量与接口；数组、元组与函数结构上满足约束但不属支持用例」。skill 的 17 条清单、ESM 用法与全局入口描述仍准确，指导无需再改；上一批已把清单从 16 同步为 17。",
       "evidence": [
-        "Changed: packages/types/skills/types/SKILL.md, packages/types/src/base.ts, packages/types/src/global.d.ts",
-        "pnpm test:types、pnpm check:types、pnpm check:types:packages、pnpm test:global-types 均通过",
-        "pnpm exec eslint packages/types/src/base.ts packages/types/src/global.d.ts test/types/types/typesApi.test.type.ts test/types/types/globalTypes.test.type.ts test/scripts/globalTypes.ts --no-fix：0 problem"
+        "`packages/types/src/base.ts:288` 与 `packages/types/src/global.d.ts:324` 为同一句（两处文本一致）；skill 文件本轮无 diff。",
+        "`pnpm test:types` 与 `pnpm test:global-types` 通过（12 场景）。"
       ]
     },
     "skill:packages/utils/skills/utils/SKILL.md": {
@@ -160,10 +159,10 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "f5dd45414412d3a6ac512bc4591f380db4107bfea084c68621214126a19c3ec4",
+      "fingerprint": "261a1f50667ce083003ec3c45c49531eb0ea5a0ef26e19fb1bedf6a6f033e1b5",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b7ccd344119ace23ac4cd6298754f6837dcc457acbfd7ba333879068506ced92",
-        "_artifacts/skill_spec.md": "c541970c35a646c236b50f953b9503fd0776a0d4cd749f909c9bfcae2d7f35f6",
+        "_artifacts/skill_spec.md": "9ba95401f3f63fe36035266e5d1488a3fbfb6fbd3a5082f6ce4c5bd32e09130c",
         "_artifacts/skill_tree.yaml": "7e44144f9bd57a5822a4f6c37b5334beeee436929b879cc0bb79429e87ec7c3e",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
@@ -199,12 +198,12 @@
         "packages/hooks/src/react/useResponsive.ts": "8973b933c253160661dc59a19c7962cf4922d4b6b39126f5ad5a763b06e44062",
         "packages/hooks/src/react/useTitle.ts": "e349d196acd3e42ae49a1b0efed386589224752b7215a6039bdb53fd1d8d021b",
         "packages/hooks/src/react/useUnmount.ts": "d5d813dfe2a89ae070adfd1f6a37094ff00311e8df3437b3963b73fc75c75266",
-        "packages/types/skills/types/SKILL.md": "8018fbac98f2e73e9aae8868e1eee147f3435f3c4e40239cac1fc61fde4767e5",
-        "packages/types/skills/types/references/global-entries.md": "88f525ea28ebe4a79967924eb9c10fa824baab6bfe25e69d65749277044c8625",
+        "packages/types/skills/types/SKILL.md": "42e876594b1764481cf9fca628b8661b1cd1dca1b59688008ddf3c934613f1d5",
+        "packages/types/skills/types/references/global-entries.md": "77a95628a974a37b91f651c699ba10a963c34cefdbb9c990b0490f98231898b4",
         "packages/types/src/advancedRecord.ts": "8d94ef620eb9f3c22b11f6f0ff53e0d4acb461962b59b6a86c18971f14208209",
         "packages/types/src/api.ts": "9a9462d60c348178bbe79c54d023ed6cbe3ee68d5d5ccee9fbb4aa0a3229c117",
-        "packages/types/src/base.ts": "d1e075039f8ea50c972d644563301905ada0221b581230feb1da40448707ac8c",
-        "packages/types/src/global.d.ts": "3126367eaaaee09729038d4b84d100b83b08348337166247105a44e18ca42e27",
+        "packages/types/src/base.ts": "95449090d64f9cede8c54449522dc207da065abf8570b994c2f65942e096154b",
+        "packages/types/src/global.d.ts": "95e694f38dffead1b64df5e2a1c49da891262fe91b144d5092825ab9f314432b",
         "packages/types/src/index.ts": "095bb65ae649db21da5773c8cdb1cb1c9538ea9460013e78fafabd721b6f6acd",
         "packages/types/src/react-global.d.ts": "8eb42020b7caf561d703b98e4485e928c1b9d35b1bc822da199e7393322a0343",
         "packages/types/src/react.ts": "b9e814cf3c9e688af92b632b88bb565ec709bbb096989de54d644b84d0a5b07d",
@@ -237,11 +236,12 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "5a252293487d6a7db3565978bb75c40218981f44",
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "三份 planning 文档仍准确：本批覆盖记录（2026-12-14 批次节）已含 Scope / Guidance / Decisions / Checks；D2 补全局断言、D3 补 JSDoc 支持范围属实现细节与措辞，未改变任务集合、覆盖或决策，无需新增历史条目。",
       "evidence": [
-        "Changed: package.json at 5a252293487d6a7db3565978bb75c40218981f44"
+        "`_artifacts/skill_spec.md` 末尾 2026-12-14 节内容与当前实现一致（`pnpm exec intent maintainer sync` 输出 `Nothing to synchronize.`）。",
+        "`Select-String _artifacts/domain_map.yaml -Pattern 'RequiredNullable'` 无匹配（未新增独立任务或失败模式）。"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -2456,16 +2456,15 @@
       ]
     },
     "source:test/scripts/globalTypes.ts": {
-      "fingerprint": "a7e74cf4e4ee9afeca4220c45b83dfcd55551b258cb69f78ba9e74fad53fe61b",
+      "fingerprint": "e704d0af9bd40998dff7d4e0c541be3ba685db86c8c6583eaa09a49a3f62e3e9",
       "snapshot": {
-        "test/scripts/globalTypes.ts": "e221111b2c45cd08846694e84ce9d0da90c317f59d12d93ac14d5b515d9c4534"
+        "test/scripts/globalTypes.ts": "14a3829a5cbf471f6723ebf3394a87b4197e819c02e927f0618f717bb9d81516"
       },
-      "head": "392ebddb044850fd034ba8ae1f7e0aa5f22207ed",
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
       "outcome": "no-change",
-      "reason": "补充第四参数在严格消费场景的正向使用点（required / optional / nullable × readonly）与一条只读 push 反向断言，属全局入口回归证据，不承载 skill 指引。",
+      "reason": "baseUsage 新增一行 `RequiredNullable` 消费，让全局入口对该类型有防线；未改校验逻辑或场景定义，指导无变更。",
       "evidence": [
-        "Changed: test/scripts/globalTypes.ts",
-        "pnpm test:global-types：源码级与产物级场景全部通过"
+        "`test/scripts/globalTypes.ts:56` 新增消费行；`pnpm test:global-types` 12 个场景全部通过。"
       ]
     },
     "source:test/scripts/smoke.ts": {
@@ -7012,40 +7011,39 @@
       ]
     },
     "source:packages/types/CONTEXT.md": {
-      "fingerprint": "2d6aad152389bde3f427501c515dddc6dba521b7f233ab1879fadc9c3baad323",
+      "fingerprint": "f5bd803e8abb7747e64adc0deca46b7b6cb729a6cca74d7220e5a23fc570c508",
       "snapshot": {
-        "packages/types/CONTEXT.md": "84716bd2aafb941c007caedd741a07646b7da83a420df05a49c55624202c3ce2"
+        "packages/types/CONTEXT.md": "85b0073010af653ca0276af640ff89dc3961097b0e6fca5b0ff5d33bd7a2b7ae"
       },
-      "head": "392ebddb044850fd034ba8ae1f7e0aa5f22207ed",
-      "outcome": "updated",
-      "reason": "新增「只读子节点（readonly children）」词条，定义 `TreeLike` 第四泛型参数 `RO`、只读只作用于子节点数组、不导出别名，并给出避免词。",
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
+      "outcome": "no-change",
+      "reason": "把架构文档里的「16 个基础类型」改为 17，属与实现同步的数量笔误修正，文档语义未变，不承载新指导。",
       "evidence": [
-        "Changed: packages/types/CONTEXT.md",
-        "词条与 ADR-0013、SKILL.md 的只读语义一致"
+        "`packages/types/CONTEXT.md:9` 为「17 个基础类型」；`rg \"16 个基础\" packages/types` 无命中（EXIT=1）。"
       ]
     },
     "source:site/api/types.md": {
-      "fingerprint": "17876b851e371f82dd5f4b2ce3d226feaa211400b3c6d9ef5241b9095cea436f",
+      "fingerprint": "b1cbf449ec3701045d00e09b335501bd6418fe982ecf0d782dc98494a268dd74",
       "snapshot": {
-        "site/api/types.md": "de35a0c45aa977826f98068b0d27beb95a3cc1b7f80a6fa81b66300f45bcd45c"
+        "site/api/types.md": "bf3ee36d3e05652d7e0edc51b813a989df707a24c17b57b44c21ec60a1cc568f"
       },
-      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
-      "outcome": "updated",
-      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
+      "outcome": "no-change",
+      "reason": "手写索引页把导出数改为 20、全局基础类型数改为 17，并新增 `RequiredNullable` 表格行；这是站点文档，skill 清单已在 skill 项同步，页面本身不承载额外指导。",
       "evidence": [
-        "Changed: site/api/types.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+        "`site/api/types.md:3`（20 个导出）、`:16`（新增行）、`:59`（17 个基础类型）；`Select-String site/api/types.md -Pattern 'RequiredNullable'` 命中表格行。"
       ]
     },
     "source:site/api/types/index/index.md": {
-      "fingerprint": "dfe1c97e350be7f887194ac76bb0c62105ebc47d67a02085cb6326288abd0c2c",
+      "fingerprint": "47affd307515adae5d37db32ea072b5298ac76b4c93f5465c9ddf172b07c932f",
       "snapshot": {
-        "site/api/types/index/index.md": "be98110ae8ea894f433aca70b9f0d3aeab89cb6dad90985924f4d76b38c56ae1"
+        "site/api/types/index/index.md": "59b55d660ae51dbbcba4d2adfd60e14724a1c47faf8ef09fddefe8bbe6ca0459"
       },
-      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
-      "outcome": "updated",
-      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
+      "outcome": "no-change",
+      "reason": "typedoc 生成的索引清单新增 `RequiredNullable` 一行，生成物不手改，不含指导内容。",
       "evidence": [
-        "Changed: site/api/types/index/index.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+        "`git diff site/api/types/index/index.md` 仅 1 行新增；同目录 `type-aliases/RequiredNullable.md` 存在。"
       ]
     },
     "source:site/api/types/index/type-aliases/TreeChildrenShape.md": {
@@ -7073,29 +7071,28 @@
       ]
     },
     "source:test/types/types/globalTypes.test.type.ts": {
-      "fingerprint": "4a755ea50f0a290a2af64fb970b0b6f878fb397f0be0d2f00e2523da8e12fbad",
+      "fingerprint": "ba4c8436fd6406f7e676beca260c6a75be73a6f10fe66caf26067ccf6f5638a7",
       "snapshot": {
-        "test/types/types/globalTypes.test.type.ts": "b7345447dcbc98be65cd42327cd7360e40ec7782f6b1651234ca50cb760c40a3"
+        "test/types/types/globalTypes.test.type.ts": "4281181fe80030b2f38d51c337572a06add192de0bdde9a2cc1258e8231c0f48"
       },
-      "head": "392ebddb044850fd034ba8ae1f7e0aa5f22207ed",
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
       "outcome": "no-change",
-      "reason": "补充全局 `TreeLike` 第四参数生效的反向断言（只读子节点数组不可 push），属类型回归证据，不承载 skill 指引。",
+      "reason": "注释收紧为断言实际覆盖的范围：该全局断言只验证「键必填」（缺 a 报错），原注释「键必填，值剔除 undefined」超出覆盖；本轮只改注释，未新增值轴断言（改动更小的一侧）。测试文件不含指导内容。",
       "evidence": [
-        "Changed: test/types/types/globalTypes.test.type.ts",
-        "pnpm test:types 通过"
+        "`test/types/types/globalTypes.test.type.ts:75` 现为「RequiredNullable — 键必填」，`:77` 断言缺必填键报错；`pnpm test:types` 通过。"
       ]
     },
     "source:test/types/types/typesApi.test.type.ts": {
-      "fingerprint": "4c9464fc75df6a879b08b4837e20ad268dc68d166d98a13df93964674cedd858",
+      "fingerprint": "7ae7f52e3bcc97d952d3082994e64cf488182ed75accc243d2f8d6f1bee3cf25",
       "snapshot": {
-        "test/types/types/typesApi.test.type.ts": "6dbe532b41c9c2b8e150501a63a7d855fb2a57f14091b5b7e880b3dba1481e55"
+        "test/types/types/typesApi.test.type.ts": "c84c913b366015ce5f7dbbe41b43c7d7d378485a90840a16e0f88c0f8ab1a9da"
       },
-      "head": "392ebddb044850fd034ba8ae1f7e0aa5f22207ed",
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
       "outcome": "no-change",
-      "reason": "补充只读轴反向断言（push、下标写、孙节点只读、只读不可赋可变、optional × readonly 拒绝 null、nullable × readonly 缺键与 push、`RO` 受 boolean 约束），属类型回归证据，不承载 skill 指引。",
+      "reason": "新增 8 条反向断言（S1–S8），是类型 seam 的执行证据，不含指导内容。",
       "evidence": [
-        "Changed: test/types/types/typesApi.test.type.ts",
-        "pnpm test:types 通过；变异 `TreeLikeChildren` 退回可变数组后 6 条断言变红"
+        "断言位于 `test/types/types/typesApi.test.type.ts:273-305`；`pnpm test:types` 通过。",
+        "三组变异分别使 284（NonNullable）、279+301（未去 undefined）、289（一层递归）变红，恢复后转绿。"
       ]
     },
     "source:.changeset/pre/tree-like-shape-parameter.md": {
@@ -7229,6 +7226,30 @@
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
         "Changed: .changeset/pre/eslint-rules-vue-template-literals.md at 5a252293487d6a7db3565978bb75c40218981f44"
+      ]
+    },
+    "source:.changeset/required-nullable-shallow.md": {
+      "fingerprint": "6898943f77b3a8ba396b68929d941c7ee9f342765cd1bb1c4e9b3575c402992d",
+      "snapshot": {
+        ".changeset/required-nullable-shallow.md": "e714b977dac0886fd01d031df56a4d0b6cc91265786064d77854c01344f8a0f0"
+      },
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
+      "outcome": "no-change",
+      "reason": "changeset 只声明 `@pawover/kit-types` minor 与升级面（新增导出、全局入口新增一个类型名、浅层语义），属发布说明；skill 指导已在该 skill 项中更新，changeset 本身不承载指导。",
+      "evidence": [
+        "`pnpm check:changesets` 通过；`pnpm exec changeset status` 列出 `minor @pawover/kit-types`；frontmatter 未引用根包 `@pawover/kit`。"
+      ]
+    },
+    "source:site/api/types/index/type-aliases/RequiredNullable.md": {
+      "fingerprint": "915457ac51391301e8467ba51013ab227fe20e2d946bef3ad8e6c7b22711da08",
+      "snapshot": {
+        "site/api/types/index/type-aliases/RequiredNullable.md": "721bdeb474b7a1ac314d473d321c3a49dc0770d04be62c22bcc1a9e5583c2c37"
+      },
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页随 JSDoc 增行把 `Defined in` 更新为 base.ts:308；内容仍是签名 + 四条 example，非手写指导。其它包页面因 commit SHA 变化被重写，已在生成后回退，只保留该页。",
+      "evidence": [
+        "页面 `Defined in: base.ts:308` 与 `packages/types/src/base.ts:308`（`export type RequiredNullable` 行）一致；`git status` 中 site/api 下仅该页与 index 索引行保留。"
       ]
     }
   }
