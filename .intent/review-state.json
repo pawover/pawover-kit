@@ -143,31 +143,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "2764cb6e2fc3ea618152b873d51ebf21e6131d9866937f672cf51c345c5ccd6e",
+      "fingerprint": "c4504ef3421a4e2f9b79b61b9643e0a8e6a668ecce018bda016301cfd1920b87",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "4dddca54b57bb0e48f63e4ce7038c967a89479bae4435fab2a5407e036aa8d8a",
+        "package.json": "9b0fc200629b35cc6a4e8ce970f78fb4723479933d9ca54f3248fabf8d57d85c",
         "site/guide/import-paths.md": "ec49f4accb8baf3c05cb26624e76912ff372c2999c909fc3bbd86d7f1424675e",
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "90a74e107b7deccca960e3ca45da23704f224b08",
+      "head": "2385d8ac8176237eff66b17bdb155bfa3d25b79b",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "该 skill 的唯一 changedFile 是根 package.json，其 diff 只改 devDependencies 版本号（eslint、prettier、tsdown、turbo、@tanstack/intent 等），exports、peerDependencies、scripts、files 未变；skill 内容讲 subpath 选择、peer 安装与 ESM/CJS 行为，全文不出现 devDependencies 或这些开发工具名，因此指导保持准确。",
       "evidence": [
-        "Changed: package.json at 90a74e107b7deccca960e3ca45da23704f224b08"
+        "git diff package.json 仅 devDependencies 段；Select-String skills\\kit\\SKILL.md -Pattern 'devDependencies|prettier|turbo|intent' 无匹配；skill 示例涉及的入口由 pnpm test:smoke 全部加载成功、pnpm test 1608 用例通过（含 test/integration/exports/rootExports.test.ts）。备注：metadata.library_version 1.7.0-alpha.7 与当前 1.8.0-alpha.11 的差异属发版时维护字段，不在本批 diff 内，也不由 devDeps 升级引起。"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "578408e9eb6a16a39219ea0ceb735aa9bde609aa1a563eec70bf639390c70209",
+      "fingerprint": "4cec6f1f2687add80da6c55ded5fa524a2ab0700616f31651f10ca86a87570a8",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b7ccd344119ace23ac4cd6298754f6837dcc457acbfd7ba333879068506ced92",
         "_artifacts/skill_spec.md": "c541970c35a646c236b50f953b9503fd0776a0d4cd749f909c9bfcae2d7f35f6",
         "_artifacts/skill_tree.yaml": "7e44144f9bd57a5822a4f6c37b5334beeee436929b879cc0bb79429e87ec7c3e",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "4dddca54b57bb0e48f63e4ce7038c967a89479bae4435fab2a5407e036aa8d8a",
+        "package.json": "9b0fc200629b35cc6a4e8ce970f78fb4723479933d9ca54f3248fabf8d57d85c",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
         "packages/eslint-rules/src/config.ts": "4ed0be65f1588bca39dcdbafed5b9ba986d0ffb5aa74d1c721b8da0746f6d2aa",
@@ -237,11 +237,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "90a74e107b7deccca960e3ca45da23704f224b08",
+      "head": "2385d8ac8176237eff66b17bdb155bfa3d25b79b",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "三份 planning 文档（domain_map.yaml、skill_spec.md、skill_tree.yaml）不含 devDeps 版本号、本批规则名或 severity；本批未新增、改名或退役 skill，任务覆盖、依赖与路径不变，记录仍准确，按 planning-records.md 第 59 条取 evidence-backed no-op。",
       "evidence": [
-        "Changed: package.json at 90a74e107b7deccca960e3ca45da23704f224b08"
+        "Select-String _artifacts -Pattern 'literals|vueTemplate|severity' 无匹配；Select-String _artifacts -Pattern 'devDependencies|prettier|turbo|intent|0.5.' 仅命中历史检查记录、无版本引用；pnpm check:skills 输出 '0 file(s) to sync'（tree metadata 与 frontmatter 已一致）；git diff package.json 仅 devDependencies。"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -1733,15 +1733,16 @@
       ]
     },
     "source:pnpm-workspace.yaml": {
-      "fingerprint": "2384b63578947dc09b597833536834ff345a974bd18e8ecc19d0fed04bf002e8",
+      "fingerprint": "4f2b80940165685130945899283569beede3724b75ca83a68b65d2272d2604d4",
       "snapshot": {
-        "pnpm-workspace.yaml": "5f24193dd002f1bd7cafd2ea5ff8893ab40791b4ae7e6c0afddcb0c27e2f4ff0"
+        "pnpm-workspace.yaml": "6394cbc3aa27b52a7a599d4b414521d2f64f7886976f4ac41a9da95f2954bd12"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
-      "outcome": "updated",
-      "reason": "T5 构建与测试配套：新入口构建配置、entry 元数据、测试运行器与类型检查范围；不影响技能用法描述。",
+      "head": "2385d8ac8176237eff66b17bdb155bfa3d25b79b",
+      "outcome": "no-change",
+      "reason": "`minimumReleaseAgeExclude` 键整体从 `pnpm-workspace.yaml` 删除（0 增 / 27 删）：键名 1 行、包 specifier 25 条（14 条 `@changesets/*`、10 条 `@typescript-eslint/*` 与未加引号的 `typescript-eslint@8.73.0`）与 1 行 TODO 注释。该键只控制 pnpm 的发布回龄豁免，不改包源码、API、示例或 skill 指导。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: pnpm-workspace.yaml"
+        "`git diff --numstat pnpm-workspace.yaml` 输出 `0\\t27`；删除行含 `minimumReleaseAgeExclude:`、14 条 `@changesets/*`、11 条 typescript-eslint 相关 specifier 与 1 行 TODO 注释。",
+        "`Select-String pnpm-workspace.yaml -Pattern 'minimumReleaseAge'` 无匹配；同一检索在 7 个 SKILL.md 与 `packages/eslint-rules/skills/eslint-preset/references/options.md` 中同样无匹配。"
       ]
     },
     "source:site/api/eslint-rules/index.md": {
@@ -3428,15 +3429,15 @@
       ]
     },
     "source:packages/eslint-rules/src/core.vueTemplate.ts": {
-      "fingerprint": "c48a6c69e65f771187f9ed92324356e406e3fcd5763d471c69834eb5c0e13552",
+      "fingerprint": "bf74ae73f5dafba3eba459ea8313eeaa4c3be37116283522ad00a2597c5c9e75",
       "snapshot": {
-        "packages/eslint-rules/src/core.vueTemplate.ts": "9b200e188530f8d9eafabd52700270f6d521a64035fe36eb031232cf254c4136"
+        "packages/eslint-rules/src/core.vueTemplate.ts": "0af7550d2ee8ef73a365a61e04102659365bcd4944f5a9872fd22dcea97c7391"
       },
-      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
+      "head": "2385d8ac8176237eff66b17bdb155bfa3d25b79b",
       "outcome": "no-change",
-      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
+      "reason": "vue/no-literals-in-template 由 1 改为 0，仅改默认 severity；eslint-preset skill 按组与层描述行为（vue/vueTemplate 开关、overrides 路由、Extension Rules 计数），不列单条规则的默认值或启用条数，指导仍准确，消费端可用 vueTemplate.overrides 显式恢复。",
       "evidence": [
-        "Changed: packages/eslint-rules/src/core.vueTemplate.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
+        "git diff packages/eslint-rules/src/core.vueTemplate.ts 为 1 行（1→0）；Select-String packages/eslint-rules/skills -Pattern 'no-literals-in-template' 无匹配；vitest run test/unit/eslint-rules 100 passed。"
       ]
     },
     "source:packages/oxlint-rules/CONTEXT.md": {
@@ -4655,15 +4656,15 @@
       ]
     },
     "source:test/unit/eslint-rules/__snapshots__/eslintRules.test.ts.snap": {
-      "fingerprint": "c8e587d068172fbac390c3efd5797623c6fa82ff5dc59dc1bb307491333396f1",
+      "fingerprint": "189835bb34546f6ce233667004490adddc2c7e2fa340681d02960d9234663d05",
       "snapshot": {
-        "test/unit/eslint-rules/__snapshots__/eslintRules.test.ts.snap": "8b65e8a37481eb9469a6c29b3de1578d2f88816c12b9ebd9435dec61fa6f1b43"
+        "test/unit/eslint-rules/__snapshots__/eslintRules.test.ts.snap": "65022ef385502d98065bb983e1608991d94fee6a32f29f49e73c5070bdd78ab5"
       },
-      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "head": "2385d8ac8176237eff66b17bdb155bfa3d25b79b",
       "outcome": "no-change",
-      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
+      "reason": "快照随规则默认值同步（vue/no-literals-in-template 1→0），是 source 项规则变更的测试证据，不含指导内容。",
       "evidence": [
-        "test/unit/eslint-rules/__snapshots__/eslintRules.test.ts.snap"
+        "git diff test/unit/eslint-rules/__snapshots__/eslintRules.test.ts.snap 为 1 行；vitest run test/unit/eslint-rules 100 passed（改动前同用例 1 failed，证明断言真实生效）。"
       ]
     },
     "source:test/unit/vite-plugins/cssLayerOrder.test.ts": {
@@ -7192,6 +7193,31 @@
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
         "Changed: .changeset/pre/strict-bignumber-parse.md at 90a74e107b7deccca960e3ca45da23704f224b08"
+      ]
+    },
+    "source:.changeset/eslint-rules-vue-template-literals.md": {
+      "fingerprint": "62eca9cdf9d8586dd2950472a627dade41a10c3e725699b075ac6f275a894983",
+      "snapshot": {
+        ".changeset/eslint-rules-vue-template-literals.md": "c65bd241759501fc692b93f60da30d0f51795c8a041dbee99d9f10852947f749"
+      },
+      "head": "2385d8ac8176237eff66b17bdb155bfa3d25b79b",
+      "outcome": "no-change",
+      "reason": "changeset 文案已按 eslint-plugin-vue@10.12.1 的 dist/rules/no-literals-in-template.js 修正：变化面收窄为「带表达式的 v-bind（:）绑定值中的对象/数组/函数/箭头函数字面量」，并补出不变面（插值、class/style、ignores 命中的属性名、引用上层模板变量的表达式本就不检查）。changeset 属发布说明，eslint-preset skill 与 references/options.md 未出现该规则名或 severity，指导无需更新。",
+      "evidence": [
+        "`Select-String -Path .changeset/eslint-rules-vue-template-literals.md -Pattern '变化面|不变面'` 命中第 7、8 行（变化面/不变面各一行）；该文件尚未被 Git 跟踪，故以文件内容检索替代 `git diff`。规则依据见 node_modules/.pnpm/eslint-plugin-vue@10.12.1_*/node_modules/eslint-plugin-vue/dist/rules/no-literals-in-template.js:55-65（只处理 VAttribute[directive][key.name.name='bind']，无表达式、class、style、ignores 命中与引用上层变量时直接返回）。",
+        "Select-String packages/eslint-rules/skills -Pattern 'no-literals-in-template' 无匹配；pnpm exec changeset status 仅列 @pawover/kit-eslint-rules minor；pnpm check:changesets 通过。"
+      ]
+    },
+    "source:.gitignore": {
+      "fingerprint": "dfc0896b2bc603fa2c4feb3eade93dda15f4fa1574d5447e6e708a4c5e19aec4",
+      "snapshot": {
+        ".gitignore": "17041dc7dfd2f76812f8c3a0aa7e955c1f3b238b5d0dd4b1043fc636e63114f1"
+      },
+      "head": "2385d8ac8176237eff66b17bdb155bfa3d25b79b",
+      "outcome": "no-change",
+      "reason": "变更仅为新增 .pawover（会话状态目录）忽略项，不涉及库 API、skill 示例或开发者任务；skill_tree.yaml 的 sources 与 review.ignore 均未映射 .gitignore。",
+      "evidence": [
+        "git diff .gitignore 为新增 '.pawover' 两行；Select-String _artifacts\\skill_tree.yaml -Pattern 'gitignore' 无匹配；改动不进入任何包的发布产物（pnpm check:pack 通过）。"
       ]
     }
   }
