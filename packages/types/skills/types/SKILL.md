@@ -252,11 +252,11 @@ callback-ref type when the component needs callback refs.
 
 The package ships two type-only entries:
 
-- `@pawover/kit-types/global`: 16 base types (`Primitive`, `Nullish`,
+- `@pawover/kit-types/global`: 17 base types (`Primitive`, `Nullish`,
   `AnyObject`, `PlainObject`, `TreeChildrenShape`, `WithoutKey`, `TreeLike`,
   `AnyFunction`, `AnyAsyncFunction`, `AnyGeneratorFunction`,
   `AnyAsyncGeneratorFunction`, `IsPrimitive`, `HasStringIndex`,
-  `AdvancedRecordMode`, `AdvancedRecord`, `ApiNameCheck`).
+  `RequiredNullable`, `AdvancedRecordMode`, `AdvancedRecord`, `ApiNameCheck`).
 - `@pawover/kit-types/react/global`: `Props`, `PropsWithChildren`,
   `PropsWithRef`.
 

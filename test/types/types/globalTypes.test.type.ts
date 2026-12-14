@@ -72,6 +72,10 @@ const badGlobalIsPrimitive: IsPrimitive<string> = false;
 // @ts-expect-error — 具名对象无 string 索引签名，应为 false
 const badGlobalHasStringIndex: HasStringIndex<{ a: 1 }> = true;
 
+// RequiredNullable — 键必填
+// @ts-expect-error — 全局 RequiredNullable 的 a 必须必填
+const badGlobalRequiredNullable: RequiredNullable<{ a?: string }> = {};
+
 // AdvancedRecordMode — 元组约束
 // @ts-expect-error — 第二元素应为 "W" | "R"
 const badGlobalRecordMode: AdvancedRecordMode = ["!", "X"];

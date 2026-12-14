@@ -53,6 +53,7 @@ const hasIdx: HasStringIndex<Record<string, number>> = true;
 const advMode: AdvancedRecordMode = ["!", "W"];
 const advRecord: AdvancedRecord<"id", string> = { id: "1" };
 const apiName: ApiNameCheck<"GET_USER"> = "GET_USER";
+const requiredNullable: RequiredNullable<{ a?: string; b: string | undefined; c: string | null }> = { a: "x", b: "y", c: null };
 // @ts-expect-error — ApiNameCheck 剥离尾随下划线后不再是 "GET_USER_"
 const strippedApiName: "GET_USER_" = "GET_USER" as ApiNameCheck<"GET_USER_">;
 // @ts-expect-error — AdvancedRecord 的 mode 必须符合 AdvancedRecordMode 约束

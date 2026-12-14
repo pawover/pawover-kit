@@ -6,7 +6,7 @@
 
 ### 全局类型入口（Global Type Entry）
 
-经 tsconfig `types` 数组消费的子路径入口：`./global`（16 个基础类型）与 `./react/global`（3 个 React 类型）。入口以 `declare global` 把类型注入全局命名空间，供整个项目免 `import` 使用；与模块导入入口（`.` / `./react`）分离，避免 `import` 用户被动获得全局注入。
+经 tsconfig `types` 数组消费的子路径入口：`./global`（17 个基础类型）与 `./react/global`（3 个 React 类型）。入口以 `declare global` 把类型注入全局命名空间，供整个项目免 `import` 使用；与模块导入入口（`.` / `./react`）分离，避免 `import` 用户被动获得全局注入。
 _Avoid_: 全局声明（含义过宽）、全局 shim（暗示 polyfill）
 
 ### 声明文件入口（Declaration-file Entry）

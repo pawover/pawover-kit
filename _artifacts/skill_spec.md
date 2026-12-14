@@ -444,3 +444,26 @@ The skills reuse the repository's existing tests rather than duplicating them:
   `test/scripts/globalTypes.ts`.
 - Checks: `pnpm test:types`, `pnpm check:types`, `pnpm check:types:packages`,
   targeted `vitest` run for `treeUtil`, and `pnpm check:skills` after recording.
+
+### 2026-12-14 — `RequiredNullable` shallow required-nullable mapping
+
+- Scope: `RequiredNullable<T>` is added to `packages/types/src/base.ts` and
+  projected in `src/global.d.ts`: keys lose the optional modifier, values drop
+  `undefined` while keeping `null` (opposite of `NonNullable`), unions
+  distribute per member, `readonly` and index signatures are preserved, and the
+  mapping stays shallow. No recursive variant and no readonly switch.
+- Guidance: `packages/types/skills/types/SKILL.md` and
+  `references/global-entries.md` list 17 base types including
+  `RequiredNullable`; `site/api/types.md` reports 20 exports / 17 global types
+  with a new table row; `AGENTS.md` package inventory includes the name.
+- Decisions: `RequiredNullable` is chosen over `StripUndefined` and
+  `ToRequiredNullable` because it names both axes (required keys, nullable
+  values); no standalone ADR because the JSDoc first line and examples cover
+  the `NonNullable` confusion.
+- Source evidence: `packages/types/src/base.ts`,
+  `packages/types/src/global.d.ts`,
+  `test/types/types/typesApi.test.type.ts`, `test/scripts/globalTypes.ts`.
+- Checks: `pnpm test:types`, `pnpm check:types`, `pnpm build`,
+  `pnpm test:global-types`; three mutations (`NonNullable`, missing undefined
+  strip, one-level recursion) each turned their assertions red and green on
+  revert; `pnpm check:skills` after recording.

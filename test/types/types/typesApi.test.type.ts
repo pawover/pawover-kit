@@ -13,6 +13,7 @@ import type {
   IsPrimitive,
   PlainObject,
   Primitive,
+  RequiredNullable,
   TreeChildrenShape,
   TreeLike,
   WithoutKey,
@@ -268,3 +269,37 @@ const badPropsWithRef: PropsWithRef<{}, HTMLInputElement> = { ref: { current: do
 
 // @ts-expect-error — ref current must be HTMLDivElement | null
 const badPropsWithRefCurrent: PropsWithRef<{}, HTMLDivElement> = { ref: { current: 1 } };
+
+// RequiredNullable — keys become required, undefined is stripped, null survives, mapping stays shallow
+// @ts-expect-error — optional key a must become required
+const badRequiredNullableMissing: RequiredNullable<{ a?: string }> = {};
+
+type RequiredNullableHasUndefined = undefined extends RequiredNullable<{ a: string | undefined }>["a"] ? true : false;
+declare const requiredNullableHasUndefined: RequiredNullableHasUndefined;
+// @ts-expect-error — value axis must strip undefined
+const badRequiredNullableUndefined: true = requiredNullableHasUndefined;
+
+type RequiredNullableKeepsNull = null extends RequiredNullable<{ a: string | null }>["a"] ? true : false;
+declare const requiredNullableKeepsNull: RequiredNullableKeepsNull;
+// @ts-expect-error — null must be kept, unlike NonNullable
+const badRequiredNullableNull: false = requiredNullableKeepsNull;
+
+type RequiredNullableInnerOptional = {} extends RequiredNullable<{ a: { b?: string } }>["a"] ? true : false;
+declare const requiredNullableInnerOptional: RequiredNullableInnerOptional;
+// @ts-expect-error — mapping must stay shallow, so inner b remains optional
+const badRequiredNullableDeep: false = requiredNullableInnerOptional;
+
+// @ts-expect-error — union members distribute, so both b and c become required
+const badRequiredNullableUnion: RequiredNullable<{ a?: string; b: number } | { a?: string; c: boolean }> = { a: "x" };
+
+declare const requiredNullableReadonly: RequiredNullable<{ readonly a?: string }>;
+// @ts-expect-error — readonly modifiers must be preserved
+requiredNullableReadonly.a = "x";
+
+type RequiredNullableIndexStrips = RequiredNullable<{ [k: string]: string | undefined }> extends { [k: string]: string } ? true : false;
+declare const requiredNullableIndexStrips: RequiredNullableIndexStrips;
+// @ts-expect-error — index signature values must also strip undefined
+const badRequiredNullableIndex: false = requiredNullableIndexStrips;
+
+// @ts-expect-error — primitives are rejected by the object constraint
+type BadRequiredNullablePrimitive = RequiredNullable<string>;

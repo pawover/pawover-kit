@@ -315,6 +315,33 @@ declare global {
    * ```
    */
   type ApiNameCheck<N extends string, P extends string = ""> = KitTypes.ApiNameCheck<N, P>;
+
+  /**
+   * 必填且保留 null 的浅层对象
+   *
+   * 保留 `null`、只剔除 `undefined`（与内置 `NonNullable` 相反）：键一律去可选并必填，值剔除 `undefined` 而保留 `null`。
+   * 只处理第一层，内层对象与数组元素原样保留；联合类型逐成员分发，各成员保留自身键。
+   * 支持用例为对象字面量与接口（zod 契约行）；数组、元组与函数结构上满足约束、会被同态映射，但不属支持用例。
+   * 值为纯 `undefined` 的键剔除后为 `never`，键仍然必填。
+   *
+   * @template T 目标对象类型
+   *
+   * @example
+   * ```ts
+   * // 键必填：a 由可选变为必填
+   * type RequiredA = RequiredNullable<{ a?: string }>; // { a: string }
+   *
+   * // 值去 undefined：b 的值类型剔除 undefined
+   * type StrippedB = RequiredNullable<{ b: string | undefined }>; // { b: string }
+   *
+   * // 保留 null：c 可继续为 null
+   * type KeepsNullC = RequiredNullable<{ c: string | null }>; // { c: string | null }
+   *
+   * // 浅层：内层对象的可选键保持不变
+   * type Shallow = RequiredNullable<{ d: { e?: string } }>; // { d: { e?: string } }
+   * ```
+   */
+  type RequiredNullable<T extends AnyObject> = KitTypes.RequiredNullable<T>;
 }
 
 export {};
