@@ -467,3 +467,31 @@ The skills reuse the repository's existing tests rather than duplicating them:
   `pnpm test:global-types`; three mutations (`NonNullable`, missing undefined
   strip, one-level recursion) each turned their assertions red and green on
   revert; `pnpm check:skills` after recording.
+
+### 2026-12-15 — `useAlovaPagination` same-batch send coalescing (T4)
+
+- Scope: `createPaginationCore.ts` merges `delay <= 0` sends in one synchronous
+  batch into a single microtask send that reads the final `page` / `pageSize`;
+  `onDispose` clears the pending microtask. Same-batch `page` + `pageSize`
+  updates (including `update`) now send once with final values in Vue and
+  React; the `debounce > 0` timer path, array index mapping, and
+  `generation.invalidate()` semantics are unchanged.
+- Guidance: `packages/hooks/skills/alova-hooks/SKILL.md` (Pagination section)
+  documents coalescing, the mixed-array reverse-order double-send boundary, and
+  single positive `debounce: N` as the order-independent single-send option;
+  `site/api/hooks.md`, `site/examples/alova-request.md`, `packages/hooks/CONTEXT.md`,
+  and `NOTICE.md` state the same; both `useAlovaPagination` JSDoc entries are
+  regenerated into `site/api/hooks/**`.
+- Decisions: no auto-reset of `page` on `pageSize` change; mixed delay arrays
+  (`[0, 1]`) are not coalesced in reverse order; `generation.invalidate()` still
+  does not cancel the network request.
+- Source evidence: `packages/hooks/src/alova/pagination/createPaginationCore.ts`,
+  `packages/hooks/src/alova-vue/useAlovaPagination.ts`,
+  `packages/hooks/src/alova-react/useAlovaPagination.ts`,
+  `test/unit/hooks/pagination/paginationCore.test.ts`,
+  `test/unit/hooks/alova-vue/useAlovaPagination.test.ts`,
+  `test/unit/hooks/alova-react/useAlovaPagination.test.tsx`.
+- Checks: `pnpm test` (62 files / 1620 tests), `pnpm test:types`,
+  `pnpm check:types`, `pnpm build`; two mutations (removing the merge, removing
+  the dispose cleanup) turned 8 / 2 tests red and green on revert;
+  `pnpm check:skills` after recording.

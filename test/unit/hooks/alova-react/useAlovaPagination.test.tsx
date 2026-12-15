@@ -387,4 +387,27 @@ describe("useAlovaPagination（React）fork 行为", () => {
     });
     expect(lazyPager).not.toHaveBeenCalled();
   });
+
+  it("同批 update pageSize 与 page 只发送一次且取最终值", async () => {
+    const pager = createPager(async () => ({ data: [{ id: 1 }], total: 10 }));
+    const { result } = renderHook(() => useAlovaPagination(pager as never, {
+      immediate: false,
+      initialPageSize: 2,
+      preloadPreviousPage: false,
+      preloadNextPage: false,
+    }));
+
+    await act(async () => {
+      await result.current.send();
+    });
+    const before = pager.mock.calls.length;
+    await act(async () => {
+      result.current.update({ pageSize: 4, page: 2 });
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(pager).toHaveBeenCalledTimes(before + 1);
+    expect(pager).toHaveBeenLastCalledWith(2, 4);
+  });
 });

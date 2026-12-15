@@ -62,6 +62,8 @@ pagination 保留 `page` / `pageSize` / `total` / `data` / `pageCount` / `isLast
 
 watcher 与 pagination 不支持 `abortLast`（已从公开类型移除，运行时忽略 JS 绕过传参）：需要取消时显式调用 `abort()` 或 `generation.invalidate()`，代次作废本身不会发起网络取消。
 
+pagination 同批修改 `page` / `pageSize`（含 `update({ page, pageSize })`）在 `debounce` 缺省或 `delay <= 0` 时合并为同步批结束后的一个微任务：只发一次请求且参数取最终值；`debounce` 为单值正数时按 timer 合并，任意赋值顺序都只发一次。注意：`debounce` 数组混合延迟（如 `[0, 1]`）不合并——先改 `pageSize` 后改 `page` 只发一次，反序（先 `page` 后 `pageSize`）仍会先发一次（微任务）再由 timer 发一次；要任意顺序可靠单发请用单值正数 `debounce: N`。合并仅覆盖 watch 触发的 `delay <= 0` 调度（`page` / `pageSize` / `watchingStates` 变化），显式调用 `send` / `refresh` / `reload` 不参与合并。
+
 ## 请求代次原语
 
 ```ts
