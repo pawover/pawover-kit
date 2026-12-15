@@ -141,31 +141,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "d8bff308975dcff8da2da48bc5e606614af01ff9e32801624b868c8d41c5341d",
+      "fingerprint": "1ae95a7b86cbf66c23ec009c4d9bb0313b3511544c0f146da489deb831b17c5b",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "7333418d2478b921e49de29a15163dd05eb0c1d36a58958ec509e9ded889ad3f",
+        "package.json": "d3a8c19024c17465c0789d5bc9f392f2081867f3f3503979a294e9c2bc9dd271",
         "site/guide/import-paths.md": "ec49f4accb8baf3c05cb26624e76912ff372c2999c909fc3bbd86d7f1424675e",
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
+      "head": "c8bace0973d711d60330529b6cd042f17878d967",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at f8e405a62be21073b444d6edc8b48d961a00ffa2"
+        "Changed: package.json at c8bace0973d711d60330529b6cd042f17878d967"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "ee074603175ab67c8e78b44e2d71c64b1a3a0ebba55a324355ffdc5685c6ad6d",
+      "fingerprint": "b8e54ca5e2bc594249040f8b5ae0e456ec479ffb5dc3d0789fe431969a7bd959",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b7ccd344119ace23ac4cd6298754f6837dcc457acbfd7ba333879068506ced92",
         "_artifacts/skill_spec.md": "0f9274ecb42063b06f8f5c53db350e6f0166d4c530a06a85b07d1e24c9517b65",
         "_artifacts/skill_tree.yaml": "7e44144f9bd57a5822a4f6c37b5334beeee436929b879cc0bb79429e87ec7c3e",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "7333418d2478b921e49de29a15163dd05eb0c1d36a58958ec509e9ded889ad3f",
+        "package.json": "d3a8c19024c17465c0789d5bc9f392f2081867f3f3503979a294e9c2bc9dd271",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
         "packages/eslint-rules/src/config.ts": "4ed0be65f1588bca39dcdbafed5b9ba986d0ffb5aa74d1c721b8da0746f6d2aa",
@@ -235,11 +235,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
+      "head": "c8bace0973d711d60330529b6cd042f17878d967",
       "outcome": "no-change",
-      "reason": "本轮为终验缺陷修复：abort() 同步清 `microtaskPending`（与 onDispose 对称）并补对应单测，文档补「仅 watch 触发合并」限定。批次节（2026-12-15）的 Scope / Guidance / Decisions 仍准确，覆盖、依赖、决策均未变，无需改三份 planning 文档。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "`_artifacts/skill_spec.md` 本轮无 diff；`pnpm exec intent maintainer sync` 输出 `Nothing to synchronize.`。"
+        "Changed: package.json at c8bace0973d711d60330529b6cd042f17878d967"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -291,15 +291,15 @@
       ]
     },
     "source:packages/hooks/CHANGELOG.md": {
-      "fingerprint": "97e041c1691de37f9bf3c1b9fc57b165d9a0a0b223b4802b7e0ef71657539288",
+      "fingerprint": "986dc8d941ffe92ac6525427ac5444ea3b573248c61df8ac075ab39f7708b6ba",
       "snapshot": {
-        "packages/hooks/CHANGELOG.md": "741c061a7f053adfa9c86dc1a0937fca412b0f03111de7fec35fbc739ea88474"
+        "packages/hooks/CHANGELOG.md": "27e8bd661d735afbbff2ba124fcbaf059391d9cc5f01e8734786c1d9574abac1"
       },
-      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
+      "head": "c8bace0973d711d60330529b6cd042f17878d967",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/hooks/CHANGELOG.md at f8e405a62be21073b444d6edc8b48d961a00ffa2"
+        "Changed: packages/hooks/CHANGELOG.md at c8bace0973d711d60330529b6cd042f17878d967"
       ]
     },
     "source:packages/types/CHANGELOG.md": {
@@ -7248,15 +7248,27 @@
       ]
     },
     "source:.changeset/hooks-pagination-same-batch-merge.md": {
-      "fingerprint": "4bcd487a560d736e9ee14e4d4b21d1d844ecd7298f260a65eb76aa4baa89d8d6",
+      "fingerprint": "c161cf85a2eee5ab6f9c8e36cc34ff03ce6cb2a6b7a6ceee17c429fd3041ba7d",
       "snapshot": {
-        ".changeset/hooks-pagination-same-batch-merge.md": "28ef7e909971db8263077a2dcc14e9fbb6106e941c092d0f7228fe5cc6b0affe"
+        ".changeset/hooks-pagination-same-batch-merge.md": null
       },
-      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
+      "head": "c8bace0973d711d60330529b6cd042f17878d967",
       "outcome": "no-change",
-      "reason": "changeset 只声明 `@pawover/kit-hooks` minor 与行为变化、边界、兼容与迁移说明，属发布说明；指导已在 skill 与 planning 项更新。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "`pnpm check:changesets` 通过；`pnpm exec changeset status` 含 `minor @pawover/kit-hooks`；frontmatter 未引用根包 `@pawover/kit`。"
+        "Changed: .changeset/hooks-pagination-same-batch-merge.md at c8bace0973d711d60330529b6cd042f17878d967"
+      ]
+    },
+    "source:.changeset/pre/hooks-pagination-same-batch-merge.md": {
+      "fingerprint": "e22896b3df408d9082bda18f4c7831b8f38e36b6dca7af2b55fbc61025dac7e4",
+      "snapshot": {
+        ".changeset/pre/hooks-pagination-same-batch-merge.md": "28ef7e909971db8263077a2dcc14e9fbb6106e941c092d0f7228fe5cc6b0affe"
+      },
+      "head": "c8bace0973d711d60330529b6cd042f17878d967",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/hooks-pagination-same-batch-merge.md at c8bace0973d711d60330529b6cd042f17878d967"
       ]
     }
   }
