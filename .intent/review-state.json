@@ -26,11 +26,11 @@
       ]
     },
     "skill:packages/hooks/skills/alova-hooks/SKILL.md": {
-      "fingerprint": "f3badfcb477af88ad5df51a5958f3a95e342823e7dbf7291f481d205ef753e0a",
+      "fingerprint": "26fc45caa09491b0491dd5dd0796aba38109b41f4fe89dd5de12a7ce85389c1f",
       "snapshot": {
-        "packages/hooks/skills/alova-hooks/SKILL.md": "b7a3053f9051301b61c0dc55766886146cfea80ce6e49dc6a565221c2a608bd5",
+        "packages/hooks/skills/alova-hooks/SKILL.md": "db85209e8c0e815792366865b6f5bc8b29f97b67dd51781f19435c96af23202f",
         "packages/hooks/src/alova-react/index.ts": "140eb41ed18449bd3fc0f5bc92e0eb3edb9a5fe6a1a3ba8b322beee6892e6c02",
-        "packages/hooks/src/alova-react/useAlovaPagination.ts": "044351edaee59834ee4aa825fd20d7a2b8abd27d63358d1b2454efa35d4913dd",
+        "packages/hooks/src/alova-react/useAlovaPagination.ts": "88adf99f88858bdd53824fcd0659b6a66ac81f3839315b786a6876672e311cc1",
         "packages/hooks/src/alova-react/useAlovaRequest.ts": "f7bfd5a6583636f349d4f5a2bec6f9f38e9c52138f17985d8bb4aac734d97e36",
         "packages/hooks/src/alova-react/useAlovaWatcher.ts": "a713b411379039f1dcc3d7487c3710298d26a4049807b289b771defe06f549a2",
         "packages/hooks/src/alova-vue/index.ts": "140eb41ed18449bd3fc0f5bc92e0eb3edb9a5fe6a1a3ba8b322beee6892e6c02",
@@ -38,17 +38,16 @@
         "packages/hooks/src/alova/generation/types.ts": "4d20640377b993cfe65272e497128809442b74e6be6f5d99e1014e6f8c86ed3e",
         "packages/hooks/src/alova/generation/vue.ts": "a3456c3acc546f1e176eb6d0b7e3998c0d87b64667d68d0d96465e6a863cfd8e",
         "packages/hooks/src/alova/hookOptions.ts": "947d231a49a8842dc55e494f938691651acfe9c0ec9e573d22ed0cd507938a33",
-        "packages/hooks/src/alova/pagination/NOTICE.md": "f8cd59e697df265b439deae143970d892796add1d1ac867b3f06c333750e94f2",
-        "packages/hooks/src/alova/pagination/createPaginationCore.ts": "2e136745e2267486d4595e4be1ee8ac4373efb64f3b557e21c9bcddcbe85f860",
+        "packages/hooks/src/alova/pagination/NOTICE.md": "9ed9340a60de44e6579ddde7578d511e13b39a690ad61ea44e182aa6e55aaded",
+        "packages/hooks/src/alova/pagination/createPaginationCore.ts": "5563ebcabaf3616b5eb8b178b80be0c52e1ab609029b02ee42b9c541f30b0d21",
         "packages/hooks/src/alova/types.ts": "fb45fcc93600f60f95f7f3c4ba2e95f3d710b864f4a72740dfaa34c2a7b9f47f"
       },
-      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
-      "outcome": "no-change",
-      "reason": "D2/D3 分页类型修正：`refresh` / `reload` 声明为 `Promise<Responded | undefined>`（与代次被取代时 resolve undefined 的运行时一致），`onFetch*` 链式返回重声明为分页结果类型。现有 alova-hooks 指引只列出这些方法/回调，未承诺旧返回类型，用法与示例不变，故无需改正文。",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
+      "outcome": "updated",
+      "reason": "Pagination 节补限定半句：合并只覆盖 watch 触发的 `delay <= 0` 调度，显式 `send` / `refresh` / `reload` 不参与合并；`site/api/hooks.md` 同步同一限定。",
       "evidence": [
-        "Changed: packages/hooks/src/alova-react/useAlovaPagination.ts, packages/hooks/src/alova/types.ts",
-        "HEAD c7fba36",
-        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+        "`packages/hooks/skills/alova-hooks/SKILL.md:296-298` 含 `Only watch-triggered delay <= 0 scheduling is coalesced; explicit send, refresh, and reload calls are not merged`；`site/api/hooks.md:65` 末句为中文对应表述。",
+        "`pnpm test` 62 文件 / 1621 用例通过；`pnpm test:ci` EXIT=0。"
       ]
     },
     "skill:packages/hooks/skills/react-hooks/SKILL.md": {
@@ -159,10 +158,10 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e86852292045bca550104a6b0c009d45d897cc9b21070106c3163ed0a95a659b",
+      "fingerprint": "ee074603175ab67c8e78b44e2d71c64b1a3a0ebba55a324355ffdc5685c6ad6d",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b7ccd344119ace23ac4cd6298754f6837dcc457acbfd7ba333879068506ced92",
-        "_artifacts/skill_spec.md": "9ba95401f3f63fe36035266e5d1488a3fbfb6fbd3a5082f6ce4c5bd32e09130c",
+        "_artifacts/skill_spec.md": "0f9274ecb42063b06f8f5c53db350e6f0166d4c530a06a85b07d1e24c9517b65",
         "_artifacts/skill_tree.yaml": "7e44144f9bd57a5822a4f6c37b5334beeee436929b879cc0bb79429e87ec7c3e",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
@@ -179,10 +178,10 @@
         "packages/eslint-rules/src/globs.ts": "d200bf2c02c3238fd9989d5762ae0cab8ed44bc98c1dab1524cfb1dc60f05425",
         "packages/eslint-rules/src/index.ts": "37eb587cdab247b64f5c22fd539a23baf395f1c8550cd59318528e164cddce36",
         "packages/eslint-rules/src/reactCompiler.ts": "038a11c0b137fe5d8ba36ab51d12f1324fae6beb7ac2efd4fbc9fe614779e2a1",
-        "packages/hooks/skills/alova-hooks/SKILL.md": "b7a3053f9051301b61c0dc55766886146cfea80ce6e49dc6a565221c2a608bd5",
+        "packages/hooks/skills/alova-hooks/SKILL.md": "db85209e8c0e815792366865b6f5bc8b29f97b67dd51781f19435c96af23202f",
         "packages/hooks/skills/react-hooks/SKILL.md": "a76e75cd4bf04823d15100e3d66ac3e02fed90ba8e8e414f327c6d6ee465716c",
         "packages/hooks/src/alova-react/index.ts": "140eb41ed18449bd3fc0f5bc92e0eb3edb9a5fe6a1a3ba8b322beee6892e6c02",
-        "packages/hooks/src/alova-react/useAlovaPagination.ts": "044351edaee59834ee4aa825fd20d7a2b8abd27d63358d1b2454efa35d4913dd",
+        "packages/hooks/src/alova-react/useAlovaPagination.ts": "88adf99f88858bdd53824fcd0659b6a66ac81f3839315b786a6876672e311cc1",
         "packages/hooks/src/alova-react/useAlovaRequest.ts": "f7bfd5a6583636f349d4f5a2bec6f9f38e9c52138f17985d8bb4aac734d97e36",
         "packages/hooks/src/alova-react/useAlovaWatcher.ts": "a713b411379039f1dcc3d7487c3710298d26a4049807b289b771defe06f549a2",
         "packages/hooks/src/alova-vue/index.ts": "140eb41ed18449bd3fc0f5bc92e0eb3edb9a5fe6a1a3ba8b322beee6892e6c02",
@@ -190,8 +189,8 @@
         "packages/hooks/src/alova/generation/types.ts": "4d20640377b993cfe65272e497128809442b74e6be6f5d99e1014e6f8c86ed3e",
         "packages/hooks/src/alova/generation/vue.ts": "a3456c3acc546f1e176eb6d0b7e3998c0d87b64667d68d0d96465e6a863cfd8e",
         "packages/hooks/src/alova/hookOptions.ts": "947d231a49a8842dc55e494f938691651acfe9c0ec9e573d22ed0cd507938a33",
-        "packages/hooks/src/alova/pagination/NOTICE.md": "f8cd59e697df265b439deae143970d892796add1d1ac867b3f06c333750e94f2",
-        "packages/hooks/src/alova/pagination/createPaginationCore.ts": "2e136745e2267486d4595e4be1ee8ac4373efb64f3b557e21c9bcddcbe85f860",
+        "packages/hooks/src/alova/pagination/NOTICE.md": "9ed9340a60de44e6579ddde7578d511e13b39a690ad61ea44e182aa6e55aaded",
+        "packages/hooks/src/alova/pagination/createPaginationCore.ts": "5563ebcabaf3616b5eb8b178b80be0c52e1ab609029b02ee42b9c541f30b0d21",
         "packages/hooks/src/alova/types.ts": "fb45fcc93600f60f95f7f3c4ba2e95f3d710b864f4a72740dfaa34c2a7b9f47f",
         "packages/hooks/src/react/useLatest.ts": "640efb534bf4d68b2aa9c01c4301fade99f15503662901febeff93cb97695fb5",
         "packages/hooks/src/react/useMount.ts": "cbdfc50057014a3d6fe80547ec68af8052f002db8062ee03c6ff01fc8ce5f0c1",
@@ -236,11 +235,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "本轮为终验缺陷修复：abort() 同步清 `microtaskPending`（与 onDispose 对称）并补对应单测，文档补「仅 watch 触发合并」限定。批次节（2026-12-15）的 Scope / Guidance / Decisions 仍准确，覆盖、依赖、决策均未变，无需改三份 planning 文档。",
       "evidence": [
-        "Changed: package.json at f8e405a62be21073b444d6edc8b48d961a00ffa2"
+        "`_artifacts/skill_spec.md` 本轮无 diff；`pnpm exec intent maintainer sync` 输出 `Nothing to synchronize.`。"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -2811,17 +2810,15 @@
       ]
     },
     "source:site/api/hooks.md": {
-      "fingerprint": "6c4318daef6805205acf0a59e9fd72e2f93a4196d18efb07e5b51b67320cd3f0",
+      "fingerprint": "fb80d94a8eba975fd48a17a6d1e4e17b3d2a6b30578d26a88a7a9c7fa2f59a6b",
       "snapshot": {
-        "site/api/hooks.md": "e62a6dbc790538d0f429748c9440de55ac03afd5c5bef8322f9758a686867337"
+        "site/api/hooks.md": "bdd1119930988471721a80bc14a20464bad067fbbe7dc7f78d64a8be4c0fd511"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "pagination 段落末尾补半句限定（仅 watch 触发的 `delay <= 0` 调度合并，显式 `send` / `refresh` / `reload` 不参与）；属文档与实现对齐，不新增契约。",
       "evidence": [
-        "Changed files: site/api/hooks.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "`site/api/hooks.md:65` 末句含「显式调用 `send` / `refresh` / `reload` 不参与合并」。"
       ]
     },
     "source:site/guide/faq.md": {
@@ -5508,15 +5505,15 @@
       ]
     },
     "source:packages/hooks/CONTEXT.md": {
-      "fingerprint": "0a626e634441d0cbba7a5beb975720e3c02585483e29e6206d9657a27e2bdde9",
+      "fingerprint": "12189a564c6b764388fa2df9786705b42a7cbd5d179e5c286de05a190c51cc21",
       "snapshot": {
-        "packages/hooks/CONTEXT.md": "3613582eb97c8f63d84b3757b22f6a5d17bfe6a26bb470c8666e14a461788466"
+        "packages/hooks/CONTEXT.md": "c883aa657e57a740e02d392cbf2374587ca02e9d47333a12e697e0cf40b96f6e"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "updated",
-      "reason": "packages/hooks/CONTEXT.md gained entry-layout and migration glossary terms for alova-react / alova-vue / alova-generation / alova-generation/vue; the guidance change is documented in the alova-hooks skill and the planning record.",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
+      "outcome": "no-change",
+      "reason": "pagination fork 节补一句合并语义与边界（微任务合并、dispose 清理、数组混合延迟反序仍双发、可靠单发用单值正数 debounce），为内部架构文档，不新增任务或失败模式。",
       "evidence": [
-        "Changed: packages/hooks/CONTEXT.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "`packages/hooks/CONTEXT.md:61` 含「按同步批合并」与「反序仍双发」；`domain_map.yaml` 未新增条目（sync 0 files）。"
       ]
     },
     "source:packages/hooks/docs/adr/0001-alova-hooks-generation.md": {
@@ -5534,17 +5531,15 @@
       ]
     },
     "source:packages/hooks/src/alova-vue/useAlovaPagination.ts": {
-      "fingerprint": "8ac876cd3e278d65fe7370418a92d754b9b6c14e3f73dc52680706a9cf60c32d",
+      "fingerprint": "02c57cf9d1e1aa8ad653238af8b880b3094f20d092d0661368bedc606e519831",
       "snapshot": {
-        "packages/hooks/src/alova-vue/useAlovaPagination.ts": "6e6020bd6917ac8c6b78b04b13bd5cf57d2057cf0224755943e794dffd170008"
+        "packages/hooks/src/alova-vue/useAlovaPagination.ts": "99ebf986c552c02e8c173c4fed344a010f7d23132efbffd3bd058d20e992102d"
       },
-      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "D2/D3 分页类型修正：`refresh` / `reload` 声明为 `Promise<Responded | undefined>`（与代次被取代时 resolve undefined 的运行时一致），`onFetch*` 链式返回重声明为分页结果类型。现有 alova-hooks 指引只列出这些方法/回调，未承诺旧返回类型，用法与示例不变，故无需改正文。",
+      "reason": "只改函数 JSDoc（补同批合并与边界两句），无类型、导出或运行时变化；生成页已由 docs:gen 同步。",
       "evidence": [
-        "Changed: packages/hooks/src/alova-vue/useAlovaPagination.ts",
-        "HEAD c7fba36",
-        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+        "`git diff packages/hooks/src/alova-vue/useAlovaPagination.ts` 仅 JSDoc 两行；`pnpm test:types` 与 `pnpm check:types` 通过；生成页 `Defined in` 指向 112 行与源码一致。"
       ]
     },
     "source:packages/hooks/src/alova-vue/useAlovaRequest.ts": {
@@ -5724,17 +5719,15 @@
       ]
     },
     "source:site/examples/alova-request.md": {
-      "fingerprint": "bf254d56b6fbf23d833dd5d86c07132c7cdb00f567abf387bf30433c635ebb57",
+      "fingerprint": "6cbaea4ba0166a78bc99583a84526369d064295211952f5dbce6977f4351c6fd",
       "snapshot": {
-        "site/examples/alova-request.md": "575cbb3446104c6336dc8f4ddcfcd4a70156d06d9a5d03371328c98b1ff4f288"
+        "site/examples/alova-request.md": "ceece7ec93ec482ac1f85dd73ec71f4e46dd0942797540469aa804b8f51ac81d"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "示例页分页节补同批修改合并提示，并写明数组混合延迟反序仍双发、可靠单发用单值正数 debounce。",
       "evidence": [
-        "Changed files: site/examples/alova-request.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "`site/examples/alova-request.md:112` 段落含「反序仍双发」与「debounce: 16」示例。"
       ]
     },
     "source:test/types/hooks/alova.test.type.ts": {
@@ -5806,17 +5799,15 @@
       ]
     },
     "source:test/unit/hooks/alova-vue/useAlovaPagination.test.ts": {
-      "fingerprint": "d48143e892d98af50bb4e63a81704dd8d73accf25f000c36a5b9696089263d40",
+      "fingerprint": "e85a28fcc09c9676ead53083d59ba642c2270c3829777498bd9e49d53a956f0e",
       "snapshot": {
-        "test/unit/hooks/alova-vue/useAlovaPagination.test.ts": "376a166b821d2faf4529653093d6af8f6db28e623c6a2e2615a7e7730b7d19f5"
+        "test/unit/hooks/alova-vue/useAlovaPagination.test.ts": "437a4574407f39e5cd7526edc407e0672c287e4a378e09dda956620809a07ec6"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "新增 S7–S11 五条 Vue 集成用例（两种赋值顺序、update、单值 debounce 任意顺序、scope.stop 取消挂起发送），真实 flush sync 适配器。",
       "evidence": [
-        "Changed files: test/unit/hooks/alova-vue/useAlovaPagination.test.ts",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "`pnpm test` 该文件 14 tests 全绿；移除合并或移除 dispose 清理时对应用例变红（变异记录）。"
       ]
     },
     "source:test/unit/hooks/alova-vue/useAlovaRequest.test.ts": {
@@ -5956,17 +5947,16 @@
       ]
     },
     "source:test/unit/hooks/pagination/paginationCore.test.ts": {
-      "fingerprint": "6ef8728ef27e3faaf6880460dabc3ff627707a6a6ecee4a81d99d577e5351a8a",
+      "fingerprint": "8d9acf53c1680f91f2dd6058e881162e201cecaeedca0608b8b61501449b4e12",
       "snapshot": {
-        "test/unit/hooks/pagination/paginationCore.test.ts": "52843998f34164dae3b9ace6d121bf994e1b7f74550552303c11f0e5f00eb9d4"
+        "test/unit/hooks/pagination/paginationCore.test.ts": "343a38ae3751a3b58badc617da14f9816dabe2ef4adfd40dd854bed14c94c8aa"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "新增 N1 防误伤用例「abort 后同批再赋值仍发送一次且取最终值」：先存在在途请求使 abort 进入 await 分支，abort 后同一同步批再赋 pageSize，断言只新增一次发送且参数取最终值（page 2 / pageSize 20）。实现未改，测试文件不含指导内容。",
       "evidence": [
-        "Changed files: test/unit/hooks/pagination/paginationCore.test.ts",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "`test/unit/hooks/pagination/paginationCore.test.ts:633` 起为新增用例；`pnpm vitest run test/unit/hooks/pagination` 29 passed。",
+        "把 `abort()` 中 `microtaskPending.current = false` 移入 `await` 之后时，该用例变红（expected length 3, got 2），其余 28 passed；恢复后 29 passed。"
       ]
     },
     "source:.changeset/pre/alova-hooks-generation.md": {
@@ -6418,17 +6408,15 @@
       ]
     },
     "source:site/api/hooks/alova-react/functions/useAlovaPagination.md": {
-      "fingerprint": "0aa551c362d8d4987a1f878e902d7cd49c92407a815a1a9ae1f81715ad1d5142",
+      "fingerprint": "934e67a230850b360150215999a73f18348215a4b87a61498c4d6b6ccd0be5ea",
       "snapshot": {
-        "site/api/hooks/alova-react/functions/useAlovaPagination.md": "030f7c488d4a64bb5a0fa97bce2268cfd76388ed8fa90be405b8dd2bc7b8c516"
+        "site/api/hooks/alova-react/functions/useAlovaPagination.md": "cb59bcfd18afd8a75c55a5f39fc27e5019aca3bb94f1724f6f01370259c75e8b"
       },
-      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "reason": "typedoc 生成页随入口 JSDoc 更新（两行说明 + Defined in 行号 109），属生成物。",
       "evidence": [
-        "Changed: site/api/hooks/alova-react/functions/useAlovaPagination.md",
-        "HEAD c7fba36",
-        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+        "页面 `Defined in: alova-react/useAlovaPagination.ts:109` 与源码一致；diff 仅含两行说明与行号。"
       ]
     },
     "source:site/api/hooks/alova-react/functions/useAlovaRequest.md": {
@@ -6656,17 +6644,15 @@
       ]
     },
     "source:test/unit/hooks/alova-react/useAlovaPagination.test.tsx": {
-      "fingerprint": "165c29b980cad89f6ddbc89c692aee5d07ad1b33ca7acfbdaaa3b0373da9b651",
+      "fingerprint": "cee6c396e714dc38c23528dfcb933d56d0d30b7faefe091733c1de56a31b24a1",
       "snapshot": {
-        "test/unit/hooks/alova-react/useAlovaPagination.test.tsx": "169e9596d02b943e2d724fe3fbdd197fe7f44b75212aa5c5662181b980ce9472"
+        "test/unit/hooks/alova-react/useAlovaPagination.test.tsx": "f02245b1f2a77fff0b6f2d268b54144cd0c792f17243f86476587462e9150986"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "新增 S12 回归用例：同批 `update({ pageSize: 4, page: 2 })` 只发送一次且参数为最终值。",
       "evidence": [
-        "Changed files: test/unit/hooks/alova-react/useAlovaPagination.test.tsx",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "新增用例通过（`pnpm test` 1620 passed）；该文件 13 tests 全绿。"
       ]
     },
     "source:test/unit/hooks/alova-react/useAlovaRequest.test.tsx": {
@@ -6852,17 +6838,15 @@
       ]
     },
     "source:site/api/hooks/alova-vue/functions/useAlovaPagination.md": {
-      "fingerprint": "63cc728f1acea492e484e9f1bfe097c577a00a7cae08556ae8e9072a510d6611",
+      "fingerprint": "e225a8d7b4033d4ee7235d683cfc01c8398c766dc62a3685f4f6f43c55acfa23",
       "snapshot": {
-        "site/api/hooks/alova-vue/functions/useAlovaPagination.md": "9a8c09ad0431ec228c5c258d0eaf6e806c239e67c02ce36d4aca2345ec1ae4ee"
+        "site/api/hooks/alova-vue/functions/useAlovaPagination.md": "6640f59610c469d0da3b50ef7a5f15cdad3346b720e7f7a4099cda796702d517"
       },
-      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "reason": "typedoc 生成页随入口 JSDoc 更新（两行说明 + Defined in 行号 112），属生成物。",
       "evidence": [
-        "Changed: site/api/hooks/alova-vue/functions/useAlovaPagination.md",
-        "HEAD c7fba36",
-        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+        "页面 `Defined in: alova-vue/useAlovaPagination.ts:112` 与源码一致；diff 仅含两行说明与行号。"
       ]
     },
     "source:site/api/hooks/alova-vue/functions/useAlovaRequest.md": {
@@ -7261,6 +7245,18 @@
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
         "Changed: .changeset/pre/required-nullable-shallow.md at f8e405a62be21073b444d6edc8b48d961a00ffa2"
+      ]
+    },
+    "source:.changeset/hooks-pagination-same-batch-merge.md": {
+      "fingerprint": "4bcd487a560d736e9ee14e4d4b21d1d844ecd7298f260a65eb76aa4baa89d8d6",
+      "snapshot": {
+        ".changeset/hooks-pagination-same-batch-merge.md": "28ef7e909971db8263077a2dcc14e9fbb6106e941c092d0f7228fe5cc6b0affe"
+      },
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
+      "outcome": "no-change",
+      "reason": "changeset 只声明 `@pawover/kit-hooks` minor 与行为变化、边界、兼容与迁移说明，属发布说明；指导已在 skill 与 planning 项更新。",
+      "evidence": [
+        "`pnpm check:changesets` 通过；`pnpm exec changeset status` 含 `minor @pawover/kit-hooks`；frontmatter 未引用根包 `@pawover/kit`。"
       ]
     }
   }
