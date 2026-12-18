@@ -91,9 +91,9 @@
       ]
     },
     "skill:packages/utils/skills/utils/SKILL.md": {
-      "fingerprint": "18e6de06206e19c6818edda4654f4a188aa77cecefc8ce3128ef3c09175f6fdf",
+      "fingerprint": "3eda38674592c01a8154742813aa079c570780a468d514a08523836971377ba5",
       "snapshot": {
-        "packages/utils/skills/utils/SKILL.md": "d41bcaf9dc1056a306bb1076a405c8e0276a3ad514782010aa6248fd5bb498c9",
+        "packages/utils/skills/utils/SKILL.md": "d7ed941ef47a1a9c39f09abfa5c84b72e414a60337a697532b98533a481622e0",
         "packages/utils/skills/utils/references/array-object-string.md": "dd0f7cdc7219aa2807fd588c161dc6f636b08c85663f0e8082f1d9ac178a8654",
         "packages/utils/skills/utils/references/specialized.md": "e35a4986ab066fb1fce6709d863ae1f50dd39fc97ee4e305ddf912bbdc444215",
         "packages/utils/skills/utils/references/tree.md": "ed1fdf65885b47c9350f41f81c0e5161453db35bf677177fbc8b6339e28b9f7a",
@@ -111,15 +111,18 @@
         "packages/utils/src/string/stringUtil.ts": "60faa41ea3d2def95d6d3981d1bb1518888ef230942841497c90cf498d22d3c9",
         "packages/utils/src/theme/themeUtil.ts": "e9e8d4bcace5f727377762287f6f3eb3cb2f7bba0c891aa2e700987cf366d6a8",
         "packages/utils/src/tree/treeUtil.ts": "3abf0fb0b9b8dd5e9683a143b66ce30e85dc43568cf7754819de7fc978e4786e",
-        "packages/utils/src/type/typeUtil.ts": "35a62814c9146a731e334126791ae6049f9bab099f2981dda2587f5c6487a2d2",
+        "packages/utils/src/type/typeUtil.ts": "bae30e49e35f30ac999dbd3bbb3dbcbdeabb84b04209dd5baa0c916a1c6294cd",
         "packages/utils/src/validate/validateUtil.ts": "a884e3747bbc40c537dfa6196ce42e6863d65ca01a9eced2add0091b02f8889f",
         "packages/utils/src/vite/viteUtil.ts": "343eead87f17bdd153d552e9c7dc0973418a2a0040c4c8b60a7350f208757fcf"
       },
-      "head": "9760114538fa18e2c7b80233da9001fda5388437",
+      "head": "d82c87ada69f5a6541dbdcbcade4a6e895873839",
       "outcome": "updated",
-      "reason": "Added toBignumberOrNull to the MathUtil section of references/specialized.md: strict variant accepts finite numbers and trimmed numeric strings only, returns null otherwise, never extracts dirty text, and keeps 0 / \"0\" / \"0.0\" / \"00\" / \"-0\" as BigNumber(0); toBignumber stays the lenient fallback-0 variant. The SKILL.md activation text and sources already cover the math subpath, so no further edit was needed there.",
+      "reason": "SKILL.md Guard types 节补充 `isEnumeration`：接受 `unknown`，`null` / `undefined` / 原始值 / 数组返回 `[false, false]`，枚举对象返回有效性与双向性；示例补 `TypeUtil.isEnumeration(null) // [false, false]`。第 1 轮 `isFiniteNumber` 说明与示例保留。",
       "evidence": [
-        "packages/utils/skills/utils/references/specialized.md (MathUtil section); source packages/utils/src/math/mathUtil.ts; pnpm exec vitest run test/unit/utils/mathUtil.test.ts -> 40 passed; pnpm check:types passed; read-only eslint clean; mutations AC-9 (drop Number.isFinite) and AC-10 (string branch via StringUtil.toNumber) each failed their cases and passed again after revert."
+        "packages/utils/skills/utils/SKILL.md:256-270,279-281",
+        "packages/utils/src/type/typeUtil.ts:440-463",
+        "pnpm exec intent validate packages/utils/skills/utils -> Validated 1 skill file, all passed",
+        "pnpm test:types、pnpm test（62 files / 1623 tests）通过"
       ]
     },
     "skill:packages/zod/skills/zod-schemas/SKILL.md": {
@@ -158,10 +161,10 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "b8e54ca5e2bc594249040f8b5ae0e456ec479ffb5dc3d0789fe431969a7bd959",
+      "fingerprint": "361a14ee4211ac2a685932f6de5d713fc163213a2dc77222984b768aad599772",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b7ccd344119ace23ac4cd6298754f6837dcc457acbfd7ba333879068506ced92",
-        "_artifacts/skill_spec.md": "0f9274ecb42063b06f8f5c53db350e6f0166d4c530a06a85b07d1e24c9517b65",
+        "_artifacts/skill_spec.md": "499bee20468db6c80f13562583af576b4e9eae880b70abd4336b461d1274a11b",
         "_artifacts/skill_tree.yaml": "7e44144f9bd57a5822a4f6c37b5334beeee436929b879cc0bb79429e87ec7c3e",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
@@ -206,7 +209,7 @@
         "packages/types/src/index.ts": "095bb65ae649db21da5773c8cdb1cb1c9538ea9460013e78fafabd721b6f6acd",
         "packages/types/src/react-global.d.ts": "8eb42020b7caf561d703b98e4485e928c1b9d35b1bc822da199e7393322a0343",
         "packages/types/src/react.ts": "b9e814cf3c9e688af92b632b88bb565ec709bbb096989de54d644b84d0a5b07d",
-        "packages/utils/skills/utils/SKILL.md": "d41bcaf9dc1056a306bb1076a405c8e0276a3ad514782010aa6248fd5bb498c9",
+        "packages/utils/skills/utils/SKILL.md": "d7ed941ef47a1a9c39f09abfa5c84b72e414a60337a697532b98533a481622e0",
         "packages/utils/skills/utils/references/array-object-string.md": "dd0f7cdc7219aa2807fd588c161dc6f636b08c85663f0e8082f1d9ac178a8654",
         "packages/utils/skills/utils/references/specialized.md": "e35a4986ab066fb1fce6709d863ae1f50dd39fc97ee4e305ddf912bbdc444215",
         "packages/utils/skills/utils/references/tree.md": "ed1fdf65885b47c9350f41f81c0e5161453db35bf677177fbc8b6339e28b9f7a",
@@ -224,7 +227,7 @@
         "packages/utils/src/string/stringUtil.ts": "60faa41ea3d2def95d6d3981d1bb1518888ef230942841497c90cf498d22d3c9",
         "packages/utils/src/theme/themeUtil.ts": "e9e8d4bcace5f727377762287f6f3eb3cb2f7bba0c891aa2e700987cf366d6a8",
         "packages/utils/src/tree/treeUtil.ts": "3abf0fb0b9b8dd5e9683a143b66ce30e85dc43568cf7754819de7fc978e4786e",
-        "packages/utils/src/type/typeUtil.ts": "35a62814c9146a731e334126791ae6049f9bab099f2981dda2587f5c6487a2d2",
+        "packages/utils/src/type/typeUtil.ts": "bae30e49e35f30ac999dbd3bbb3dbcbdeabb84b04209dd5baa0c916a1c6294cd",
         "packages/utils/src/validate/validateUtil.ts": "a884e3747bbc40c537dfa6196ce42e6863d65ca01a9eced2add0091b02f8889f",
         "packages/utils/src/vite/viteUtil.ts": "343eead87f17bdd153d552e9c7dc0973418a2a0040c4c8b60a7350f208757fcf",
         "packages/zod/skills/zod-schemas/SKILL.md": "28ff071ee5f4c42b69e2ff2113ce857a23130c6bc552692d4231c458957782cb",
@@ -235,11 +238,12 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "c8bace0973d711d60330529b6cd042f17878d967",
-      "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "head": "d82c87ada69f5a6541dbdcbcade4a6e895873839",
+      "outcome": "updated",
+      "reason": "_artifacts/skill_spec.md 的 2026-12-18 节合并记录两项参数放宽（isFiniteNumber 与 isEnumeration）及变异证据；`domain_map.yaml` 的 `TypeUtil.isFiniteNumber` 覆盖条目与 `skill_tree.yaml` 的 utils 描述仍准确，无 diff。",
       "evidence": [
-        "Changed: package.json at c8bace0973d711d60330529b6cd042f17878d967"
+        "_artifacts/skill_spec.md 末尾 2026-12-18 节已更新为 `TypeUtil` guard parameters accept `unknown`",
+        "_artifacts/domain_map.yaml、_artifacts/skill_tree.yaml 本轮无 diff"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -1107,15 +1111,17 @@
       ]
     },
     "source:site/api/utils/index/classes/TypeUtil.md": {
-      "fingerprint": "6eb363596575fd50f5053b6306032666ad20a1d3ce0c223ca901d6e1201b5655",
+      "fingerprint": "a5aaedc3708e0e0ad8a86d5991eda1165ba6a77200fb532e7f597bf4694c8b50",
       "snapshot": {
-        "site/api/utils/index/classes/TypeUtil.md": "70faa89383877e7cf8b4fc36bb09102f57108511f2289dae9e3565cba1adffd3"
+        "site/api/utils/index/classes/TypeUtil.md": "23f3575dbf6841dd1be27939f0b15fee399333ea0c6783454d652a64f03c66f6"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "d82c87ada69f5a6541dbdcbcade4a6e895873839",
       "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "reason": "docs:gen 重新生成 TypeUtil.md：`isFiniteNumber` 与 `isEnumeration` 参数显示为 `unknown`，JSDoc bullet 与示例已同步，Defined in 行号随源码更新；其它包与 utils 其它页面的 SHA/行号噪声已回退，仅保留该页差异。生成物与 skill 描述一致，无需改 guidance。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/TypeUtil.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/utils/index/classes/TypeUtil.md:310-341,468-500",
+        "pnpm docs:gen 后回退 164 个非 TypeUtil.md 的 site/api 文件；git status 仅该页一处生成物差异",
+        "pnpm test:types EXIT=0"
       ]
     },
     "source:site/api/utils/index/classes/ValidateUtil.md": {
@@ -2606,15 +2612,16 @@
       ]
     },
     "source:test/types/utils/utilsApi.test.type.ts": {
-      "fingerprint": "9a39b226a2a68e29057fc5cd7dbbb153a23cd06c47c3e02a11af501ff1c2b326",
+      "fingerprint": "7a420652aec331001210ed42b9404ce611306a924f655c90b49063805dc91953",
       "snapshot": {
-        "test/types/utils/utilsApi.test.type.ts": "cd9bb558cf2c009ea6a59f0837588c49b6b57af4c7808f5fc34fedd8db8209b1"
+        "test/types/utils/utilsApi.test.type.ts": "0f1e69e07087b3309d054485856bad5ff3c3ca27812591f82f5977b629702234"
       },
-      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
-      "outcome": "updated",
-      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "head": "d82c87ada69f5a6541dbdcbcade4a6e895873839",
+      "outcome": "no-change",
+      "reason": "N1：在 isFiniteNumber 真分支补一条反向断言，覆盖谓词退化为 `value is any` 时 number 收窄丢失；与 SKILL.md 描述一致，无新 guidance。",
       "evidence": [
-        "Changed: test/types/utils/utilsApi.test.type.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
+        "test/types/utils/utilsApi.test.type.ts:35-36",
+        "变异：谓词改 `value is any` → utilsApi.test.type.ts:35 TS2578（Unused '@ts-expect-error'）报红，恢复后 pnpm test:types EXIT=0"
       ]
     },
     "source:test/unit/utils/currencyUtil.test.ts": {
@@ -2642,15 +2649,16 @@
       ]
     },
     "source:test/unit/utils/typeUtil.test.ts": {
-      "fingerprint": "56164d2d798f4819fccef5a8523a08f7e9e73a189d13fcab9b7f1b741e2ed046",
+      "fingerprint": "f1ceea375e0a780c621dca469f32bb52f800240e5690429da5e144eae50d1b61",
       "snapshot": {
-        "test/unit/utils/typeUtil.test.ts": "095920fc82e0425c49cb2b7a8b6153ccb4fb0b81177bab0305dddaa226614ff8"
+        "test/unit/utils/typeUtil.test.ts": "2d55fe48ffbacdaf2e8bfbfab1c4a429877cad3ceec2de6a071bec13029798cb"
       },
-      "head": "03d2633f00010910a3e50a543c8112dceebc9abe",
+      "head": "d82c87ada69f5a6541dbdcbcade4a6e895873839",
       "outcome": "no-change",
-      "reason": "Tests cover isFiniteNumber, which SKILL.md documents as the guard before numeric formatting.",
+      "reason": "单测去掉 `as any` 并覆盖 `isEnumeration` 的 null / undefined / 字符串 / 数字 / 数组 / `unknown` 输入返回 `[false, false]`，与 SKILL.md 描述一致。",
       "evidence": [
-        "pnpm vitest run test/unit/utils/typeUtil.test.ts — passed"
+        "test/unit/utils/typeUtil.test.ts:482-505",
+        "pnpm exec vitest run test/unit/utils/typeUtil.test.ts -> 208 passed；pnpm test -> 62 files / 1623 tests passed"
       ]
     },
     "source:.changeset/update-vue-define-macros-order.md": {
@@ -7269,6 +7277,19 @@
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
         "Changed: .changeset/pre/hooks-pagination-same-batch-merge.md at c8bace0973d711d60330529b6cd042f17878d967"
+      ]
+    },
+    "source:.changeset/type-util-is-finite-number-unknown.md": {
+      "fingerprint": "f582773713e9840f1d3be75464c7739d0bcddef13c79415ba95adce03f513093",
+      "snapshot": {
+        ".changeset/type-util-is-finite-number-unknown.md": "dce30fbbeb1c8bab80367a357600299d77b741ea8ad751af17fb712e7dad2dfe"
+      },
+      "head": "d82c87ada69f5a6541dbdcbcade4a6e895873839",
+      "outcome": "no-change",
+      "reason": "同一 @pawover/kit-utils patch changeset 更新为两项（isFiniteNumber 与 isEnumeration 参数放宽为 `unknown`、运行时不变），未新增重复 changeset；changeset 是变更说明本身，不引入新 guidance。",
+      "evidence": [
+        ".changeset/type-util-is-finite-number-unknown.md:1-8",
+        "pnpm check:changesets 通过"
       ]
     }
   }
