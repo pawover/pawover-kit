@@ -22,6 +22,42 @@ const invalidInt: number = TypeUtil.isInteger(42);
 // @ts-expect-error — isFiniteNumber returns boolean, not number
 const invalidFiniteNumber: number = TypeUtil.isFiniteNumber(1);
 
+// isFiniteNumber accepts unknown, string, and object arguments like sibling guards
+function assertFiniteNumberAcceptsUnknown(value: unknown): void {
+  TypeUtil.isFiniteNumber(value);
+  TypeUtil.isFiniteNumber("1");
+  TypeUtil.isFiniteNumber({});
+
+  if (TypeUtil.isFiniteNumber(value)) {
+    // toFixed compiles only when the true branch narrows unknown to number
+    value.toFixed(2);
+
+    // @ts-expect-error — true branch narrows to number, not any
+    const invalidNarrowedAny: string = value;
+  }
+}
+
+// isEnumeration accepts unknown and non-object arguments, returning a two-boolean tuple
+function assertEnumerationAcceptsUnknown(value: unknown): void {
+  TypeUtil.isEnumeration(value);
+  TypeUtil.isEnumeration(null);
+  TypeUtil.isEnumeration("x");
+  TypeUtil.isEnumeration(1);
+  TypeUtil.isEnumeration([]);
+
+  // @ts-expect-error — returns a tuple, not boolean
+  const invalidEnumerationBoolean: boolean = TypeUtil.isEnumeration(value);
+
+  // @ts-expect-error — returns a tuple, not string
+  const invalidEnumerationString: string = TypeUtil.isEnumeration(value);
+
+  // @ts-expect-error — returns a two-element tuple, not a one-element tuple
+  const invalidEnumerationTupleLength: [boolean] = TypeUtil.isEnumeration(value);
+
+  // @ts-expect-error — second element is boolean, not string
+  const invalidEnumerationSecond: [boolean, string] = TypeUtil.isEnumeration(value);
+}
+
 // CurrencyUtil.toRealValue — omitted stringMode must return string
 // @ts-expect-error — omitted stringMode returns string, not number
 const invalidRealStrDefault: number = CurrencyUtil.toRealValue(math, "0.1");

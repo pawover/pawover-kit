@@ -6,7 +6,7 @@
 
 # Class: TypeUtil
 
-Defined in: [type/typeUtil.ts:8](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L8)
+Defined in: [type/typeUtil.ts:8](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L8)
 
 类型工具类
 
@@ -26,7 +26,7 @@ Defined in: [type/typeUtil.ts:8](https://github.com/pawover/pawover-kit/blob/177
 
 > `static` **isAbortSignal**(`value`): `value is AbortSignal`
 
-Defined in: [type/typeUtil.ts:839](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L839)
+Defined in: [type/typeUtil.ts:843](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L843)
 
 检查 value 是否为 AbortSignal
 
@@ -56,7 +56,7 @@ TypeUtil.isAbortSignal(new AbortController().signal); // true
 
 > `static` **isArray**(`value`): `value is unknown[]`
 
-Defined in: [type/typeUtil.ts:579](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L579)
+Defined in: [type/typeUtil.ts:583](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L583)
 
 检查 value 是否为数组
 
@@ -86,7 +86,7 @@ TypeUtil.isArray([]); // true
 
 > `static` **isAsyncFunction**(`value`): `value is AnyAsyncFunction`
 
-Defined in: [type/typeUtil.ts:338](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L338)
+Defined in: [type/typeUtil.ts:339](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L339)
 
 检查 value 是否为 AsyncFunction
 
@@ -116,7 +116,7 @@ TypeUtil.isAsyncFunction(async () => {}); // true
 
 > `static` **isAsyncGeneratorFunction**(`value`): `value is AnyAsyncGeneratorFunction`
 
-Defined in: [type/typeUtil.ts:364](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L364)
+Defined in: [type/typeUtil.ts:365](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L365)
 
 检查 value 是否为 AsyncGeneratorFunction
 
@@ -146,7 +146,7 @@ TypeUtil.isAsyncGeneratorFunction(async function * a () {}); // true
 
 > `static` **isBigInt**(`value`): `value is bigint`
 
-Defined in: [type/typeUtil.ts:259](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L259)
+Defined in: [type/typeUtil.ts:260](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L260)
 
 检查 value 是否为 BigInt
 
@@ -176,7 +176,7 @@ TypeUtil.isBigInt(1n); // true
 
 > `static` **isBlob**(`value`): `value is Blob`
 
-Defined in: [type/typeUtil.ts:658](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L658)
+Defined in: [type/typeUtil.ts:662](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L662)
 
 检查 value 是否为 Blob
 
@@ -206,7 +206,7 @@ TypeUtil.isBlob(new Blob(["a"])); // true
 
 > `static` **isBoolean**(`value`): `value is boolean`
 
-Defined in: [type/typeUtil.ts:246](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L246)
+Defined in: [type/typeUtil.ts:247](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L247)
 
 检查 value 是否为 Boolean
 
@@ -236,7 +236,7 @@ TypeUtil.isBoolean(false); // true
 
 > `static` **isClass**(`value`): `value is Class<AnyObject, unknown[]>`
 
-Defined in: [type/typeUtil.ts:565](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L565)
+Defined in: [type/typeUtil.ts:569](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L569)
 
 检查 value 是否为 Class
 
@@ -268,7 +268,7 @@ TypeUtil.isClass(() => {}); // false
 
 > `static` **isDate**(`value`, `invalidCheck?`): `value is Date`
 
-Defined in: [type/typeUtil.ts:745](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L745)
+Defined in: [type/typeUtil.ts:749](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L749)
 
 检查 value 是否为 Date 对象
 
@@ -310,9 +310,10 @@ TypeUtil.isDate({}); // false
 
 > `static` **isEnumeration**(`enumeration`): \[`boolean`, `boolean`\]
 
-Defined in: [type/typeUtil.ts:455](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L455)
+Defined in: [type/typeUtil.ts:458](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L458)
 
 判断一个对象是否为有效的枚举
+- 非对象（`null`、`undefined`、原始值）返回 `[false, false]`
 - 枚举成员不能为空
 - 枚举成员的键不能具有数值名
 - 枚举成员的值必须类型一致且为 `string` 或 `number` 类型
@@ -323,7 +324,7 @@ Defined in: [type/typeUtil.ts:455](https://github.com/pawover/pawover-kit/blob/1
 
 ##### enumeration
 
-`PlainObject`
+`unknown`
 
 待检查值
 
@@ -338,6 +339,7 @@ Defined in: [type/typeUtil.ts:455](https://github.com/pawover/pawover-kit/blob/1
 ```ts
 enum A { X, Y }
 TypeUtil.isEnumeration(A); // [true, true]
+TypeUtil.isEnumeration(null); // [false, false]
 ```
 
 ***
@@ -346,7 +348,7 @@ TypeUtil.isEnumeration(A); // [true, true]
 
 > `static` **isError**(`value`): `value is Error`
 
-Defined in: [type/typeUtil.ts:777](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L777)
+Defined in: [type/typeUtil.ts:781](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L781)
 
 检查 value 是否为 Error 对象
 
@@ -376,7 +378,7 @@ TypeUtil.isError(new Error("x")); // true
 
 > `static` **isFalsy**(`value`): `boolean`
 
-Defined in: [type/typeUtil.ts:867](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L867)
+Defined in: [type/typeUtil.ts:871](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L871)
 
 检查 value 是否为 Falsy 值 (false, 0, "", null, undefined, NaN, 0n)
 - 处理非字符串形式的 falsy；字符串形式（`"null"`、`"0"` 等）请使用 `isFalsyLike`
@@ -407,7 +409,7 @@ TypeUtil.isFalsy(0); // true
 
 > `static` **isFalsyLike**(`value`): `boolean`
 
-Defined in: [type/typeUtil.ts:883](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L883)
+Defined in: [type/typeUtil.ts:887](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L887)
 
 检查 value 是否为 FalsyLike 值
 - 包含字符串形式的 `"null"`、`"undefined"`、`"false"`、`"0"` 等
@@ -439,7 +441,7 @@ TypeUtil.isFalsyLike("hello"); // false
 
 > `static` **isFile**(`value`): `value is File`
 
-Defined in: [type/typeUtil.ts:671](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L671)
+Defined in: [type/typeUtil.ts:675](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L675)
 
 检查 value 是否为 File
 
@@ -469,16 +471,16 @@ TypeUtil.isFile(new File(["a"], "a.txt")); // true
 
 > `static` **isFiniteNumber**(`value`): `value is number`
 
-Defined in: [type/typeUtil.ts:141](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L141)
+Defined in: [type/typeUtil.ts:142](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L142)
 
 检查 value 是否为有限数字
-- 排除 `null`、`undefined`、`NaN` 与 `±Infinity`
+- 排除 `null`、`undefined`、`NaN`、`±Infinity` 以及所有非 number 类型
 
 #### Parameters
 
 ##### value
 
-`number` \| `null` \| `undefined`
+`unknown`
 
 待检查值
 
@@ -495,6 +497,7 @@ TypeUtil.isFiniteNumber(1); // true
 TypeUtil.isFiniteNumber(Number.NaN); // false
 TypeUtil.isFiniteNumber(Infinity); // false
 TypeUtil.isFiniteNumber(null); // false
+TypeUtil.isFiniteNumber("1"); // false
 ```
 
 ***
@@ -503,7 +506,7 @@ TypeUtil.isFiniteNumber(null); // false
 
 > `static` **isFunction**(`value`): `value is AnyFunction`
 
-Defined in: [type/typeUtil.ts:325](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L325)
+Defined in: [type/typeUtil.ts:326](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L326)
 
 检查 value 是否为 Function
 
@@ -533,7 +536,7 @@ TypeUtil.isFunction(() => {}); // true
 
 > `static` **isGeneratorFunction**(`value`): `value is AnyGeneratorFunction`
 
-Defined in: [type/typeUtil.ts:351](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L351)
+Defined in: [type/typeUtil.ts:352](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L352)
 
 检查 value 是否为 GeneratorFunction
 
@@ -563,7 +566,7 @@ TypeUtil.isGeneratorFunction(function * a () {}); // true
 
 > `static` **isIframe**(`value`): `value is HTMLIFrameElement`
 
-Defined in: [type/typeUtil.ts:719](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L719)
+Defined in: [type/typeUtil.ts:723](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L723)
 
 检查 value 是否为 HTMLIFrameElement
 
@@ -593,7 +596,7 @@ TypeUtil.isIframe(document.createElement("iframe")); // true
 
 > `static` **isInfinity**(`value`): `value is number`
 
-Defined in: [type/typeUtil.ts:208](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L208)
+Defined in: [type/typeUtil.ts:209](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L209)
 
 检查 value 是否为 Infinity
 - 排除 `NaN`
@@ -623,7 +626,7 @@ TypeUtil.isInfinity(1); // false
 
 > `static` **isInfinityLike**(`value`): `boolean`
 
-Defined in: [type/typeUtil.ts:223](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L223)
+Defined in: [type/typeUtil.ts:224](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L224)
 
 检查 value 是否类似 Infinity
 - 排除 `NaN`
@@ -653,7 +656,7 @@ TypeUtil.isInfinityLike("123"); // false
 
 > `static` **isInteger**(`value`, `checkSafe?`): `value is number`
 
-Defined in: [type/typeUtil.ts:157](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L157)
+Defined in: [type/typeUtil.ts:158](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L158)
 
 检查 value 是否为整数
 
@@ -690,7 +693,7 @@ TypeUtil.isInteger(1.1); // false
 
 > `static` **isIterable**(`value`): `value is { [iterator]: () => Iterator<unknown> }`
 
-Defined in: [type/typeUtil.ts:852](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L852)
+Defined in: [type/typeUtil.ts:856](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L856)
 
 检查 value 是否为可迭代对象 (Iterable)
 
@@ -720,7 +723,7 @@ TypeUtil.isIterable([1, 2]); // true
 
 > `static` **isMap**(`value`): `value is Map<unknown, unknown>`
 
-Defined in: [type/typeUtil.ts:606](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L606)
+Defined in: [type/typeUtil.ts:610](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L610)
 
 检查 value 是否为 Map
 
@@ -750,7 +753,7 @@ TypeUtil.isMap(new Map()); // true
 
 > `static` **isNaN**(`value`): `value is number`
 
-Defined in: [type/typeUtil.ts:123](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L123)
+Defined in: [type/typeUtil.ts:123](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L123)
 
 检查 value 是否为 NaN
 - 禁止使用全局 `isNaN`，其会先进行隐式数字转换，可能导致误判（例如 `isNaN("foo") === true`）
@@ -782,7 +785,7 @@ TypeUtil.isNaN(NaN); // true
 
 > `static` **isNegativeInteger**(`value`, `checkSafe?`): `value is number`
 
-Defined in: [type/typeUtil.ts:193](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L193)
+Defined in: [type/typeUtil.ts:194](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L194)
 
 检查 value 是否为负整数
 - 此函数中 `0` 不被视为负整数
@@ -818,7 +821,7 @@ TypeUtil.isNegativeInteger(0); // false
 
 > `static` **isNull**(`value`): `value is null`
 
-Defined in: [type/typeUtil.ts:298](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L298)
+Defined in: [type/typeUtil.ts:299](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L299)
 
 检查 value 是否为 null
 
@@ -848,7 +851,7 @@ TypeUtil.isNull(null); // true
 
 > `static` **isNullish**(`value`): value is null \| undefined
 
-Defined in: [type/typeUtil.ts:312](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L312)
+Defined in: [type/typeUtil.ts:313](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L313)
 
 检查 value 是否为 null 或 undefined
 
@@ -879,7 +882,7 @@ TypeUtil.isNullish(undefined); // true
 
 > `static` **isNumber**(`value`, `checkNaN?`): `value is number`
 
-Defined in: [type/typeUtil.ts:107](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L107)
+Defined in: [type/typeUtil.ts:107](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L107)
 
 检查 value 是否为 number 类型
 - 默认会调用 `TypeUtil.isNaN`（内部基于 `Number.isNaN`）过滤掉 `NaN`
@@ -918,7 +921,7 @@ TypeUtil.isNumber(NaN, false); // true
 
 > `static` **isObject**(`value`): `value is object`
 
-Defined in: [type/typeUtil.ts:435](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L435)
+Defined in: [type/typeUtil.ts:436](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L436)
 
 判断是否为广义对象类型
 
@@ -952,7 +955,7 @@ TypeUtil.isObject("string"); // false
 
 > `static` **isPlainObject**(`value`, `prototypeCheck?`): `value is Record<PropertyKey, unknown>`
 
-Defined in: [type/typeUtil.ts:413](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L413)
+Defined in: [type/typeUtil.ts:414](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L414)
 
 判断是否为普通对象类型
 - 可选是否检查原型为 `Object.prototype`，防止原型链污染
@@ -995,7 +998,7 @@ TypeUtil.isPlainObject(Object.create(null), false) // true
 
 > `static` **isPositiveInteger**(`value`, `checkSafe?`): `value is number`
 
-Defined in: [type/typeUtil.ts:177](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L177)
+Defined in: [type/typeUtil.ts:178](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L178)
 
 检查 value 是否为正整数
 - 此函数中 `0` 不被视为正整数
@@ -1031,7 +1034,7 @@ TypeUtil.isPositiveInteger(0); // false
 
 > `static` **isPromise**(`value`): `value is Promise<unknown>`
 
-Defined in: [type/typeUtil.ts:377](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L377)
+Defined in: [type/typeUtil.ts:378](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L378)
 
 检查 value 是否为 Promise
 
@@ -1061,7 +1064,7 @@ TypeUtil.isPromise(Promise.resolve(1)); // true
 
 > `static` **isPromiseLike**(`value`): `value is PromiseLike<unknown>`
 
-Defined in: [type/typeUtil.ts:391](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L391)
+Defined in: [type/typeUtil.ts:392](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L392)
 
 检查 value 是否为 PromiseLike
 - 可识别拥有 then 方法的非 Promise 对象
@@ -1092,7 +1095,7 @@ TypeUtil.isPromiseLike({ then: () => {} }); // true
 
 > `static` **isReadableStream**(`value`): `value is ReadableStream<any>`
 
-Defined in: [type/typeUtil.ts:689](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L689)
+Defined in: [type/typeUtil.ts:693](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L693)
 
 检查 value 是否为 ReadableStream
 - Uses `Object.prototype.toString` where supported (modern browsers, Node.js ≥18).
@@ -1126,7 +1129,7 @@ TypeUtil.isReadableStream(new ReadableStream()); // true
 
 > `static` **isRegExp**(`value`): `value is RegExp`
 
-Defined in: [type/typeUtil.ts:790](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L790)
+Defined in: [type/typeUtil.ts:794](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L794)
 
 检查 value 是否为 RegExp
 
@@ -1156,7 +1159,7 @@ TypeUtil.isRegExp(/a/); // true
 
 > `static` **isSet**(`value`): `value is Set<unknown>`
 
-Defined in: [type/typeUtil.ts:632](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L632)
+Defined in: [type/typeUtil.ts:636](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L636)
 
 检查 value 是否为 Set
 
@@ -1186,7 +1189,7 @@ TypeUtil.isSet(new Set()); // true
 
 > `static` **isString**(`value`, `checkNullish?`): `value is string`
 
-Defined in: [type/typeUtil.ts:89](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L89)
+Defined in: [type/typeUtil.ts:89](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L89)
 
 检查 value 是否为 string 类型
 - 当 `checkNullish` 为 `true` 时，会先 trim 再判断是否为空
@@ -1227,7 +1230,7 @@ TypeUtil.isString(" a ", true); // true
 
 > `static` **isSymbol**(`value`): `value is symbol`
 
-Defined in: [type/typeUtil.ts:272](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L272)
+Defined in: [type/typeUtil.ts:273](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L273)
 
 检查 value 是否为 Symbol
 
@@ -1257,7 +1260,7 @@ TypeUtil.isSymbol(Symbol("a")); // true
 
 > `static` **isTypedArray**(`value`): `value is TypedArray`
 
-Defined in: [type/typeUtil.ts:593](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L593)
+Defined in: [type/typeUtil.ts:597](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L597)
 
 检查 value 是否为 TypedArray
 
@@ -1287,7 +1290,7 @@ TypeUtil.isTypedArray(new Int8Array()); // true
 
 > `static` **isUndefined**(`value`): `value is undefined`
 
-Defined in: [type/typeUtil.ts:285](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L285)
+Defined in: [type/typeUtil.ts:286](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L286)
 
 检查 value 是否为 undefined
 
@@ -1317,7 +1320,7 @@ TypeUtil.isUndefined(undefined); // true
 
 > `static` **isURLSearchParams**(`value`): `value is URLSearchParams`
 
-Defined in: [type/typeUtil.ts:826](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L826)
+Defined in: [type/typeUtil.ts:830](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L830)
 
 检查 value 是否为 URLSearchParams
 
@@ -1347,7 +1350,7 @@ TypeUtil.isURLSearchParams(new URLSearchParams("a=1")); // true
 
 > `static` **isWeakMap**(`value`): `value is WeakMap<AnyObject, unknown>`
 
-Defined in: [type/typeUtil.ts:619](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L619)
+Defined in: [type/typeUtil.ts:623](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L623)
 
 检查 value 是否为 WeakMap
 
@@ -1377,7 +1380,7 @@ TypeUtil.isWeakMap(new WeakMap()); // true
 
 > `static` **isWeakSet**(`value`): `value is WeakSet<AnyObject>`
 
-Defined in: [type/typeUtil.ts:645](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L645)
+Defined in: [type/typeUtil.ts:649](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L649)
 
 检查 value 是否为 WeakSet
 
@@ -1407,7 +1410,7 @@ TypeUtil.isWeakSet(new WeakSet()); // true
 
 > `static` **isWebSocket**(`value`): `value is WebSocket`
 
-Defined in: [type/typeUtil.ts:813](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L813)
+Defined in: [type/typeUtil.ts:817](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L817)
 
 检查 value 是否为 WebSocket
 
@@ -1437,7 +1440,7 @@ TypeUtil.isWebSocket(new WebSocket("wss://echo.websocket.events")); // true
 
 > `static` **isWindow**(`value`): `value is Window`
 
-Defined in: [type/typeUtil.ts:706](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/type/typeUtil.ts#L706)
+Defined in: [type/typeUtil.ts:710](https://github.com/pawover/pawover-kit/blob/d82c87ada69f5a6541dbdcbcade4a6e895873839/packages/utils/src/type/typeUtil.ts#L710)
 
 检查 value 是否为 Window
 

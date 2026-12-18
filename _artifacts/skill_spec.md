@@ -495,3 +495,26 @@ The skills reuse the repository's existing tests rather than duplicating them:
   `pnpm check:types`, `pnpm build`; two mutations (removing the merge, removing
   the dispose cleanup) turned 8 / 2 tests red and green on revert;
   `pnpm check:skills` after recording.
+
+### 2026-12-18 — `TypeUtil` guard parameters accept `unknown`
+
+- Scope: `TypeUtil.isFiniteNumber` widens its parameter from
+  `number | null | undefined` to `unknown` and `TypeUtil.isEnumeration` widens
+  its parameter from `PlainObject` to `unknown` to match the sibling guards.
+  `isFiniteNumber` keeps the `value is number` predicate and `isEnumeration`
+  narrows locally with `const record = enumeration as PlainObject`; both runtime
+  checks are unchanged.
+- Guidance: `packages/utils/skills/utils/SKILL.md` states that
+  `isFiniteNumber` accepts `unknown` values and rejects non-number inputs
+  (strings, objects) in addition to `null` / `undefined` / `NaN` / `±Infinity`,
+  and that `isEnumeration` accepts `unknown` and returns `[false, false]` for
+  `null`, `undefined`, primitives, and arrays.
+- Decisions: parameter widening is a type-contract fix only; no runtime
+  behavior change, so `domain_map.yaml` needs no new failure mode and
+  `skill_tree.yaml` stays accurate.
+- Source evidence: `packages/utils/src/type/typeUtil.ts`,
+  `test/types/utils/utilsApi.test.type.ts`, `test/unit/utils/typeUtil.test.ts`.
+- Checks: `pnpm test`, `pnpm test:types`, `pnpm check:types`, `pnpm build`;
+  mutations (`value is number` → `boolean`, dropping the `enumeration === null`
+  guard) turned the type tests / unit tests red and green on revert;
+  `pnpm check:skills` after recording.
