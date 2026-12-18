@@ -144,31 +144,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "1ae95a7b86cbf66c23ec009c4d9bb0313b3511544c0f146da489deb831b17c5b",
+      "fingerprint": "9b03f48c3ddfa7fa08fe5e750629f687d27e6ede767aa359493ccbec56af0ae4",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "d3a8c19024c17465c0789d5bc9f392f2081867f3f3503979a294e9c2bc9dd271",
+        "package.json": "38a061e1e46f543ce4b89b64af290ba435ea7454901eca32381bd6b978fbfb25",
         "site/guide/import-paths.md": "ec49f4accb8baf3c05cb26624e76912ff372c2999c909fc3bbd86d7f1424675e",
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "c8bace0973d711d60330529b6cd042f17878d967",
+      "head": "a75f8dc49bb74785ed3b84e203b3365608c0d29b",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at c8bace0973d711d60330529b6cd042f17878d967"
+        "Changed: package.json at a75f8dc49bb74785ed3b84e203b3365608c0d29b"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "361a14ee4211ac2a685932f6de5d713fc163213a2dc77222984b768aad599772",
+      "fingerprint": "0f6abfaae6f737019ef07fb071b115dc485658b09ebe5c27bd85644200e24328",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b7ccd344119ace23ac4cd6298754f6837dcc457acbfd7ba333879068506ced92",
         "_artifacts/skill_spec.md": "499bee20468db6c80f13562583af576b4e9eae880b70abd4336b461d1274a11b",
         "_artifacts/skill_tree.yaml": "7e44144f9bd57a5822a4f6c37b5334beeee436929b879cc0bb79429e87ec7c3e",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "d3a8c19024c17465c0789d5bc9f392f2081867f3f3503979a294e9c2bc9dd271",
+        "package.json": "38a061e1e46f543ce4b89b64af290ba435ea7454901eca32381bd6b978fbfb25",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
         "packages/eslint-rules/src/config.ts": "4ed0be65f1588bca39dcdbafed5b9ba986d0ffb5aa74d1c721b8da0746f6d2aa",
@@ -238,12 +238,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "d82c87ada69f5a6541dbdcbcade4a6e895873839",
-      "outcome": "updated",
-      "reason": "_artifacts/skill_spec.md 的 2026-12-18 节合并记录两项参数放宽（isFiniteNumber 与 isEnumeration）及变异证据；`domain_map.yaml` 的 `TypeUtil.isFiniteNumber` 覆盖条目与 `skill_tree.yaml` 的 utils 描述仍准确，无 diff。",
+      "head": "a75f8dc49bb74785ed3b84e203b3365608c0d29b",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "_artifacts/skill_spec.md 末尾 2026-12-18 节已更新为 `TypeUtil` guard parameters accept `unknown`",
-        "_artifacts/domain_map.yaml、_artifacts/skill_tree.yaml 本轮无 diff"
+        "Changed: package.json at a75f8dc49bb74785ed3b84e203b3365608c0d29b"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -283,27 +282,27 @@
       ]
     },
     "source:packages/eslint-rules/CHANGELOG.md": {
-      "fingerprint": "1d927c2bf0a622d30299593b7fcc754a1b2d6840f7b857d5d01a453c48153cf8",
+      "fingerprint": "70e61bcf7f49eddd665b6a3812697c759ab10310cf3d4cd3a3ff3b1f8a32d648",
       "snapshot": {
-        "packages/eslint-rules/CHANGELOG.md": "04d8104872ea0db4e00f2878f35fcdb62221d3e578ec56c9bc26b615d53e4d37"
+        "packages/eslint-rules/CHANGELOG.md": "76a2fdfe7038e402bd0caa4c40cef086cc145aad5a45bc38d7537a1a2b9478ef"
       },
-      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
+      "head": "a75f8dc49bb74785ed3b84e203b3365608c0d29b",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/eslint-rules/CHANGELOG.md at f8e405a62be21073b444d6edc8b48d961a00ffa2"
+        "Changed: packages/eslint-rules/CHANGELOG.md at a75f8dc49bb74785ed3b84e203b3365608c0d29b"
       ]
     },
     "source:packages/hooks/CHANGELOG.md": {
-      "fingerprint": "986dc8d941ffe92ac6525427ac5444ea3b573248c61df8ac075ab39f7708b6ba",
+      "fingerprint": "fb1e6ba8015921fb77c5e383c49e7a04d249232aadb73a2732c34f78d533b56d",
       "snapshot": {
-        "packages/hooks/CHANGELOG.md": "27e8bd661d735afbbff2ba124fcbaf059391d9cc5f01e8734786c1d9574abac1"
+        "packages/hooks/CHANGELOG.md": "0d4f74791ca7e5ef79c6e0bed0aa71c42430bbcb4c2e4ed40289763484231ef4"
       },
-      "head": "c8bace0973d711d60330529b6cd042f17878d967",
+      "head": "a75f8dc49bb74785ed3b84e203b3365608c0d29b",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/hooks/CHANGELOG.md at c8bace0973d711d60330529b6cd042f17878d967"
+        "Changed: packages/hooks/CHANGELOG.md at a75f8dc49bb74785ed3b84e203b3365608c0d29b"
       ]
     },
     "source:packages/types/CHANGELOG.md": {
@@ -319,15 +318,15 @@
       ]
     },
     "source:packages/utils/CHANGELOG.md": {
-      "fingerprint": "4215093beabadade3ee0371fb2f43b73d00cf7d833cef6cad2c99ada11c1d1bb",
+      "fingerprint": "c431e6501cbfa683f01814921f06e1c6e1814af9468e92261dadfabba089bf78",
       "snapshot": {
-        "packages/utils/CHANGELOG.md": "4e21244f6c3fa4c6af76948553540fff84733140c15c5d9a1eb55fe15d799cf1"
+        "packages/utils/CHANGELOG.md": "848c6200e5536506ff00ba18302d3e4c4a0ccc47c0bee41da10b262ef050a556"
       },
-      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
+      "head": "a75f8dc49bb74785ed3b84e203b3365608c0d29b",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/utils/CHANGELOG.md at f8e405a62be21073b444d6edc8b48d961a00ffa2"
+        "Changed: packages/utils/CHANGELOG.md at a75f8dc49bb74785ed3b84e203b3365608c0d29b"
       ]
     },
     "source:packages/zod/CHANGELOG.md": {
@@ -7280,16 +7279,27 @@
       ]
     },
     "source:.changeset/type-util-is-finite-number-unknown.md": {
-      "fingerprint": "f582773713e9840f1d3be75464c7739d0bcddef13c79415ba95adce03f513093",
+      "fingerprint": "1e8c4726eb25c99325515260165d5d1662e963b1ecee309f63348cb3dda12524",
       "snapshot": {
-        ".changeset/type-util-is-finite-number-unknown.md": "dce30fbbeb1c8bab80367a357600299d77b741ea8ad751af17fb712e7dad2dfe"
+        ".changeset/type-util-is-finite-number-unknown.md": null
       },
-      "head": "d82c87ada69f5a6541dbdcbcade4a6e895873839",
+      "head": "a75f8dc49bb74785ed3b84e203b3365608c0d29b",
       "outcome": "no-change",
-      "reason": "同一 @pawover/kit-utils patch changeset 更新为两项（isFiniteNumber 与 isEnumeration 参数放宽为 `unknown`、运行时不变），未新增重复 changeset；changeset 是变更说明本身，不引入新 guidance。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        ".changeset/type-util-is-finite-number-unknown.md:1-8",
-        "pnpm check:changesets 通过"
+        "Changed: .changeset/type-util-is-finite-number-unknown.md at a75f8dc49bb74785ed3b84e203b3365608c0d29b"
+      ]
+    },
+    "source:.changeset/pre/type-util-is-finite-number-unknown.md": {
+      "fingerprint": "2c7d698378792520a652b176444c509c534d52d8717a5698983f457562c35f49",
+      "snapshot": {
+        ".changeset/pre/type-util-is-finite-number-unknown.md": "dce30fbbeb1c8bab80367a357600299d77b741ea8ad751af17fb712e7dad2dfe"
+      },
+      "head": "a75f8dc49bb74785ed3b84e203b3365608c0d29b",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/type-util-is-finite-number-unknown.md at a75f8dc49bb74785ed3b84e203b3365608c0d29b"
       ]
     }
   }
