@@ -10,7 +10,7 @@
 
 反复失败的配置性根因共 3 条主线：
 
-1. **Check Skills 的 PR diff 基线与 CI/本地不同**：仓库内 `check-skills.yml` 引用的 TanStack/intent reusable workflow（v0.5.6，commit `b9f205d6`）在 PR 上显式传 `--base <PR base tip sha>`，而 `pnpm test:ci` 第一步的 `pnpm check:skills` 不传 `--base`（退回 `.intent/review-state.json` 记录的 baseline）。changeset/release PR 的 head 与 base 差异巨大且这些变更从未以"PR base 视角"记录过审查结论 → 必然报大量 `Review unmapped change`。
+1. **Check Skills 的 PR diff 基线与 CI/本地不同**：仓库内 `check-skills.yml` 引用的 TanStack/intent reusable workflow（v0.5.7，commit `ecfcc5a5`）在 PR 上显式传 `--base <PR base tip sha>`，而 `pnpm test:ci` 第一步的 `pnpm check:skills` 不传 `--base`（退回 `.intent/review-state.json` 记录的 baseline）。changeset/release PR 的 head 与 base 差异巨大且这些变更从未以"PR base 视角"记录过审查结论 → 必然报大量 `Review unmapped change`。
 2. **Release version job 死等永远不会运行的 bot PR CI**：`GITHUB_TOKEN` 创建的 PR（actor `github-actions[bot]`）触发的 PR 事件 run 被 GitHub 置于 `action_required`（需人工批准），不会产生可完成的 check-run；`wait-ci-green.sh` 只轮询 check-run、不感知 run 状态 → 空转 180×10s 后超时。
 3. **changeset 引用根包即炸 + 守卫脚本吞错**：changesets v3（@manypkg pnpm 实现）的 workspace 包列表不含根包 `@pawover/kit`（rootPackage 单独返回，`assembleReleasePlan` 只读 `packages.packages`）；changeset frontmatter 引用根包会让 `changeset status` / `changeset version` 抛错。`verifyReleasePlan.ts` 用 try/catch 把该错误静默降级为豁免逻辑且只在 push 上跑 → CI 绿、Release version job 炸。
 
@@ -30,13 +30,13 @@ node node_modules/@tanstack/intent/dist/cli.mjs maintainer check --base origin/m
 # → 9 pending review item(s)，全部为 Review unmapped change … exit 1
 ```
 
-**机制（证据：`node_modules/@tanstack/intent/dist/review-CEi4n4ir.mjs`，本地版本 0.5.6 与 workflow pin 一致，见 `dist/workflow-ref.json`）：**
+**机制（证据：`node_modules/@tanstack/intent/dist/review-CqmpzXm_.mjs`，本地版本 0.5.7 与 workflow pin 一致，见 `dist/workflow-ref.json`）：**
 
-1. 基线选取：`const base = revision(root, baseRef ?? state?.baseline ?? head)`（review-CEi4n4ir.mjs:234）。即 `--base` 显式参数 > `.intent/review-state.json` 的 `baseline` > HEAD。
-2. 待审项生成：`git diff <base> <工作树>`（含 untracked）得到 `changed`，凡未被 skill / planning 覆盖的文件都成为 `source`（"unmapped change"）条目（review-CEi4n4ir.mjs:245-266、428-431）；已记录结论且当前文件内容 hash 与记录的 snapshot 一致 → 跳过（:287-299）。
+1. 基线选取：`const base = revision(root, baseRef ?? state?.baseline ?? head)`（review-CqmpzXm_.mjs:281）。即 `--base` 显式参数 > `.intent/review-state.json` 的 `baseline` > HEAD。
+2. 待审项生成：`git diff <base> <工作树>`（含 untracked）得到 `changed`，凡未被 skill / planning 覆盖的文件都成为 `source`（"unmapped change"）条目（review-CqmpzXm_.mjs:292-315、487-490）；已记录结论且当前文件内容 hash 与记录的 snapshot 一致 → 跳过（:355-357）。
 3. 两种视角的差异：
    - **无 `--base`（CI job / 本地 / pre-push）**：base = `.intent/review-state.json` 的 `baseline`（当前为 `948686cb`，2026-11-04 的 `chore: version packages (alpha) (#43)`）。baseline 之后的所有变更（`.intent/review-state.json` 自身、`AGENTS.md`、`scripts/*.ts`、skill 文档等）恰是审查记录流程自身的产物，文件内容 hash 与记录 snapshot 匹配 → 0 pending → 通过。
-   - **`--base <PR base tip sha>`（Check Skills validate）**：TanStack reusable workflow（`TanStack/intent@b9f205d6` 的 `.github/workflows/check-skills.yml`，"Check skills" 步骤）在 PR 上执行 `intent maintainer check --base "$INTENT_REVIEW_BASE"`，其中 `INTENT_REVIEW_BASE=${{ github.event.pull_request.base.sha }}`。此时 `changed` = **PR 相对 base 分支的全部净变更**。changeset/release 分支 PR（如 `changeset-release/feature`、`release-main`）的净变更包含大量从未以该视角记录过审查的文件（`.changeset/**`、`CHANGELOG.md`、`packages/*/src/**`、`scripts/**`、`eslint.config.js`、`vitest.config.ts` 等）→ 全部成为 unmapped 待审项 → exit 1。
+   - **`--base <PR base tip sha>`（Check Skills validate）**：TanStack reusable workflow（`TanStack/intent@ecfcc5a5` 的 `.github/workflows/check-skills.yml`，"Check skills" 步骤）在 PR 上执行 `intent maintainer check --base "$INTENT_REVIEW_BASE"`，其中 `INTENT_REVIEW_BASE=${{ github.event.pull_request.base.sha }}`。此时 `changed` = **PR 相对 base 分支的全部净变更**。changeset/release 分支 PR（如 `changeset-release/feature`、`release-main`）的净变更包含大量从未以该视角记录过审查的文件（`.changeset/**`、`CHANGELOG.md`、`packages/*/src/**`、`scripts/**`、`eslint.config.js`、`vitest.config.ts` 等）→ 全部成为 unmapped 待审项 → exit 1。
 4. CI 实证（同 sha 对照）：
    - `acbfdf17`（PR #49，head=release-main，base=main）：CI run 44700892617 **success**（`pnpm test:ci`，无 `--base`）↔ Check Skills run 44700892996 **failure**（27 项 unmapped，失败日志见 run 日志 "Check skills" 步骤）。
    - `18e318d3`（PR #48，head=changeset-release/feature，base=feature）：CI run 44261425406 **success** ↔ Check Skills run 44261426665 **failure**。
@@ -67,7 +67,7 @@ node node_modules/@tanstack/intent/dist/cli.mjs maintainer check --base origin/m
 
 ### [阻断] T1-A：Check Skills validate 的 PR 基线视角导致 changeset/release PR 必然误报
 
-- **位置**：`.github/workflows/check-skills.yml:36-40`（validate job 引用 TanStack reusable workflow）；根因在 TanStack/intent v0.5.6 reusable workflow 的 "Check skills" 步骤（`--base ${{ github.event.pull_request.base.sha }}`）与 `node_modules/@tanstack/intent/dist/review-CEi4n4ir.mjs:234` 的基线回退逻辑。
+- **位置**：`.github/workflows/check-skills.yml:36-40`（validate job 引用 TanStack reusable workflow）；根因在 TanStack/intent v0.5.7 reusable workflow 的 "Check skills" 步骤（`--base ${{ github.event.pull_request.base.sha }}`）与 `node_modules/@tanstack/intent/dist/review-CqmpzXm_.mjs:281` 的基线回退逻辑。
 - **现象与复现**：run 44700892996 / 44261426665 / 44120498819 / 44061510412 / 42153920813 全部为 `validate` 报大量 `Review unmapped change <path>: changed <path>` 后 exit 1；同一 sha 的 CI workflow run（44700892617 / 44261425406）均 success。本地复现命令见第二节。
 - **期望行为**：PR 校验与 CI/本地对"已审查变更"的判定一致；或 unmapped 报告可解释、可操作（如提示改用何种基线或补记录）。
 - **验收方式**：在同一 changeset PR 上，`maintainer check --base <PR base sha>` 与 CI `pnpm check:skills` 得出相同结论（都通过或失败原因明确非基线视角差异）；合并前不再出现纯基线视角导致的 unmapped 假警报。

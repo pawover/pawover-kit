@@ -1999,27 +1999,31 @@
       ]
     },
     "source:docs/agents/ci-review.md": {
-      "fingerprint": "36913945eae6358251cea18362a2d19d22accc783008fde659810acfbcbec25b",
+      "fingerprint": "a4095154cf4f81be21b03dbba975ba44cb9b7cc4b0f31b517b7500f740efdeaf",
       "snapshot": {
-        "docs/agents/ci-review.md": "30019419ca0f4c8ce8504e01397161a6cd40f44e64b07eba3d5eba74ef83e9c2"
+        "docs/agents/ci-review.md": "be78dd08a5ec3b9c08e1dbd4e7068d186653ece3cbe4c909af8ea33e7caa9f7c"
       },
-      "head": "02fe96550587b8757ef3b1940a1f79956a2863d7",
+      "head": "49bd311d883852105e8f8b3a34a94f6cf698821d",
       "outcome": "no-change",
-      "reason": "CI/发布链路修复与文档同步：在 T1-A/T1-B/T1-C/T1-D 缺陷条目后添加已修复指针，指向任务流 T2/T3/T4 的实施文档与脚本。不改结论。",
+      "reason": "docs/agents 两文档与已安装 intent 0.5.7 对齐：版本号与 workflow pin 更新为 v0.5.7 / ecfcc5a5，dist 旧文件名与行号更新为 review-CqmpzXm_.mjs / review-DGkgzxU7.mjs / maintainer-CaU7fR-Y.mjs 并逐条在 node_modules/@tanstack/intent/dist 0.5.7 下核对；仅修正文档事实引用，未改变任何 skill 指引或库行为。",
       "evidence": [
-        "Changed: docs/agents/ci-review.md at 02fe965"
+        "docs/agents/ci-review.md:13,33-36,39,70 与 docs/agents/intent-baseline-flow.md:10,49-50,57 已对齐；dist/workflow-ref.json 为 0.5.7/ecfcc5a5。",
+        "node_modules/@tanstack/intent/dist/review-CqmpzXm_.mjs:281,292-315,355-357,366-374,487-490,497-504,506-509,517-533,563 与 maintainer-CaU7fR-Y.mjs:804-806、review-DGkgzxU7.mjs:24-42 行号逐条核对通过。",
+        "git diff --check 通过；旧词（v0.5.6、b9f205d6、CEi4n4ir、DK4Dt6am、DXmixQ6W）在 docs/agents 命中 0。"
       ]
     },
     "source:docs/agents/intent-baseline-flow.md": {
-      "fingerprint": "6e137bc3c83a75dccb073c660bc2acc71a8e9be2418397ab2c8bb1af5a03ec21",
+      "fingerprint": "dd5d48be84ee2f0b6f75ae49bf3299b4953087a75ad206b4e714dac4a0f3bc9e",
       "snapshot": {
-        "docs/agents/intent-baseline-flow.md": "27025e4fbb21eff4c5801cdddfa2d145c23c3cadc3e0a404fff84179579d1821"
+        "docs/agents/intent-baseline-flow.md": "444af41c43a0c208da4f7e0011f043e44d56d7b61c7c6b9e2c0ad0ba9de39762"
       },
-      "head": "72cab7eb9b8e33acb48fbb24e6069f06e5f4057a",
+      "head": "49bd311d883852105e8f8b3a34a94f6cf698821d",
       "outcome": "no-change",
-      "reason": "docs/agents/intent-baseline-flow.md 同步 intent 发版白名单与固定理由描述、更新行号引用，仅文档一致性修正，无 skill / planning 指导变化",
+      "reason": "docs/agents 两文档与已安装 intent 0.5.7 对齐：版本号由 v0.5.6 改为 v0.5.7、workflow pin 由 b9f205d6 对齐为 ecfcc5a5、dist 旧文件名与行号更新为 review-CqmpzXm_.mjs / review-DGkgzxU7.mjs / maintainer-CaU7fR-Y.mjs 并逐条在 node_modules/@tanstack/intent/dist 0.5.7 下核对；仅修正文档事实引用，未改变任何 skill 指引或库行为。",
       "evidence": [
-        "Changed: docs/agents/intent-baseline-flow.md at 72cab7eb9b8e33acb48fbb24e6069f06e5f4057a"
+        "docs/agents/ci-review.md:13,33-36,70 与 docs/agents/intent-baseline-flow.md:10,49-50,57 已对齐；dist/workflow-ref.json 为 0.5.7/ecfcc5a5。",
+        "node_modules/@tanstack/intent/dist/review-CqmpzXm_.mjs:281,292-315,355-357,366-374,487-490,497-504,506-509,517-533,563 与 maintainer-CaU7fR-Y.mjs:804-806、review-DGkgzxU7.mjs:24-42 行号逐条核对通过。",
+        "git diff --check 通过；旧词（v0.5.6、CEi4n4ir、DK4Dt6am、DXmixQ6W）在 docs/agents 命中 0。"
       ]
     },
     "source:docs/agents/release-app.md": {
