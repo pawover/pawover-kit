@@ -8,7 +8,7 @@
 
 > **PawoverESLintUserConfig** = [`PawoverESLintConfigLayer`](PawoverESLintConfigLayer.md) \| [`PawoverESLintConfigLayer`](PawoverESLintConfigLayer.md)[] \| `FlatConfigComposer`\<`any`\> \| `Promise`\<[`PawoverESLintConfigLayer`](PawoverESLintConfigLayer.md)[]\>
 
-Defined in: [config.ts:121](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/config.ts#L121)
+Defined in: [config.ts:121](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L121)
 
 用户追加的 flat config
 

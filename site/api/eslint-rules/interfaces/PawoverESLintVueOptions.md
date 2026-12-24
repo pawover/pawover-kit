@@ -6,20 +6,38 @@
 
 # Interface: PawoverESLintVueOptions
 
-Defined in: [config.ts:384](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L384)
+Defined in: [config.ts:430](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L430)
 
 vue 规则组选项
 
-命名快捷项分别映射到模板标签、组件属性与自定义事件三条模板规则：单项优先于总开关 `naming`，
-`overrides` 优先于全部快捷项。
+命名设置 `naming` 支持两种写法：
+- 字符串：模板标签、组件属性与自定义事件使用同一命名风格（或同时关闭）。
+- 对象 `{ template?, attribute?, event? }`：分别设置；未设置的项沿用预设默认行为。
 
-命名快捷项依赖 `vueTemplate` 规则层（默认随 `vue` 启用）；`vueTemplate: false` 时不产生任何覆写。
+取值 `"PascalCase" | "camelCase" | "kebab-case" | "off"`；`"off"` 关闭对应检查，区分大小写。
+优先级：`vueTemplate.overrides` > `vue.overrides`（模板规则）> `naming` > 预设默认；
+关闭的检查可在 `overrides` 中重新开启。命名设置仅对模板生效，`vueTemplate: false` 时不生效。
 
 ## Examples
 
 ```ts
-// 属性与事件使用 kebab-case，仅模板标签保留 PascalCase
-const options: PawoverESLintVueOptions = { naming: "kebab-case", templateNaming: "PascalCase" };
+// 三处使用同一命名风格
+const options: PawoverESLintVueOptions = { naming: "kebab-case" };
+```
+
+```ts
+// 分别设置：模板标签 PascalCase、组件属性关闭、自定义事件 kebab-case
+const perSlot: PawoverESLintVueOptions = {
+  naming: { template: "PascalCase", attribute: "off", event: "kebab-case" },
+};
+```
+
+```ts
+// 关闭全部命名检查，仅重新开启组件属性检查
+const offOptions: PawoverESLintVueOptions = {
+  naming: "off",
+  overrides: { "vue/attribute-hyphenation": "error" },
+};
 ```
 
 ```ts
@@ -33,33 +51,17 @@ const legacy: PawoverESLintVueOptions = { overrides: { "vue/attribute-hyphenatio
 
 ## Properties
 
-### attributeNaming?
-
-> `optional` **attributeNaming?**: [`PawoverESLintVueNamingCasing`](../type-aliases/PawoverESLintVueNamingCasing.md)
-
-Defined in: [config.ts:399](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L399)
-
-组件属性命名（`vue/attribute-hyphenation`），优先于 `naming`
-
-***
-
-### eventNaming?
-
-> `optional` **eventNaming?**: [`PawoverESLintVueNamingCasing`](../type-aliases/PawoverESLintVueNamingCasing.md)
-
-Defined in: [config.ts:401](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L401)
-
-自定义事件命名（`vue/v-on-event-hyphenation`），优先于 `naming`
-
-***
-
 ### naming?
 
-> `optional` **naming?**: [`PawoverESLintVueNamingCasing`](../type-aliases/PawoverESLintVueNamingCasing.md)
+> `optional` **naming?**: [`PawoverESLintVueNamingOptions`](PawoverESLintVueNamingOptions.md) \| [`PawoverESLintVueNamingCasing`](../type-aliases/PawoverESLintVueNamingCasing.md)
 
-Defined in: [config.ts:395](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L395)
+Defined in: [config.ts:447](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L447)
 
-命名总开关：一次设定模板标签 / 组件属性 / 自定义事件三条规则
+Vue 命名设置：三处统一风格或分别设置
+
+可传 `"PascalCase" | "camelCase" | "kebab-case" | "off"`（模板标签、组件属性与自定义事件使用同一设置），
+或 `{ template?, attribute?, event? }`（分别设置；未传的项沿用预设默认行为）。`"off"` 关闭对应命名检查，
+`overrides` 可覆盖此设置。
 
 ***
 
@@ -67,7 +69,7 @@ Defined in: [config.ts:395](https://github.com/pawover/pawover-kit/blob/41fc50c2
 
 > `optional` **overrides?**: `Partial`\<`RulesConfig`\>
 
-Defined in: [config.ts:224](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L224)
+Defined in: [config.ts:224](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L224)
 
 覆盖该规则组的规则（与预设规则表浅合并，同名规则以本参数为准）
 
@@ -81,7 +83,7 @@ Defined in: [config.ts:224](https://github.com/pawover/pawover-kit/blob/41fc50c2
 
 > `optional` **parser?**: `boolean`
 
-Defined in: [config.ts:393](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L393)
+Defined in: [config.ts:439](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L439)
 
 是否启用 vue-eslint-parser 与 `vue/vue` processor，默认 `true`
 
@@ -100,7 +102,7 @@ true
 
 > `optional` **rules?**: `boolean`
 
-Defined in: [config.ts:222](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L222)
+Defined in: [config.ts:222](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L222)
 
 是否写入该规则组的规则层，默认 `true`
 
@@ -115,13 +117,3 @@ true
 #### Inherited from
 
 [`PawoverESLintRulesOverrideOptions`](PawoverESLintRulesOverrideOptions.md).[`rules`](PawoverESLintRulesOverrideOptions.md#rules)
-
-***
-
-### templateNaming?
-
-> `optional` **templateNaming?**: [`PawoverESLintVueNamingCasing`](../type-aliases/PawoverESLintVueNamingCasing.md)
-
-Defined in: [config.ts:397](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L397)
-
-模板标签命名（`vue/component-name-in-template-casing`），优先于 `naming`

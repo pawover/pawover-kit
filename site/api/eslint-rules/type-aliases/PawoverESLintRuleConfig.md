@@ -8,7 +8,7 @@
 
 > **PawoverESLintRuleConfig**\<`RuleOptions`\> = [`PawoverESLintSeverity`](PawoverESLintSeverity.md) \| \[[`PawoverESLintSeverity`](PawoverESLintSeverity.md), `...Partial<RuleOptions>`\]
 
-Defined in: [index.ts:79](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/eslint-rules/src/index.ts#L79)
+Defined in: [index.ts:82](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/index.ts#L82)
 
 规则配置
 

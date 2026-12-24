@@ -60,6 +60,8 @@ _Avoid_: 插件别名（口语可用）
 #### 模板规则层（Vue Template Layer）
 
 `vueTemplate` 选项对应的模板规则层（`pawover/vue/template-rules`）。`vueTemplate` 默认跟随 `vue`；`vue: false, vueTemplate: true` 只检查模板，`vueTemplate: false` 只检查 script。命名快捷项依赖该层，关闭时无落点。`vue.overrides` 按规则归属分区（模板键路由到模板层），`vueTemplate.overrides` 不做规则归属过滤，调用方应只传模板规则。`vue.parser: false` 时 `vue-eslint-parser` 与 `vue/vue` processor 不挂载，`.vue` 不进入文件范围与 `extraFileExtensions`，script / template 规则均不生效；`vue: { rules: false }` 只关闭 script 规则层，parser / processor 保留。
+
+`vueTemplate.stylistic`（默认 `true`，`PawoverESLintVueTemplateOptions`）是该层的模板样式规则开关：省略或 `true` 不产生覆写；传 `false` 将模板层 **19 条模板 layout 规则**（`meta.type === "layout"`，15 条默认启用 + 4 条默认 `0`）显式编译为严重级别数值 `0`（不带规则选项）。19 条清单：`vue/first-attribute-linebreak`、`vue/html-closing-bracket-newline`、`vue/html-closing-bracket-spacing`、`vue/html-indent`、`vue/html-quotes`、`vue/html-self-closing`、`vue/max-attributes-per-line`、`vue/multiline-html-element-content-newline`、`vue/mustache-interpolation-spacing`、`vue/no-multi-spaces`、`vue/no-spaces-around-equal-signs-in-attribute`、`vue/singleline-html-element-content-newline`、`vue/block-tag-newline`、`vue/padding-line-between-blocks`、`vue/comma-style`、`vue/padding-line-between-tags`、`vue/v-for-delimiter-style`、`vue/max-len`、`vue/no-extra-parens`。不纳入脚本层 28 条 layout 扩展规则、`meta.type === "suggestion"` 风格规则与顶层 `stylistic` 组。优先级：`vueTemplate.overrides` > `vue.overrides` 模板键 > `vueTemplate.stylistic` > 规则映射默认值，可被 `vueTemplate.overrides` 或 `vue.overrides` 模板键重新开启单条；`vue: false, vueTemplate: { stylistic: false }` 仍生效，`vueTemplate: false`、`vueTemplate: { rules: false }` 或 `vue.parser: false` 时无模板层、无落点；`stylistic` 只能放在 `vueTemplate`（`vue: { stylistic: false }` 非法）。
 _Avoid_: 第二个 vue 组（二者是同一规则组的 script / template 两层）
 
 #### Extension Rules（扩展规则）
@@ -89,9 +91,13 @@ _Avoid_: 强制 Prettier 化（本规则只拆行、不合并行）
 
 #### 风格快捷开关（Style Quick Switches）
 
-`stylistic` / `vue` 规则组的**装配期编译型**选项：用户传入的 `quotes` / `semi` / `naming` / `templateNaming` / `attributeNaming` / `eventNaming` 在工厂阶段被翻译为对应规则覆写，再与 `{ overrides }` 合并后注入规则层。优先级链（最高优先）：`overrides` > 单项（如 `templateNaming`）> 总开关（如 `naming`）> 规则映射默认值。快捷项未传时返回空表，保证装配结果与规则映射默认值完全一致。
+`stylistic` / `vue` 规则组的**装配期编译型**选项：用户传入的 `quotes` / `semi` / `naming` 在工厂阶段被翻译为对应规则覆写，再与 `{ overrides }` 合并后注入规则层；`vueTemplate.stylistic` 同属装配期编译开关（见「模板规则层」）。快捷项未传时返回空表，保证装配结果与规则映射默认值完全一致。
 
-**显式不联动清单**：`semi: false` 只改 `stylistic/semi` 与 `stylistic/member-delimiter-style`；`stylistic/semi-spacing`、`semi-style`、`no-extra-semi`、`quote-props`、`vue/html-quotes`（HTML 属性引号恒为 double）保持预设默认。`quotes` 不注入 `allowTemplateLiterals`。
+`vue` 命名快捷项只有 `naming` 一个字段，接受两种写法：字符串 `"PascalCase" | "camelCase" | "kebab-case" | "off"`（`template` / `attribute` / `event` 三个槽位同值）或对象 `PawoverESLintVueNamingOptions` `{ template?, attribute?, event? }`（各槽位独立设置；未传字段不产生覆写、保持规则映射默认值，不等价 `"off"`；`{}` 合法且不产生覆写）。三个槽位分别对应 `vue/component-name-in-template-casing`（`template`）、`vue/attribute-hyphenation`（`attribute`）与 `vue/v-on-event-hyphenation`（`event`）。旧扁平字段 `templateNaming` / `attributeNaming` / `eventNaming` 已移除且无别名，迁移到 `naming.template` / `naming.attribute` / `naming.event`；旧配置混用字符串 `naming` 与扁平单项时，需把字符串效果展开到其余两键，否则未传键回到默认值。优先级链（最高优先）：`vueTemplate.overrides` > `vue.overrides` 模板键 > `naming` 快捷项（字符串或对象字段）> 规则映射默认值；不存在旧扁平单项混用优先级。
+
+`naming` 取值为 `"off"`（小写精确匹配、区分大小写）时，在装配阶段编译为对应模板规则的严重级别数值 `0`（不带规则选项），覆盖规则映射默认值，不是省略或回退默认值，不走 `toHyphenationOption` 风格转换；字符串 `"off"` 关闭三条命名规则，对象槽位 `"off"` 只关闭对应规则。`"off"` 不是硬禁用，可被 `vueTemplate.overrides` / `vue.overrides` 模板键覆盖恢复。命名快捷项依赖模板规则层：`vueTemplate: false`、`vueTemplate: { rules: false }`、`vue.parser: false` 下无落点；`vue: { rules: false, naming: ... }` 中 `rules: false` 仅跳过 script 规则层，模板层仍生成并应用命名设置；`vue: false, vueTemplate: true` 不读取 `vue` 的命名快捷项。`stylistic.quotes` / `semi` 不提供 `off`。
+
+**显式不联动清单**：`semi: false` 只改 `stylistic/semi` 与 `stylistic/member-delimiter-style`；`stylistic/semi-spacing`、`semi-style`、`no-extra-semi`、`quote-props` 保持预设默认；`vue/html-quotes`（HTML 属性引号恒为 double）不与 `stylistic.quotes` 联动，但归 `vueTemplate.stylistic` 管理。`quotes` 不注入 `allowTemplateLiterals`。
 
 _Avoid_: 风格预设（那是外部包的做法，本包在装配阶段直接编译为规则）
 

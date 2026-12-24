@@ -26,7 +26,7 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | `utils`         | core      | `@pawover/kit-utils`        | `ArrayUtil`, `StringUtil`, `ObjectUtil`, `TreeUtil`, `TypeUtil`, `ValidateUtil`, specialized classes                                                                                                                 | 10            |
 | `react-hooks`   | framework | `@pawover/kit-hooks`        | `useMount`, `useUnmount`, `useLatest`, `useResponsive`, `useTitle`                                                                                                                                                   | 4             |
 | `alova-hooks`   | framework | `@pawover/kit-hooks`        | React `/alova-react` and Vue `/alova-vue` hooks, built-in request generations, explicit sharing, `track` / `ctx`, forked generation-aware pagination, `/alova-generation` primitives and the `/alova-generation/vue` helper, options timing, no `abortLast` | 9             |
-| `eslint-preset` | core      | `@pawover/kit-eslint-rules` | Factory, group options, `rules: false` switches, Vue parser switch, group/layer overrides, React Compiler switch, globs, style quick switches (`resolveStylisticShortcuts` / `resolveVueNamingShortcuts` / `mergeGroupOverrides` in `src/config.ts`) | 7             |
+| `eslint-preset` | core      | `@pawover/kit-eslint-rules` | Factory, group options, `rules: false` switches, Vue parser switch, group/layer overrides, React Compiler switch, globs, style quick switches (`resolveStylisticShortcuts` / `resolveVueNamingShortcuts` / `resolveVueTemplateStylisticShortcuts` / `mergeGroupOverrides` in `src/config.ts`): Vue `naming` string or `{ template, attribute, event }` object with `"off"` (flat fields removed), `vueTemplate.stylistic` 19 template layout rules | 9             |
 | `zod-schemas`   | core      | `@pawover/kit-zod`          | Ids, scalar schemas, safe-int `int*` schemas, nullable variants, object records                                                                                                                                        | 4             |
 
 ## Failure mode inventory
@@ -38,7 +38,7 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | `utils`         | 10    | `merge` matcher append assumption; rejected tree parent; `map` / `filter` result treated as a required tree; `find` mutation; `isChineseID` checksum assumption; `MathUtil` subpath; static class instantiation; `MathUtil.toBignumber` treated as strict  |
 | `react-hooks`   | 4     | Async `useMount` cleanup; SSR `useResponsive`; `useLatest` re-render assumption; multiple `useTitle` instances                                               |
 | `alova-hooks`   | 9     | Assuming default sharing; nesting inheriting a generation; calling `send` inside `track`; treating `ctx` as a transaction; expecting the raw `send` response or exposure callbacks; using `/alova-react` in Vue / Svelte / Solid; importing the internal middleware helper; passing `abortLast`; replacing Vue options per render |
-| `eslint-preset` | 7     | JavaScript rules default off; `rules: false` does not remove parsers; factory `ignores`/`renamePlugins`; manual upstream plugins; React type-aware without TypeScript; quick switch precedence vs `overrides` |
+| `eslint-preset` | 9     | JavaScript rules default off; `rules: false` does not remove parsers; factory `ignores`/`renamePlugins`; manual upstream plugins; React type-aware without TypeScript; quick switch precedence vs `overrides`; Vue naming `"off"` needs the template layer and is not a hard disable; removed flat Vue naming fields; `vueTemplate.stylistic: false` scope and template-layer boundary |
 | `zod-schemas`   | 4     | `AllowEmpty` naming; `id` domain; `empty` meaning; safe-int bound (`int*`)                                                                                   |
 
 ## Tensions and cross-references
@@ -517,4 +517,55 @@ The skills reuse the repository's existing tests rather than duplicating them:
 - Checks: `pnpm test`, `pnpm test:types`, `pnpm check:types`, `pnpm build`;
   mutations (`value is number` → `boolean`, dropping the `enumeration === null`
   guard) turned the type tests / unit tests red and green on revert;
+  `pnpm check:skills` after recording.
+
+### 2026-12-24 — Vue naming shortcut `"off"` (T1, Spec `.scratch/eslint-vue-naming-off/spec.md`)
+
+- Scope: `PawoverESLintVueNamingCasing` gains `"off"` (type alias, same
+  four option fields, no new exports); `resolveVueNamingShortcuts` emits rule
+  severity `0` with no options for `"off"` and keeps hyphenation mapping only
+  for the three style values. Default assembly (`vue: true` and omitted
+  shortcuts) is unchanged.
+- Guidance: `packages/eslint-rules/skills/eslint-preset/SKILL.md` covers the
+  `"off"` value, `0` compilation, precedence, non-hard-disable behavior, and
+  template-layer boundary; `references/options.md` updates the option shapes,
+  layer table, Vue quick-switch section, and common option mistakes.
+  `domain_map.yaml` adds the new coverage items and a failure mode for
+  expecting `"off"` without the template layer or as a hard disable.
+- Source evidence: `packages/eslint-rules/src/config.ts`,
+  `test/unit/eslint-rules/eslintRules.test.ts`,
+  `test/types/eslint-rules/eslintRulesApi.test.type.ts`,
+  `.changeset/eslint-rules-vue-naming-off.md`.
+- Checks: `pnpm exec vitest run test/unit/eslint-rules/eslintRules.test.ts`,
+  `pnpm test:types`, `pnpm check:types`, `pnpm check:types:packages`,
+  `pnpm check:changesets`, read-only ESLint on the changed files, and
+  `pnpm check:skills` after recording; mutation check on the `"off"` branch.
+
+### 2026-12-24 — Vue naming B1 object + `vueTemplate.stylistic` (裁定 0002, T1 rework)
+
+- Scope: `PawoverESLintVueOptions.naming` becomes
+  `PawoverESLintVueNamingCasing | PawoverESLintVueNamingOptions`
+  (`{ template?, attribute?, event? }`); the old flat fields `templateNaming` /
+  `attributeNaming` / `eventNaming` are removed with no alias. String `naming`
+  sets all three slots, object fields are independent, omitted fields produce
+  no override, and `"off"` still compiles to rule severity `0` with no options.
+  `PawoverESLintVueTemplateOptions` is a new exported interface extending the
+  override options with `stylistic?: boolean` (default `true`); `false` compiles
+  the 19 template-layer `meta.type === "layout"` rules to `0` (15 enabled + 4
+  already `0`), overridable via `vueTemplate.overrides` or `vue.overrides`
+  template keys. Both new types are exported from `src/index.ts`.
+- Guidance: `packages/eslint-rules/skills/eslint-preset/SKILL.md` and
+  `references/options.md` document the string/object naming API, migration
+  from the removed flat fields, `"off"` semantics, precedence, `vueTemplate`
+  options and `stylistic` scope/boundaries. `domain_map.yaml` updates the
+  eslint-preset coverage/tasks and adds two failure modes (removed flat fields;
+  `vueTemplate.stylistic` scope/boundary), bringing the count to 9.
+- Source evidence: `packages/eslint-rules/src/config.ts`,
+  `packages/eslint-rules/src/index.ts`,
+  `test/unit/eslint-rules/eslintRules.test.ts`,
+  `test/types/eslint-rules/eslintRulesApi.test.type.ts`,
+  `.changeset/eslint-rules-vue-naming-off.md`.
+- Checks: `pnpm exec vitest run test/unit/eslint-rules/eslintRules.test.ts`,
+  `pnpm test:types`, `pnpm check:types`, `pnpm check:types:packages`,
+  `pnpm check:changesets`, read-only ESLint on the changed files, and
   `pnpm check:skills` after recording.

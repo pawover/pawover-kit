@@ -516,7 +516,10 @@ skills:
       - "Vue parser switch"
       - "Glob constants"
       - "Composer operations"
-      - "Style quick switches (stylistic quotes/semi, vue naming/templateNaming/attributeNaming/eventNaming)"
+      - "Style quick switches (stylistic quotes/semi, vue naming string or { template, attribute, event } object with off, vueTemplate stylistic)"
+      - "Vue naming object per-slot semantics, omitted-field defaults, and removed flat fields (templateNaming/attributeNaming/eventNaming)"
+      - "Vue naming off semantics (rule severity 0 with no options, template-layer only, overridable by overrides)"
+      - "Vue template layout switch (vueTemplate.stylistic: false, 19 template meta.type layout rules, template-layer only)"
       - "extraFileExtensions case-sensitive de-duplication"
     tasks:
       - "Create an ESLint flat config for TypeScript and React"
@@ -524,6 +527,7 @@ skills:
       - "Override rules per group or per layer"
       - "Configure React Compiler and Vue linting"
       - "Apply stylistic or vue naming shortcuts with the documented precedence"
+      - "Configure Vue naming per slot and turn off Vue template layout rules"
     failure_modes:
       - mistake: "Expect JavaScript rules without enabling javascript"
         mechanism: "javascript rules are opt-in; only the parser layer exists by default."
@@ -584,6 +588,38 @@ skills:
           pawoverESLint({ stylistic: { quotes: "single" } });
           // or, to override, drop the shortcut and drive the rule from overrides
         source: "packages/eslint-rules/src/config.ts (resolveStylisticShortcuts, resolveVueNamingShortcuts, mergeGroupOverrides)"
+        priority: MEDIUM
+        status: active
+        skills: [eslint-preset]
+      - mistake: "Expect vue naming off to work without the template layer or act as a hard disable"
+        mechanism: "The Vue naming shortcut (string or object field) compiles only in pawover/vue/template-rules; off emits rule severity 0 without options to overwrite the rule map default, so vueTemplate: false / vueTemplate.rules: false / vue.parser: false leave it with no target, while vue.overrides template keys and vueTemplate.overrides can still win and re-enable the rule."
+        wrong_pattern: |
+          pawoverESLint({ vue: { naming: "off" }, vueTemplate: false }); // expecting naming rules off
+        correct_pattern: |
+          pawoverESLint({ vue: { naming: "off" } }); // template layer follows vue; all three rules are 0
+        source: "packages/eslint-rules/src/config.ts (resolveVueNamingShortcuts)"
+        priority: MEDIUM
+        status: active
+        skills: [eslint-preset]
+      - mistake: "Use the removed flat Vue naming fields templateNaming / attributeNaming / eventNaming"
+        mechanism: "The flat per-slot fields were removed in favour of naming.{template,attribute,event}; TypeScript rejects them and JavaScript configs silently ignore them, so the naming override never applies."
+        wrong_pattern: |
+          pawoverESLint({ vue: { naming: "kebab-case", attributeNaming: "off" } });
+        correct_pattern: |
+          pawoverESLint({
+            vue: { naming: { template: "kebab-case", attribute: "off", event: "kebab-case" } },
+          });
+        source: "packages/eslint-rules/src/config.ts (PawoverESLintVueOptions.naming)"
+        priority: HIGH
+        status: active
+        skills: [eslint-preset]
+      - mistake: "Expect vueTemplate.stylistic: false to disable script layout rules or work without the template layer"
+        mechanism: "vueTemplate.stylistic only emits 0 for the 19 template-layer meta.type layout rules; it needs the template layer (vueTemplate: false, vueTemplate: rules false, or vue.parser: false have no target), does not touch naming/suggestion/script layout rules or the top-level stylistic group, and can be overridden by vueTemplate.overrides or vue.overrides template keys. vue: { stylistic: false } is a type error."
+        wrong_pattern: |
+          pawoverESLint({ vue: { stylistic: false } });
+        correct_pattern: |
+          pawoverESLint({ vueTemplate: { stylistic: false } });
+        source: "packages/eslint-rules/src/config.ts (resolveVueTemplateStylisticShortcuts)"
         priority: MEDIUM
         status: active
         skills: [eslint-preset]

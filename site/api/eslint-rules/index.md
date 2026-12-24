@@ -12,7 +12,9 @@
 - [PawoverESLintRulesOverrideOptions](interfaces/PawoverESLintRulesOverrideOptions.md)
 - [PawoverESLintStylisticOptions](interfaces/PawoverESLintStylisticOptions.md)
 - [PawoverESLintTypeScriptOptions](interfaces/PawoverESLintTypeScriptOptions.md)
+- [PawoverESLintVueNamingOptions](interfaces/PawoverESLintVueNamingOptions.md)
 - [PawoverESLintVueOptions](interfaces/PawoverESLintVueOptions.md)
+- [PawoverESLintVueTemplateOptions](interfaces/PawoverESLintVueTemplateOptions.md)
 
 ## Type Aliases
 

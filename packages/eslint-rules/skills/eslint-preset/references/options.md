@@ -26,8 +26,8 @@ The factory emits layers in this order when the corresponding group is enabled:
 | `pawover/react/type-aware`             | React type-aware rules and `react.overridesTypeAware`.                                                                                                                                                                                |
 | `pawover/vue/setup`                    | Registers the `vue` plugin; exists only when the Vue parser is enabled.                                                                                                                                                              |
 | `pawover/vue/parser`                   | `vue-eslint-parser` with the `vue/vue` processor (consumes `vue/comment-directive` `clear` messages; without it each `clear` surfaces as an error), optionally delegating `<script>` to the TypeScript parser; skipped when `vue.parser: false`. |
-| `pawover/vue/rules`                    | Vue script rule map and `vue.overrides`; omitted when `vue.rules: false`. Style shortcut keys (`naming` / `templateNaming` / `attributeNaming` / `eventNaming`) compile into rule overrides between the rule map default and `overrides`; they need the template layer, so `vueTemplate: false` produces none. |
-| `pawover/vue/template-rules`           | Vue template rule map and `vueTemplate.overrides` (not filtered by rule ownership; pass template rules only). The layer exists only when `vueTemplate` is enabled, its `rules` is not `false`, and the Vue parser is enabled.        |
+| `pawover/vue/rules`                    | Vue script rule map and `vue.overrides` script keys; omitted when `vue.rules: false`. Naming shortcuts are compiled into `pawover/vue/template-rules`, not this layer; they need the template layer, so `vueTemplate: false` produces none. |
+| `pawover/vue/template-rules`           | Vue template rule map, compiled `naming` shortcut (string or `{ template?, attribute?, event? }`, including `"off"` → `0`), `vueTemplate.stylistic: false` (19 layout rules → `0`), `vue.overrides` template keys, and `vueTemplate.overrides` (not filtered by rule ownership; pass template rules only). The layer exists only when `vueTemplate` is enabled, its `rules` is not `false`, and the Vue parser is enabled. |
 
 Group names in layer names use kebab-case: `importSort` becomes
 `import-sort`. Every `rules` / `type-aware` layer is skipped when that group's
@@ -65,12 +65,16 @@ const options: PawoverESLintOptions = {
   vue: {
     rules: true,
     parser: true,
-    naming: "kebab-case",
-    templateNaming: "PascalCase",
+    naming: {
+      template: "PascalCase",
+      attribute: "off",
+      event: "kebab-case",
+    },
     overrides: { "vue/multi-word-component-names": "off" },
   },
   vueTemplate: {
     rules: true,
+    stylistic: false,
     overrides: { "vue/html-self-closing": "error" },
   },
 };
@@ -85,9 +89,9 @@ generation time. `vueTemplate` follows `vue` when omitted;
 
 ## Style quick switches
 
-`stylistic` and `vue` options accept shortcut keys that compile into rule
-overrides at assembly time. The precedence is
-`overrides` > per-item shortcut > group shortcut > rule map default.
+`stylistic`, `vue`, and `vueTemplate` options accept shortcut keys that compile
+into rule overrides at assembly time. The precedence is `overrides` > per-item /
+layer shortcut > group shortcut > rule map default (see Vue details below).
 
 **`PawoverESLintStylisticOptions`**:
 
@@ -106,11 +110,58 @@ switch).
 
 **`PawoverESLintVueOptions`**:
 
-- `naming?: "PascalCase" | "camelCase" | "kebab-case"` — one-shot setter for
-  `vue/component-name-in-template-casing`, `vue/attribute-hyphenation`, and
-  `vue/v-on-event-hyphenation`.
-- `templateNaming?` / `attributeNaming?` / `eventNaming?` — per-item
-  overrides; each takes precedence over `naming` for its own rule.
+- `naming?: PawoverESLintVueNamingCasing | PawoverESLintVueNamingOptions` —
+  either a `"PascalCase" | "camelCase" | "kebab-case" | "off"` string (all three
+  slots same value) or an object `{ template?, attribute?, event? }` with each
+  value from the same four-value union.
+  - `template` → `vue/component-name-in-template-casing`
+  - `attribute` → `vue/attribute-hyphenation`
+  - `event` → `vue/v-on-event-hyphenation`
+- `templateNaming` / `attributeNaming` / `eventNaming` were **removed** with no
+  alias. Migrate to `naming.template` / `naming.attribute` / `naming.event`;
+  when an old config mixed string `naming` with a flat field, expand the string
+  into the other two object slots (omitted fields fall back to rule map
+  defaults, e.g. `"never"` for attribute/event).
+
+Vue naming object and `"off"` semantics:
+
+- Omitted fields in a `naming` object produce **no override** — the rule map
+  default stays; they do not mean `"off"`. `{}` is valid and adds nothing.
+- Lowercase exact value `"off"` (case-sensitive; `"OFF"` / `"Off"` are invalid
+  and rejected by TypeScript).
+- Compiles to rule severity `0` with no rule options, overwriting the preset
+  rule map default — it is not the same as omitting the key or passing
+  `undefined`.
+- Disables only the matching rule(s): string `naming` affects all three; object
+  `template` / `attribute` / `event` each affect only their own rule. Other Vue
+  rules, the parser, and the processor are unaffected.
+- Priority: `vueTemplate.overrides` > `vue.overrides` (template keys) >
+  `naming` shortcut (string or object field) > rule map default. `"off"` is not
+  a hard disable; `vue.overrides` template keys and `vueTemplate.overrides` can
+  re-enable the rule.
+- Boundary: naming shortcuts only compile into `pawover/vue/template-rules`.
+  With `vueTemplate: false`, `vueTemplate: { rules: false }`, or
+  `vue.parser: false`, they have no effect. `vue: { rules: false, naming: "off" }`
+  only skips the script layer; the template layer still exists with all three
+  rules set to `0`. `vue: false, vueTemplate: true` does not read `vue` naming.
+
+**`PawoverESLintVueTemplateOptions`**:
+
+- Extends `{ rules?, overrides? }` with `stylistic?: boolean` (default `true`).
+- Omitting `stylistic` or passing `true` adds no overrides — the template
+  layer equals the rule map defaults.
+- `stylistic: false` sets all 19 template-layer `meta.type === "layout"` rules
+  to severity `0` with no options (15 enabled become `0`, 4 that are already
+  `0` stay `0`). It does not touch naming rules, `suggestion` rules, the 28
+  script-layer layout rules, or the top-level `stylistic` group.
+- Priority: `vueTemplate.overrides` > `vue.overrides` template keys >
+  `vueTemplate.stylistic` > rule map default, so either override map can
+  re-enable a single layout rule.
+- Boundary: `stylistic` belongs on `vueTemplate` (`vue: { stylistic: false }` is
+  a type error). `vueTemplate: false`, `vueTemplate: { rules: false }`, or
+  `vue.parser: false` leave no template layer, so `stylistic: false` has no
+  effect. `vue: false, vueTemplate: { stylistic: false }` does work because the
+  option belongs to `vueTemplate`.
 
 Both shortcut sets remain fully compatible with the existing `{ overrides }`
 shape.
@@ -180,5 +231,13 @@ composer.
   distinct entries — normalize casing yourself before passing the array.
 - `ignores` and `renamePlugins` are composer concerns, not factory options.
 - `react.compiler` accepts `true`, `false`, `"recommended"`, or `"latest"`.
+- The flat Vue naming fields `templateNaming` / `attributeNaming` /
+  `eventNaming` are removed; use `naming.template` / `naming.attribute` /
+  `naming.event` instead.
+- Vue naming `"off"` and `vueTemplate.stylistic: false` only take effect when
+  the template layer exists; both are overridable by `vue.overrides` (template
+  keys) and `vueTemplate.overrides`.
+- `vueTemplate.stylistic: false` covers only the 19 template `meta.type === "layout"`
+  rules; put `stylistic` on `vueTemplate`, not on `vue`.
 - A custom plugin layer must register the plugin before using its rules; the
   preset's setup layers only cover the preset's own plugins.

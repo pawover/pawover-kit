@@ -3,11 +3,11 @@
   "baseline": "948686cbd56793d76e9585d18b4c63fe33073070",
   "items": {
     "skill:packages/eslint-rules/skills/eslint-preset/SKILL.md": {
-      "fingerprint": "bec092a8215f641b1fa073321ff34c8a10530930570107ea5e9ee0a5563b543d",
+      "fingerprint": "3279973f3090f824cac5286ba678a6c6053e63ed8393e478ac5ac240af8e899c",
       "snapshot": {
-        "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
-        "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
-        "packages/eslint-rules/src/config.ts": "4ed0be65f1588bca39dcdbafed5b9ba986d0ffb5aa74d1c721b8da0746f6d2aa",
+        "packages/eslint-rules/skills/eslint-preset/SKILL.md": "8055722f384040eb8e9a13332d90e3aaaf01850e3f508fc5ea61c969ced127a7",
+        "packages/eslint-rules/skills/eslint-preset/references/options.md": "7ab93983d668b009be3c8326bf74c0a6d49f2dde2861c6514103718a2e58a718",
+        "packages/eslint-rules/src/config.ts": "d1659e878d8ee19951d93daaa8f2375306b93ad7f9fe7b06f2499cb5e932f764",
         "packages/eslint-rules/src/core.javascript.ts": "526b39dede35f86baef6b460fd43533c14f73f8e1b88ab2fa18a32990fb3d51e",
         "packages/eslint-rules/src/core.react.ts": "76dcb3c3311553a0e48007e63a97d7558b6abe3283cea1c3098e7108de117708",
         "packages/eslint-rules/src/core.stylistic.ts": "9593096399b8e4eae291b2084d3fccf8d0c7ead27e9c434c440b68cd2f78455f",
@@ -15,14 +15,16 @@
         "packages/eslint-rules/src/core.vue.ts": "43193c79032dd441b4726c2ceb403e28689885b5a7c2c706ea27945443c0e6a2",
         "packages/eslint-rules/src/globExclude.ts": "0eff3dbdcc50a1b0b5f6f4d31de728c11e8bca8d5bedcc3710562d2547db4ef1",
         "packages/eslint-rules/src/globs.ts": "d200bf2c02c3238fd9989d5762ae0cab8ed44bc98c1dab1524cfb1dc60f05425",
-        "packages/eslint-rules/src/index.ts": "37eb587cdab247b64f5c22fd539a23baf395f1c8550cd59318528e164cddce36",
+        "packages/eslint-rules/src/index.ts": "8bfcf4f948b578a080f2299cbbe17f4da703292ec147a49be7139e7961e02041",
         "packages/eslint-rules/src/reactCompiler.ts": "038a11c0b137fe5d8ba36ab51d12f1324fae6beb7ac2efd4fbc9fe614779e2a1"
       },
-      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
-      "outcome": "no-change",
-      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "R-04 fix: the Vue naming section now states that the string form and all three object fields (template, attribute, event) accept \"off\" (no old four-slot wording), consistent with the B1 object naming API and removed flat fields; all other guidance is unchanged and accurate.",
       "evidence": [
-        "Changed: packages/eslint-rules/src/config.ts, packages/eslint-rules/src/core.javascript.ts, packages/eslint-rules/src/core.react.ts, packages/eslint-rules/src/core.stylistic.ts, packages/eslint-rules/src/core.typescript.ts, packages/eslint-rules/src/core.vue.ts, packages/eslint-rules/src/globExclude.ts, packages/eslint-rules/src/globs.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
+        "packages/eslint-rules/skills/eslint-preset/SKILL.md:198-223 (R-04 wording fixed at 211-215)",
+        "packages/eslint-rules/src/config.ts (B1 naming API and off behavior unchanged)",
+        "pnpm exec intent maintainer validate packages/eslint-rules/skills/eslint-preset: Validated 1 skill file - all passed"
       ]
     },
     "skill:packages/hooks/skills/alova-hooks/SKILL.md": {
@@ -161,17 +163,17 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "0f6abfaae6f737019ef07fb071b115dc485658b09ebe5c27bd85644200e24328",
+      "fingerprint": "d377d83842dfa35eb3d780fbee72dd7d4fe06fae41852feab3c1422319a445fa",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "b7ccd344119ace23ac4cd6298754f6837dcc457acbfd7ba333879068506ced92",
-        "_artifacts/skill_spec.md": "499bee20468db6c80f13562583af576b4e9eae880b70abd4336b461d1274a11b",
-        "_artifacts/skill_tree.yaml": "7e44144f9bd57a5822a4f6c37b5334beeee436929b879cc0bb79429e87ec7c3e",
+        "_artifacts/domain_map.yaml": "f07941a0b160da556ee054a648e9dcf413d00bc81b7d85913c11c593fdb7c703",
+        "_artifacts/skill_spec.md": "d58a4f9255994ff381bcd14ba35db80ac79f5e26e0b3b419ad7193a86b8a3f93",
+        "_artifacts/skill_tree.yaml": "ae5580194302e1f9fb9de0e86b22ef462c7ca2680193c6f452fdffab8f4801cd",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
         "package.json": "38a061e1e46f543ce4b89b64af290ba435ea7454901eca32381bd6b978fbfb25",
-        "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
-        "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
-        "packages/eslint-rules/src/config.ts": "4ed0be65f1588bca39dcdbafed5b9ba986d0ffb5aa74d1c721b8da0746f6d2aa",
+        "packages/eslint-rules/skills/eslint-preset/SKILL.md": "8055722f384040eb8e9a13332d90e3aaaf01850e3f508fc5ea61c969ced127a7",
+        "packages/eslint-rules/skills/eslint-preset/references/options.md": "7ab93983d668b009be3c8326bf74c0a6d49f2dde2861c6514103718a2e58a718",
+        "packages/eslint-rules/src/config.ts": "d1659e878d8ee19951d93daaa8f2375306b93ad7f9fe7b06f2499cb5e932f764",
         "packages/eslint-rules/src/core.javascript.ts": "526b39dede35f86baef6b460fd43533c14f73f8e1b88ab2fa18a32990fb3d51e",
         "packages/eslint-rules/src/core.react.ts": "76dcb3c3311553a0e48007e63a97d7558b6abe3283cea1c3098e7108de117708",
         "packages/eslint-rules/src/core.stylistic.ts": "9593096399b8e4eae291b2084d3fccf8d0c7ead27e9c434c440b68cd2f78455f",
@@ -179,7 +181,7 @@
         "packages/eslint-rules/src/core.vue.ts": "43193c79032dd441b4726c2ceb403e28689885b5a7c2c706ea27945443c0e6a2",
         "packages/eslint-rules/src/globExclude.ts": "0eff3dbdcc50a1b0b5f6f4d31de728c11e8bca8d5bedcc3710562d2547db4ef1",
         "packages/eslint-rules/src/globs.ts": "d200bf2c02c3238fd9989d5762ae0cab8ed44bc98c1dab1524cfb1dc60f05425",
-        "packages/eslint-rules/src/index.ts": "37eb587cdab247b64f5c22fd539a23baf395f1c8550cd59318528e164cddce36",
+        "packages/eslint-rules/src/index.ts": "8bfcf4f948b578a080f2299cbbe17f4da703292ec147a49be7139e7961e02041",
         "packages/eslint-rules/src/reactCompiler.ts": "038a11c0b137fe5d8ba36ab51d12f1324fae6beb7ac2efd4fbc9fe614779e2a1",
         "packages/hooks/skills/alova-hooks/SKILL.md": "db85209e8c0e815792366865b6f5bc8b29f97b67dd51781f19435c96af23202f",
         "packages/hooks/skills/react-hooks/SKILL.md": "a76e75cd4bf04823d15100e3d66ac3e02fed90ba8e8e414f327c6d6ee465716c",
@@ -238,11 +240,14 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "a75f8dc49bb74785ed3b84e203b3365608c0d29b",
-      "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "R-05 fix: eslint-preset failure-mode counts corrected from 10 to 9 in the skill inventory, failure-mode inventory, and the B1 batch history entry to match domain_map.yaml's 9 active failure modes; all other planning records remain accurate for the final workspace.",
       "evidence": [
-        "Changed: package.json at a75f8dc49bb74785ed3b84e203b3365608c0d29b"
+        "_artifacts/skill_spec.md:29,41,561-562 (eslint-preset count 9)",
+        "_artifacts/domain_map.yaml eslint-preset failure_modes counted = 9 (6 original + naming off + removed flat fields + vueTemplate.stylistic)",
+        "packages/eslint-rules/skills/eslint-preset/SKILL.md updated for R-04; planning docs reconciled",
+        "pnpm check:skills after recording"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -522,63 +527,73 @@
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_EXCLUDE.md": {
-      "fingerprint": "649abbad5c346fb66d1ea86c2ac5a3234fd19d526eb872203654e4da4a0f3aff",
+      "fingerprint": "d6c91f92aa8a1eab1adeb04ec94d2a86bd527636394873d1197f4fa0f6270b95",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_EXCLUDE.md": "83d4220570383b1fa1c2a507e487aee5807e9793160373804819b7b3c19b55eb"
+        "site/api/eslint-rules/variables/GLOB_EXCLUDE.md": "d807f2e92b1ceb3f25ea15b5b14513c689039739475174f6e08ca2fbe3876f9d"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_EXCLUDE.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/variables/GLOB_EXCLUDE.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_JSX.md": {
-      "fingerprint": "bd1d4af9b323b4b824943b4fefb4eba86fdc908790daea91000992db4b089b98",
+      "fingerprint": "4269971648013f0c7f34f43fca648d3427fe13a53d537b7ec02da65397a44edc",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_JSX.md": "21248e6e6f3f2e00aa6cb5d904323b1a49b8849083917d6aeb7316b04dc11f6c"
+        "site/api/eslint-rules/variables/GLOB_JSX.md": "c20aed1350f950b1659b60f66b6e0310c39a1bad469ee60b972b3dd7996bc9ad"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_JSX.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/variables/GLOB_JSX.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_SOURCE.md": {
-      "fingerprint": "b2d11b2aefb4a6c1d5b56f8689aef614de8138e4833c93d0c8c503e48a720e06",
+      "fingerprint": "5534820fa3709678c4505d004fb606dbe1575da762f6c1be2043183e11646b8a",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_SOURCE.md": "e783a26dcb5593fc3d6a43f15346ce18ddf60edee1a240f4c41bb34ed0f9a19b"
+        "site/api/eslint-rules/variables/GLOB_SOURCE.md": "4d9d26ff42fb76da4d2e55ad197b989971a6c1c30c577692f84753af4975cf51"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_SOURCE.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/variables/GLOB_SOURCE.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md": {
-      "fingerprint": "0d4ba8201bc91d1f28b82b1d60989632297a57da080ab06502fe751a4c5f4056",
+      "fingerprint": "0d889cb908bbfe13986ae2c13387bb3d1ac1f72e4c610030bdef242c8ca4fef9",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md": "30e1fc841de63d58116acbfa5a732c6b2a6b078c3f6a2628af49fcab0c47b576"
+        "site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md": "e0df3d82240c5f20901df5e1dc69ecd2f0f5e0183aa240846a53c5d878dd3369"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_VUE.md": {
-      "fingerprint": "98bc589638d5e022bb85c7d7ca205dba4bb45af913794e86b59bb30c3f27b6bb",
+      "fingerprint": "09c408e4ff613279341452cc76f4488382a282f49cd98bb024d39bc25ce30bd0",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_VUE.md": "2482680a0b2e813b0a50320e7124c56e813fa68e85013b1bdf0d8bc80ecb980b"
+        "site/api/eslint-rules/variables/GLOB_VUE.md": "8ba0cd018304f500b4f88c9db7941fee389685fb18e08fe319772b5ff4e1dd1f"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_VUE.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/variables/GLOB_VUE.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/hooks/alova/functions/useAlovaPagination.md": {
@@ -1688,15 +1703,16 @@
       ]
     },
     "source:test/unit/eslint-rules/eslintRules.test.ts": {
-      "fingerprint": "c8612c55a9af8ecfed955254d4c522a0b713ffdb8d0f018cb382eed144ce795f",
+      "fingerprint": "6b83ff1fc66dc07f7a9ad22dad53349fff7c1fc2b1fbfeeef13c411458308599",
       "snapshot": {
-        "test/unit/eslint-rules/eslintRules.test.ts": "cc4b5a2efc479161b7be1c6b5fe748f68bbc403216c126d9960357ac8a3f4273"
+        "test/unit/eslint-rules/eslintRules.test.ts": "8c1d7df56131c48ecee9df28cea0c417face21461d69a04ddf7f36688556d105"
       },
-      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
       "outcome": "no-change",
-      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
+      "reason": "Restored the template-layer layout classification guard to full-set equality against the 19-rule list and added a brief comment explaining base-rule meta lookup; test expectations and behavior coverage are otherwise unchanged, so no separate guidance change is needed.",
       "evidence": [
-        "Changed: test/unit/eslint-rules/eslintRules.test.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
+        "test/unit/eslint-rules/eslintRules.test.ts (classification guard full-set equality; 124 tests)",
+        "pnpm exec vitest run test/unit/eslint-rules/eslintRules.test.ts: 124 passed; mutation removing vue/html-quotes from VUE_TEMPLATE_LAYOUT_RULE_IDS turned 6 tests red and green on revert"
       ]
     },
     "source:.changeset/bump-eslint-plugins.md": {
@@ -1724,15 +1740,17 @@
       ]
     },
     "source:packages/eslint-rules/CONTEXT.md": {
-      "fingerprint": "67c61c5833c6e27196d8c1fc948f8bff89a4a5a56943557b513a51c090ff7013",
+      "fingerprint": "77f41e896ecb144b716452d444391a08ff1ba709b928aded62bdd4d2489666b9",
       "snapshot": {
-        "packages/eslint-rules/CONTEXT.md": "08a31e25d965a89698d6ef94dbb0193f7a1af4b7e1ca4392a0a66c3a469a6a51"
+        "packages/eslint-rules/CONTEXT.md": "77a9bb57ce8b8b7a047b22ea0bc82c70656ee3eddc1d4440c65467b040eda12f"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
-      "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "按裁定 0002 重写领域文档：风格快捷开关改为 naming 单字段（字符串三槽同值或 PawoverESLintVueNamingOptions 对象 template/attribute/event，未传键不覆写），写明旧扁平字段 templateNaming/attributeNaming/eventNaming 已移除及迁移方式；补 off 小写精确匹配、编译为 0 且不带选项、可被 overrides 覆盖、模板层边界；模板规则层补 vueTemplate.stylistic（默认 true，false 关闭 19 条模板 layout 规则，附 19 条清单、优先级与边界）；显式不联动保留 vue/html-quotes 不与 stylistic.quotes 联动但归 vueTemplate.stylistic 管理。",
       "evidence": [
-        "Changed: packages/eslint-rules/CONTEXT.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "packages/eslint-rules/CONTEXT.md:64（模板规则层 stylistic 与 19 条清单）、94-100（风格快捷开关与显式不联动）",
+        ".scratch/eslint-vue-naming-off/spec.md §4.1-4.6、§6",
+        "人工核对三处手写文档与生成页同口径，无新增同义词"
       ]
     },
     "source:pnpm-workspace.yaml": {
@@ -1749,15 +1767,16 @@
       ]
     },
     "source:site/api/eslint-rules/index.md": {
-      "fingerprint": "9619c71186abba8a9610f6b55e1841dcdc54ff9f4225c480ed992c597e1682f5",
+      "fingerprint": "e78a3cf455e362952ef4187fc0a34bb060813154cc42e1022525cf21780591ab",
       "snapshot": {
-        "site/api/eslint-rules/index.md": "0826fece539758f259a65a523c944bffec697eddd31ab88b97c5256246957e28"
+        "site/api/eslint-rules/index.md": "433470b29ed039a85b54f5ee5514532c22397b3a63e73dea501a18c7cc1c60f1"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
-      "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "重生成 API 索引：新增 PawoverESLintVueNamingOptions 与 PawoverESLintVueTemplateOptions 两个接口的目录链接。",
       "evidence": [
-        "Changed: site/api/eslint-rules/index.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "site/api/eslint-rules/index.md:15,17（新增两条接口链接）",
+        "packages/eslint-rules/src/index.ts:15-21（新增类型导出）"
       ]
     },
     "source:site/api/eslint-rules/interfaces/StylisticOptions.md": {
@@ -1809,15 +1828,17 @@
       ]
     },
     "source:site/examples/eslint-config.md": {
-      "fingerprint": "1c8f5803ffc702bf1d9793f07c8cbc001e8fb5e6a2b6ca64852b7cda538ac658",
+      "fingerprint": "a78f8837cd712fd9e2d5117ccdc02b65c9999ca6d0c4ab207673120e0864f73c",
       "snapshot": {
-        "site/examples/eslint-config.md": "9960f31e81acaf13cb4f03975fb2df4e6f107fa4b3b2cf5efbbaac58f2d55a08"
+        "site/examples/eslint-config.md": "a87bdb486a57534d0eb8d949278fcc4a6f61fd0014a3ec59219d96c5a814b19c"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
-      "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "按裁定 0002 重写站点示例：Vue 项目节补 vueTemplate.stylistic 示例与默认 true/19 条规则/边界；风格快捷开关节改为 naming 字符串或 { template?, attribute?, event? } 对象、旧扁平字段移除与 B1 迁移对照表、off 语义、优先级与模板层边界。",
       "evidence": [
-        "Changed: site/examples/eslint-config.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "site/examples/eslint-config.md:115-127（vueTemplate.stylistic）、178-221（命名与迁移、off、优先级、显式不联动）",
+        ".scratch/eslint-vue-naming-off/spec.md §4.1-4.6、§8",
+        "对照 config.ts 新命名/样式开关实现与 JSDoc"
       ]
     },
     "source:site/guide/introduction.md": {
@@ -2451,15 +2472,16 @@
       ]
     },
     "source:site/api/eslint-rules.md": {
-      "fingerprint": "13e93d3943a2edd2fa414a339209f3b0d61645a5db3b33a53e8e81c4a961a373",
+      "fingerprint": "908916ff7c234f52df7937396248a6b75674a2c4646e1421f7d1f847dedc367a",
       "snapshot": {
-        "site/api/eslint-rules.md": "f2e9f892638522ed7486264d179d7d8ee4d883df92bf21ca973dd5ba660d7a70"
+        "site/api/eslint-rules.md": "f820f2e69df540b0c47a8a630f32e8698c328f68bb9bf467f8091a908ba39bb6"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
-      "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "更新手写 API 概览：类型清单补 PawoverESLintVueNamingOptions / PawoverESLintVueTemplateOptions；新增「Vue 命名与模板样式开关」小节，写明 naming 对象/字符串写法、旧扁平移除迁移表、off 语义、vueTemplate.stylistic 默认 true/19 条规则/边界与优先级。",
       "evidence": [
-        "Changed: site/api/eslint-rules.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "site/api/eslint-rules.md:25（新类型导出）、106-125（Vue 命名与模板样式开关与迁移表）",
+        ".scratch/eslint-vue-naming-off/spec.md §4、§9"
       ]
     },
     "source:test/scripts/globalTypes.ts": {
@@ -2489,15 +2511,16 @@
       ]
     },
     "source:test/types/eslint-rules/eslintRulesApi.test.type.ts": {
-      "fingerprint": "2809702c035d1c12e0d23c3c943ef594c49dc10fb538b862f4c5b02acb9b709e",
+      "fingerprint": "7dbccd9255078e1576d9303fc34537f15400a4170ced9bc1e86d6db10ff1d86f",
       "snapshot": {
-        "test/types/eslint-rules/eslintRulesApi.test.type.ts": "50fcbe54de7e98d3ad2d9388dc060acc8e6b14d26ce85a033a190f92950cbe21"
+        "test/types/eslint-rules/eslintRulesApi.test.type.ts": "27be7d48b1e2024954d730f55ce23a81168124ca5f571915cb374d3c0132c010"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "Type tests cover new naming types, valid string/object calls, removed flat fields and invalid values via reverse assertions, plus vueTemplate.stylistic valid/invalid calls; guidance lives in the eslint-preset skill, not in the test file.",
       "evidence": [
-        "Changed: test/types/eslint-rules/eslintRulesApi.test.type.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "test/types/eslint-rules/eslintRulesApi.test.type.ts",
+        "pnpm test:types passed"
       ]
     },
     "source:vitest.config.ts": {
@@ -3711,219 +3734,251 @@
       ]
     },
     "source:site/api/eslint-rules/functions/pawoverESLint.md": {
-      "fingerprint": "0566070ead26d3681fae71f117ef252723077f76a9bf6b540b440f7487819afe",
+      "fingerprint": "23a12856e6510a77ba429b05ae25f1ac8979517b8e0236e8f292443682483510",
       "snapshot": {
-        "site/api/eslint-rules/functions/pawoverESLint.md": "a972f60803e8465b60c1cc8c4185d8869b3e7fe4b602a3d507768986f2ffe525"
+        "site/api/eslint-rules/functions/pawoverESLint.md": "219ab14acddc49bc75e79ac0d453ee381bba8ec1e243229ba4b24af370708409"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "重生成函数 API 页：同步 T1-1 第 15 轮消费端口径 JSDoc（具名配置层等）与 Defined in 行号/sha 到当前 HEAD。",
       "evidence": [
-        "Changed: site/api/eslint-rules/functions/pawoverESLint.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/eslint-rules/functions/pawoverESLint.md:11",
+        "packages/eslint-rules/src/config.ts:858",
+        "链接核对脚本 ALL LINKS OK"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintOptions.md": {
-      "fingerprint": "b03df9afc744087c258a67926e195c7baf5d7b85de4cd29761510640aaf2fef7",
+      "fingerprint": "6d48a2ae6018aec0b8398a7aebdf1ab74f85fcc450e4a6d2cb304b904d0d2d0f",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintOptions.md": "214a479b1d603af18d15722263df3361489861070bb2cc9f5a0b659b8cff6396"
+        "site/api/eslint-rules/interfaces/PawoverESLintOptions.md": "00e199d1640ce9784ffec0d2e3f70f5bba82ec88a5e048a2f7c5dbfab8c82a2c"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "重生成 API 页：vue.vueTemplate 联合类型更新为 boolean | PawoverESLintVueTemplateOptions，同步 T1-1 第 15 轮公开 JSDoc（vue naming 与 vueTemplate.stylistic 说明）及 Defined in 行号/sha。",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintOptions.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/eslint-rules/interfaces/PawoverESLintOptions.md（vue/VueTemplate 字段与 JSDoc）",
+        "packages/eslint-rules/src/config.ts:528-558",
+        "链接核对脚本 ALL LINKS OK sha=d8ea37f60b51be5f75af7abca49e1d858d44d4dc"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md": {
-      "fingerprint": "bcb864a8e1394d7ce1e86f35e99cd5b0b3da2f85c3d01193fe0e060d60d005e6",
+      "fingerprint": "dd1df3bcf8e4fe15e99ec2e261bd8e7e1446cab09194d7c4899bd2dee2ccb02a",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md": "e360a6fffa529aaeffd57205d5b3db001ca768f600e129b61b70f8f2c89251ab"
+        "site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md": "a847355f20e61240e7743b1379e7e9c0de3f873ed365e5f1ba16e1bbc1813119"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页重生成：type-aliases / interfaces / variables 页面的 Defined in 行号与链接 sha 随当前 HEAD 与 config.ts 新布局同步；页面 JSDoc 内容无其它变化。",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "链接核对脚本：site/api/eslint-rules 共 64 处 Defined in 全部指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md": {
-      "fingerprint": "ad0a34a0268244248828371c9d17e868220db5e48742497f8f5b576523d76d59",
+      "fingerprint": "41b0f7c07c57af6372f763314101c276780da981b37b46c96229f69bcc153dd3",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md": "b1f003454bcda04036a3a0361e28d2048d747795d3c83013dc4cdce41201f266"
+        "site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md": "8631934abfc5e5f13cc6f706b1ee6306ca6244ec7b6677d601efcde6a7495aee"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "重生成 API 页：因 PawoverESLintVueTemplateOptions 继承该接口，Extended by 清单新增对应链接；Defined in 行号/sha 同步。",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md",
+        "packages/eslint-rules/src/config.ts:465"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md": {
-      "fingerprint": "b00239a07f909f736905a822bb919fc6acb18b3230c429a00b0faab67b511806",
+      "fingerprint": "7b23848feb64044625077eec6992c0967fca94752391e387897f2abf2b3f5b71",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md": "9341e9b2b619f924bb4d99d85adfdee6238454b14c1af49a6428e46a6a8bd19c"
+        "site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md": "d11c24ad486ad48195ebf538f57fec5584c4fe082d4417865038316efac81d94"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "重生成 API 页：同步 T1-1 第 15 轮公开 JSDoc 消费端表述（风格设置与 overrides 优先级）及 Defined in 行号/sha。",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md",
+        "packages/eslint-rules/src/config.ts:265-286"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md": {
-      "fingerprint": "d120b0325abc941326f37d6f7ee210555c8c25f5721b71a3ecef10a62c289540",
+      "fingerprint": "3641ff18afbdcb3f4ddd8beeb4c92ca16859579728cbc526379a4421d30e8916",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md": "fbd1ae97073dd655c0c99ba7540b29622146e044b0e81e3a4fab42cf81c1540a"
+        "site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md": "b3fdc2b94e9a15c457657cc686ca3be9d1d1dc3171a053ec84c35cab5173196e"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页重生成：type-aliases / interfaces / variables 页面的 Defined in 行号与链接 sha 随当前 HEAD 与 config.ts 新布局同步；页面 JSDoc 内容无其它变化。",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "链接核对脚本：site/api/eslint-rules 共 64 处 Defined in 全部指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md": {
-      "fingerprint": "06b291003399186fe41102129949e8fb1f6ec3d1d3a269889e9853cb71b674d3",
+      "fingerprint": "78369d84a64f95f2f9a0cf212758728b6a2497c1b0b242e583982350d35ca30e",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md": "738affa60cf65b8b9e0f67969bd6cb3bc471381b2e5420f5b6f0477c533fdd95"
+        "site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md": "58a4e214e56e761afe23d8c2cbb74331c475153e43e583688ff29f195a05d460"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "重生成 API 页：naming 类型改为 PawoverESLintVueNamingOptions | PawoverESLintVueNamingCasing，删除旧扁平字段页面项，更新实例与 JSDoc（对象/字符串与 off 语义）；Defined in 行号/sha 同步当前 HEAD。",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md（naming? 联合类型、无 templateNaming/attributeNaming/eventNaming 属性项）",
+        "packages/eslint-rules/src/config.ts:390-448",
+        "链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md": {
-      "fingerprint": "316672a9d781c07bacefe8363826f29e859f4e661a058b52df87eed29ea11565",
+      "fingerprint": "4fc7052c77b7b271b2f6eab4b86c0605f55d6208828898a9548e4e4c20e8a9e3",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md": "889e3248a6b932b182080acb883142fc0d7a0a7c372d571844bc4fd8c98a54e0"
+        "site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md": "0e29fa266f04d6ee8eba598f261918d1a5eb4f85eb718f5c6790bca286d822d0"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md": {
-      "fingerprint": "43cc99a1172032a73e429950b7c69085f494a68de6ef2ecb1e3bd07b651ba393",
+      "fingerprint": "d342273f33a03556663ab549a46295803f2c896ee8f2446b55a90223c29aae0f",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md": "998a8af3f049174551b40ed4ec7afcdf02d8d812fab5863f5e5ce578498eb6c0"
+        "site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md": "929befb5a29510e2baf532c8f9b78ee6379943dadcf745b023e6ea086434c133"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md": {
-      "fingerprint": "019049ee455bc8ede1c804f6b1227b96a0a6511cf83954f556674a88408d60ad",
+      "fingerprint": "9356074a42e95055190b47afe958d0363976edaa9764eca9b6cba2c4c8e63fbb",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md": "426afb05a712868269f98c04ecb4a1f4c7bf08736402fca503c168b4bcbe10a2"
+        "site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md": "cdce0ccbad6c3afb6a89f4c0ebb492be22aa680a37e7117a9ab96683e404b117"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md": {
-      "fingerprint": "b60d8e0dec8aa5c2686bd86388c5a863e1dae9be354565eb6b122d4581213450",
+      "fingerprint": "ebe1c7d62f65de5bea0883dbcc59eaa32f7a90332dcf32bb6976541e6256a4c0",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md": "00c19b01f9969c29d4d2c7968801460e36a57553700709e270c575dcaf737ab0"
+        "site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md": "5cf8fb6b446c29d1a221aaae722b5caf06fc901b176483bfdc28fd46ba0c7cd7"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页重生成：type-aliases / interfaces / variables 页面的 Defined in 行号与链接 sha 随当前 HEAD 与 config.ts 新布局同步；页面 JSDoc 内容无其它变化。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "链接核对脚本：site/api/eslint-rules 共 64 处 Defined in 全部指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md": {
-      "fingerprint": "427e8d8d8bf449ea3e161bd766bddd7c8623e7428278e6a238c32dd39aaf71e0",
+      "fingerprint": "89b19a4642d097c77decf64f2234d6f15a207bd2936f34782929ee23e0ce56df",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md": "f17e05fa927a808f64a5f6fda46115984f75ab6ec8916e31e109f1d14acd185b"
+        "site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md": "f8df5d9ada63cb7ee96a0554412883bc7167fad640d1341dcb8461c69db5aa36"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "重生成 API 页：同步 T1-1 第 15 轮公开 JSDoc 表述（ESLint flat config 规则表类型）及 Defined in 行号/sha。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md",
+        "packages/eslint-rules/src/config.ts:29"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md": {
-      "fingerprint": "9fb033e48483b6c7b5ced0b0a5a3ec4a13338ab99fed770c367eee1221de8ec9",
+      "fingerprint": "0d18fe244ae0d53c4b8e98bb0a6509fce3d49311867953f81503955419633978",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md": "f8f8f4259320187a350d4673dad10dd9ae49f247609b50dd991274a63e8f2ce0"
+        "site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md": "708c5389ecbaa6d9300ca3c53daefb3e26d5fe2f6b96e74320b7ac5c3f84c93d"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页重生成：type-aliases / interfaces / variables 页面的 Defined in 行号与链接 sha 随当前 HEAD 与 config.ts 新布局同步；页面 JSDoc 内容无其它变化。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "链接核对脚本：site/api/eslint-rules 共 64 处 Defined in 全部指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md": {
-      "fingerprint": "324e722ace9658b4928cfc1fffd55bde042760bf2c0c120dc5df93738750a522",
+      "fingerprint": "e04b532156d6b7a8400aa630bd355908077b05a4344084105c0dc6ad5336bf57",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md": "7a2e6f5434ab626b10be5366661ee05e7a4026d44c4a6039c5f1f3c95f16e93c"
+        "site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md": "bdf4ebb7d1f7b42acbdbefe8054e59c4cfd1c75547d7e6f49783704162097756"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页重生成：type-aliases / interfaces / variables 页面的 Defined in 行号与链接 sha 随当前 HEAD 与 config.ts 新布局同步；页面 JSDoc 内容无其它变化。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "链接核对脚本：site/api/eslint-rules 共 64 处 Defined in 全部指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md": {
-      "fingerprint": "35cb2bde84eae7411a71c2202edf33e3f383654f9fe71483f67f810d77a62793",
+      "fingerprint": "da6d94045cb1e26c6f2ff19f996c3201b814d7398474e43e61b9741af9b0341c",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md": "bb334d3707cc80df45abe5b335e139a309da60c9017469d1903e6b01adf1ce9e"
+        "site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md": "c816b8483e2b8578728b2003a42f491430781313477fc9a265c7c95a9c09072d"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页重生成：type-aliases / interfaces / variables 页面的 Defined in 行号与链接 sha 随当前 HEAD 与 config.ts 新布局同步；页面 JSDoc 内容无其它变化。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "链接核对脚本：site/api/eslint-rules 共 64 处 Defined in 全部指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md": {
-      "fingerprint": "35dd1393eda7c38200e036709b3ca52b68e3de758b20b59e7295271b79528380",
+      "fingerprint": "e27e2e65759cc21db6cdef4a0260e66bd49a2ad680d07c3eb408195fa10f6e82",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md": "2215ed726607b6ab88dcee67a96c4c0e35e91c6d27e800b28b0797c8fce5800f"
+        "site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md": "8580ba841d4647c0ef5011983ec401294973c4be94205f924c4927c66dbc54b3"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md": {
-      "fingerprint": "3247643c0f46fd23d6e733288ed8c3095fc4dac17bf918ff7783a2768ff17640",
+      "fingerprint": "5b34e05d4e1fa0f937d50d380f189c73e824a87ad37aba4185342f35c729a716",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md": "2f6e597515619ab090da1bfced9ad1b69aea355be9f07bfc51ea768b09e2a9fb"
+        "site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md": "da85a4702fad527e976dbe1766b29095606d40c701b102e46e2e22d1ce577ca8"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md": {
-      "fingerprint": "bfb40915ae463bf692fccdf6a1788186fadb1c96aaa0e44bca5a7ab85ee4363b",
+      "fingerprint": "f089becd2c751890e8fc2fe722ca4f47ee9530c1c26a26f81240b712615f38d4",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md": "c801ac524db9ccc858f9471f67d472fe3e4e3a7698273a813e89bc71a7606256"
+        "site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md": "950a6dd8b5b4a35a9bffafedef768051af88e74dd38fa3c7095970a65d1c80c8"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "重生成类型别名页：JSDoc 更新为「Vue 组件命名风格或关闭选项」，写明三命名检查与 off 大小写敏感/可被 overrides 重开，示例含 off；Defined in 行号/sha 同步当前 HEAD。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md:9-22",
+        "packages/eslint-rules/src/config.ts:351-364"
       ]
     },
     "source:site/api/import-map.md": {
@@ -4878,15 +4933,17 @@
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintJavaScriptOptions.md": {
-      "fingerprint": "cddfe64ea2dfd5bae5e5a04327f81b08d23c2ce043295fb6a13c108fc8add398",
+      "fingerprint": "b25a12719134121d994b38cd8b4c9aa8e247cfd5b1af155f2b53675650b07bca",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintJavaScriptOptions.md": "6b1600771d986dbb265386b97f460fbc2f77d2ba58e4a87035267ae2851ac513"
+        "site/api/eslint-rules/interfaces/PawoverESLintJavaScriptOptions.md": "effc196964a343d6e8ca46bdabce574ca21d49a5fbefb5417da051e9d3a71d75"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintJavaScriptOptions.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/interfaces/PawoverESLintJavaScriptOptions.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:.changeset/pre/eslint-rules-javascript-default.md": {
@@ -7199,15 +7256,15 @@
       ]
     },
     "source:.gitignore": {
-      "fingerprint": "dfc0896b2bc603fa2c4feb3eade93dda15f4fa1574d5447e6e708a4c5e19aec4",
+      "fingerprint": "1f7cc9d254cc1a12aa906e8437dfcd4401d333e06ba5dea12ead8cba2ffcd27a",
       "snapshot": {
-        ".gitignore": "17041dc7dfd2f76812f8c3a0aa7e955c1f3b238b5d0dd4b1043fc636e63114f1"
+        ".gitignore": "139f0583572412f7ca6b360678069751bf63a149ea390ffa49b613c55f2d52ed"
       },
-      "head": "2385d8ac8176237eff66b17bdb155bfa3d25b79b",
-      "outcome": "no-change",
-      "reason": "变更仅为新增 .pawover（会话状态目录）忽略项，不涉及库 API、skill 示例或开发者任务；skill_tree.yaml 的 sources 与 review.ignore 均未映射 .gitignore。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "out-of-scope",
+      "reason": "Pre-existing working-tree modification adding .scratch to .gitignore; not part of this ticket and unrelated to the eslint-rules guidance change.",
       "evidence": [
-        "git diff .gitignore 为新增 '.pawover' 两行；Select-String _artifacts\\skill_tree.yaml -Pattern 'gitignore' 无匹配；改动不进入任何包的发布产物（pnpm check:pack 通过）。"
+        ".gitignore diff is +.scratch"
       ]
     },
     "source:.changeset/pre/eslint-rules-vue-template-literals.md": {
@@ -7304,6 +7361,47 @@
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
         "Changed: .changeset/pre/type-util-is-finite-number-unknown.md at a75f8dc49bb74785ed3b84e203b3365608c0d29b"
+      ]
+    },
+    "source:.changeset/eslint-rules-vue-naming-off.md": {
+      "fingerprint": "b58fc9f08e03813e9a9b0296c4d4f6f202aa4c0054baff1a6cdb392b725b78e2",
+      "snapshot": {
+        ".changeset/eslint-rules-vue-naming-off.md": "17fa378be93101872d71a553a2b7e70695f54ae1558ee12ff81a97639c9c35f5"
+      },
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "no-change",
+      "reason": "Changeset is release metadata (@pawover/kit-eslint-rules minor) with the breaking migration table, off semantics, and vueTemplate.stylistic note; it does not change guidance beyond the updated skill files.",
+      "evidence": [
+        ".changeset/eslint-rules-vue-naming-off.md",
+        "pnpm check:changesets passed (no root package reference)"
+      ]
+    },
+    "source:site/api/eslint-rules/interfaces/PawoverESLintVueNamingOptions.md": {
+      "fingerprint": "2aadae292abed41f1f6bb48e3970c89c7f9a759a50063a038b332519d9162abd",
+      "snapshot": {
+        "site/api/eslint-rules/interfaces/PawoverESLintVueNamingOptions.md": "db5d5b5992e22fabfc91bd6a67bb50cdb25fa23e7632be0d583b9acc5a047ee3"
+      },
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "新增公开类型生成页：PawoverESLintVueNamingOptions（template? / attribute? / event?）与 JSDoc 示例，Defined in 指向当前 HEAD 的 config.ts:381 及属性行。",
+      "evidence": [
+        "site/api/eslint-rules/interfaces/PawoverESLintVueNamingOptions.md:9,32,42,52",
+        "packages/eslint-rules/src/config.ts:366-388",
+        "site/api/eslint-rules/index.md 已列出该接口"
+      ]
+    },
+    "source:site/api/eslint-rules/interfaces/PawoverESLintVueTemplateOptions.md": {
+      "fingerprint": "cd9065ebba0b85dfa93021dd0941f2517f6b6c8eeb8fb900ef65afb287b263d3",
+      "snapshot": {
+        "site/api/eslint-rules/interfaces/PawoverESLintVueTemplateOptions.md": "6c344211e776db47173ab1ae2b154d03b508f3342b440db93cec80ccd1de6942"
+      },
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "新增公开类型生成页：PawoverESLintVueTemplateOptions（继承 rules/overrides，新增 stylistic? 默认 true）与 JSDoc 示例，Defined in 指向当前 HEAD 的 config.ts:465 及属性行。",
+      "evidence": [
+        "site/api/eslint-rules/interfaces/PawoverESLintVueTemplateOptions.md:9,36,50,72",
+        "packages/eslint-rules/src/config.ts:450-477",
+        "site/api/eslint-rules/index.md 已列出该接口"
       ]
     }
   }

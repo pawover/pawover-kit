@@ -8,15 +8,15 @@
 
 > **pawoverESLint**(`options?`, ...`userConfigs`): `FlatConfigComposer`\<[`PawoverESLintConfigLayer`](../type-aliases/PawoverESLintConfigLayer.md), `"pawover/ignores"` \| `"pawover/javascript/parser"` \| `"pawover/javascript/rules"` \| `"pawover/typescript/setup"` \| `"pawover/typescript/parser"` \| `"pawover/typescript/rules"` \| `"pawover/typescript/type-aware"` \| `"pawover/stylistic/setup"` \| `"pawover/stylistic/rules"` \| `"pawover/antfu/setup"` \| `"pawover/antfu/rules"` \| `"pawover/import/setup"` \| `"pawover/import/rules"` \| `"pawover/import-sort/setup"` \| `"pawover/import-sort/rules"` \| `"pawover/react/setup"` \| `"pawover/react/rules"` \| `"pawover/react/type-aware"` \| `"pawover/vue/setup"` \| `"pawover/vue/parser"` \| `"pawover/vue/rules"` \| `"pawover/vue/template-rules"`\>
 
-Defined in: [config.ts:694](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L694)
+Defined in: [config.ts:858](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L858)
 
 创建 ESLint flat config 预设
 
 返回 composer（继承 Promise，可直接用于 `eslint.config.js` 的默认导出），也可链式调用
 `append` / `prepend` / `override` / `renamePlugins` 等能力继续组合。
 
-各规则组拆为 `setup` 层（只注册插件，不带 `files`）、`parser` 层（解析器）与
-`rules` / `type-aware` 层（规则与文件范围），因此后置配置可以直接使用预设已注册的插件规则；
+各规则组以具名配置层产出（如 `pawover/typescript/rules`、`pawover/vue/template-rules`），
+可配合 `override(name, config)` 精确调整；后置配置可以直接使用预设已注册的插件规则，
 若需注册自定义插件，在自己的配置层中挂载即可。
 
 ## Parameters

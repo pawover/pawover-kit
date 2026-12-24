@@ -865,7 +865,11 @@ describe("vue naming shortcuts", () => {
     "vue/v-on-event-hyphenation",
   ] as const;
 
-  it("should not add any naming override when shortcuts are omitted", async () => {
+  async function resolveTemplateRules(options: PawoverESLintOptions): Promise<Record<string, unknown> | undefined> {
+    return findLayer(await resolvePreset(options), "pawover/vue/template-rules")?.rules;
+  }
+
+  it("should not add any naming override when naming is omitted", async () => {
     const configs = await resolvePreset({ vue: {} });
     const templateLayer = findLayer(configs, "pawover/vue/template-rules");
 
@@ -887,7 +891,7 @@ describe("vue naming shortcuts", () => {
   });
 
   it("should switch all three naming rules for naming: kebab-case", async () => {
-    const rules = findLayer(await resolvePreset({ vue: { naming: "kebab-case" } }), "pawover/vue/template-rules")?.rules;
+    const rules = await resolveTemplateRules({ vue: { naming: "kebab-case" } });
 
     expect(rules?.["vue/component-name-in-template-casing"]).toEqual([
       2,
@@ -898,43 +902,94 @@ describe("vue naming shortcuts", () => {
     expect(rules?.["vue/v-on-event-hyphenation"]).toEqual([2, "always", { autofix: true }]);
   });
 
-  it("should only switch the matching rule for a single templateNaming shortcut", async () => {
-    const rules = findLayer(await resolvePreset({ vue: { templateNaming: "kebab-case" } }), "pawover/vue/template-rules")?.rules;
+  it("should disable all three naming rules for naming: off", async () => {
+    const configs = await resolvePreset({ vue: { naming: "off" } });
+    const scriptRules = findLayer(configs, "pawover/vue/rules")?.rules;
+    const templateRules = findLayer(configs, "pawover/vue/template-rules")?.rules;
 
-    expect(rules?.["vue/component-name-in-template-casing"]).toEqual([
-      2,
-      "kebab-case",
-      { registeredComponentsOnly: false },
-    ]);
-    // 未传的单项保持预设默认值：不得回退到未传的 naming 而联动其他规则
-    expect(rules?.["vue/attribute-hyphenation"]).toEqual(VUE_TEMPLATE_DEFAULTS["vue/attribute-hyphenation"]);
-    expect(rules?.["vue/v-on-event-hyphenation"]).toEqual(VUE_TEMPLATE_DEFAULTS["vue/v-on-event-hyphenation"]);
+    for (const ruleId of namingRuleIds) {
+      expect(templateRules?.[ruleId], ruleId).toBe(0);
+      expect(scriptRules?.[ruleId], ruleId).toBeUndefined();
+    }
+    // off 不等于关闭整组：非命名模板规则与 script 层保持默认
+    expect(scriptRules).toEqual(VUE_SCRIPT_DEFAULTS);
+    expect(findLayer(configs, "pawover/vue/parser")?.processor).toBe("vue/vue");
   });
 
-  it("should let single naming shortcuts win over the global naming switch", async () => {
-    const rules = findLayer(await resolvePreset({
+  it("should compile per-slot naming objects independently and leave omitted slots at defaults", async () => {
+    const rules = await resolveTemplateRules({
       vue: {
-        naming: "kebab-case",
-        templateNaming: "PascalCase",
+        naming: {
+          template: "PascalCase",
+          attribute: "off",
+        },
       },
-    }), "pawover/vue/template-rules")?.rules;
+    });
 
     expect(rules?.["vue/component-name-in-template-casing"]).toEqual([
       2,
       "PascalCase",
       { registeredComponentsOnly: false },
     ]);
+    expect(rules?.["vue/attribute-hyphenation"]).toBe(0);
+    // 未传字段不产生覆写：保持规则映射默认值，不是 off
+    expect(rules?.["vue/v-on-event-hyphenation"]).toEqual(VUE_TEMPLATE_DEFAULTS["vue/v-on-event-hyphenation"]);
+  });
+
+  it("should only disable the matching rule for a single naming object off field", async () => {
+    const rules = await resolveTemplateRules({ vue: { naming: { template: "off" } } });
+
+    expect(rules?.["vue/component-name-in-template-casing"]).toBe(0);
+    expect(rules?.["vue/attribute-hyphenation"]).toEqual(VUE_TEMPLATE_DEFAULTS["vue/attribute-hyphenation"]);
+    expect(rules?.["vue/v-on-event-hyphenation"]).toEqual(VUE_TEMPLATE_DEFAULTS["vue/v-on-event-hyphenation"]);
+  });
+
+  it("should compile mixed style and off fields in one naming object", async () => {
+    const rules = await resolveTemplateRules({
+      vue: {
+        naming: {
+          template: "off",
+          attribute: "kebab-case",
+          event: "off",
+        },
+      },
+    });
+
+    expect(rules?.["vue/component-name-in-template-casing"]).toBe(0);
     expect(rules?.["vue/attribute-hyphenation"]).toEqual([2, "always", { ignore: [] }]);
-    expect(rules?.["vue/v-on-event-hyphenation"]).toEqual([2, "always", { autofix: true }]);
+    expect(rules?.["vue/v-on-event-hyphenation"]).toBe(0);
+  });
+
+  it("should treat an empty naming object as no override", async () => {
+    const configs = await resolvePreset({ vue: { naming: {} } });
+    const templateRules = findLayer(configs, "pawover/vue/template-rules")?.rules;
+
+    expect(collectVueRules(configs)).toEqual(VUE_DEFAULTS);
+    expect(templateRules).toEqual(VUE_TEMPLATE_DEFAULTS);
+  });
+
+  it("should compile attribute and event style fields in a naming object", async () => {
+    const rules = await resolveTemplateRules({
+      vue: {
+        naming: {
+          attribute: "kebab-case",
+          event: "PascalCase",
+        },
+      },
+    });
+
+    expect(rules?.["vue/component-name-in-template-casing"]).toEqual(VUE_TEMPLATE_DEFAULTS["vue/component-name-in-template-casing"]);
+    expect(rules?.["vue/attribute-hyphenation"]).toEqual([2, "always", { ignore: [] }]);
+    expect(rules?.["vue/v-on-event-hyphenation"]).toEqual([2, "never", { autofix: true }]);
   });
 
   it("should let vue overrides win over naming shortcuts", async () => {
-    const rules = findLayer(await resolvePreset({
+    const rules = await resolveTemplateRules({
       vue: {
         naming: "camelCase",
         overrides: { "vue/attribute-hyphenation": "off" },
       },
-    }), "pawover/vue/template-rules")?.rules;
+    });
 
     expect(rules?.["vue/attribute-hyphenation"]).toBe("off");
     expect(rules?.["vue/component-name-in-template-casing"]).toEqual([
@@ -943,6 +998,301 @@ describe("vue naming shortcuts", () => {
       { registeredComponentsOnly: false },
     ]);
     expect(rules?.["vue/v-on-event-hyphenation"]).toEqual([2, "never", { autofix: true }]);
+  });
+
+  it("should let vue overrides re-enable rules disabled by naming: off", async () => {
+    const rules = await resolveTemplateRules({
+      vue: {
+        naming: "off",
+        overrides: { "vue/attribute-hyphenation": "error" },
+      },
+    });
+
+    expect(rules?.["vue/component-name-in-template-casing"]).toBe(0);
+    expect(rules?.["vue/attribute-hyphenation"]).toBe("error");
+    expect(rules?.["vue/v-on-event-hyphenation"]).toBe(0);
+  });
+
+  it("should let vueTemplate overrides re-enable a rule disabled by naming: off", async () => {
+    const rules = await resolveTemplateRules({
+      vue: { naming: "off" },
+      vueTemplate: { overrides: { "vue/v-on-event-hyphenation": "warn" } },
+    });
+
+    expect(rules?.["vue/component-name-in-template-casing"]).toBe(0);
+    expect(rules?.["vue/attribute-hyphenation"]).toBe(0);
+    expect(rules?.["vue/v-on-event-hyphenation"]).toBe("warn");
+  });
+
+  it("should let vueTemplate overrides re-enable a naming object off field", async () => {
+    const rules = await resolveTemplateRules({
+      vue: { naming: { template: "off" } },
+      vueTemplate: { overrides: { "vue/component-name-in-template-casing": "warn" } },
+    });
+
+    expect(rules?.["vue/component-name-in-template-casing"]).toBe("warn");
+    expect(rules?.["vue/attribute-hyphenation"]).toEqual(VUE_TEMPLATE_DEFAULTS["vue/attribute-hyphenation"]);
+    expect(rules?.["vue/v-on-event-hyphenation"]).toEqual(VUE_TEMPLATE_DEFAULTS["vue/v-on-event-hyphenation"]);
+  });
+
+  it("should keep naming without effect when the template layer is absent", async () => {
+    const configs = await resolvePreset({ vue: { naming: "off" }, vueTemplate: false });
+    const scriptRules = findLayer(configs, "pawover/vue/rules")?.rules;
+
+    expect(findLayer(configs, "pawover/vue/template-rules")).toBeUndefined();
+    for (const ruleId of namingRuleIds) {
+      expect(scriptRules?.[ruleId], ruleId).toBeUndefined();
+    }
+  });
+
+  it("should keep naming without effect when vueTemplate.rules is false", async () => {
+    const configs = await resolvePreset({ vue: { naming: { template: "off" } }, vueTemplate: { rules: false } });
+    const scriptRules = findLayer(configs, "pawover/vue/rules")?.rules;
+
+    expect(findLayer(configs, "pawover/vue/template-rules")).toBeUndefined();
+    for (const ruleId of namingRuleIds) {
+      expect(scriptRules?.[ruleId], ruleId).toBeUndefined();
+    }
+  });
+
+  it("should still emit the template layer with naming object when vue.rules is false", async () => {
+    const configs = await resolvePreset({ vue: { rules: false, naming: { template: "off" } } });
+    const templateRules = findLayer(configs, "pawover/vue/template-rules")?.rules;
+
+    expect(findLayer(configs, "pawover/vue/rules")).toBeUndefined();
+    expect(findLayer(configs, "pawover/vue/parser")?.processor).toBe("vue/vue");
+    expect(templateRules?.["vue/component-name-in-template-casing"]).toBe(0);
+    expect(templateRules?.["vue/attribute-hyphenation"]).toEqual(VUE_TEMPLATE_DEFAULTS["vue/attribute-hyphenation"]);
+    expect(templateRules?.["vue/v-on-event-hyphenation"]).toEqual(VUE_TEMPLATE_DEFAULTS["vue/v-on-event-hyphenation"]);
+  });
+
+  it("should keep naming without effect when vue.parser is false", async () => {
+    const configs = await resolvePreset({ typescript: true, vue: { parser: false, naming: "off" } });
+
+    expect(findLayer(configs, "pawover/vue/parser")).toBeUndefined();
+    expect(findLayer(configs, "pawover/vue/template-rules")).toBeUndefined();
+    expect(findLayer(configs, "pawover/vue/rules")).toBeUndefined();
+    expect(findLayer(configs, "pawover/typescript/parser")?.languageOptions?.parserOptions).not.toHaveProperty("extraFileExtensions");
+  });
+
+  it("should not read vue naming options for template-only checks", async () => {
+    const configs = await resolvePreset({ vue: false, vueTemplate: true });
+    const templateRules = findLayer(configs, "pawover/vue/template-rules")?.rules;
+
+    expect(templateRules).toEqual(VUE_TEMPLATE_DEFAULTS);
+  });
+
+  it("should keep naming off independent of the typescript layer", async () => {
+    const withTypescript = await resolvePreset({ typescript: true, vue: { naming: "off" } });
+    const withoutTypescript = await resolvePreset({ vue: { naming: "off" } });
+    const expectedTemplateRules = {
+      ...VUE_TEMPLATE_DEFAULTS,
+      "vue/component-name-in-template-casing": 0,
+      "vue/attribute-hyphenation": 0,
+      "vue/v-on-event-hyphenation": 0,
+    };
+
+    expect(findLayer(withTypescript, "pawover/vue/template-rules")?.rules).toEqual(expectedTemplateRules);
+    expect(findLayer(withoutTypescript, "pawover/vue/template-rules")?.rules).toEqual(expectedTemplateRules);
+  });
+});
+
+describe("vue template stylistic switch", () => {
+  const layoutRuleIds = [
+    "vue/first-attribute-linebreak",
+    "vue/html-closing-bracket-newline",
+    "vue/html-closing-bracket-spacing",
+    "vue/html-indent",
+    "vue/html-quotes",
+    "vue/html-self-closing",
+    "vue/max-attributes-per-line",
+    "vue/multiline-html-element-content-newline",
+    "vue/mustache-interpolation-spacing",
+    "vue/no-multi-spaces",
+    "vue/no-spaces-around-equal-signs-in-attribute",
+    "vue/singleline-html-element-content-newline",
+    "vue/block-tag-newline",
+    "vue/padding-line-between-blocks",
+    "vue/comma-style",
+    "vue/padding-line-between-tags",
+    "vue/v-for-delimiter-style",
+    "vue/max-len",
+    "vue/no-extra-parens",
+  ] as const;
+  const namingRuleIds = [
+    "vue/component-name-in-template-casing",
+    "vue/attribute-hyphenation",
+    "vue/v-on-event-hyphenation",
+  ] as const;
+
+  it("should match the template-layer layout rules of eslint-plugin-vue", async () => {
+    const { plugins } = await import("../../../packages/eslint-rules/src/plugins.ts");
+    const vueRules = (plugins.vue as unknown as { rules?: Record<string, { meta?: { type?: string } }> }).rules ?? {};
+    // 部分 vue 规则包装了 ESLint 核心/风格规则；优先取基础规则 meta，避免可选 peer 解析差异导致分类漂移。
+    const typeOf = (ruleId: string): string | undefined => {
+      const ruleName = ruleId.slice("vue/".length);
+
+      return builtinRules.get(ruleName)?.meta?.type ?? vueRules[ruleName]?.meta?.type;
+    };
+
+    // §8 分类守卫：模板层 meta.type === "layout" 的全集必须与 19 条清单等值（15 启用 + 4 默认 0）
+    const templateLayoutIds = Object.keys(VUE_TEMPLATE_DEFAULTS)
+      .filter((ruleId) => typeOf(ruleId) === "layout")
+      .sort();
+    expect(templateLayoutIds).toEqual([...layoutRuleIds].sort());
+    for (const ruleId of layoutRuleIds) {
+      expect(VUE_TEMPLATE_DEFAULTS[ruleId], ruleId).toBeDefined();
+      expect(typeOf(ruleId), ruleId).toBe("layout");
+    }
+    expect(layoutRuleIds.filter((ruleId) => VUE_TEMPLATE_DEFAULTS[ruleId] !== 0)).toHaveLength(15);
+    expect(layoutRuleIds.filter((ruleId) => VUE_TEMPLATE_DEFAULTS[ruleId] === 0)).toHaveLength(4);
+
+    // 不纳入脚本层 layout 扩展规则与 suggestion / 命名规则
+    const scriptLayoutIds = Object.keys(VUE_SCRIPT_DEFAULTS).filter((ruleId) => typeOf(ruleId) === "layout");
+    expect(scriptLayoutIds).toHaveLength(28);
+    expect(layoutRuleIds.filter((ruleId) => scriptLayoutIds.includes(ruleId))).toEqual([]);
+
+    const excludedRuleIds = [
+      "vue/attributes-order",
+      "vue/block-order",
+      "vue/v-bind-style",
+      "vue/v-on-style",
+      "vue/v-slot-style",
+      ...namingRuleIds,
+    ];
+    for (const ruleId of excludedRuleIds) {
+      expect(layoutRuleIds, ruleId).not.toContain(ruleId);
+      expect(typeOf(ruleId), ruleId).toBe("suggestion");
+    }
+  });
+
+  it("should not add stylistic overrides when stylistic is omitted or true", async () => {
+    const cases: PawoverESLintOptions[] = [
+      { vue: true },
+      { vue: true, vueTemplate: {} },
+      { vue: true, vueTemplate: { stylistic: true } },
+    ];
+
+    for (const options of cases) {
+      const templateLayer = findLayer(await resolvePreset(options), "pawover/vue/template-rules");
+      expect(templateLayer?.rules).toEqual(VUE_TEMPLATE_DEFAULTS);
+    }
+  });
+
+  it("should disable all 19 template layout rules when stylistic is false", async () => {
+    const configs = await resolvePreset({ vue: true, vueTemplate: { stylistic: false } });
+    const templateLayer = findLayer(configs, "pawover/vue/template-rules");
+    const templateRules = templateLayer?.rules;
+    const expected = { ...VUE_TEMPLATE_DEFAULTS };
+
+    for (const ruleId of layoutRuleIds) {
+      expected[ruleId] = 0;
+    }
+    expect(templateRules).toEqual(expected);
+    for (const ruleId of layoutRuleIds) {
+      expect(templateRules?.[ruleId], ruleId).toBe(0);
+    }
+    // 命名三条与其它 suggestion / problem 模板规则不变
+    for (const ruleId of [...namingRuleIds, "vue/attributes-order", "vue/no-v-html"]) {
+      expect(templateRules?.[ruleId], ruleId).toEqual(VUE_TEMPLATE_DEFAULTS[ruleId]);
+    }
+    expect(findLayer(configs, "pawover/vue/rules")?.rules).toEqual(VUE_SCRIPT_DEFAULTS);
+  });
+
+  it("should let vueTemplate overrides re-enable a single layout rule", async () => {
+    const rules = findLayer(await resolvePreset({
+      vue: true,
+      vueTemplate: {
+        stylistic: false,
+        overrides: { "vue/singleline-html-element-content-newline": "warn" },
+      },
+    }), "pawover/vue/template-rules")?.rules;
+
+    expect(rules?.["vue/singleline-html-element-content-newline"]).toBe("warn");
+    for (const ruleId of layoutRuleIds) {
+      if (ruleId !== "vue/singleline-html-element-content-newline") {
+        expect(rules?.[ruleId], ruleId).toBe(0);
+      }
+    }
+  });
+
+  it("should let vue overrides template keys re-enable a single layout rule", async () => {
+    const rules = findLayer(await resolvePreset({
+      vue: { overrides: { "vue/html-indent": "error" } },
+      vueTemplate: { stylistic: false },
+    }), "pawover/vue/template-rules")?.rules;
+
+    expect(rules?.["vue/html-indent"]).toBe("error");
+    for (const ruleId of layoutRuleIds) {
+      if (ruleId !== "vue/html-indent") {
+        expect(rules?.[ruleId], ruleId).toBe(0);
+      }
+    }
+  });
+
+  it("should apply stylistic: false for template-only checks when vue is disabled", async () => {
+    const configs = await resolvePreset({ vue: false, vueTemplate: { stylistic: false } });
+    const templateRules = findLayer(configs, "pawover/vue/template-rules")?.rules;
+
+    expect(findLayer(configs, "pawover/vue/parser")?.processor).toBe("vue/vue");
+    expect(findLayer(configs, "pawover/vue/rules")).toBeUndefined();
+    for (const ruleId of layoutRuleIds) {
+      expect(templateRules?.[ruleId], ruleId).toBe(0);
+    }
+  });
+
+  it("should apply stylistic: false to the template layer when vue.rules is false", async () => {
+    const configs = await resolvePreset({ vue: { rules: false }, vueTemplate: { stylistic: false } });
+    const templateRules = findLayer(configs, "pawover/vue/template-rules")?.rules;
+
+    expect(findLayer(configs, "pawover/vue/rules")).toBeUndefined();
+    for (const ruleId of layoutRuleIds) {
+      expect(templateRules?.[ruleId], ruleId).toBe(0);
+    }
+  });
+
+  it("should ignore stylistic: false when vueTemplate.rules is false", async () => {
+    const configs = await resolvePreset({ vue: true, vueTemplate: { rules: false, stylistic: false } });
+
+    expect(findLayer(configs, "pawover/vue/template-rules")).toBeUndefined();
+    expect(findLayer(configs, "pawover/vue/rules")?.rules).toEqual(VUE_SCRIPT_DEFAULTS);
+  });
+
+  it("should ignore stylistic: false when vueTemplate is false", async () => {
+    const configs = await resolvePreset({ vue: true, vueTemplate: false });
+
+    expect(findLayer(configs, "pawover/vue/template-rules")).toBeUndefined();
+    expect(findLayer(configs, "pawover/vue/rules")?.rules).toEqual(VUE_SCRIPT_DEFAULTS);
+  });
+
+  it("should ignore stylistic: false when vue.parser is false", async () => {
+    const configs = await resolvePreset({
+      typescript: true,
+      vue: { parser: false },
+      vueTemplate: { stylistic: false },
+    });
+
+    expect(findLayer(configs, "pawover/vue/parser")).toBeUndefined();
+    expect(findLayer(configs, "pawover/vue/template-rules")).toBeUndefined();
+    expect(findLayer(configs, "pawover/typescript/parser")?.languageOptions?.parserOptions).not.toHaveProperty("extraFileExtensions");
+  });
+
+  it("should keep stylistic: false independent of naming and the top-level stylistic group", async () => {
+    const configs = await resolvePreset({
+      stylistic: { quotes: "single" },
+      vue: { naming: "off" },
+      vueTemplate: { stylistic: false },
+    });
+    const templateRules = findLayer(configs, "pawover/vue/template-rules")?.rules;
+
+    for (const ruleId of layoutRuleIds) {
+      expect(templateRules?.[ruleId], ruleId).toBe(0);
+    }
+    for (const ruleId of namingRuleIds) {
+      expect(templateRules?.[ruleId], ruleId).toBe(0);
+    }
+    expect(templateRules?.["vue/attributes-order"]).toEqual(VUE_TEMPLATE_DEFAULTS["vue/attributes-order"]);
+    expect(findLayer(configs, "pawover/stylistic/rules")?.rules?.["stylistic/quotes"]).toEqual([2, "single"]);
   });
 });
 
