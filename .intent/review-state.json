@@ -146,31 +146,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "9b03f48c3ddfa7fa08fe5e750629f687d27e6ede767aa359493ccbec56af0ae4",
+      "fingerprint": "bcd17f0294cb94733255eb9739484e631784784762288898f3d446916e71a716",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "38a061e1e46f543ce4b89b64af290ba435ea7454901eca32381bd6b978fbfb25",
+        "package.json": "dfdaa4548a78238448fb828c1630a9dc46d5f3e1faa83ec907610bc23bbb36e5",
         "site/guide/import-paths.md": "ec49f4accb8baf3c05cb26624e76912ff372c2999c909fc3bbd86d7f1424675e",
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "a75f8dc49bb74785ed3b84e203b3365608c0d29b",
+      "head": "61fed417f8f35163cfd2ffe4ae746949b80fca28",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at a75f8dc49bb74785ed3b84e203b3365608c0d29b"
+        "Changed: package.json at 61fed417f8f35163cfd2ffe4ae746949b80fca28"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "d377d83842dfa35eb3d780fbee72dd7d4fe06fae41852feab3c1422319a445fa",
+      "fingerprint": "9d3a2de03cff219cc62a0324375c843a10e9ec61cf29e66b6188599aa4cb74e2",
       "snapshot": {
         "_artifacts/domain_map.yaml": "f07941a0b160da556ee054a648e9dcf413d00bc81b7d85913c11c593fdb7c703",
         "_artifacts/skill_spec.md": "d58a4f9255994ff381bcd14ba35db80ac79f5e26e0b3b419ad7193a86b8a3f93",
         "_artifacts/skill_tree.yaml": "ae5580194302e1f9fb9de0e86b22ef462c7ca2680193c6f452fdffab8f4801cd",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "38a061e1e46f543ce4b89b64af290ba435ea7454901eca32381bd6b978fbfb25",
+        "package.json": "dfdaa4548a78238448fb828c1630a9dc46d5f3e1faa83ec907610bc23bbb36e5",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "8055722f384040eb8e9a13332d90e3aaaf01850e3f508fc5ea61c969ced127a7",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "7ab93983d668b009be3c8326bf74c0a6d49f2dde2861c6514103718a2e58a718",
         "packages/eslint-rules/src/config.ts": "d1659e878d8ee19951d93daaa8f2375306b93ad7f9fe7b06f2499cb5e932f764",
@@ -240,14 +240,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
-      "outcome": "updated",
-      "reason": "R-05 fix: eslint-preset failure-mode counts corrected from 10 to 9 in the skill inventory, failure-mode inventory, and the B1 batch history entry to match domain_map.yaml's 9 active failure modes; all other planning records remain accurate for the final workspace.",
+      "head": "61fed417f8f35163cfd2ffe4ae746949b80fca28",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "_artifacts/skill_spec.md:29,41,561-562 (eslint-preset count 9)",
-        "_artifacts/domain_map.yaml eslint-preset failure_modes counted = 9 (6 original + naming off + removed flat fields + vueTemplate.stylistic)",
-        "packages/eslint-rules/skills/eslint-preset/SKILL.md updated for R-04; planning docs reconciled",
-        "pnpm check:skills after recording"
+        "Changed: package.json at 61fed417f8f35163cfd2ffe4ae746949b80fca28"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -287,15 +284,15 @@
       ]
     },
     "source:packages/eslint-rules/CHANGELOG.md": {
-      "fingerprint": "70e61bcf7f49eddd665b6a3812697c759ab10310cf3d4cd3a3ff3b1f8a32d648",
+      "fingerprint": "ab6ea8bcdd5e6e68acf013a7d6a73a77c298be7b44aed4afa9d517e3c9580271",
       "snapshot": {
-        "packages/eslint-rules/CHANGELOG.md": "76a2fdfe7038e402bd0caa4c40cef086cc145aad5a45bc38d7537a1a2b9478ef"
+        "packages/eslint-rules/CHANGELOG.md": "349dcb773c3463c2696d60f0b7f1f4f58b4fc1343cc4474a7f1f8297609b57ea"
       },
-      "head": "a75f8dc49bb74785ed3b84e203b3365608c0d29b",
+      "head": "61fed417f8f35163cfd2ffe4ae746949b80fca28",
       "outcome": "no-change",
       "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/eslint-rules/CHANGELOG.md at a75f8dc49bb74785ed3b84e203b3365608c0d29b"
+        "Changed: packages/eslint-rules/CHANGELOG.md at 61fed417f8f35163cfd2ffe4ae746949b80fca28"
       ]
     },
     "source:packages/hooks/CHANGELOG.md": {
@@ -7364,16 +7361,15 @@
       ]
     },
     "source:.changeset/eslint-rules-vue-naming-off.md": {
-      "fingerprint": "b58fc9f08e03813e9a9b0296c4d4f6f202aa4c0054baff1a6cdb392b725b78e2",
+      "fingerprint": "579985d73c4fdd62f4ab4ee877172a60ec3bf23703d16b8b240b60e4345a6fcd",
       "snapshot": {
-        ".changeset/eslint-rules-vue-naming-off.md": "17fa378be93101872d71a553a2b7e70695f54ae1558ee12ff81a97639c9c35f5"
+        ".changeset/eslint-rules-vue-naming-off.md": null
       },
-      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "head": "61fed417f8f35163cfd2ffe4ae746949b80fca28",
       "outcome": "no-change",
-      "reason": "Changeset is release metadata (@pawover/kit-eslint-rules minor) with the breaking migration table, off semantics, and vueTemplate.stylistic note; it does not change guidance beyond the updated skill files.",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        ".changeset/eslint-rules-vue-naming-off.md",
-        "pnpm check:changesets passed (no root package reference)"
+        "Changed: .changeset/eslint-rules-vue-naming-off.md at 61fed417f8f35163cfd2ffe4ae746949b80fca28"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintVueNamingOptions.md": {
@@ -7402,6 +7398,18 @@
         "site/api/eslint-rules/interfaces/PawoverESLintVueTemplateOptions.md:9,36,50,72",
         "packages/eslint-rules/src/config.ts:450-477",
         "site/api/eslint-rules/index.md 已列出该接口"
+      ]
+    },
+    "source:.changeset/pre/eslint-rules-vue-naming-off.md": {
+      "fingerprint": "87946d7391a91af13408a10414d15f89c0e565802c48007d6c30e9c7ba0382b6",
+      "snapshot": {
+        ".changeset/pre/eslint-rules-vue-naming-off.md": "17fa378be93101872d71a553a2b7e70695f54ae1558ee12ff81a97639c9c35f5"
+      },
+      "head": "61fed417f8f35163cfd2ffe4ae746949b80fca28",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/eslint-rules-vue-naming-off.md at 61fed417f8f35163cfd2ffe4ae746949b80fca28"
       ]
     }
   }
