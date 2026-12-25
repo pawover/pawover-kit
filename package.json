@@ -252,6 +252,7 @@
     "pre:enter-alpha": "pnpm changeset pre enter alpha",
     "pre:exit": "pnpm changeset pre exit",
     "release:merge": "node scripts/releaseMerge.ts",
+    "prune:releases": "node scripts/pruneReleases.ts",
     "sync:main": "node scripts/syncMain.ts",
     "docs:dev": "vitepress dev site",
     "docs:build": "vitepress build site",

@@ -113,6 +113,7 @@ flowchart TD
 | `recordVersionReview.ts` | `ci:version` 末尾（env `INTENT_REVIEW_BASE` 门控） | 版本 PR 的 intent 审查结论自动记录，随 action 提交进入版本 PR |
 | `releaseReviewState.ts` | `prepareReleasePr` / `release:merge` | review-state 并集、按实际文件 sha256 逐条选择、孤儿 source 清理、snapshot 审计、main 侧有效记录保留校验（删除文件必须走正常审查记录，不自动改写为 null） |
 | `prepareReleasePr.ts` + `releasePrepareCore.ts` | `release.yml` 的 `prepare-stable` / `refresh-stable-pr`（自动）；本地 `release:merge` 调试 | 正式版自动准备：临时 `release-main` = `origin/main` + merge 已发布 `source-sha`；自动解决 PACKAGE_FILES（取 feature）/ `.changeset/pre/**`（取 feature 或删）/ `.intent/review-state.json`（占位后重算）；其它冲突 fail-closed；清归档 → 剥版本 → 撞车/版本不倒退 → review-state 重算与两视角 0 pending → main-guard/feature-diff-guard → 提交 → `--force-with-lease --no-verify` 推送 → App token 创建/更新 PR + 开启 auto-merge（MERGE，REST 小写 merge / GraphQL 大写归一，竞态重新 GET 复核）；任何来源下稳定目标版本全 ≤ main → stale/no-op（关闭过时 open PR + 删远端分支，不提交空版本 PR）；source 已在 main 中且目标更高 → 对齐版本/账本 |
+| `pruneReleases.ts` | `release.yml` 的 `prune-releases`（`publish` 成功后自动）；本地 `pnpm prune:releases` | 发布成功后清理旧 GitHub Release 与 git tag：每个已知发布包（`SUB_PACKAGES` 包名，另兼容根包 `@pawover/kit`）各保留最新 1 个稳定版 + 最新 1 个预发布版（semver 最大者），其余 Release 连同对应 tag（含无 Release 的孤儿旧 tag）一并删除；无法解析或非已知包名的 tag/Release 原样保留；默认 dry-run，`--apply` 才删除，404 幂等忽略、其它错误 fail-closed。只删 GitHub Release/tag，不影响 npm 已发布版本与安装 |
 | `release:merge` 防撞车 | `prepareReleasePr` / `releaseMerge` | 剥离后版本已发布 → 停止 |
 | `sync:main` | 本地人工（非正式版链路） | 非发布文档同步到 main（版本保持 main 侧，人工合并 PR）；与 release 准备共享 Git/API/审查记录核心；前置校验：必须在 feature 分支、工作区干净、无未完成合并、本地与 origin/feature 同步（领先放行/落后或分叉拒绝）、无未消费 changeset；不启用 auto-merge |
 
@@ -161,6 +162,12 @@ pnpm publish --no-git-checks --access public --tag alpha
 
 **`workflow_dispatch` 通道（保持现状）**：`gh workflow run release.yml --ref feature` 可跳过 CI gate 直接发布，语义为「人工担责发布」。此通道是 version job 自动链路的必需例外（`github.token` 合并 push 不触发 workflow），不增加 `confirm` 输入或 environment 保护。
 
+**Release/tag 清理（发布后自动 + 手动）**：
+
+- 自动：`.github/workflows/release.yml` 的 `prune-releases` job 在 `publish` 成功且 `select-mode.mode == publish` 时运行（feature alpha 发布与 main 正式版发布后都会执行；`mode=none` / publish skipped 时不跑），使用 `github.token`（`contents: write`）执行 `node scripts/pruneReleases.ts --apply`。
+- 策略：**发版之后只保留最新**——保留集合仅由**已发布（非 draft）Release** 计算：每个已知发布包各保留最新 1 个稳定版 + 最新 1 个预发布版（各自 semver 最大者）；其余属于已知包的 Release（含 draft）连同对应 git tag 一并删除，所有不在保留集合的已知包 tag（含无 Release 的孤儿 tag，无论新旧）也删除；无法解析或非已知包名的 tag/Release 原样保留并打印忽略计数。
+- 手动：`pnpm prune:releases`（默认 dry-run，只打印每包保留项与将删 Release/tag 数量/摘要，不发任何写请求）；`pnpm prune:releases --apply`（实际删除；可加 `--repo owner/name`，token 取 `GH_TOKEN`，本地缺失回退 `gh auth token`）。删除的只是 GitHub Release 与 git tag，**不影响 npm 已发布版本与用户安装**；只删与已知包名匹配的 tag/Release，未知 tag 不动；Release 删除的 404 与 tag 删除的 404 / 明确「引用不存在」422 视为已不存在（幂等忽略），429 / 403 限流 / 5xx 有界退避重试（单次最多 3 次重试、累计退避等待上限 60s），其它非 2xx fail-closed 并报进度。存量一次性清理以执行前 dry-run 计划为准（当前为 97 个 Release 及其 97 个 tag：将删 84+84、保留 13+13），需手动 `--apply`（合并后由协调者执行）。
+
 ## 七、运营速查
 
 | 操作 | 命令 / 入口 |
@@ -171,5 +178,6 @@ pnpm publish --no-git-checks --access public --tag alpha
 | 正式版本地调试 | `pnpm release:merge`（默认 dry-run 只校验，不推送/不开 PR）；`--skip-npm-check` 仅 dry-run 离线调试用；`pnpm release:merge --apply` 才推送并创建/更新 PR；正常发布不需要 |
 | 刷新正式版 PR | 自动（下一次 alpha 发布 / main 推进 `refresh-stable-pr`）；本地应急 `node scripts/prepareReleasePr.ts --refresh --base origin/main --push --pr` |
 | 非发布内容同步到 main | `pnpm sync:main` → 人工合并 `sync-main → main` PR |
+| 清理旧 GitHub Release/tag | 发布成功后自动（`prune-releases` job）；手动 `pnpm prune:releases`（dry-run）→ `pnpm prune:releases --apply`（每包保留最新稳定 + 最新预发布；不影响 npm 版本） |
 | 稳定版基线回推 | 无需手工：下一次 alpha 的 `ci:version` 内 `alignBaseline.ts` 自动对齐 main 基线并清理旧归档 |
 | 手动预发布（应急） | 见上「应急手动预发布」 |

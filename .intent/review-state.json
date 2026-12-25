@@ -146,31 +146,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "388ff365d519e0592a893365f578cea112063989b5b5d4d997705b628e7e92c5",
+      "fingerprint": "be41289939212573067fb92d4ffdf1e4ee0899aa49977ce43700b4124577a9d5",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "5ed9d894fb542762f40766f527ea8f929a9d017459d1fda77507c98866047089",
+        "package.json": "cf24288c50806dd9ba27b541144185893625cce8d2754ad749a0ab5d7d3cc539",
         "site/guide/import-paths.md": "ec49f4accb8baf3c05cb26624e76912ff372c2999c909fc3bbd86d7f1424675e",
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "8f0863d478208e7774a1017dc7d73a8e0aa3a35b",
+      "head": "c107c2dd200670e6cb1e98453a2e224dba504ad8",
       "outcome": "no-change",
-      "reason": "CI 发布重构：仅工作流、发布脚本、测试与文档调整，不改变公开 API、运行时组件行为或 skill 指引（package.json 仅 scripts 命令变更）",
+      "reason": "Release/tag 清理功能：仅新增发布后清理旧 GitHub Release/git tag 的脚本、CI job、单测与文档；根 package.json 仅新增 scripts.prune:releases，不改变公开 API、运行时行为或 skill 指引",
       "evidence": [
-        "Changed: package.json at 8f0863d478208e7774a1017dc7d73a8e0aa3a35b"
+        "Changed files at working tree HEAD c107c2d; pnpm test:types / check:types:packages / check:types / check:eslint 通过；vitest 定向 33 项与全量 68 文件 1769 项通过；test:smoke / test:global-types / check:pack 通过；真实仓库只读 dry-run 验证（97 条→保留 13、将删 84 Release+84 tag）"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "92a55760ebee537018235f5996152339ddffea18ed544334982dc1fe3a0876c3",
+      "fingerprint": "6781af696b5be86fe44d5e6aa06ae5797720f8500c38eb32b2d78b59ef7e6427",
       "snapshot": {
         "_artifacts/domain_map.yaml": "f07941a0b160da556ee054a648e9dcf413d00bc81b7d85913c11c593fdb7c703",
         "_artifacts/skill_spec.md": "d58a4f9255994ff381bcd14ba35db80ac79f5e26e0b3b419ad7193a86b8a3f93",
         "_artifacts/skill_tree.yaml": "ae5580194302e1f9fb9de0e86b22ef462c7ca2680193c6f452fdffab8f4801cd",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "5ed9d894fb542762f40766f527ea8f929a9d017459d1fda77507c98866047089",
+        "package.json": "cf24288c50806dd9ba27b541144185893625cce8d2754ad749a0ab5d7d3cc539",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "8055722f384040eb8e9a13332d90e3aaaf01850e3f508fc5ea61c969ced127a7",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "7ab93983d668b009be3c8326bf74c0a6d49f2dde2861c6514103718a2e58a718",
         "packages/eslint-rules/src/config.ts": "d1659e878d8ee19951d93daaa8f2375306b93ad7f9fe7b06f2499cb5e932f764",
@@ -240,11 +240,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "8f0863d478208e7774a1017dc7d73a8e0aa3a35b",
+      "head": "c107c2dd200670e6cb1e98453a2e224dba504ad8",
       "outcome": "no-change",
-      "reason": "CI 发布重构：仅工作流、发布脚本、测试与文档调整，不改变公开 API、运行时组件行为或 skill 指引（package.json 仅 scripts 命令变更）",
+      "reason": "Release/tag 清理功能：仅新增发布后清理旧 GitHub Release/git tag 的脚本、CI job、单测与文档；根 package.json 仅新增 scripts.prune:releases，不改变公开 API、运行时行为或 skill 指引；已核对 _artifacts/domain_map.yaml、skill_spec.md、skill_tree.yaml，发布清理属仓库内部发布工具，不在任何 skill 覆盖范围",
       "evidence": [
-        "Changed: package.json at 8f0863d478208e7774a1017dc7d73a8e0aa3a35b"
+        "Changed files at working tree HEAD c107c2d; pnpm test:types / check:types:packages / check:types / check:eslint 通过；vitest 定向 33 项与全量 68 文件 1769 项通过；test:smoke / test:global-types / check:pack 通过；真实仓库只读 dry-run 验证（97 条→保留 13、将删 84 Release+84 tag）"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -1980,15 +1980,15 @@
       ]
     },
     "source:.changeset/README.md": {
-      "fingerprint": "048ba951a45d9cbd1e86afdbbba45083bec3abf56763fe1290fa84017dc23557",
+      "fingerprint": "e30838008ddb56c4b9f39942e601cf87a85bc9be97591518cef7121d6fd016f9",
       "snapshot": {
-        ".changeset/README.md": "712fef5d398e36d66a93baaceca642f1155d79a427760b112726c9579e908cf6"
+        ".changeset/README.md": "acd593abb3fb0ff854ec1c37fda42b3dab8d6bb0c9e058e63349791318d18b4c"
       },
-      "head": "623ed714fa93ac8371eeb3e8c7f142a59a90c74a",
+      "head": "af59ea246f4b8f502b0456ce502505578996e0be",
       "outcome": "no-change",
-      "reason": "发布计划校验边缘修复：识别 changeset add --empty 空 changeset（frontmatter 无包条目）作为合法 version 消费；非空 changeset 仍要求 PACKAGE_FILES 版本实际变化；同步单测/集成测试与 .changeset/README 说明；无公开 API 或 skill 指引变化",
+      "reason": "S1–S4 修复：README 更新保留集合来源（仅非 draft Release）、422 幂等、限流/5xx 重试与存量计数表述（97 Release + 97 tag，将删 84+84、保留 13+13）；纯发布流程文档，无 skill 指引变化",
       "evidence": [
-        "Changed: .changeset/README.md at 623ed714fa93ac8371eeb3e8c7f142a59a90c74a"
+        "Changed files in working tree on af59ea2; pnpm exec vitest run test/unit/utils/scripts/pruneReleases.test.ts 46 passed; pnpm test 68 files/1782 passed; pnpm check:types / test:types / check:types:packages / check:eslint passed; real read-only dry-run: 13 kept / 84 releases + 84 tags to delete / 0 ignored"
       ]
     },
     "source:.github/workflows/ci.yml": {
@@ -2004,15 +2004,15 @@
       ]
     },
     "source:.github/workflows/release.yml": {
-      "fingerprint": "19f2a9abdd3a756c70fa99b29c8d4c9ced2d82c8a82f88b03d7cd2d59b3c6ca5",
+      "fingerprint": "69647381b29d6dce5c9f5382283117ae7274e0063f9a66690a39afb660f343aa",
       "snapshot": {
-        ".github/workflows/release.yml": "aaa44cf0a05009809f43ea0c2763d0503c1adad92bf0fe27124c99a8d23790cf"
+        ".github/workflows/release.yml": "fc00118130ba9d940e06c0b6937b538f307b32c93178e1c553b7696e2bed8546"
       },
-      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
+      "head": "c107c2dd200670e6cb1e98453a2e224dba504ad8",
       "outcome": "no-change",
-      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
+      "reason": "新增 prune-releases job（publish 成功后用 github.token 执行 scripts/pruneReleases.ts --apply），不改变公开 API 或 skill 指引",
       "evidence": [
-        "Changed: .github/workflows/release.yml at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
+        "Changed files at working tree HEAD c107c2d; pnpm test:types / check:types:packages / check:types / check:eslint 通过；vitest 定向 33 项与全量 68 文件 1769 项通过；test:smoke / test:global-types / check:pack 通过；真实仓库只读 dry-run 验证（97 条→保留 13、将删 84 Release+84 tag）"
       ]
     },
     "source:docs/agents/ci-review.md": {
@@ -2040,15 +2040,15 @@
       ]
     },
     "source:docs/agents/release-app.md": {
-      "fingerprint": "22c459e2af6b3bf469f2ddb464421d6905d2fdebcf3ea0bbe2d3a83a95426e8b",
+      "fingerprint": "38c830187601d71e7009ba121a8dfc720281ca5d00e4db519220020be88a98fe",
       "snapshot": {
-        "docs/agents/release-app.md": "26b1caeb49337565338859bbf650aae18625cf95243090b54cfea7a2e8a1e821"
+        "docs/agents/release-app.md": "1304da97a1de1b6046ce91858f52fb1035e2ac0032cae76cdfca8aebd5f8582c"
       },
-      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
+      "head": "af59ea246f4b8f502b0456ce502505578996e0be",
       "outcome": "no-change",
-      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
+      "reason": "S1–S4 修复：release-app 文档同步保留集合来源、幂等与重试策略、存量计数表述；无 skill 指引变化",
       "evidence": [
-        "Changed: docs/agents/release-app.md at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
+        "Changed files in working tree on af59ea2; pnpm exec vitest run test/unit/utils/scripts/pruneReleases.test.ts 46 passed; pnpm test 68 files/1782 passed; pnpm check:types / test:types / check:types:packages / check:eslint passed; real read-only dry-run: 13 kept / 84 releases + 84 tags to delete / 0 ignored"
       ]
     },
     "source:scripts/checkChangesets.ts": {
@@ -7561,6 +7561,30 @@
       "reason": "发布计划校验边缘修复：识别 changeset add --empty 空 changeset（frontmatter 无包条目）作为合法 version 消费；非空 changeset 仍要求 PACKAGE_FILES 版本实际变化；同步单测/集成测试与 .changeset/README 说明；无公开 API 或 skill 指引变化",
       "evidence": [
         "Changed: test/integration/scripts/verifyReleasePlan.integration.test.ts at 623ed714fa93ac8371eeb3e8c7f142a59a90c74a"
+      ]
+    },
+    "source:scripts/pruneReleases.ts": {
+      "fingerprint": "87d9b7f866295e5f58c492d8f1be0050eb305458b8ed9a505a7e4ca3c7a1fe3d",
+      "snapshot": {
+        "scripts/pruneReleases.ts": "28a320f98150c43bfeb37d474d6bb35e5c0733cef00f8749a2809319570f6e2a"
+      },
+      "head": "af59ea246f4b8f502b0456ce502505578996e0be",
+      "outcome": "no-change",
+      "reason": "S1–S4 修复：保留集合仅取非 draft 已发布 Release（draft/较新孤儿 tag 不再挤出真实最新 Release）、tag 删除明确 422 引用不存在幂等、429/403 限流/5xx 有界重试（Retry-After/指数退避/总预算/写间隔）、失败报进度；仓库内部发布脚本，无公开 API 或 skill 指引变化",
+      "evidence": [
+        "Changed files in working tree on af59ea2; pnpm exec vitest run test/unit/utils/scripts/pruneReleases.test.ts 46 passed; pnpm test 68 files/1782 passed; pnpm check:types / test:types / check:types:packages / check:eslint passed; real read-only dry-run: 13 kept / 84 releases + 84 tags to delete / 0 ignored"
+      ]
+    },
+    "source:test/unit/utils/scripts/pruneReleases.test.ts": {
+      "fingerprint": "8d98e3ab0cf06bf98026c75c34a4a9119ab2d336b29025fb173bce04d4e2388b",
+      "snapshot": {
+        "test/unit/utils/scripts/pruneReleases.test.ts": "7ff6e56797e36e9227243eca435df029a20e1a256c6231d48bcafbbad4f194a0"
+      },
+      "head": "af59ea246f4b8f502b0456ce502505578996e0be",
+      "outcome": "no-change",
+      "reason": "补充 draft/较新孤儿 tag/旧孤儿 tag、422 幂等与非 422 fail-closed、412 限流重试与预算/间隔单测（33→46 项）；测试文件不含 skill 指引",
+      "evidence": [
+        "Changed files in working tree on af59ea2; pnpm exec vitest run test/unit/utils/scripts/pruneReleases.test.ts 46 passed; pnpm test 68 files/1782 passed; pnpm check:types / test:types / check:types:packages / check:eslint passed; real read-only dry-run: 13 kept / 84 releases + 84 tags to delete / 0 ignored"
       ]
     }
   }
