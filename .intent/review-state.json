@@ -1956,16 +1956,15 @@
       ]
     },
     "source:scripts/releaseMerge.ts": {
-      "fingerprint": "a816c71051ee13d01ba2606d950c8bc98dc169e32006a566e2e47798ee7e3029",
+      "fingerprint": "3cb4f92c0f18192705c9ec5558beb608ebf5526aaba4e36cd5429f07d4524a90",
       "snapshot": {
-        "scripts/releaseMerge.ts": "8a9e4cfa320e9ff8247081d61e7f55eff3a4420448b41bf8b6f481257cb87ac2"
+        "scripts/releaseMerge.ts": "0082e34bae08ad4e63b6c2fb21bd4128e9a36d5878f3a66f7d25309aad1087dc"
       },
-      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
       "outcome": "no-change",
-      "reason": "CI 发布返工：工作流、发布脚本、测试与文档调整（P0/B1/B2/B3 修复、auto-merge(merge commit) 接入、review-state 校验收紧）；无公开 API 或 skill 指引变化。",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: scripts/releaseMerge.ts",
-        "Review evidence: scripts/releasePrepareCore.ts / releaseReviewState.ts / verifyReleasePlan.ts / release.yml"
+        "Changed: scripts/releaseMerge.ts at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
       ]
     },
     "source:scripts/syncMain.ts": {
@@ -1981,15 +1980,15 @@
       ]
     },
     "source:.changeset/README.md": {
-      "fingerprint": "004bd108131e7b4619eb57ab0c63a5b1a8a9f8569e47227948ae2a84f11c98c5",
+      "fingerprint": "764f6d620cabbfaa20fcd25d9d71b5bd3ed70aee29260f104cb4c1071b4593cc",
       "snapshot": {
-        ".changeset/README.md": "d61d6e31ca001b6d58f3fc57bb543a310fe1b2b7e744157006d88dfc20a5963e"
+        ".changeset/README.md": "49eede5b8a21935e7d98e37d1fa72dea447974512ea29c36c931955f76838314"
       },
-      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
       "outcome": "no-change",
-      "reason": "CI 发布返工（审查/验证缺陷修复）：P0 仅检查变化包、B1 移除自动删除规范化并补记删除审查、B2 refresh 源已在 main 场景、B3 verifyReleasePlan 基准与消费收紧、auto-merge(merge commit) 接入、凭据不落盘、syncMain 复用共享核心；仅脚本/测试/工作流/文档调整，不改变公开 API 或 skill 指引",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: .changeset/README.md at b0eef3030b974297018f4e46c18af2068a9b5dec"
+        "Changed: .changeset/README.md at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
       ]
     },
     "source:.github/workflows/ci.yml": {
@@ -2005,16 +2004,15 @@
       ]
     },
     "source:.github/workflows/release.yml": {
-      "fingerprint": "2b2154a453fd05729e997e80615d0c10466b7b42dae389d5941209272f287e33",
+      "fingerprint": "19f2a9abdd3a756c70fa99b29c8d4c9ced2d82c8a82f88b03d7cd2d59b3c6ca5",
       "snapshot": {
-        ".github/workflows/release.yml": "821be4c4b5ae9f1e115b12dc96db971a4d2151e1f26df5d7f640bbb6d5d92bb6"
+        ".github/workflows/release.yml": "aaa44cf0a05009809f43ea0c2763d0503c1adad92bf0fe27124c99a8d23790cf"
       },
-      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
       "outcome": "no-change",
-      "reason": "CI 发布返工：工作流、发布脚本、测试与文档调整（P0/B1/B2/B3 修复、auto-merge(merge commit) 接入、review-state 校验收紧）；无公开 API 或 skill 指引变化。",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: .github/workflows/release.yml",
-        "Review evidence: scripts/releasePrepareCore.ts / releaseReviewState.ts / verifyReleasePlan.ts / release.yml"
+        "Changed: .github/workflows/release.yml at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
       ]
     },
     "source:docs/agents/ci-review.md": {
@@ -2042,15 +2040,15 @@
       ]
     },
     "source:docs/agents/release-app.md": {
-      "fingerprint": "c6709edb0375ecfa96a319d11cccf0b6539bb770b3d77ab8b3a6f6673110ecc1",
+      "fingerprint": "22c459e2af6b3bf469f2ddb464421d6905d2fdebcf3ea0bbe2d3a83a95426e8b",
       "snapshot": {
-        "docs/agents/release-app.md": "e49d26dc1d473a0b98d11e0798f2e5c70e0283a0992179ee8ace1197d4d76be0"
+        "docs/agents/release-app.md": "26b1caeb49337565338859bbf650aae18625cf95243090b54cfea7a2e8a1e821"
       },
-      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
       "outcome": "no-change",
-      "reason": "CI 发布返工（审查/验证缺陷修复）：P0 仅检查变化包、B1 移除自动删除规范化并补记删除审查、B2 refresh 源已在 main 场景、B3 verifyReleasePlan 基准与消费收紧、auto-merge(merge commit) 接入、凭据不落盘、syncMain 复用共享核心；仅脚本/测试/工作流/文档调整，不改变公开 API 或 skill 指引",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: docs/agents/release-app.md at b0eef3030b974297018f4e46c18af2068a9b5dec"
+        "Changed: docs/agents/release-app.md at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
       ]
     },
     "source:scripts/checkChangesets.ts": {
@@ -2080,15 +2078,15 @@
       ]
     },
     "source:scripts/verifyReleasePlan.ts": {
-      "fingerprint": "f34dcc2008f5fdd356eff1df1602964563f1e369e26d920d089ad170d5033e0c",
+      "fingerprint": "1d6183ab00a63bea06b4281456d293316069c56bcf5ddba65434e1315602dfa9",
       "snapshot": {
-        "scripts/verifyReleasePlan.ts": "cd97485af933ac6b3f8244f2c631ec6e1a445b83d00a0bf9da84e0fadeef7010"
+        "scripts/verifyReleasePlan.ts": "fb092e212d002e131849b948d4e34517190c2cbfd9a99c4ebe71e24cea879c50"
       },
-      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
       "outcome": "no-change",
-      "reason": "CI 发布返工（审查/验证缺陷修复）：P0 仅检查变化包、B1 移除自动删除规范化并补记删除审查、B2 refresh 源已在 main 场景、B3 verifyReleasePlan 基准与消费收紧、auto-merge(merge commit) 接入、凭据不落盘、syncMain 复用共享核心；仅脚本/测试/工作流/文档调整，不改变公开 API 或 skill 指引",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: scripts/verifyReleasePlan.ts at b0eef3030b974297018f4e46c18af2068a9b5dec"
+        "Changed: scripts/verifyReleasePlan.ts at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
       ]
     },
     "source:scripts/wait-ci-green.sh": {
@@ -7004,16 +7002,15 @@
       ]
     },
     "source:test/unit/utils/scripts/verifyReleasePlan.test.ts": {
-      "fingerprint": "d4ffd37e2ab26e1c01dfc382b6800f8aa00bd56cc10a3368435c6755b20fd0cf",
+      "fingerprint": "d2239d0ad1b8d6dc482aac2aa3639763123dbf9523de2fedbef55afb12c571c2",
       "snapshot": {
-        "test/unit/utils/scripts/verifyReleasePlan.test.ts": "797aed2963194f4d012b4a91337ece76dd82f0587f79fb4c86cd30586eded59d"
+        "test/unit/utils/scripts/verifyReleasePlan.test.ts": "a26896744f34dcf12c9cca4307fff9d215c485020dead0ac2ab61f9955ce7b46"
       },
-      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
       "outcome": "no-change",
-      "reason": "CI 发布返工：工作流、发布脚本、测试与文档调整（P0/B1/B2/B3 修复、auto-merge(merge commit) 接入、review-state 校验收紧）；无公开 API 或 skill 指引变化。",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: test/unit/utils/scripts/verifyReleasePlan.test.ts",
-        "Review evidence: scripts/releasePrepareCore.ts / releaseReviewState.ts / verifyReleasePlan.ts / release.yml"
+        "Changed: test/unit/utils/scripts/verifyReleasePlan.test.ts at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
       ]
     },
     "source:.changeset/tree-like-shape-parameter.md": {
@@ -7443,27 +7440,27 @@
       ]
     },
     "source:scripts/prepareReleasePr.ts": {
-      "fingerprint": "5f12a0e79008496bf31c759f716a098dd95c6386ba416d4913f2a29b95ae193c",
+      "fingerprint": "9540de16b4f46d5a94888ad945985e553e9df515011e599ca3beda780ab3dc58",
       "snapshot": {
-        "scripts/prepareReleasePr.ts": "53238b676989a98bc80e7e28f538a894da7bea3c6b00418cb0e87ca852d5527d"
+        "scripts/prepareReleasePr.ts": "9969be9d547d0ba62029c1ea1994b11fe5ef93ac05783ff60b01603e3b980973"
       },
-      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
       "outcome": "no-change",
-      "reason": "CI 发布返工（审查/验证缺陷修复）：P0 仅检查变化包、B1 移除自动删除规范化并补记删除审查、B2 refresh 源已在 main 场景、B3 verifyReleasePlan 基准与消费收紧、auto-merge(merge commit) 接入、凭据不落盘、syncMain 复用共享核心；仅脚本/测试/工作流/文档调整，不改变公开 API 或 skill 指引",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: scripts/prepareReleasePr.ts at b0eef3030b974297018f4e46c18af2068a9b5dec"
+        "Changed: scripts/prepareReleasePr.ts at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
       ]
     },
     "source:scripts/releasePrepareCore.ts": {
-      "fingerprint": "1e98b6a13c3f6757d3e1b51aff478cb8cda03d6af371e5bb094177d38707ba28",
+      "fingerprint": "5cd9708c842f80b7f563c728f22536f09dcd03fb3b4e541cbecb125c7a4d2e4d",
       "snapshot": {
-        "scripts/releasePrepareCore.ts": "f7d2d3ca857a9d19fcccf233beb856a9cee8713e543744a1cf61f8382f690178"
+        "scripts/releasePrepareCore.ts": "49b972893d81b466c9f1533c0c454367196fdeafff3fbfed0712eca3615a30f0"
       },
-      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
       "outcome": "no-change",
-      "reason": "CI 发布返工（审查/验证缺陷修复）：P0 仅检查变化包、B1 移除自动删除规范化并补记删除审查、B2 refresh 源已在 main 场景、B3 verifyReleasePlan 基准与消费收紧、auto-merge(merge commit) 接入、凭据不落盘、syncMain 复用共享核心；仅脚本/测试/工作流/文档调整，不改变公开 API 或 skill 指引",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: scripts/releasePrepareCore.ts at b0eef3030b974297018f4e46c18af2068a9b5dec"
+        "Changed: scripts/releasePrepareCore.ts at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
       ]
     },
     "source:scripts/releaseReviewState.ts": {
@@ -7531,40 +7528,39 @@
       ]
     },
     "source:test/integration/scripts/fixture.ts": {
-      "fingerprint": "9cfe29e003aa4f640775e38dc6dc5474bcada28bc920f7418c7ab781ef382298",
+      "fingerprint": "cb3f6372ead70846f2d275616e7e75e8b66a3d11d98634b7a9fc0ecb2a22a86e",
       "snapshot": {
-        "test/integration/scripts/fixture.ts": "546077f0ee9ac0371a320daaee73b53833586108d0d1bee3011068e7e43a1718"
+        "test/integration/scripts/fixture.ts": "f437ce96dbaba74dc13b49f4f7f05ffcafa3dabebcd3c6108e97c0b82a195856"
       },
-      "head": "93ef9cc077dfb176581713cb376a98a9f8556c56",
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
       "outcome": "no-change",
-      "reason": "测试夹具优化：integration fixture 直接以纯函数写 review-state（等价 intent 记录格式）并补 CLI 校验；仅测试代码调整，不改变公开 API/skill 指引",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: test/integration/scripts/fixture.ts at 93ef9cc077dfb176581713cb376a98a9f8556c56"
+        "Changed: test/integration/scripts/fixture.ts at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
       ]
     },
     "source:test/integration/scripts/releasePrepare.integration.test.ts": {
-      "fingerprint": "382d08133d655d66bbc05265cabb860e391b8b3437f9596ced3a9e05377db76e",
+      "fingerprint": "67217845121ee7766987d2b98d9b814590b5ba7d79e6a856971e04342d71a8d8",
       "snapshot": {
-        "test/integration/scripts/releasePrepare.integration.test.ts": "e69d005998ce32275beae8e2c652164a18eeb54d3c1e606fcf3b900d80ff6def"
+        "test/integration/scripts/releasePrepare.integration.test.ts": "270a87711d82023ab3e43c14e8d635166422391ed97fa89486564c310d7983bd"
       },
-      "head": "93ef9cc077dfb176581713cb376a98a9f8556c56",
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
       "outcome": "no-change",
-      "reason": "测试夹具优化：integration fixture 直接以纯函数写 review-state（等价 intent 记录格式）并补 CLI 校验；仅测试代码调整，不改变公开 API/skill 指引",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: test/integration/scripts/releasePrepare.integration.test.ts at 93ef9cc077dfb176581713cb376a98a9f8556c56"
+        "Changed: test/integration/scripts/releasePrepare.integration.test.ts at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
       ]
     },
     "source:test/integration/scripts/verifyReleasePlan.integration.test.ts": {
-      "fingerprint": "785ac649c97a1a33b51ccc45524fd460d15a852e1561f990be31f7116323a80c",
+      "fingerprint": "7bf96b6389b99a6f4a7010b0a4e9b43a28699df576493f92a46b3f7b7665ac6d",
       "snapshot": {
-        "test/integration/scripts/verifyReleasePlan.integration.test.ts": "8ab2a7ebe5a546101b7d62889c3dba5ea808f738bfdc2594adf82ed4e26ac688"
+        "test/integration/scripts/verifyReleasePlan.integration.test.ts": "31c36ac29630dd82cf4447d06199e897e273cb4327b61f8acb18cff93f066da0"
       },
-      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
       "outcome": "no-change",
-      "reason": "CI 发布返工：工作流、发布脚本、测试与文档调整（P0/B1/B2/B3 修复、auto-merge(merge commit) 接入、review-state 校验收紧）；无公开 API 或 skill 指引变化。",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: test/integration/scripts/verifyReleasePlan.integration.test.ts",
-        "Review evidence: scripts/releasePrepareCore.ts / releaseReviewState.ts / verifyReleasePlan.ts / release.yml"
+        "Changed: test/integration/scripts/verifyReleasePlan.integration.test.ts at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
       ]
     }
   }
