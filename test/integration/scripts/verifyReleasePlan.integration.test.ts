@@ -161,6 +161,56 @@ describe("verifyReleasePlan (integration)", () => {
     }
   });
 
+  it("accepts a version commit consuming an empty changeset (changeset add --empty) without version changes, and blocks later source changes", () => {
+    const fx = createFixture();
+    try {
+      fx.git("checkout", "-b", "feature");
+      fx.write("packages/utils/src/index.ts", "export const utilsValue = \"declared no-release change\";\n");
+      fx.write(".changeset/empty-release.md", "---\n{}\n---\n\nNo package release needed for this change\n");
+      fx.commit("feat(kit-utils): change declared with empty changeset");
+
+      // changeset version 消费空 changeset：仅删除根 changeset（pre 模式下同时归档到 .changeset/pre/），无版本号变化
+      fx.remove(".changeset/empty-release.md");
+      fx.write(".changeset/pre/empty-release.md", "---\n{}\n---\n\nNo package release needed for this change\n");
+      fx.commit("chore: version packages (alpha)");
+
+      const accepted = runVerify(fx);
+      expect(accepted.status).toBe(0);
+      expect(accepted.stdout).toContain("changeset 已被 version bump 提交消费");
+
+      fx.write("packages/utils/src/index.ts", "export const utilsValue = \"late unversioned change\";\n");
+      fx.commit("feat(kit-utils): late source change without changeset");
+      const late = runVerify(fx);
+      expect(late.status).toBe(1);
+      expect(late.stderr).toContain("packages/utils");
+      expect(late.stderr).toContain("之后仍有未配 changeset 的源码改动");
+    } finally {
+      fx.cleanup();
+    }
+  });
+
+  it("still blocks deleting a non-empty changeset without any package version change", () => {
+    const fx = createFixture();
+    try {
+      fx.git("checkout", "-b", "feature");
+      fx.write("packages/utils/src/index.ts", "export const utilsValue = \"needs version bump\";\n");
+      fx.write(".changeset/feat.md", "---\n\"@pawover/kit-utils\": patch\n---\n\nfixture change\n");
+      fx.commit("feat(kit-utils): change with real changeset");
+
+      // 伪 version 提交：删除非空 changeset 归档，但未改任何 package.json 版本号
+      fx.remove(".changeset/feat.md");
+      fx.write(".changeset/pre/feat.md", "---\n\"@pawover/kit-utils\": patch\n---\n\nfixture change\n");
+      fx.commit("chore: fake version packages without version change");
+
+      const blocked = runVerify(fx);
+      expect(blocked.status).toBe(1);
+      expect(blocked.stderr).toContain("packages/utils");
+      expect(blocked.stderr).toContain("未在区间内找到有效的 version bump 提交");
+    } finally {
+      fx.cleanup();
+    }
+  });
+
   it("accepts a real version bump commit, and blocks source changes added after it", () => {
     const fx = createFixture();
     try {

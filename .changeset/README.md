@@ -106,7 +106,7 @@ flowchart TD
 
 | 能力 | 位置 | 作用 |
 | --- | --- | --- |
-| `verifyReleasePlan.ts` | `ci.yml`（push 与 PR） | 始终校验 `.changeset/*.md` frontmatter 不引用根包 `@pawover/kit`；`main` 出现待消费 changeset 直接失败（D5）；changeset status 任何失败 fail-closed；无待消费时拦截无 changeset 的子包源码变更（删 tag 豁免）：仅当区间内存在真正的 version bump 提交（删除根 `.changeset/*.md`、变更均为发版元数据、且至少一个 `PACKAGE_FILES` 的 `version` 相对父提交实际变化；`.changeset/pre/**` 与 README 不算消费证据）且其后无新源码改动时放行；`release-main` 正式版 PR 放行；基准用 merge-base（仅 main 树等于 feature 某 first-parent 祖先树且历史分叉的并行 squash 过渡态回退 main 树） |
+| `verifyReleasePlan.ts` | `ci.yml`（push 与 PR） | 始终校验 `.changeset/*.md` frontmatter 不引用根包 `@pawover/kit`；`main` 出现待消费 changeset 直接失败（D5）；changeset status 任何失败 fail-closed；无待消费时拦截无 changeset 的子包源码变更（删 tag 豁免）：仅当区间内存在真正的 version 提交（删除根 `.changeset/*.md`、变更均为发版元数据，且满足：至少一个 `PACKAGE_FILES` 的 `version` 相对父提交实际变化，**或**被删除的根 changeset 全部为空 changeset（`changeset add --empty` 的 `---\n{}\n---`，声明无需发版，不产生版本变化）；`.changeset/pre/**` 与 README 不算消费证据）且其后无新源码改动时放行；`release-main` 正式版 PR 放行；基准用 merge-base（仅 main 树等于 feature 某 first-parent 祖先树且历史分叉的并行 squash 过渡态回退 main 树） |
 | `check:changesets` | `pnpm check:changesets` → `verifyReleasePlan.ts --frontmatter-only` | 快速 frontmatter 校验，供 `test:ci` 第一步与 pre-push 使用（原 `checkChangesets.ts` 已并入） |
 | `alignBaseline.ts` | `ci:version` 第一步 | 对齐 main 稳定版基线并输出快照、清理旧 `.changeset/pre/`；取代已删除的 `syncBaseline.ts` / `sync-baseline` job |
 | `bumpRoot.ts` | `ci:version`（`changeset version` 之后） | 根包版本按对齐后快照计算 + 硬校验子包变 ⇒ 根包变（原 `verifyRelease.ts` 已删除） |

@@ -6,6 +6,7 @@ import {
   analyzeConsumedChangesets,
   findRootPackageChangesets,
   frontmatterPackageNames,
+  isEmptyChangeset,
   isMainTarget,
   isReleaseMergePr,
   isRootChangesetFile,
@@ -134,6 +135,19 @@ describe("version commit / changeset consumption", () => {
     expect(isVersionCommitFile("site/api/utils/index.md")).toBe(false);
   });
 
+  it("detects empty changesets (add --empty) only when frontmatter has no package entries", () => {
+    expect(isEmptyChangeset("---\n{}\n---\n\n")).toBe(true);
+    expect(isEmptyChangeset("---\n{}\n---\n\nNo release needed\n")).toBe(true);
+    expect(isEmptyChangeset("---\n---\n\n")).toBe(true);
+    expect(isEmptyChangeset("---\n# comment\n{}\n---\n")).toBe(true);
+    // 非空 changeset（对象键 / list 形式 / 生产 frontmatter）
+    expect(isEmptyChangeset("---\n\"@pawover/kit-utils\": patch\n---\n\nchange\n")).toBe(false);
+    expect(isEmptyChangeset("---\n- \"@pawover/kit-types\": minor\n---\n\nchange\n")).toBe(false);
+    // 非 frontmatter / 未闭合 frontmatter 保守视为非空
+    expect(isEmptyChangeset("no frontmatter")).toBe(false);
+    expect(isEmptyChangeset("---\n{}\n")).toBe(false);
+  });
+
   it("treats a version bump commit as consumed only when root changesets are deleted in a metadata-only commit", () => {
     const commits = [
       { sha: "s1", changes: [change("A", "packages/utils/src/index.ts"), change("A", ".changeset/feat.md")] },
@@ -171,6 +185,80 @@ describe("version commit / changeset consumption", () => {
 
     expect(analyzeConsumedChangesets(commits, ["utils"])).toEqual({
       versionCommitShas: [],
+      uncoveredDirs: ["utils"],
+    });
+  });
+
+  it("accepts a version commit deleting only empty changesets (changeset add --empty) without version changes", () => {
+    const commits = [
+      { sha: "s1", changes: [change("M", "packages/utils/src/index.ts"), change("A", ".changeset/empty.md")] },
+      {
+        sha: "v-empty",
+        packageVersionChanged: false,
+        deletedRootChangesetsAllEmpty: true,
+        changes: [
+          change("D", ".changeset/empty.md"),
+          change("A", ".changeset/pre/empty.md"),
+          change("M", ".intent/review-state.json"),
+        ],
+      },
+    ];
+
+    expect(analyzeConsumedChangesets(commits, ["utils"])).toEqual({
+      versionCommitShas: ["v-empty"],
+      uncoveredDirs: [],
+    });
+  });
+
+  it("still rejects a non-empty changeset deleted without version change, and mixed empty+non-empty deletions", () => {
+    const nonEmptyWithoutVersion = [
+      { sha: "s1", changes: [change("M", "packages/utils/src/index.ts"), change("A", ".changeset/feat.md")] },
+      {
+        sha: "fake",
+        packageVersionChanged: false,
+        deletedRootChangesetsAllEmpty: false,
+        changes: [change("D", ".changeset/feat.md"), change("A", ".changeset/pre/feat.md")],
+      },
+    ];
+    const mixed = [
+      { sha: "s1", changes: [change("M", "packages/utils/src/index.ts")] },
+      {
+        sha: "fake-mixed",
+        packageVersionChanged: false,
+        deletedRootChangesetsAllEmpty: false,
+        changes: [
+          change("D", ".changeset/empty.md"),
+          change("D", ".changeset/feat.md"),
+          change("A", ".changeset/pre/empty.md"),
+          change("A", ".changeset/pre/feat.md"),
+        ],
+      },
+    ];
+
+    expect(analyzeConsumedChangesets(nonEmptyWithoutVersion, ["utils"])).toEqual({
+      versionCommitShas: [],
+      uncoveredDirs: ["utils"],
+    });
+    expect(analyzeConsumedChangesets(mixed, ["utils"])).toEqual({
+      versionCommitShas: [],
+      uncoveredDirs: ["utils"],
+    });
+  });
+
+  it("blocks source changes added after an empty-changeset version commit", () => {
+    const commits = [
+      { sha: "s1", changes: [change("M", "packages/utils/src/index.ts")] },
+      {
+        sha: "v-empty",
+        packageVersionChanged: false,
+        deletedRootChangesetsAllEmpty: true,
+        changes: [change("D", ".changeset/empty.md"), change("M", ".intent/review-state.json")],
+      },
+      { sha: "late", changes: [change("M", "packages/utils/src/array.ts")] },
+    ];
+
+    expect(analyzeConsumedChangesets(commits, ["utils"])).toEqual({
+      versionCommitShas: ["v-empty"],
       uncoveredDirs: ["utils"],
     });
   });

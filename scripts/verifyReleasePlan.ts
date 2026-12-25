@@ -199,6 +199,31 @@ export function isRootChangesetFile (filePath: string): boolean {
   return /^\.changeset\/[^/]+\.md$/.test(filePath) && filePath !== ".changeset/README.md";
 }
 
+/**
+ * 判定根 changeset 是否为「空 changeset」（`changeset add --empty` 产物：frontmatter 无包条目）。
+ * changesets v3 对空 releases 写出 `---\n{}\n---\n\n<summary>`（或空 frontmatter）；
+ * 非空 changeset 的 frontmatter 为 `"<pkg>": patch|minor|major`（或 list 形式）。
+ */
+export function isEmptyChangeset (content: string): boolean {
+  const lines = content.replace(/^\uFEFF/, "").split(/\r?\n/);
+  const start = lines.findIndex((line) => line.trim() !== "");
+  if (start === -1 || lines[start]?.trim() !== "---") {
+    return false;
+  }
+  const end = lines.findIndex((line, index) => index > start && line.trim() === "---");
+  if (end === -1) {
+    return false;
+  }
+  const frontmatter = lines
+    .slice(start + 1, end)
+    .map((line) => line.replace(/#.*$/, "").trim())
+    .filter((line) => line.length > 0)
+    .join("\n")
+    .trim();
+
+  return frontmatter === "" || frontmatter === "{}";
+}
+
 /** 真正的 version bump 提交只允许包含发版元数据文件（版本文件 / .changeset / review-state）。 */
 export function isVersionCommitFile (filePath: string): boolean {
   return VERSION_FILES.has(filePath)
@@ -216,6 +241,11 @@ export interface RangeCommit {
   changes: CommitChange[];
   /** 该提交相对第一父提交，是否至少有一个 `PACKAGE_FILES` 的 `version` 值发生变化（version bump 必要条件）。 */
   packageVersionChanged?: boolean;
+  /**
+   * 该提交删除的根 `.changeset/<id>.md` 是否全部为空 changeset（`changeset add --empty`，
+   * frontmatter 无包条目）。为空 changeset 时 version 提交合法地不产生版本号变化。
+   */
+  deletedRootChangesetsAllEmpty?: boolean;
 }
 
 function hasPackageVersionChange (sha: string, changes: readonly CommitChange[]): boolean {
@@ -243,6 +273,22 @@ function hasPackageVersionChange (sha: string, changes: readonly CommitChange[])
   }
 
   return false;
+}
+
+function deletedRootChangesetsAllEmpty (sha: string, changes: readonly CommitChange[]): boolean {
+  const deleted = changes.filter((change) => change.status.startsWith("D") && isRootChangesetFile(change.file));
+  if (deleted.length === 0) {
+    return false;
+  }
+
+  return deleted.every((change) => {
+    try {
+      return isEmptyChangeset(gitText(["show", `${sha}^:${change.file}`]));
+    } catch {
+      // 无法读取父提交中的 changeset 内容：按非空处理（fail-closed，需版本号实际变化）
+      return false;
+    }
+  });
 }
 
 /** 列出 base..HEAD 的提交（按时间正序）及每个提交的变更（合并提交取第一父差异）。 */
@@ -277,6 +323,7 @@ export function collectRangeCommits (base: string): RangeCommit[] {
       sha,
       changes,
       packageVersionChanged: hasPackageVersionChange(sha, changes),
+      deletedRootChangesetsAllEmpty: deletedRootChangesetsAllEmpty(sha, changes),
     };
   });
 }
@@ -290,11 +337,14 @@ export interface ConsumedChangesetsVerdict {
 
 /**
  * 判定「子包源码变更是否被 version bump 提交消费」：
- *  - version bump 提交 = 删除根 `.changeset/<id>.md`（非 README）、所有变更均为发版元数据
- *    （`VERSION_FILES` / `.changeset/**` / `.intent/review-state.json`），且至少一个
- *    `PACKAGE_FILES` 的 `version` 相对其父实际变化（防止只删 changeset / 改 README 的假提交）；
+ *  - version 提交 = 删除根 `.changeset/<id>.md`（非 README）且所有变更均为发版元数据
+ *    （`VERSION_FILES` / `.changeset/**` / `.intent/review-state.json`），并满足以下之一：
+ *      a) 至少一个 `PACKAGE_FILES` 的 `version` 相对其父实际变化（正常非空 changeset）；
+ *      b) 被删除的根 changeset 全部为空 changeset（`changeset add --empty` 产物，
+ *         frontmatter 无包条目）：空 changeset 只声明无需发版，不产生版本号变化。
+ *    删除的 changeset 含非空 changeset 且无版本变化 → 不算消费（拦截伪 version 提交）；
  *  - `.changeset/pre/**` 的任何增删改与 `.changeset/README.md` 删除都不算消费证据；
- *  - 只有出现在最后一次 version bump 提交之前/之中的源码变更视为已覆盖；之后仍有源码
+ *  - 只有出现在最后一次 version 提交之前/之中的源码变更视为已覆盖；之后仍有源码
  *    变更的子包目录列入 uncoveredDirs（拦截）。
  */
 export function analyzeConsumedChangesets (
@@ -311,7 +361,9 @@ export function analyzeConsumedChangesets (
       (change) => change.status.startsWith("D") && isRootChangesetFile(change.file),
     );
     const onlyVersionFiles = commit.changes.every((change) => isVersionCommitFile(change.file));
-    if (deletesRootChangeset && onlyVersionFiles && commit.packageVersionChanged === true) {
+    const versionEffect = commit.packageVersionChanged === true
+      || commit.deletedRootChangesetsAllEmpty === true;
+    if (deletesRootChangeset && onlyVersionFiles && versionEffect) {
       lastVersionIndex = index;
       versionCommitShas.push(commit.sha);
     }
@@ -482,7 +534,10 @@ function main () {
     console.error(`   - packages/${dir}`);
   }
   if (verdict.versionCommitShas.length === 0) {
-    console.error("   （未在区间内找到有效的 version bump 提交；.changeset/pre/** 与 .changeset/README.md 不算消费证据）");
+    console.error(
+      "   （未在区间内找到有效的 version bump 提交：非空 changeset 需相对父提交实际改变至少一个 PACKAGE_FILES 版本号；"
+      + "空 changeset（add --empty）需被删除的根 changeset 全部为空；.changeset/pre/** 与 .changeset/README.md 不算消费证据）",
+    );
   } else {
     console.error(
       `   （最后一次 version bump 提交 ${verdict.versionCommitShas[verdict.versionCommitShas.length - 1]?.slice(0, 7) ?? "?"} 之后仍有未配 changeset 的源码改动）`,
