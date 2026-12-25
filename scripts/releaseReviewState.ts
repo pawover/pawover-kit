@@ -264,9 +264,43 @@ export function mergeReviewStates (options: MergeReviewStatesOptions): {
   };
 }
 
+/**
+ * 对「最终工作树已不存在」的既有 `source:` 记录改写为 `{ [path]: null }` 快照并重算
+ * fingerprint，保留原 outcome/reason/evidence/head。用于删除文件（例如重构删除脚本）
+ * 后的稳定版准备：intent CLI 以 merge-base 视角看删除时，若账本已有 null 快照记录即
+ * 按 fingerprint 命中跳过，不会把已随 feature 发布过的删除误报为白名单外待审项。
+ */
+export function normalizeDeletedSourceRecords (
+  state: ReviewState,
+  existsFinal: (filePath: string) => boolean,
+): ReviewState {
+  const items: Record<string, ReviewRecord> = {};
+  for (const [id, record] of Object.entries(state.items)) {
+    if (id.startsWith("source:")) {
+      const filePath = id.slice("source:".length);
+      if (!existsFinal(filePath)) {
+        const snapshot: ReviewSnapshot = { [filePath]: null };
+        const normalizedFingerprint = reviewFingerprint(id, snapshot);
+        if (record.fingerprint !== normalizedFingerprint) {
+          items[id] = {
+            ...record,
+            fingerprint: normalizedFingerprint,
+            snapshot,
+          };
+          continue;
+        }
+      }
+    }
+    items[id] = record;
+  }
+
+  return { ...state, items };
+}
+
 export interface PruneOrphansOptions {
   existsFinal: (filePath: string) => boolean;
   existsBaseline: (filePath: string) => boolean;
+  existsBase?: (filePath: string) => boolean;
 }
 
 export interface PruneOrphansResult {
@@ -275,19 +309,21 @@ export interface PruneOrphansResult {
 }
 
 /**
- * 清理「最终工作树与 state.baseline 均不存在」的 source 条目（如 baseline 之后
- * 新增又在本轮删除的 `.changeset/pre/*` 归档）。保留 baseline 中已存在、最终已
- * 删除的条目（其 snapshot 为 null，用于抑制默认基线视角下的删除待审项）。
+ * 清理「最终工作树、state.baseline 与 PR base（origin/main）均不存在」的 source 条目
+ * （如 baseline 之后新增又在当前周期内删除的 `.changeset/pre/*` 归档）。保留 baseline
+ * 中已存在、最终已删除的条目，以及 main（PR base）中仍存在、最终删除的条目（其 snapshot
+ * 为 null，用于抑制默认视图与 PR `--base` 视角下的删除待审项）。
  */
 export function pruneOrphanSourceItems (state: ReviewState, options: PruneOrphansOptions): PruneOrphansResult {
   const { existsFinal, existsBaseline } = options;
+  const existsBase = options.existsBase ?? (() => false);
   const items: Record<string, ReviewRecord> = {};
   const removed: string[] = [];
 
   for (const [id, record] of Object.entries(state.items)) {
     if (id.startsWith("source:")) {
       const filePath = id.slice("source:".length);
-      if (!existsFinal(filePath) && !existsBaseline(filePath)) {
+      if (!existsFinal(filePath) && !existsBaseline(filePath) && !existsBase(filePath)) {
         removed.push(id);
         continue;
       }

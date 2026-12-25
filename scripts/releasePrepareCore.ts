@@ -26,6 +26,7 @@ import {
   createWorktreeHashResolver,
   findMissingMainRecords,
   mergeReviewStates,
+  normalizeDeletedSourceRecords,
   parseReviewState,
   pruneOrphanSourceItems,
   readReviewStateFile,
@@ -551,8 +552,19 @@ export async function runStableReleasePrepare (options: StablePrepareOptions): P
 
     log("⑥ 确定性合并/重算 .intent/review-state.json");
     const actualHash = createWorktreeHashResolver(process.cwd());
+    const existsInWorktree = (filePath: string): boolean => {
+      if (filePath.includes("..") || filePath.startsWith("/") || filePath.includes("\\")) {
+        return false;
+      }
+      try {
+        return statSync(path.resolve(process.cwd(), filePath)).isFile();
+      } catch {
+        return false;
+      }
+    };
     const merged = mergeReviewStates({ featureState, mainState, actualHash });
-    writeFileSync(REVIEW_STATE_PATH, serializeReviewState(merged.state));
+    const normalized = normalizeDeletedSourceRecords(merged.state, existsInWorktree);
+    writeFileSync(REVIEW_STATE_PATH, serializeReviewState(normalized));
     log(
       `  ✔ 账本 scaffold 合并：feature ${merged.stats.fromFeature} 项，main ${merged.stats.fromMain} 项，`
       + `both=${merged.stats.bothMatched}，neither=${merged.stats.neitherMatched}`,
@@ -561,19 +573,16 @@ export async function runStableReleasePrepare (options: StablePrepareOptions): P
     recordReviewOutcomes({ base: mergeBase, reason });
 
     let finalState = parseReviewState(readFileSync(REVIEW_STATE_PATH, "utf8"));
+    const mergedBeforePrune = finalState;
+    const missingMain = findMissingMainRecords(mainState, mergedBeforePrune, actualHash);
+    if (missingMain.length > 0) {
+      throw new Error(`main 侧有效 review 记录丢失：${missingMain.slice(0, 20).join(", ")}`);
+    }
     const baselineSha = finalState.baseline;
     const pruned = pruneOrphanSourceItems(finalState, {
-      existsFinal: (filePath) => {
-        if (filePath.includes("..") || filePath.startsWith("/") || filePath.includes("\\")) {
-          return false;
-        }
-        try {
-          return statSync(path.resolve(process.cwd(), filePath)).isFile();
-        } catch {
-          return false;
-        }
-      },
+      existsFinal: existsInWorktree,
       existsBaseline: (filePath) => gitSucceeds(["cat-file", "-e", `${baselineSha}:${filePath}`]),
+      existsBase: (filePath) => gitSucceeds(["cat-file", "-e", `${baseSha}:${filePath}`]),
     });
     finalState = pruned.state;
     writeFileSync(REVIEW_STATE_PATH, serializeReviewState(finalState));
@@ -601,17 +610,24 @@ export async function runStableReleasePrepare (options: StablePrepareOptions): P
         + baseReport.items.slice(0, 10).map((item) => item.id).join(", "),
       );
     }
-    const missingMain = findMissingMainRecords(mainState, finalState, actualHash);
-    if (missingMain.length > 0) {
-      throw new Error(`main 侧有效 review 记录丢失：${missingMain.slice(0, 20).join(", ")}`);
-    }
 
     const mainDelta = splitNul(gitOrThrow(["diff", "--name-only", "-z", mergeBase, baseSha]));
     const mainNonRelease = mainDelta.filter((filePath) => !isReleaseMetadataPath(filePath));
     for (const filePath of mainNonRelease) {
-      const diff = runGit(["diff", "--quiet", baseSha, "--", filePath]);
-      if (diff.status !== 0) {
-        throw new Error(`main-guard 失败：main 侧独立改动 ${filePath} 在最终发布树中被覆盖或丢失`);
+      // 若 feature 未触碰该路径，最终树必须与 main 完全一致（防止 main 侧独立改动丢失）。
+      const featureTouched = runGit(["diff", "--quiet", mergeBase, sourceSha, "--", filePath]).status !== 0;
+      if (!featureTouched) {
+        const preserved = runGit(["diff", "--quiet", baseSha, "--", filePath]);
+        if (preserved.status !== 0) {
+          throw new Error(`main-guard 失败：main 侧独立改动 ${filePath} 在最终发布树中被覆盖或丢失`);
+        }
+      } else {
+        // 双方都改过该非冲突路径：Git 三方合并已同时保留两侧改动（冲突路径已被拦截），
+        // 仅校验 main 存在且最终未误删该文件。
+        const mainHasFile = runGit(["cat-file", "-e", `${baseSha}:${filePath}`]).status === 0;
+        if (mainHasFile && !existsInWorktree(filePath)) {
+          throw new Error(`main-guard 失败：main 侧文件 ${filePath} 在最终发布树中被删除`);
+        }
       }
     }
     const featureDelta = splitNul(gitOrThrow(["diff", "--name-only", "-z", sourceSha, "--"]));

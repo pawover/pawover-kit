@@ -3,6 +3,7 @@ import {
   auditReviewSnapshots,
   findMissingMainRecords,
   mergeReviewStates,
+  normalizeDeletedSourceRecords,
   normalizedSnapshot,
   parseReviewState,
   pruneOrphanSourceItems,
@@ -161,24 +162,42 @@ describe("snapshot matching, pruning and audit", () => {
     expect(snapshotMatches(record("source:exists.md", { "exists.md": null }), actual)).toBe(false);
   });
 
-  it("prunes only source items absent in both final tree and baseline", () => {
+  it("prunes only source items absent in final tree, baseline and PR base", () => {
     const items = {
       "source:orphan.md": record("source:orphan.md", { "orphan.md": HASH_A }),
       "source:baseline-deleted.md": record("source:baseline-deleted.md", { "baseline-deleted.md": null }),
+      "source:base-deleted.md": record("source:base-deleted.md", { "base-deleted.md": null }),
       "source:exists.md": record("source:exists.md", { "exists.md": HASH_A }),
       "skill:skills/kit/SKILL.md": record("skill:skills/kit/SKILL.md", { "missing-skill.md": null }),
     };
     const result = pruneOrphanSourceItems(state(items), {
       existsFinal: (filePath) => filePath === "exists.md",
       existsBaseline: (filePath) => filePath === "baseline-deleted.md",
+      existsBase: (filePath) => filePath === "base-deleted.md",
     });
 
     expect(result.removed).toEqual(["source:orphan.md"]);
     expect(Object.keys(result.state.items)).toEqual([
       "source:baseline-deleted.md",
+      "source:base-deleted.md",
       "source:exists.md",
       "skill:skills/kit/SKILL.md",
     ]);
+  });
+
+  it("normalizes deleted source records to null snapshots so merge-base diff does not re-flag them", () => {
+    const deleted = record("source:scripts/old.ts", { "scripts/old.ts": HASH_A }, { reason: "old" });
+    const kept = record("source:scripts/live.ts", { "scripts/live.ts": HASH_A });
+    const result = normalizeDeletedSourceRecords(state({
+      "source:scripts/old.ts": deleted,
+      "source:scripts/live.ts": kept,
+    }), (filePath) => filePath === "scripts/live.ts");
+
+    expect(result.items["source:scripts/old.ts"]?.snapshot).toEqual({ "scripts/old.ts": null });
+    expect(result.items["source:scripts/old.ts"]?.fingerprint)
+      .toBe(reviewFingerprint("source:scripts/old.ts", { "scripts/old.ts": null }));
+    expect(result.items["source:scripts/old.ts"]?.reason).toBe("old");
+    expect(result.items["source:scripts/live.ts"]).toBe(kept);
   });
 
   it("audits snapshot hashes against the final worktree", () => {
