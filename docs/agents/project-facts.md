@@ -135,7 +135,7 @@ manager 验收后统一执行的两项：`pnpm check:format` 与带 `--fix` 的 
 | :--- | :--- | :--- |
 | 类型测试全反向断言 | `test/types/**` 所有断言必须为 `@ts-expect-error` 反向断言，禁止正向写法 `const x: T = api(...)`；决策见 ADR-0003（`docs/adr/0003-type-tests-reverse-assertion.md`） | `docs/agents/type-tests.md:5-11`、`AGENTS.md:77` |
 | 公开 API 中文 JSDoc 与重载示例 | 结构：功能描述 → 空行 → `@param` / `@returns` / `@throws` → 空行 → `@example`（含 ` ```ts ` 代码块）；JSDoc 紧贴声明，中间不得有空行；多重载签名须逐重载补示例，标注 `// 重载 N: <语义描述>` | `AGENTS.md:103-107` |
-| 提交与 CI 门禁要点 | Husky pre-commit 运行 lint-staged，pre-push 运行 `pnpm check:changesets && pnpm check:skills` 快速门禁（全量 `test:ci` 由 CI 执行）；Commitizen 提交（配置 `cz.config.cjs`）；CI 在 `pnpm install --frozen-lockfile` 后跑 `pnpm test:ci` 与 `node scripts/verifyReleasePlan.ts`；正式版 PR 由 CI 的 `prepare-stable` 自动准备，唯一人工操作=审核并合并 PR（Create a merge commit） | `AGENTS.md`、`package.json` scripts、`.github/workflows/{ci,release}.yml`、`.changeset/README.md` |
+| 提交与 CI 门禁要点 | Husky pre-commit 运行 lint-staged，pre-push 运行 `pnpm check:changesets && pnpm check:skills` 快速门禁（全量 `test:ci` 由 CI 执行）；Commitizen 提交（配置 `cz.config.cjs`）；CI 在 `pnpm install --frozen-lockfile` 后跑 `pnpm test:ci` 与 `node scripts/verifyReleasePlan.ts`；正式版 PR 由 CI 的 `prepare-stable` / `refresh-stable-pr` 自动准备并开启 auto-merge（merge commit），唯一人工操作 = 审核并 Approve PR。main 分支保护：PR + 1 批准 + required `ci`（dismiss_stale_reviews）；feature 保护关闭 allow_force_pushes | `AGENTS.md`、`package.json` scripts、`.github/workflows/{ci,release}.yml`、`.changeset/README.md`、`docs/agents/release-app.md` |
 
 ## 9. 开发服务器
 

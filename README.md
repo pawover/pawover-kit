@@ -132,9 +132,10 @@ pnpm install
 
 由 Changesets v3 + GitHub Actions 驱动的**双通道发布模型**（完整细节见 [.changeset/README.md](./.changeset/README.md)）：
 
-- **feature = alpha 预发布通道**：push feature 全自动——CI 前置检查（`verifyReleasePlan.ts`）→ select-mode（决定发布动作）→ version PR → version job 等 CI 绿后合并 → dispatch 触发 publish，发布 `alpha` dist-tag
-- **main = 正式版通道**：只通过**正式版合并**收代码——`pnpm release:merge`（同步校验 → 剥离 prerelease → 检查版本是否已发布 → 建 release-main PR）→ **人工合并 PR**（正式版发布的人工确认节点）→ 发布 `latest` → CI 自动把稳定版版本号同步回 feature（稳定版基线同步，下一轮 alpha 从新稳定版之上递增）
-- **核心设计**：alpha → 正式版之间必须经过人工确认节点，任何自动化都不会越过它
+- **feature = alpha 预发布通道**：push feature 全自动——CI 前置检查（`verifyReleasePlan.ts`）→ select-mode（决定发布动作）→ version PR（`ci:version` 先 `alignBaseline` 对齐 main 稳定版基线并清旧 pre 归档）→ version job 等 CI 绿后合并 → dispatch 触发 publish，发布 `alpha` dist-tag
+- **main = 正式版通道**：alpha 发布成功后 CI 自动运行 `prepare-stable`，创建/更新 `release-main → main` 正式版 PR（合并 feature、冲突确定性处理、清 `.changeset/pre/`、剥离 prerelease 版本、重算并记录 intent 审查账本）并启用 **auto-merge（merge commit）**；main 推进时 `refresh-stable-pr` 自动刷新该 PR
+- **唯一人工操作**：审核并 **Approve** 正式版 PR——批准后 GitHub auto-merge 以 **merge commit** 自动合并（不要手动 Squash/Rebase），main push 自动发布 `latest`；下一次 alpha 的 `ci:version` 自动对齐基线，无需手工回推
+- **核心设计**：任何自动化都不会越过人工确认节点；正式版人工只做审核批准，其余全自动
 
 常用命令：
 
@@ -142,9 +143,10 @@ pnpm install
 | :--- | :--- |
 | 写变更说明 | `pnpm changeset` |
 | 发布 alpha（自动） | `git push origin feature` |
-| 发起正式版发布（人工闸门） | `pnpm release:merge` → 人工合并 PR |
+| 发布正式版（唯一人工操作） | 等待 alpha 发布后 CI 自动创建/刷新 `release-main → main` PR → **审核并 Approve**（auto-merge 以 merge commit 合并） |
+| 本地调试正式版准备 | `pnpm release:merge`（默认 dry-run 仅校验；`--apply` 才推送并创建/更新 PR）；正常流程不需要 |
 | 非发布内容同步到 main | `pnpm sync:main` → 人工合并 PR（版本保持 main 侧，不触发发布） |
-| 稳定版基线同步 | 自动（main 发布后 CI 同步）；手动方式：feature 上运行 `node scripts/syncBaseline.ts`（只改写各 `package.json` 的 `version` 字段并删除 `.changeset/pre/`，不合并分支） |
+| 稳定版基线同步 | 自动：下一次 alpha 的 `ci:version` 内 `scripts/alignBaseline.ts` 对齐 main 稳定版基线并清旧 `.changeset/pre/`（无手工 `syncBaseline.ts`） |
 | 应急手动发布 | `pnpm pre:enter-alpha && pnpm build && pnpm changeset publish` |
 
 > Trusted Publishing / OIDC：全程无需 npm token；分支保护、检查明细、FAQ 见 `.changeset/README.md`。

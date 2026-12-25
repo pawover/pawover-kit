@@ -2,8 +2,8 @@
 
 本仓库使用 [Changesets](https://changesets.dev) v3 管理版本号与发布，由 GitHub Actions 自动驱动（Trusted Publishing / OIDC，无 token）。
 
-**双通道**：feature = alpha 预发布通道（push 后全自动发布，无需人工）；main = 正式版通道（唯一人工操作 = 审核并合并自动准备好的正式版 PR）。
-**核心设计**：正式版 PR 由 CI 的 `prepare-stable` 自动准备（合并 main、处理冲突、清理归档、剥离版本号、重算 intent 审查账本、推送 `release-main` 与创建/更新 PR 全部自动）；alpha → 正式版之间的人工确认节点只剩「审核并合并正式版 PR」，且合并时必须选择 **Create a merge commit**。
+**双通道**：feature = alpha 预发布通道（push 后全自动发布，无需人工）；main = 正式版通道（唯一人工操作 = 审核并 Approve 自动准备的正式版 PR）。
+**核心设计**：正式版 PR 由 CI 的 `prepare-stable` / `refresh-stable-pr` 自动准备（合并 main、处理冲突、清理归档、剥离版本号、重算 intent 审查账本、推送 `release-main`、创建/更新 PR 并开启 **auto-merge（merge method = MERGE）** 全部自动）；alpha → 正式版之间的人工确认节点只剩「审核并 **Approve** 正式版 PR」，批准后 GitHub 自动以 **merge commit** 合并（不要手动 Squash/Rebase）。
 
 ---
 
@@ -61,15 +61,15 @@ flowchart TD
     pub_root --> alpha_ok["✅ alpha 发布完成（全自动，无人工）"]
 
     %% 正式版自动准备（新增自动链）
-    alpha_ok --> prep["prepare-stable job（publish 成功后自动，仅 feature && mode=publish）<br/>source-sha = 本次已发布 alpha 的 github.sha；App token 创建/更新 PR<br/>① 从 origin/main 建 release-main 并 merge source-sha<br/>② 冲突确定性处理：PACKAGE_FILES 取 feature / .changeset/pre/** 取 feature 或删除 /<br/>   .intent/review-state.json 取 feature 占位后重算；其它冲突 fail-closed<br/>③ 删 .changeset/pre/ → 剥离 prerelease → 版本不倒退 + npm view 撞车检查<br/>④ review-state 并集 + hash 匹配 + recordReviewOutcomes(base=merge-base) + 孤儿清理<br/>⑤ 校验：snapshot 全匹配、默认与 --base origin/main 两视角 0 pending、<br/>   main-guard、feature-diff-guard<br/>⑥ 提交 → force-with-lease 推送 release-main → 创建/更新 PR（Tested-Source-SHA）"]
-    prep --> stable_pr["open PR：release-main → main<br/>CI/Check Skills 自动运行（App token 无 action_required）"]
+    alpha_ok --> prep["prepare-stable job（publish 成功后自动，仅 feature && mode=publish）<br/>source-sha = 本次已发布 alpha 的 github.sha；App token 创建/更新 PR + 开启 auto-merge(MERGE)<br/>① 从 origin/main 建 release-main 并 merge source-sha；source 已是 main 祖先时<br/>   目标版本全 <= main → 关闭过时 open PR + 删远端分支；否则仅在 main 之上对齐版本 + 重算账本<br/>② 冲突确定性处理：PACKAGE_FILES 取 feature / .changeset/pre/** 取 feature 或删除 /<br/>   .intent/review-state.json 取 feature 占位后重算；其它冲突 fail-closed<br/>③ 删 .changeset/pre/ → 剥离 prerelease → 版本不倒退；仅对本轮变化的包做 npm view 撞车检查<br/>④ review-state 并集 + hash 匹配 + recordReviewOutcomes(base=merge-base) + 孤儿清理<br/>⑤ 校验：snapshot 全匹配、默认与 --base origin/main 两视角 0 pending、<br/>   main-guard、feature-diff-guard<br/>⑥ 提交 → force-with-lease 推送 release-main → 创建/更新 PR（Tested-Source-SHA）"]
+    prep --> stable_pr["open PR：release-main → main（body 含 Tested-Source-SHA）<br/>CI/Check Skills 自动运行（App token 无 action_required）<br/>启用 auto-merge（mergeMethod = MERGE）"]
 
     %% 正式版人工唯一操作
-    stable_pr --> human["👤 唯一人工操作：审核并 Merge 正式版 PR<br/>（必须选择 Create a merge commit；不要 squash/rebase）"]
+    stable_pr --> human["👤 唯一人工操作：审核并 Approve 正式版 PR<br/>（批准后 auto-merge 自动以 merge commit 合并；<br/>请勿手动 Squash/Rebase）"]
     human --> main_push["main push（merge commit，含 feature 历史）"]
     main_push --> main_pub["Release(push main)：select-mode=publish → gate 等 ci → pack → publish latest"]
     main_pub --> latest_ok["✅ 正式版发布完成（全自动，无 sync-baseline job）"]
-    main_push -.->|"若 main 因 sync:main 等推进"| refresh["refresh-stable-pr job：<br/>若存在 open release-main PR，读取其 Tested-Source-SHA 自动重建并 force-update PR（否则 no-op）"]
+    main_push -.->|"若 main 因 sync:main 等推进"| refresh["refresh-stable-pr job：若存在 open release-main PR，按其 Tested-Source-SHA<br/>重算（source 已在 main 中：仅对齐版本+账本，或过时则关闭 PR+删分支）并 force-update；无 PR 则 no-op"]
     refresh -.-> stable_pr
     main_pub -.-> next_alpha["下一次 feature 版本提交时 ci:version 内 alignBaseline 自动对齐 main 基线"]
 
@@ -100,19 +100,19 @@ flowchart TD
 - `scripts/bumpRoot.ts` 以**对齐后快照**（而非 git HEAD）判断子包真实 bump 类型，再按**根包自身** pre 计数计算根包版本：
   - 根包按子包最高 bump 类型相对 main 稳定基线推进；pre 内基版本不变时计数 +1，基版本变化时从 0 起；正式版剥离 prerelease 不再额外 bump 且不低于 main 基线。
   - 例：main `1.8.0`、eslint-rules 对齐后 `0.4.0`，本轮 patch → `0.4.1-alpha.0`（不会被误判为 minor）；根包 → `1.8.1-alpha.0`。
-- 正式版准备（`prepare-stable`/`release-merge`）把 `PACKAGE_FILES` 的 prerelease 后缀剥离成稳定版；若等值稳定版已存在于 npm 则中止（撞车兜底）。
+- 正式版准备（`prepareReleasePr` / CI `prepare-stable`）把 `PACKAGE_FILES` 的 prerelease 后缀剥离成稳定版；只对**本轮实际变化**（稳定目标版本 > main 对应版本）的包做 `npm view` 撞车检查，未变化（等于 main 已发布版本）的包跳过；若等值稳定版已存在于 npm 则中止（撞车兜底）。
 
 ## 三、守卫与自动流程
 
 | 能力 | 位置 | 作用 |
 | --- | --- | --- |
-| `verifyReleasePlan.ts` | `ci.yml`（push 与 PR） | 始终校验 `.changeset/*.md` frontmatter 不引用根包 `@pawover/kit`；`main` 出现待消费 changeset 直接失败（D5）；changeset status 任何失败 fail-closed（不静默跳过）；无待消费时拦截无 changeset 的子包源码变更（已删除 tag 豁免），放行仅版本文件/已消费/`release-main` 正式版 PR |
+| `verifyReleasePlan.ts` | `ci.yml`（push 与 PR） | 始终校验 `.changeset/*.md` frontmatter 不引用根包 `@pawover/kit`；`main` 出现待消费 changeset 直接失败（D5）；changeset status 任何失败 fail-closed；无待消费时拦截无 changeset 的子包源码变更（删 tag 豁免）：仅当区间内存在真正的 version bump 提交（删除根 `.changeset/*.md` 且变更均为发版元数据；`.changeset/pre/**` 与 README 不算消费证据）且其后无新源码改动时放行；`release-main` 正式版 PR 放行；基准用 merge-base（仅并行 squash 过渡态回退 main 树） |
 | `check:changesets` | `pnpm check:changesets` → `verifyReleasePlan.ts --frontmatter-only` | 快速 frontmatter 校验，供 `test:ci` 第一步与 pre-push 使用（原 `checkChangesets.ts` 已并入） |
 | `alignBaseline.ts` | `ci:version` 第一步 | 对齐 main 稳定版基线并输出快照、清理旧 `.changeset/pre/`；取代已删除的 `syncBaseline.ts` / `sync-baseline` job |
 | `bumpRoot.ts` | `ci:version`（`changeset version` 之后） | 根包版本按对齐后快照计算 + 硬校验子包变 ⇒ 根包变（原 `verifyRelease.ts` 已删除） |
 | `recordVersionReview.ts` | `ci:version` 末尾（env `INTENT_REVIEW_BASE` 门控） | 版本 PR 的 intent 审查结论自动记录，随 action 提交进入版本 PR |
-| `releaseReviewState.ts` | `prepareReleasePr` / `release-merge` | review-state 并集、按实际文件 sha256 逐条选择、孤儿 source 清理、snapshot 审计、main 侧有效记录保留校验 |
-| `prepareReleasePr.ts` + `releasePrepareCore.ts` | `release.yml` 的 `prepare-stable` / `refresh-stable-pr`（自动）；本地 `release:merge` 调试 | 正式版自动准备：临时 `release-main` = `origin/main` + merge 已发布 `source-sha`；自动解决 PACKAGE_FILES（取 feature）/ `.changeset/pre/**`（取 feature 或删）/ `.intent/review-state.json`（占位后重算）；其它冲突 fail-closed；清归档 → 剥版本 → 撞车/版本不倒退 → review-state 重算与两视角 0 pending → main-guard/feature-diff-guard → 提交 → `--force-with-lease --no-verify` 推送 → App token 创建/更新 PR |
+| `releaseReviewState.ts` | `prepareReleasePr` / `release:merge` | review-state 并集、按实际文件 sha256 逐条选择、孤儿 source 清理、snapshot 审计、main 侧有效记录保留校验（删除文件必须走正常审查记录，不自动改写为 null） |
+| `prepareReleasePr.ts` + `releasePrepareCore.ts` | `release.yml` 的 `prepare-stable` / `refresh-stable-pr`（自动）；本地 `release:merge` 调试 | 正式版自动准备：临时 `release-main` = `origin/main` + merge 已发布 `source-sha`；自动解决 PACKAGE_FILES（取 feature）/ `.changeset/pre/**`（取 feature 或删）/ `.intent/review-state.json`（占位后重算）；其它冲突 fail-closed；清归档 → 剥版本 → 撞车/版本不倒退 → review-state 重算与两视角 0 pending → main-guard/feature-diff-guard → 提交 → `--force-with-lease --no-verify` 推送 → App token 创建/更新 PR + 开启 auto-merge（MERGE）；source 已在 main 中时仅对齐版本/账本或关闭过时 PR |
 | `release:merge` 防撞车 | `prepareReleasePr` / `releaseMerge` | 剥离后版本已发布 → 停止 |
 | `sync:main` | 本地人工（非正式版链路） | 非发布文档同步到 main（版本保持 main 侧，人工合并 PR）；与 release 准备共享 Git/API/审查记录核心 |
 
@@ -120,18 +120,22 @@ flowchart TD
 
 | 分支 | 状态检查 | 其他 |
 | --- | --- | --- |
-| `main` | `ci`（strict: false） | 禁强推 + 禁删除 + enforce_admins |
-| `feature` | `ci`（strict: false） | 禁删除（允许强推，开发分支） |
+| `main` | `ci`（strict: false） | **必须经 PR 且 1 个批准（required_approving_review_count=1，dismiss_stale_reviews=true）**；禁强推 + 禁删除 + enforce_admins |
+| `feature` | `ci`（strict: false） | 禁删除 + **禁强推**（`allow_force_pushes` 已关闭）；enforce_admins=false |
 
-**合并方式**：正式版 `release-main → main` 与 `sync-main → main` 必须选择 **Create a merge commit**（保留 feature 历史、推进 merge-base，消除周期性分叉冲突）；alpha 的 Version PR 仍由 version job 用 `--squash` 自动合并。`release-main` 由 CI 每次从 `origin/main` 重新生成并 force-with-lease 更新，不污染 feature。
+**合并方式**：
+- 正式版 `release-main → main`：**人工唯一操作 = 审核并 Approve 正式版 PR**；CI 创建/更新 PR 时已调用 `enablePullRequestAutoMerge(mergeMethod = MERGE)`，批准后 GitHub 自动以 **merge commit** 合并（保留 feature 历史、推进 merge-base，消除周期性分叉冲突；**不要手动 Squash / Rebase**）。PR 被 force-push 刷新后若之前已批准，`dismiss_stale_reviews` 会撤销旧批准，需重新审核批准（auto-merge 保持开启）。
+- `sync-main → main`：非发布同步，不启用 auto-merge，人工审查后合并（同样应使用 merge commit）。
+- alpha 的 Version PR 仍由 version job 用 `--squash` 自动合并（不受影响）。
+- `release-main` 由 CI 每次从 `origin/main` 重新生成并 force-with-lease 更新；`source` 已是 main 祖先时不再 merge，仅对齐版本/账本；若目标稳定版都不高于 main（PR 已过时）则自动关闭 open PR 并删除远端 `release-main` 分支。
 
 ## 五、PR 形态汇总
 
 | PR | head → base | 创建者 | 内容 | 合并方式 |
 | --- | --- | --- | --- | --- |
 | Version Packages（alpha） | `changeset-release/feature` → `feature` | version job（bot/App token） | 版本 bump 提交（含 alignBaseline + bumpRoot + recordVersionReview） | **version job 等 CI 绿后自动 squash 合并 + dispatch 发布**（仅 feature） |
-| 正式版发布 | `release-main` → `main` | `prepare-stable`（App token 自动） | 已测 alpha 内容 + 稳定版版本号 + 清理归档 + 重算 review-state | **人工（唯一操作）：审核并 Merge，必须 Create a merge commit** |
-| 非发布同步 | `sync-main` → `main` | `pnpm sync:main`（本地人工） | 文档等非发布内容（版本保持 main 侧） | **人工** |
+| 正式版发布 | `release-main` → `main` | `prepare-stable`（App token 自动） | 已测 alpha 内容 + 稳定版版本号 + 清理归档 + 重算 review-state | **人工唯一操作：审核并 Approve**（auto-merge 以 merge commit 自动合并） |
+| 非发布同步 | `sync-main` → `main` | `pnpm sync:main`（本地人工） | 文档等非发布内容（版本保持 main 侧） | **人工合并（不启用 auto-merge；按 merge commit 合并）** |
 
 ## 六、常见问题与异常处理
 
@@ -141,7 +145,9 @@ flowchart TD
 | Release run 失败：CI failed (cancelled) | 同 ref 连续 push 时旧 CI 被 `cancel-in-progress` 取消（正常） | 看最新 push 的 run |
 | version PR 的 CI 显示 `action_required` | App token 不可用回退到 `github.token` 创建 PR | 检查 `RELEASE_APP_CLIENT_ID`（或 `RELEASE_APP_ID`）/ `RELEASE_APP_PRIVATE_KEY`；详见 `docs/agents/release-app.md` |
 | 正式版 PR 未自动出现/更新 | `prepare-stable` 失败（预期冲突/校验失败）或尚无 alpha 发布（mode≠publish） | 查看 `prepare-stable`（或 `refresh-stable-pr`）日志；常见为未预期源码冲突（main 有绕过 feature 的改动，需先同步回 feature）或版本撞车（需先在 feature 触发新 alpha） |
-| 正式版 PR 出现冲突/无法合并 | main 在 PR 打开后因 sync:main 等推进 | 正常会自动触发 `refresh-stable-pr` 刷新；若未刷新可等下一次 alpha 发布或重跑 Release workflow（仍无需人工改文件） |
+| 正式版 PR 出现冲突/无法合并 | main 在 PR 打开后因 sync:main 等推进 | 正常会自动触发 `refresh-stable-pr` 刷新（按 PR 的 `Tested-Source-SHA` 重建：对齐版本 + 重算账本）；若 PR 已过时（source 已在 main 且无更高稳定版）自动关闭 PR 并删除远端 `release-main`；无需人工改文件 |
+| 正式版 PR 开启 auto-merge 失败 | App token 缺 `pull-requests:write` 或 PR 已用 SQUASH/REBASE 方式开启 auto-merge | `prepare-stable` / `refresh-stable-pr` fail-closed 明确报错；检查 App 权限，关闭错误方式的 auto-merge 后重试 |
+| PR 已批准后又被刷新 | `refresh-stable-pr` / 下一次 alpha 发布 force-update 了 PR head，`dismiss_stale_reviews=true` 撤销旧批准 | 重新审核并 Approve（auto-merge 仍开启，批准即自动合并） |
 | `prepare-stable` 报白名单外待审项 | feature 有未记录审查的真实源码/skill 改动 | 按 intent 流程在 feature 记录审查结论并重新发布 alpha，再自动准备正式版 |
 | 正式版 PR 合并后没发版 | 剥离后版本已存在（幂等跳过）或 main CI 未绿 | 检查版本号与 npm 记录；查 main push 的 CI/Release run |
 
@@ -161,8 +167,8 @@ pnpm publish --no-git-checks --access public --tag alpha
 | --- | --- |
 | 生成变更说明 | `pnpm changeset` |
 | 发布 alpha（自动） | `git push origin feature`（后续全自动） |
-| 发布正式版（唯一人工操作） | 等待 alpha 发布后 CI 自动生成/更新 `release-main → main` PR → **审核并 Merge（Create a merge commit）** |
-| 正式版本地调试 | `pnpm release:merge --dry-run --skip-npm-check`（不推送/不开 PR）；应急才用 `pnpm release:merge` |
+| 发布正式版（唯一人工操作） | 等待 alpha 发布后 CI 自动生成/更新 `release-main → main` PR（已开启 auto-merge）→ **审核并 Approve**（自动以 merge commit 合并；不要手动 Squash/Rebase） |
+| 正式版本地调试 | `pnpm release:merge`（默认 dry-run 只校验，不推送/不开 PR）；`--skip-npm-check` 仅 dry-run 离线调试用；`pnpm release:merge --apply` 才推送并创建/更新 PR；正常发布不需要 |
 | 刷新正式版 PR | 自动（下一次 alpha 发布 / main 推进 `refresh-stable-pr`）；本地应急 `node scripts/prepareReleasePr.ts --refresh --base origin/main --push --pr` |
 | 非发布内容同步到 main | `pnpm sync:main` → 人工合并 `sync-main → main` PR |
 | 稳定版基线回推 | 无需手工：下一次 alpha 的 `ci:version` 内 `alignBaseline.ts` 自动对齐 main 基线并清理旧归档 |

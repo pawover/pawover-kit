@@ -2,7 +2,7 @@
 
 本仓库使用 GitHub App `pawover-kit-release` 创建版本 PR 与正式版发布准备 PR，避免 `github-actions[bot]` 创建的 PR 其 workflow run 停在 `action_required` 等待人工批准。
 
-> 当前分工：`version` job 用该 App token 创建 alpha Version PR；`prepare-stable` / `refresh-stable-pr` job 用同一 App 凭据（`contents:write` + `pull-requests:write`）推送 `release-main`、创建/更新正式版 PR 并让 PR CI 自动运行。身份、合并与 dispatch 的现状（D4）未改变。
+> 当前分工：`version` job 用该 App token 创建 alpha Version PR；`prepare-stable` / `refresh-stable-pr` job 用同一 App 凭据（`contents:write` + `pull-requests:write`）推送 `release-main`、创建/更新正式版 PR、开启 auto-merge（merge commit）并让 PR CI 自动运行；checkout `persist-credentials: false`，push 凭据仅通过 step 级 `GH_TOKEN` + 临时 `GIT_ASKPASS` 注入，不落盘 `.git/config`。身份、version 合并与 dispatch 的现状（D4）未改变；main 分支保护为「PR + 1 批准 + required ci」。
 
 ## 一、App 信息
 
@@ -86,10 +86,11 @@ env:
 ## 六之二、正式版发布自动准备（`prepare-stable` / `refresh-stable-pr`）
 
 - **触发**：`prepare-stable` 仅在 `feature` 的 `publish` job 成功且 `select-mode.mode == publish` 时自动运行（每次 alpha 发布结束，无人工触发）；`refresh-stable-pr` 在 `push main` 且存在 open 的 `release-main → main` PR 时自动刷新（无 open PR 则 no-op）。
-- **App token**：两个 job 都用 `actions/create-github-app-token@v3` 凭现有 `RELEASE_APP_CLIENT_ID`（或兼容 `RELEASE_APP_ID`）/`RELEASE_APP_PRIVATE_KEY` 生成 token，权限 `contents:write` + `pull-requests:write`；checkout 使用该 token 以便 push `release-main`，`GH_TOKEN` 供 `scripts/prepareReleasePr.ts` 调 GitHub API 创建/更新 PR。**不降级为 `github.token`**：若 App token 失败，job 显式失败（避免创建出停在 `action_required` 的 PR）。
-- **脚本行为**：`node scripts/prepareReleasePr.ts --source-sha <已发布 alpha sha> --base origin/main --push --pr` 从 `origin/main` 临时建 `release-main`，merge 已发布提交；自动处理 `PACKAGE_FILES`（取 feature）、`.changeset/pre/**`（取 feature 或删除）、`.intent/review-state.json`（占位后按内容 hash 并集重算 + `recordReviewOutcomes` + 孤儿清理），清归档、剥 prerelease、`npm view` 撞车检查，校验两视角 0 pending / main-guard / feature-diff-guard，提交后 `force-with-lease --no-verify` 推送并以 App token 创建/更新 PR。其它路径冲突 fail-closed（不自动选边、不推送）。
-- **唯一人工操作**：审核并合并正式版 PR（必须选择 **Create a merge commit**）；合并后 main push 自动触发 latest 发布，无 `sync-baseline` job，下一次 alpha 的 `ci:version` 自动对齐基线。
-- **排障**：`prepare-stable` 失败先看 job 日志中的冲突分类/校验信息；`refresh-stable-pr` 只在存在 open `release-main` PR 时工作，无 PR 输出「跳过刷新」属正常。App token 问题按第七节排查。
+- **App token 与凭据不落盘**：两个 job 都用 `actions/create-github-app-token@v3` 凭现有 `RELEASE_APP_CLIENT_ID`（或兼容 `RELEASE_APP_ID`）/`RELEASE_APP_PRIVATE_KEY` 生成 token，权限 `contents:write` + `pull-requests:write`。`actions/checkout` 显式 `persist-credentials: false`（token 不写入 `.git/config`）；`pnpm install` 与脚本步骤仅在最终发布准备 step 通过环境变量拿到 `GH_TOKEN`；push/ls-remote 的认证由该 step 临时写入 `$RUNNER_TEMP` 的 `GIT_ASKPASS` 脚本从环境变量回显（`GIT_TERMINAL_PROMPT=0`、`GIT_CONFIG_COUNT=1` 禁用 credential.helper），token 不出现在命令行或日志。**不降级为 `github.token`**：若 App token 失败，job 显式失败（避免创建出停在 `action_required` 的 PR）。
+- **脚本行为**：`node scripts/prepareReleasePr.ts --source-sha <已发布 alpha sha> --base origin/main --push --pr` 从 `origin/main` 临时建 `release-main`，merge 已发布提交；自动处理 `PACKAGE_FILES`（取 feature）、`.changeset/pre/**`（取 feature 或删除）、`.intent/review-state.json`（占位后按内容 hash 并集重算 + `recordReviewOutcomes` + 孤儿清理），清归档、剥 prerelease，**仅对本轮版本实际变化的包**做 `npm view` 撞车检查，校验两视角 0 pending / main-guard / feature-diff-guard，提交后 `force-with-lease --no-verify` 推送并以 App token 创建/更新 PR、调用 GraphQL `enablePullRequestAutoMerge(mergeMethod = MERGE)` 开启 auto-merge（已开启幂等返回；开启失败 fail-closed 报错）。其它路径冲突 fail-closed（不自动选边、不推送）。删除文件不会自动被账本视为已审（必须由 intent 审查记录 `{path:null}` 快照）。
+- **`source` 已是 main 祖先（sync-main 等推进了 main）**：不执行 merge；目标稳定版（source 剥离 prerelease）全都不高于 main 对应版本 → 判定 PR 已过时，自动关闭 open PR 并删除远端 `release-main` 分支（exit 0 清晰日志）；否则在 `origin/main` 之上仅生成版本对齐 + review-state 重算的提交并刷新 PR。
+- **唯一人工操作**：审核并 **Approve** 正式版 PR（main 分支保护要求 PR + 1 批准）。CI 已开启 auto-merge（mergeMethod = MERGE），批准后自动以 **merge commit** 合并（不要手动 Squash/Rebase；PR 被 force-push 刷新后 `dismiss_stale_reviews` 会撤销旧批准，需重新审核批准）；合并后 main push 自动触发 latest 发布，无 `sync-baseline` job，下一次 alpha 的 `ci:version` 自动对齐基线。`sync-main → main` 不启用 auto-merge（人工审查合并）。
+- **排障**：`prepare-stable` 失败先看 job 日志中的冲突分类/校验信息；`refresh-stable-pr` 只在存在 open `release-main` PR 时工作，无 PR 输出「跳过刷新」属正常；`source` 已在 main 中时若目标版本不高于 main 会关闭过时 PR。App token 问题按第七节排查。
 
 ## 七、故障排查速查
 
@@ -99,5 +100,7 @@ env:
 | `Create GitHub App token` 步骤失败 | App 未安装或权限不足 | 检查 App 安装状态与权限 |
 | `Choose token for version PR` 显示回退 PAT | App token 生成失败 | 检查 `RELEASE_APP_PRIVATE_KEY` 格式 |
 | `prepare-stable` 失败：App token 无法生成/权限不足 | App 未安装或缺少 `contents:write` + `pull-requests:write` | 检查 App 安装与权限；不会降级 `github.token` |
-| `prepare-stable` 失败：未预期冲突或白名单外待审项 | main 有绕过 feature 的独立源码改动，或 feature 有未记录审查的改动 | 按日志修复 feature 流程后重新 alpha 发布，自动重试 |
+| `prepare-stable` 失败：未预期冲突或白名单外待审项 | main 有绕过 feature 的独立源码改动，或 feature 有未记录审查的改动（含未记录的删除） | 按日志修复 feature 流程并记录审查结论后重新 alpha 发布，自动重试 |
+| `prepare-stable` 失败：开启 auto-merge 失败 | App token 缺 `pull-requests:write`，或 PR 已以 SQUASH/REBASE 方式开启 auto-merge | 关闭错误方式的 auto-merge / 修权限后重试；脚本 fail-closed 不静默成功 |
+| 正式版 PR 已批准后又被刷新 | `refresh-stable-pr` / 下一次 alpha force-update 了 PR head，`dismiss_stale_reviews` 撤销旧批准 | 重新审核并 Approve（auto-merge 保持开启） |
 | 合并后触发两次 Release run | 使用 App/PAT 合并 | 确认合并步骤使用 `github.token` |

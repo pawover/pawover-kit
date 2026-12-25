@@ -132,9 +132,10 @@ Common commands:
 
 A **dual-channel release model** driven by Changesets v3 + GitHub Actions (full details in [.changeset/README.md](./.changeset/README.md)):
 
-- **feature = alpha pre-release channel**: pushing to `feature` is fully automatic — CI guard (`verifyReleasePlan.ts`) → select-mode → version PR → version job merges once CI is green → dispatch triggers publish, releasing under the `alpha` dist-tag
-- **main = stable channel**: code only lands via a **release merge** — `pnpm release:merge` (sync checks → strip prerelease → collision guard → create release-main PR) → **manual merge of the PR** (the human gate for stable releases) → publish `latest` → CI pushes the stable version back to `feature` (baseline sync, next alpha bumps on top of the new stable)
-- **Core design**: there is always a human gate between alpha and stable — no automation ever crosses it
+- **feature = alpha pre-release channel**: pushing to `feature` is fully automatic — CI guard (`verifyReleasePlan.ts`) → select-mode → version PR (`ci:version` first runs `alignBaseline` to align the main stable baseline and clean old pre archives) → version job merges once CI is green → dispatch triggers publish, releasing under the `alpha` dist-tag
+- **main = stable channel**: after an alpha publish succeeds, CI runs `prepare-stable` to create/update the `release-main → main` stable PR (merges feature, resolves conflicts deterministically, removes `.changeset/pre/`, strips prerelease versions, re-computes and records the intent review ledger) and enables **auto-merge (merge commit)**; `refresh-stable-pr` refreshes that PR whenever main advances
+- **The only manual step**: review and **Approve** the stable PR — GitHub auto-merge then lands it with a **merge commit** (never squash/rebase it manually), the main push publishes `latest` automatically, and the next alpha's `ci:version` aligns the baseline automatically (no manual sync-back)
+- **Core design**: no automation ever bypasses the human gate; for a stable release the human only reviews and approves
 
 Common commands:
 
@@ -142,9 +143,10 @@ Common commands:
 | :--- | :--- |
 | Write a changeset | `pnpm changeset` |
 | Publish alpha (automatic) | `git push origin feature` |
-| Start a stable release (human gate) | `pnpm release:merge` → manually merge the PR |
+| Publish stable (only manual step) | wait for alpha to publish → CI creates/refreshes the `release-main → main` PR → **review and Approve** (auto-merge lands with a merge commit) |
+| Local debug of stable preparation | `pnpm release:merge` (dry-run by default; `--apply` pushes and creates/updates the PR) — not needed for normal releases |
 | Sync non-release content to main | `pnpm sync:main` → manually merge the PR (version stays on main side, no publish) |
-| Baseline sync | Automatic (CI pushes back after a main release); manual fallback: `git merge origin/main` on `feature` (take the main-side version) |
+| Baseline sync | Automatic: `scripts/alignBaseline.ts` inside the next alpha's `ci:version` aligns to main's stable baseline and cleans old `.changeset/pre/` (no manual `syncBaseline.ts`) |
 | Emergency manual release | `pnpm pre:enter-alpha && pnpm build && pnpm changeset publish` |
 
 > Trusted Publishing / OIDC: no npm token is ever needed; branch protection, guard details and FAQ live in `.changeset/README.md`.

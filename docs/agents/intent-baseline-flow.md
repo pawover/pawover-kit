@@ -1,5 +1,7 @@
 # Spec：发版类 PR 的 intent 审查基线记录流程（T1-A 配套，T4 第 1 轮）
 
+> 历史归档（2026-12-25 CI 重构后）：本文为当时的事件流只读调研与实施 Spec，旧脚本行号、`releaseMerge.ts`/`syncMain.ts` 手写流程与 `verifyRelease`/`checkChangesets` 名称均已过时。现行实现：`scripts/releaseReviewState.ts`（并集/hash 匹配/孤儿清理/审计）、`scripts/releasePrepareCore.ts` + `scripts/prepareReleasePr.ts`（CI 自动准备正式版 PR 并开启 auto-merge）、`scripts/syncMain.ts`（复用共享核心）；当前流程见 `.changeset/README.md` 与 `docs/agents/release-app.md`。
+
 - 任务流：T4（第 1 轮，新建会话）；上游事实基线：`docs/agents/ci-review.md` T1-A 与第二节。
 - 本文件为只读调研后的唯一写入，不改动任何代码 / workflow。
 

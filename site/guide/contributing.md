@@ -39,10 +39,11 @@ pnpm install
 
 由 Changesets v3 + GitHub Actions 驱动的**双通道发布模型**（完整细节见仓库根目录 `.changeset/README.md`）：
 
-- **feature = alpha 预发布通道**：push feature 全自动——CI 前置检查（`verifyReleasePlan.ts`）→ select-mode → version PR → 合并 → dispatch 触发 publish，发布 `alpha` dist-tag
-- **main = 正式版通道**：只通过正式版合并收代码——`pnpm release:merge`（剥离 prerelease、检查版本是否已发布、建 release-main PR）→ **人工合并 PR**（正式版发布的人工确认节点）→ 发布 `latest`
+- **feature = alpha 预发布通道**：push feature 全自动——CI 前置检查（`verifyReleasePlan.ts`）→ select-mode → version PR（`alignBaseline` 对齐 main 稳定版基线）→ 合并 → dispatch 触发 publish，发布 `alpha` dist-tag
+- **main = 正式版通道**：alpha 发布成功后 CI 自动 `prepare-stable` 准备/刷新 `release-main → main` PR（冲突确定性处理、清归档、剥离 prerelease、重算审查账本）并开启 auto-merge（merge commit）；main 推进时 `refresh-stable-pr` 自动刷新
+- **唯一人工操作**：审核并 **Approve** 正式版 PR（auto-merge 以 merge commit 合并；不要手动 Squash/Rebase）→ 发布 `latest`
 
-常用命令：`pnpm changeset`（写变更说明）｜`git push origin feature`（发布 alpha）｜`pnpm release:merge`（发起正式版发布）。
+常用命令：`pnpm changeset`（写变更说明）｜`git push origin feature`（发布 alpha，全自动）｜审核并 Approve CI 自动生成的正式版 PR（正式版唯一人工操作）；`pnpm release:merge` 仅作本地调试/应急（默认 dry-run，`--apply` 才推送建 PR）。
 
 ### 易错点
 
