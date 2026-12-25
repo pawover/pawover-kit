@@ -21,7 +21,7 @@
  *     源码变更无 changeset）
  */
 
-import { execSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -33,6 +33,40 @@ function mergeBase () {
   } catch {
     return execSync("git merge-base refs/remotes/origin/main HEAD", { encoding: "utf8" }).trim();
   }
+}
+
+function isAncestor (ref: string): boolean {
+  try {
+    execFileSync("git", ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`], { stdio: "ignore" });
+    execFileSync("git", ["merge-base", "--is-ancestor", ref, "HEAD"], { stdio: "ignore" });
+
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 差分基准：正常 merge commit 流程下 main 是 HEAD 祖先，使用 merge-base（即 main）；
+ * 首次切换到 merge commit 前（main 仍是旧 feature 树的 squash 快照、不是 feature 祖先）
+ * 时，`merge-base` 会落到更早的旧发布点，把已发布的旧周期改动误当成本轮变更。
+ * 此时退回 `origin/main`（或 main）的树对比，只比较当前树相对 main 的净差异。
+ */
+function comparisonBase () {
+  let fallback: string | undefined;
+  for (const ref of ["main", "refs/remotes/origin/main"]) {
+    try {
+      execFileSync("git", ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`], { stdio: "ignore" });
+    } catch {
+      continue;
+    }
+    if (isAncestor(ref)) {
+      return ref;
+    }
+    fallback ??= ref;
+  }
+
+  return fallback ?? mergeBase();
 }
 
 /**
@@ -205,7 +239,7 @@ function main () {
 
   console.log("✔ 无需 changeset，跳过 status 校验（无待消费 changeset，已忽略 .changeset/pre/ 归档）");
 
-  const base = mergeBase();
+  const base = comparisonBase();
   const changedFiles = execSync(`git diff --name-only ${base} HEAD`, { encoding: "utf8" })
     .split("\n")
     .map((file) => file.trim())
