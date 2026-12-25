@@ -116,7 +116,7 @@ function intent (...args: string[]): string {
  * @returns intent 输出的审查报告
  * @throws intent CLI 执行失败或输出不是合法 JSON 时抛出
  */
-function readReviewReport (base?: string): ReviewReport {
+export function readReviewReport (base?: string): ReviewReport {
   const args = ["maintainer", "review", "--json"];
   if (base) {
     args.push("--base", base);

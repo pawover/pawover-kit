@@ -1,1 +1,1 @@
-pnpm test:ci
+pnpm check:changesets && pnpm check:skills
