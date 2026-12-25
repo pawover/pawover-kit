@@ -105,7 +105,11 @@ export function classifyReleaseConflict (filePath: string): ConflictClass {
 
 export type ConflictAction = "write-feature" | "remove" | "defer-review-state" | "abort";
 
-export function resolveConflictAction (filePath: string, featureSideExists: boolean): ConflictAction {
+export function resolveConflictAction (
+  filePath: string,
+  featureSideExists: boolean,
+  allowParallelSquashFeatureSide = false,
+): ConflictAction {
   switch (classifyReleaseConflict(filePath)) {
     case "package-version":
       return "write-feature";
@@ -115,6 +119,13 @@ export function resolveConflictAction (filePath: string, featureSideExists: bool
       return featureSideExists ? "write-feature" : "remove";
 
     default:
+      // 首次切换到 merge commit 前的过渡态：main 可能仍是旧 feature 树的 squash 快照
+      // （base 树 == source 历史某祖先树，除 review-state 外无差异）。此时冲突只是
+      // 并行历史造成，main 没有独立内容，取 feature 侧安全且不丢内容。
+      if (allowParallelSquashFeatureSide) {
+        return featureSideExists ? "write-feature" : "remove";
+      }
+
       return "abort";
   }
 }
@@ -412,6 +423,33 @@ export interface StablePrepareResult {
   };
 }
 
+function findParallelSquashAncestor (baseSha: string, sourceSha: string): string | null {
+  // 正常的 M1 周期 main 是 feature 祖先，无需检测；仅当 base 不是 source 祖先时检查
+  // main 树是否等于 source 历史某祖先树（忽略 review-state），识别旧 squash 并行快照。
+  if (runGit(["merge-base", "--is-ancestor", baseSha, sourceSha]).status === 0) {
+    return null;
+  }
+  const ancestors = gitTrim(["rev-list", "--first-parent", "--max-count=100", sourceSha])
+    .split("\n")
+    .filter(Boolean);
+  for (const ancestor of ancestors) {
+    const diff = runGit([
+      "diff",
+      "--quiet",
+      baseSha,
+      ancestor,
+      "--",
+      ".",
+      ":(exclude).intent/review-state.json",
+    ]);
+    if (diff.status === 0) {
+      return ancestor;
+    }
+  }
+
+  return null;
+}
+
 function resolveExistingBranch (): string | null {
   const result = runGit(["symbolic-ref", "--short", "-q", "HEAD"]);
 
@@ -463,6 +501,13 @@ export async function runStableReleasePrepare (options: StablePrepareOptions): P
   const baseSha = gitTrim(["rev-parse", "--verify", `${baseRef}^{commit}`]);
   const sourceSha = gitTrim(["rev-parse", "--verify", `${options.sourceSha}^{commit}`]);
   const mergeBase = gitTrim(["merge-base", baseSha, sourceSha]);
+  const parallelSquashAncestor = findParallelSquashAncestor(baseSha, sourceSha);
+  if (parallelSquashAncestor) {
+    log(
+      `⚠ 检测到过渡态并行 squash：main(${baseSha.slice(0, 7)}) 树与 feature 祖先`
+      + `${parallelSquashAncestor.slice(0, 7)} 相同（忽略 review-state）；非元数据冲突将取 feature 侧`,
+    );
+  }
 
   log(`② 读取 main/feature 审查账本（merge-base=${mergeBase.slice(0, 7)}）`);
   const mainState = parseReviewState(gitOrThrow(["show", `${baseSha}:${REVIEW_STATE_PATH}`]));
@@ -480,7 +525,7 @@ export async function runStableReleasePrepare (options: StablePrepareOptions): P
 
     for (const conflictPath of conflicts) {
       const featureSide = runGit(["cat-file", "-e", `:3:${conflictPath}`]).status === 0;
-      const action = resolveConflictAction(conflictPath, featureSide);
+      const action = resolveConflictAction(conflictPath, featureSide, parallelSquashAncestor !== null);
       log(`  解决冲突：${conflictPath}（${classifyReleaseConflict(conflictPath)} -> ${action}）`);
       if (action === "abort") {
         throw new Error(

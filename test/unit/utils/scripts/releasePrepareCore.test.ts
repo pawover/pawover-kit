@@ -30,6 +30,9 @@ describe("conflict classification", () => {
     expect(resolveConflictAction(".intent/review-state.json", true)).toBe("defer-review-state");
     expect(resolveConflictAction("packages/utils/src/index.ts", true)).toBe("abort");
     expect(resolveConflictAction("CHANGELOG.md", true)).toBe("abort");
+    expect(resolveConflictAction(".changeset/README.md", true, true)).toBe("write-feature");
+    expect(resolveConflictAction("scripts/removed.ts", false, true)).toBe("remove");
+    expect(resolveConflictAction("packages/utils/src/index.ts", true, false)).toBe("abort");
   });
 
   it("allows only release metadata in main/feature diff guards", () => {
