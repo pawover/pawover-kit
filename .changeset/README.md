@@ -165,8 +165,8 @@ pnpm publish --no-git-checks --access public --tag alpha
 **Release/tag 清理（发布后自动 + 手动）**：
 
 - 自动：`.github/workflows/release.yml` 的 `prune-releases` job 在 `publish` 成功且 `select-mode.mode == publish` 时运行（feature alpha 发布与 main 正式版发布后都会执行；`mode=none` / publish skipped 时不跑），使用 `github.token`（`contents: write`）执行 `node scripts/pruneReleases.ts --apply`。
-- 策略：**发版之后只保留最新**——每个已知发布包各保留最新 1 个稳定版 + 最新 1 个预发布版（各自 semver 最大者），其余 GitHub Release 连同对应 git tag 一并删除；无法解析或非已知包名的 tag/Release 原样保留并打印忽略计数。
-- 手动：`pnpm prune:releases`（默认 dry-run，只打印每包保留项与将删 Release/tag 数量/摘要，不发任何写请求）；`pnpm prune:releases --apply`（实际删除；可加 `--repo owner/name`，token 取 `GH_TOKEN`，本地缺失回退 `gh auth token`）。删除的只是 GitHub Release 与 git tag，**不影响 npm 已发布版本与用户安装**；只删与已知包名匹配的 tag/Release，未知 tag 不动；404 视为已不存在。存量 97 条 Release/tag 需一次性手动 `--apply` 清理（合并后由协调者执行）。
+- 策略：**发版之后只保留最新**——保留集合仅由**已发布（非 draft）Release** 计算：每个已知发布包各保留最新 1 个稳定版 + 最新 1 个预发布版（各自 semver 最大者）；其余属于已知包的 Release（含 draft）连同对应 git tag 一并删除，所有不在保留集合的已知包 tag（含无 Release 的孤儿 tag，无论新旧）也删除；无法解析或非已知包名的 tag/Release 原样保留并打印忽略计数。
+- 手动：`pnpm prune:releases`（默认 dry-run，只打印每包保留项与将删 Release/tag 数量/摘要，不发任何写请求）；`pnpm prune:releases --apply`（实际删除；可加 `--repo owner/name`，token 取 `GH_TOKEN`，本地缺失回退 `gh auth token`）。删除的只是 GitHub Release 与 git tag，**不影响 npm 已发布版本与用户安装**；只删与已知包名匹配的 tag/Release，未知 tag 不动；Release 删除的 404 与 tag 删除的 404 / 明确「引用不存在」422 视为已不存在（幂等忽略），429 / 403 限流 / 5xx 有界退避重试（单次最多 3 次重试、累计退避等待上限 60s），其它非 2xx fail-closed 并报进度。存量一次性清理以执行前 dry-run 计划为准（当前为 97 个 Release 及其 97 个 tag：将删 84+84、保留 13+13），需手动 `--apply`（合并后由协调者执行）。
 
 ## 七、运营速查
 

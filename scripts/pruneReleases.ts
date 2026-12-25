@@ -1,15 +1,18 @@
 /**
  * 发布后清理旧 GitHub Release 与 git tag（每包保留最新稳定 + 最新预发布）。
  *
- * 策略：对每个已知发布包（`scripts/packages.ts` 的 SUB_PACKAGES 包名，另兼容根包
- * `@pawover/kit`），在全部 tag 中保留稳定版（不含 `-`）semver 最大者 1 个与预发布版
- * （含 `-`）semver 最大者 1 个；其余属于已知包的 Release（DELETE release id）与
- * git tag ref（DELETE git ref）一并删除。无法解析或非已知包名的 Release / tag 原样保留。
+ * 策略：保留集合**仅由已发布（非 draft）Release 的 tag_name** 计算——对每个已知发布包
+ * （`scripts/packages.ts` 的 SUB_PACKAGES 包名，另兼容根包 `@pawover/kit`），保留稳定版
+ * （不含 `-`）semver 最大者 1 个与预发布版（含 `-`）semver 最大者 1 个；其余属于已知包的
+ * Release（含 draft；DELETE release id）与所有不在保留集合的已知包 git tag ref（含无
+ * Release 的孤儿 tag；DELETE git ref）一并删除。无法解析或非已知包名的 Release / tag
+ * 原样保留。tag 删除的 404 与明确的 422 引用不存在视为已不存在（幂等忽略）；
+ * 429 / 403 限流 / 5xx 做有界退避重试，其它非 2xx 立即中止（fail-closed）。
  *
  * 用法：
  *   node scripts/pruneReleases.ts [--dry-run | --apply] [--repo owner/name]
  *   pnpm prune:releases            # 默认 dry-run，只打印计划，不发起写请求
- *   pnpm prune:releases --apply    # 实际删除 Release 与 tag（404 幂等忽略）
+ *   pnpm prune:releases --apply    # 实际删除 Release 与 tag（幂等、限流/瞬态重试）
  *
  * 凭据：`GH_TOKEN`（CI 用 `github.token`），本地缺失时回退 `gh auth token`。
  * 仓库：`--repo` > `GITHUB_REPOSITORY` > `git remote origin` 推断。
@@ -220,7 +223,9 @@ function compareStrings (left: string, right: string): number {
 /**
  * 计算每个已知包应保留的 tag 集合：稳定版与预发布版各自 semver 最大者。
  *
- * 输入顺序不影响结果；semver 优先级相同（仅 build metadata 不同）时按 tag 字典序取较小者。
+ * 调用方（`planPrune`）只传入**已发布（非 draft）Release 的 tag_name**，因此这里的结果
+ * 不受 draft 或较新孤儿 tag 影响。输入顺序不影响结果；semver 优先级相同（仅 build
+ * metadata 不同）时按 tag 字典序取较小者。
  */
 export function computeRetention (
   tags: Iterable<string>,
@@ -319,23 +324,27 @@ export interface PlanPruneInput {
 }
 
 /**
- * 计算清理计划：保留集合取 Release 与 tag 的并集；属于已知包且不在保留集合的
- * Release 与 tag 进入删除清单；无法解析或未知包名的项进入忽略清单（原样保留）。
+ * 计算清理计划：
+ * - 保留集合只由**非 draft 且有 tag_name 的 Release** 计算（每包最新稳定 + 最新预发布）；
+ * - 其余属于已知包且可解析的 Release（含 draft，即使 tag 名命中保留集合）进入删除清单；
+ * - 所有属于已知包且可解析、不在保留集合的 tag（含无 Release 的孤儿 tag，无论新旧）进入删除清单；
+ * - 无法解析或未知包名的 Release/tag 进入忽略清单（原样保留）。
  */
 export function planPrune (input: PlanPruneInput): PrunePlan {
   const knownPackages = input.knownPackages ?? MANAGED_PACKAGE_SET;
   const tagNames = [
     ...new Set(input.tags),
   ];
-  const releaseTagNames = input.releases.map((release) => release.tag_name);
-  const retention = computeRetention([
-    ...tagNames,
-    ...releaseTagNames,
-  ], knownPackages);
+  const publishedTagNames = input.releases
+    .filter((release) => release.draft !== true
+      && typeof release.tag_name === "string"
+      && release.tag_name.length > 0)
+    .map((release) => release.tag_name);
+  const retention = computeRetention(publishedTagNames, knownPackages);
 
   const deleteReleases = input.releases
     .filter((release) => parseTag(release.tag_name, knownPackages) !== null
-      && !retention.keptTags.has(release.tag_name))
+      && (release.draft === true || !retention.keptTags.has(release.tag_name)))
     .sort((left, right) => compareStrings(left.tag_name, right.tag_name) || left.id - right.id);
 
   const ignoredReleases = input.releases
@@ -370,6 +379,10 @@ export interface PruneResponse<T = unknown> {
   data: T;
   /** 响应 `Link` 头（分页 next 链接）。 */
   link: string | null;
+  /** 响应 `Retry-After` 头（秒数或 HTTP 日期）；缺失为 null。 */
+  retryAfter?: string | null;
+  /** 响应 `X-RateLimit-Remaining` 头；缺失为 null。 */
+  rateLimitRemaining?: string | null;
 }
 
 export interface PruneTransport {
@@ -462,6 +475,8 @@ export function createPruneTransport (
         status: response.status,
         data: data as T,
         link: response.headers.get("link"),
+        retryAfter: response.headers.get("retry-after"),
+        rateLimitRemaining: response.headers.get("x-ratelimit-remaining"),
       };
     },
   };
@@ -607,24 +622,174 @@ export interface PruneSummary {
   alreadyAbsentTags: string[];
 }
 
+export interface RetryPolicy {
+  /** 单次请求最多重试次数（不含首次尝试）。 */
+  maxRetries: number;
+  /** 无 Retry-After 时的指数退避基数（毫秒）。 */
+  baseDelayMs: number;
+  /** 单次退避等待上限（毫秒），也用于截断过大的 Retry-After。 */
+  maxDelayMs: number;
+  /** 整轮运行累计退避等待上限（毫秒）；超出后不再重试，按失败处理。 */
+  maxTotalWaitMs: number;
+  /** 相邻两次写删除请求之间的间隔（毫秒）；0 表示不加间隔。 */
+  writeIntervalMs: number;
+  /** 睡眠函数（测试注入以避免真实等待）。 */
+  sleep: (ms: number) => Promise<void>;
+}
+
+export const DEFAULT_RETRY_POLICY: RetryPolicy = {
+  maxRetries: 3,
+  baseDelayMs: 1000,
+  maxDelayMs: 30_000,
+  maxTotalWaitMs: 60_000,
+  writeIntervalMs: 0,
+  sleep: (ms) => new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  }),
+};
+
+/** CLI 默认策略：写请求之间加 500ms 间隔，降低触发 GitHub secondary rate limit 的概率。 */
+export const CLI_RETRY_POLICY: RetryPolicy = {
+  ...DEFAULT_RETRY_POLICY,
+  writeIntervalMs: 500,
+};
+
 export interface RunPruneOptions {
   repo: string;
   apply: boolean;
   transport: PruneTransport;
   knownPackages?: ReadonlySet<string>;
+  /** 覆盖默认重试/限流策略（测试可注入 sleep 与小延迟）。 */
+  retryPolicy?: Partial<RetryPolicy>;
 }
 
 function isSuccessStatus (status: number): boolean {
   return status >= 200 && status < 300;
 }
 
+/** 提取 GitHub 错误响应 body 的 message 字段（无法提取返回空串）。 */
+export function responseMessage (data: unknown): string {
+  if (typeof data === "string") {
+    return data;
+  }
+  if (data !== null && typeof data === "object" && "message" in data) {
+    const message = (data as { message?: unknown }).message;
+    if (typeof message === "string") {
+      return message;
+    }
+  }
+
+  return "";
+}
+
+/**
+ * 判断 tag ref 删除响应是否表示 ref 已不存在（幂等忽略）：
+ * - 404：not found；
+ * - 422：仅当 message 明确为 `Reference does not exist` / `... not found` 类文案；
+ *   其他 422（如校验失败）返回 false，由调用方 fail-closed。
+ */
+export function isRefAlreadyAbsent (status: number, data: unknown): boolean {
+  if (status === 404) {
+    return true;
+  }
+  if (status !== 422) {
+    return false;
+  }
+  const message = responseMessage(data).toLowerCase();
+
+  return /does not exist/.test(message) || /\bnot found\b/.test(message);
+}
+
+function parseRetryAfterMs (value: string | null | undefined, now = Date.now()): number | null {
+  if (value === null || value === undefined) {
+    return null;
+  }
+  const trimmed = value.trim();
+  if (trimmed === "") {
+    return null;
+  }
+  if (/^\d+$/.test(trimmed)) {
+    return Number(trimmed) * 1000;
+  }
+  const timestamp = Date.parse(trimmed);
+  if (Number.isNaN(timestamp)) {
+    return null;
+  }
+
+  return Math.max(0, timestamp - now);
+}
+
+/** 判断响应是否值得重试：429、5xx、以及限流类 403（Retry-After / remaining=0 / rate limit 文案）。 */
+export function isRetryableResponse (response: PruneResponse): boolean {
+  if (isSuccessStatus(response.status)) {
+    return false;
+  }
+  if (response.status === 429) {
+    return true;
+  }
+  if (response.status >= 500 && response.status <= 599) {
+    return true;
+  }
+  if (response.status === 403) {
+    if (response.rateLimitRemaining === "0") {
+      return true;
+    }
+    if (response.retryAfter !== null && response.retryAfter !== undefined && response.retryAfter !== "") {
+      return true;
+    }
+
+    return /rate limit|abuse detection/i.test(responseMessage(response.data));
+  }
+
+  return false;
+}
+
+interface RetryBudget {
+  waitedMs: number;
+}
+
+interface RetryResult {
+  response: PruneResponse;
+  attempts: number;
+}
+
+async function requestWithRetry (
+  transport: PruneTransport,
+  method: string,
+  urlPath: string,
+  policy: RetryPolicy,
+  budget: RetryBudget,
+): Promise<RetryResult> {
+  let response = await transport.request(method, urlPath);
+  let retries = 0;
+  while (retries < policy.maxRetries && isRetryableResponse(response)) {
+    const retryAfter = parseRetryAfterMs(response.retryAfter);
+    const backoff = retryAfter ?? policy.baseDelayMs * 2 ** retries;
+    const delay = Math.min(Math.max(backoff, 0), policy.maxDelayMs);
+    if (budget.waitedMs + delay > policy.maxTotalWaitMs) {
+      break;
+    }
+    await policy.sleep(delay);
+    budget.waitedMs += delay;
+    retries += 1;
+    response = await transport.request(method, urlPath);
+  }
+
+  return { response, attempts: retries + 1 };
+}
+
 /**
  * 列出全部 Release / tag，计算计划；`apply=false` 时不发起任何写请求。
- * `apply=true` 时先删 Release 再删 tag，404 视为已不存在并幂等跳过；
- * 其它非 2xx 立即抛错中止（fail-closed）。
+ * `apply=true` 时先删 Release 再删 tag：404（tag 另含明确的 422 引用不存在）视为
+ * 已不存在并幂等跳过；429 / 403 限流 / 5xx 有界退避重试（单次最多 3 次重试，
+ * 整轮累计退避等待有上限）；最终失败立即抛错中止并报告进度（fail-closed）。
  */
 export async function runPrune (options: RunPruneOptions): Promise<PruneSummary> {
   const { repo, apply, transport, knownPackages } = options;
+  const policy: RetryPolicy = {
+    ...DEFAULT_RETRY_POLICY,
+    ...(options.retryPolicy ?? {}),
+  };
   const releases = await fetchReleases(transport, repo);
   const tagRefs = await fetchTagRefs(transport, repo);
   const tagNames = tagRefs
@@ -657,33 +822,50 @@ export async function runPrune (options: RunPruneOptions): Promise<PruneSummary>
     return summary;
   }
 
+  const budget: RetryBudget = { waitedMs: 0 };
+  let issuedWrites = 0;
+  const pace = async (): Promise<void> => {
+    if (issuedWrites > 0 && policy.writeIntervalMs > 0) {
+      await policy.sleep(policy.writeIntervalMs);
+    }
+    issuedWrites += 1;
+  };
+
   for (const release of summary.deleteReleases) {
+    await pace();
     const urlPath = releaseDeletePath(repo, release.id);
-    const response = await transport.request("DELETE", urlPath);
+    const { response, attempts } = await requestWithRetry(transport, "DELETE", urlPath, policy, budget);
     if (response.status === 404) {
       summary.alreadyAbsentReleases.push(release.tagName);
       continue;
     }
     if (!isSuccessStatus(response.status)) {
+      const done = summary.deletedReleases.length + summary.alreadyAbsentReleases.length;
       throw new Error(
-        `删除 Release 失败（已中止，后续不再删除）：DELETE ${urlPath} -> ${response.status} `
-        + `${describeBody(response.data)}；tag=${release.tagName} id=${release.id}`,
+        `删除 Release 失败（已中止，后续不再删除；进度 ${done}/${summary.deleteReleases.length} 条：`
+        + `已删除 ${summary.deletedReleases.length}，已不存在 ${summary.alreadyAbsentReleases.length}）：`
+        + `DELETE ${urlPath} -> ${response.status} ${describeBody(response.data)}；`
+        + `tag=${release.tagName} id=${release.id}；尝试 ${attempts} 次，累计退避等待 ${budget.waitedMs}ms`,
       );
     }
     summary.deletedReleases.push(release.tagName);
   }
 
   for (const tagName of summary.deleteTags) {
+    await pace();
     const urlPath = tagRefDeletePath(repo, tagName);
-    const response = await transport.request("DELETE", urlPath);
-    if (response.status === 404) {
+    const { response, attempts } = await requestWithRetry(transport, "DELETE", urlPath, policy, budget);
+    if (isRefAlreadyAbsent(response.status, response.data)) {
       summary.alreadyAbsentTags.push(tagName);
       continue;
     }
     if (!isSuccessStatus(response.status)) {
+      const done = summary.deletedTags.length + summary.alreadyAbsentTags.length;
       throw new Error(
-        `删除 git tag 失败（已中止，后续不再删除）：DELETE ${urlPath} -> ${response.status} `
-        + `${describeBody(response.data)}；tag=${tagName}`,
+        `删除 git tag 失败（已中止，后续不再删除；进度 ${done}/${summary.deleteTags.length} 个：`
+        + `已删除 ${summary.deletedTags.length}，已不存在 ${summary.alreadyAbsentTags.length}）：`
+        + `DELETE ${urlPath} -> ${response.status} ${describeBody(response.data)}；`
+        + `tag=${tagName}；尝试 ${attempts} 次，累计退避等待 ${budget.waitedMs}ms`,
       );
     }
     summary.deletedTags.push(tagName);
@@ -713,7 +895,7 @@ export function formatSummary (summary: PruneSummary): string {
       ? `GitHub Release/Tag 清理计划（dry-run，未发起任何写请求）：repo=${summary.repo}`
       : `GitHub Release/Tag 清理完成（--apply）：repo=${summary.repo}`,
   );
-  lines.push("每包保留（最新稳定 + 最新预发布）：");
+  lines.push("每包保留（最新稳定 + 最新预发布；保留集合仅来自已发布/非 draft Release）：");
   if (summary.perPackage.length === 0) {
     lines.push("  （无匹配的已知包 Release/tag）");
   }
@@ -733,7 +915,7 @@ export function formatSummary (summary: PruneSummary): string {
       + `计划删除 ${summary.deleteReleases.length} 条`,
     );
     lines.push(
-      `git tag：已删除 ${summary.deletedTags.length} 个，已不存在(404) ${summary.alreadyAbsentTags.length} 个，`
+      `git tag：已删除 ${summary.deletedTags.length} 个，已不存在(404/422 幂等) ${summary.alreadyAbsentTags.length} 个，`
       + `计划删除 ${summary.deleteTags.length} 个`,
     );
     if (summary.deletedReleases.length > 0) {
@@ -773,14 +955,17 @@ export const USAGE = `用法:
 
 说明:
   --dry-run       只列出计划（每包保留项、将删 Release/tag 数量与清单摘要），不发起任何写请求（默认）
-  --apply         实际删除非保留的 Release 与 git tag（404 幂等忽略；非 2xx 立即中止）
+  --apply         实际删除非保留的 Release 与 git tag（404 及明确的 422 引用不存在幂等忽略；
+                  429 / 403 限流 / 5xx 有界重试；其它非 2xx 立即中止并报告进度）
   --repo          目标仓库 owner/name（默认取 GITHUB_REPOSITORY，再回退 git remote origin）
   --help, -h      显示本帮助
 
 策略:
-  每个已知发布包（scripts/packages.ts 的 SUB_PACKAGES 包名，另兼容根包 @pawover/kit）
-  各保留最新 1 个稳定版 + 最新 1 个预发布版（semver 最大者），其余 Release + git tag 一并删除；
-  无法解析或非已知包名的 Release/tag 原样保留。
+  保留集合仅由已发布（非 draft）Release 计算：每个已知发布包（scripts/packages.ts 的
+  SUB_PACKAGES 包名，另兼容根包 @pawover/kit）各保留最新 1 个稳定版 + 最新 1 个预发布版
+  （semver 最大者）；其余已知包 Release（含 draft）与所有不在保留集合的已知包 git tag
+  （含无 Release 的孤儿 tag，无论新旧）一并删除；无法解析或非已知包名的 Release/tag 原样保留。
+  写请求间默认 500ms 间隔；单请求最多重试 3 次，整轮累计退避等待上限 60s。
   凭据：GH_TOKEN（CI 用 github.token），本地缺失时回退 gh auth token。`;
 
 export function parseCliArgs (argv: string[]): PruneCliOptions {
@@ -841,6 +1026,8 @@ export interface PruneCliDeps {
   transport?: PruneTransport;
   /** 测试注入的 token 读取器（默认 getGhToken）。 */
   tokenProvider?: () => string;
+  /** 测试注入的重试/限流策略覆盖（默认 CLI_RETRY_POLICY）。 */
+  retryPolicy?: Partial<RetryPolicy>;
 }
 
 export async function runPruneCli (
@@ -860,6 +1047,10 @@ export async function runPruneCli (
     repo,
     apply: options.apply,
     transport,
+    retryPolicy: {
+      ...CLI_RETRY_POLICY,
+      ...(deps.retryPolicy ?? {}),
+    },
   });
   console.log(formatSummary(summary));
 

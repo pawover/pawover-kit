@@ -8,6 +8,8 @@ import {
   fetchReleases,
   fetchTagRefs,
   formatSummary,
+  isRefAlreadyAbsent,
+  isRetryableResponse,
   MANAGED_PACKAGES,
   MANAGED_PACKAGE_SET,
   parseCliArgs,
@@ -16,6 +18,7 @@ import {
   planPrune,
   releaseDeletePath,
   resolveRepository,
+  responseMessage,
   runPrune,
   runPruneCli,
   tagRefDeletePath,
@@ -33,6 +36,8 @@ interface FakeRoute {
   status: number;
   data: unknown;
   link?: string | null;
+  retryAfter?: string | null;
+  rateLimitRemaining?: string | null;
 }
 
 type FakeHandler = (method: string, urlPath: string) => FakeRoute | undefined;
@@ -53,7 +58,30 @@ function createFakeTransport (handler: FakeHandler): PruneTransport & { requests
         status: route.status,
         data: route.data as T,
         link: route.link ?? null,
+        ...(route.retryAfter !== undefined
+          ? { retryAfter: route.retryAfter }
+          : {}),
+        ...(route.rateLimitRemaining !== undefined
+          ? { rateLimitRemaining: route.rateLimitRemaining }
+          : {}),
       };
+    },
+  };
+}
+
+interface SleepRecorder {
+  waits: number[];
+  sleep: (ms: number) => Promise<void>;
+}
+
+function createSleepRecorder (): SleepRecorder {
+  const waits: number[] = [];
+
+  return {
+    waits,
+    sleep: async (ms: number) => {
+      waits.push(ms);
+      await Promise.resolve();
     },
   };
 }
@@ -256,17 +284,96 @@ describe("prune plan", () => {
         ...releases,
         { id: 100, tag_name: "v1.0.0" },
         { id: 101, tag_name: "@other/pkg@2.0.0" },
+        { id: 102, tag_name: "@other/draft@1.0.0", draft: true },
       ],
       tags: [...tags, "v1.0.0", "release-2024", "refs/tags/nope"],
     });
 
     expect(plan.ignoredReleases).toEqual([
+      { id: 102, tagName: "@other/draft@1.0.0" },
       { id: 101, tagName: "@other/pkg@2.0.0" },
       { id: 100, tagName: "v1.0.0" },
     ]);
     expect(plan.ignoredTags).toEqual(["refs/tags/nope", "release-2024", "v1.0.0"]);
     expect(plan.deleteReleases.map((release) => release.id)).toEqual([7, 3, 4]);
     expect(plan.deleteTags).not.toContain("v1.0.0");
+  });
+
+  it("computes retention only from published (non-draft) releases and deletes drafts", () => {
+    const plan = planPrune({
+      releases: [
+        { id: 1, tag_name: "@pawover/kit-utils@1.3.0" },
+        { id: 2, tag_name: "@pawover/kit-utils@1.4.0", draft: true },
+        { id: 3, tag_name: "@pawover/kit-utils@1.3.0-alpha.4" },
+        { id: 4, tag_name: "@pawover/kit-utils@1.4.0-alpha.1", draft: true },
+      ],
+      tags: [
+        "@pawover/kit-utils@1.3.0",
+        "@pawover/kit-utils@1.3.0-alpha.4",
+        "@pawover/kit-utils@1.4.0",
+        "@pawover/kit-utils@1.4.0-alpha.1",
+      ],
+    });
+
+    // draft 不参与保留集合：已发布的最新稳定/预发布仍保留
+    expect(plan.keptTags).toEqual(["@pawover/kit-utils@1.3.0", "@pawover/kit-utils@1.3.0-alpha.4"]);
+    expect(plan.deleteReleases.map((release) => release.id)).toEqual([2, 4]);
+    expect(plan.deleteTags).toEqual(["@pawover/kit-utils@1.4.0", "@pawover/kit-utils@1.4.0-alpha.1"]);
+    expect(plan.ignoredReleases).toEqual([]);
+  });
+
+  it("deletes a draft release sharing a kept tag without touching the published release", () => {
+    const plan = planPrune({
+      releases: [
+        { id: 1, tag_name: "@pawover/kit-utils@1.3.0" },
+        { id: 2, tag_name: "@pawover/kit-utils@1.3.0", draft: true },
+      ],
+      tags: ["@pawover/kit-utils@1.3.0"],
+    });
+
+    expect(plan.keptTags).toEqual(["@pawover/kit-utils@1.3.0"]);
+    expect(plan.deleteReleases.map((release) => release.id)).toEqual([2]);
+    expect(plan.deleteTags).toEqual([]);
+  });
+
+  it("deletes newer orphan tags without letting them displace the latest published release", () => {
+    const plan = planPrune({
+      releases: [
+        { id: 1, tag_name: "@pawover/kit-utils@1.3.0" },
+        { id: 2, tag_name: "@pawover/kit-utils@1.3.0-alpha.4" },
+        { id: 3, tag_name: "@pawover/kit-utils@1.2.0" },
+      ],
+      tags: [
+        "@pawover/kit-utils@1.3.0",
+        "@pawover/kit-utils@1.3.0-alpha.4",
+        "@pawover/kit-utils@1.2.0",
+        "@pawover/kit-utils@1.4.0",
+        "@pawover/kit-utils@2.0.0-rc.1",
+      ],
+    });
+
+    expect(plan.keptTags).toEqual(["@pawover/kit-utils@1.3.0", "@pawover/kit-utils@1.3.0-alpha.4"]);
+    expect(plan.deleteReleases.map((release) => release.id)).toEqual([3]);
+    expect(plan.deleteTags).toEqual([
+      "@pawover/kit-utils@1.2.0",
+      "@pawover/kit-utils@1.4.0",
+      "@pawover/kit-utils@2.0.0-rc.1",
+    ]);
+  });
+
+  it("deletes old orphan tags that have no release", () => {
+    const plan = planPrune({
+      releases: [{ id: 1, tag_name: "@pawover/kit-zod@0.2.0" }],
+      tags: [
+        "@pawover/kit-zod@0.2.0",
+        "@pawover/kit-zod@0.1.0",
+        "@pawover/kit-zod@0.0.4-alpha.0",
+      ],
+    });
+
+    expect(plan.keptTags).toEqual(["@pawover/kit-zod@0.2.0"]);
+    expect(plan.deleteReleases).toEqual([]);
+    expect(plan.deleteTags).toEqual(["@pawover/kit-zod@0.0.4-alpha.0", "@pawover/kit-zod@0.1.0"]);
   });
 
   it("keeps a retained release even when its tag ref is absent", () => {
@@ -531,20 +638,223 @@ describe("runPrune", () => {
     });
 
     await expect(runPrune({ repo: REPO, apply: true, transport })).rejects.toThrow(
-      /删除 Release 失败.*DELETE \/repos\/pawover\/pawover-kit\/releases\/4 -> 403 .*Resource not accessible by integration.*tag=@pawover\/kit-utils@1\.3\.0-alpha\.2/,
+      /删除 Release 失败.*进度 1\/2 条.*DELETE \/repos\/pawover\/pawover-kit\/releases\/4 -> 403 .*Resource not accessible by integration.*tag=@pawover\/kit-utils@1\.3\.0-alpha\.2.*尝试 1 次/,
     );
     const deletes = transport.requests.filter((request) => request.method === "DELETE");
     expect(deletes).toHaveLength(2);
 
-    const tagErrorTransport = createListTransport((_method, urlPath) => {
+    // 422 明确「引用不存在」按已不存在幂等忽略（不抛错、继续后续删除）
+    const missingRefTransport = createListTransport((_method, urlPath) => {
       if (urlPath.includes("/git/refs/tags/")) {
         return { status: 422, data: { message: "Reference does not exist" } };
       }
       return { status: 204, data: null };
     });
+    const missingSummary = await runPrune({ repo: REPO, apply: true, transport: missingRefTransport });
+    expect(missingSummary.deletedTags).toEqual([]);
+    expect(missingSummary.alreadyAbsentTags).toEqual([
+      "@pawover/kit-utils@0.9.0",
+      "@pawover/kit-utils@1.2.0",
+      "@pawover/kit-utils@1.3.0-alpha.2",
+    ]);
+
+    // 其它 422（非「引用不存在」）仍 fail-closed，并报告进度
+    const tagErrorTransport = createListTransport((_method, urlPath) => {
+      if (urlPath.includes("/git/refs/tags/")) {
+        return { status: 422, data: { message: "Validation Failed", errors: [{ code: "custom" }] } };
+      }
+      return { status: 204, data: null };
+    });
     await expect(runPrune({ repo: REPO, apply: true, transport: tagErrorTransport })).rejects.toThrow(
-      /删除 git tag 失败.*DELETE \/repos\/pawover\/pawover-kit\/git\/refs\/tags\/%40pawover\/kit-utils%400\.9\.0 -> 422/,
+      /删除 git tag 失败.*进度 0\/3 个.*DELETE \/repos\/pawover\/pawover-kit\/git\/refs\/tags\/%40pawover\/kit-utils%400\.9\.0 -> 422 .*Validation Failed.*尝试 1 次/,
     );
+    const failedTagDeletes = tagErrorTransport.requests.filter((request) => request.method === "DELETE" && request.urlPath.includes("/git/refs/tags/"));
+    expect(failedTagDeletes).toHaveLength(1);
+  });
+
+  it("retries transient 5xx with exponential backoff and eventually succeeds", async () => {
+    const recorder = createSleepRecorder();
+    let releaseThreeAttempts = 0;
+    const transport = createListTransport((_method, urlPath) => {
+      if (urlPath === "/repos/pawover/pawover-kit/releases/3") {
+        releaseThreeAttempts += 1;
+        if (releaseThreeAttempts <= 2) {
+          return { status: 503, data: { message: "Service Unavailable" } };
+        }
+      }
+      return { status: 204, data: null };
+    });
+
+    const summary = await runPrune({
+      repo: REPO,
+      apply: true,
+      transport,
+      retryPolicy: { baseDelayMs: 10, maxDelayMs: 100, maxTotalWaitMs: 1000, sleep: recorder.sleep },
+    });
+
+    expect(summary.deletedReleases).toEqual(["@pawover/kit-utils@1.2.0", "@pawover/kit-utils@1.3.0-alpha.2"]);
+    expect(summary.deletedTags).toHaveLength(3);
+    expect(releaseThreeAttempts).toBe(3);
+    expect(recorder.waits).toEqual([10, 20]);
+  });
+
+  it("honors Retry-After for 429 / 403 rate limits, capped by maxDelayMs", async () => {
+    const recorder = createSleepRecorder();
+    const counts = new Map<string, number>();
+    const transport = createListTransport((_method, urlPath) => {
+      const count = (counts.get(urlPath) ?? 0) + 1;
+      counts.set(urlPath, count);
+      if (count !== 1) {
+        return { status: 204, data: null };
+      }
+      if (urlPath === "/repos/pawover/pawover-kit/releases/3") {
+        return { status: 429, data: { message: "Too many requests" }, retryAfter: "2" };
+      }
+      if (urlPath === "/repos/pawover/pawover-kit/releases/4") {
+        return {
+          status: 403,
+          data: { message: "You have exceeded a secondary rate limit" },
+          retryAfter: "9999",
+        };
+      }
+      return { status: 204, data: null };
+    });
+
+    const summary = await runPrune({
+      repo: REPO,
+      apply: true,
+      transport,
+      retryPolicy: { baseDelayMs: 10, maxDelayMs: 2500, maxTotalWaitMs: 10_000, sleep: recorder.sleep },
+    });
+
+    expect(summary.deletedReleases).toEqual(["@pawover/kit-utils@1.2.0", "@pawover/kit-utils@1.3.0-alpha.2"]);
+    // 429 Retry-After: 2s；403 Retry-After: 9999s 被 maxDelayMs=2500 截断
+    expect(recorder.waits).toEqual([2000, 2500]);
+  });
+
+  it("retries secondary rate limit 403 detected by body or remaining=0 without Retry-After", async () => {
+    const recorder = createSleepRecorder();
+    const counts = new Map<string, number>();
+    const transport = createListTransport((_method, urlPath) => {
+      const count = (counts.get(urlPath) ?? 0) + 1;
+      counts.set(urlPath, count);
+      if (count === 1 && urlPath.endsWith("/releases/3")) {
+        return { status: 403, data: { message: "You have exceeded a secondary rate limit. Please wait." } };
+      }
+      if (count === 1 && urlPath.endsWith("/releases/4")) {
+        return { status: 403, data: { message: "Forbidden" }, rateLimitRemaining: "0" };
+      }
+      return { status: 204, data: null };
+    });
+
+    const summary = await runPrune({
+      repo: REPO,
+      apply: true,
+      transport,
+      retryPolicy: { baseDelayMs: 5, maxDelayMs: 100, maxTotalWaitMs: 1000, sleep: recorder.sleep },
+    });
+
+    expect(summary.deletedReleases).toHaveLength(2);
+    expect(summary.alreadyAbsentReleases).toEqual([]);
+    expect(recorder.waits).toEqual([5, 5]);
+  });
+
+  it("stops retrying after maxRetries and fails closed with progress details", async () => {
+    const recorder = createSleepRecorder();
+    const transport = createListTransport((_method, urlPath) => {
+      if (urlPath === "/repos/pawover/pawover-kit/releases/3") {
+        return { status: 502, data: { message: "Bad Gateway" } };
+      }
+      return { status: 204, data: null };
+    });
+
+    await expect(runPrune({
+      repo: REPO,
+      apply: true,
+      transport,
+      retryPolicy: { maxRetries: 3, baseDelayMs: 10, maxDelayMs: 100, maxTotalWaitMs: 1000, sleep: recorder.sleep },
+    })).rejects.toThrow(/进度 0\/2 条.*-> 502 .*Bad Gateway.*尝试 4 次，累计退避等待 70ms/);
+
+    expect(recorder.waits).toEqual([10, 20, 40]);
+    const releaseDeletes = transport.requests.filter((request) => request.method === "DELETE" && request.urlPath.includes("/releases/"));
+    expect(releaseDeletes.map((request) => request.urlPath)).toEqual([
+      "/repos/pawover/pawover-kit/releases/3",
+      "/repos/pawover/pawover-kit/releases/3",
+      "/repos/pawover/pawover-kit/releases/3",
+      "/repos/pawover/pawover-kit/releases/3",
+    ]);
+  });
+
+  it("caps total retry wait budget across the whole run", async () => {
+    const recorder = createSleepRecorder();
+    const transport = createListTransport((_method, urlPath) => {
+      if (urlPath.includes("/releases/3")) {
+        return { status: 500, data: { message: "Internal Server Error" } };
+      }
+      return { status: 204, data: null };
+    });
+
+    await expect(runPrune({
+      repo: REPO,
+      apply: true,
+      transport,
+      retryPolicy: { maxRetries: 5, baseDelayMs: 100, maxDelayMs: 1000, maxTotalWaitMs: 150, sleep: recorder.sleep },
+    })).rejects.toThrow(/尝试 2 次，累计退避等待 100ms/);
+
+    // 第一次退避 100ms 在预算内；下一次 200ms 超出剩余预算（150-100=50）→ 不再重试
+    expect(recorder.waits).toEqual([100]);
+    const releaseDeletes = transport.requests.filter((request) => request.method === "DELETE" && request.urlPath.includes("/releases/3"));
+    expect(releaseDeletes).toHaveLength(2);
+  });
+
+  it("paces consecutive write requests with writeIntervalMs", async () => {
+    const recorder = createSleepRecorder();
+    const transport = createListTransport();
+
+    const summary = await runPrune({
+      repo: REPO,
+      apply: true,
+      transport,
+      retryPolicy: { writeIntervalMs: 50, sleep: recorder.sleep },
+    });
+
+    expect(summary.deletedReleases).toHaveLength(2);
+    expect(summary.deletedTags).toHaveLength(3);
+    // 共 5 次写请求，请求之间间隔 4 次
+    expect(recorder.waits).toEqual([50, 50, 50, 50]);
+  });
+});
+
+describe("response classification and missing ref idempotency", () => {
+  it("extracts message from object or string bodies", () => {
+    expect(responseMessage({ message: "Reference does not exist" })).toBe("Reference does not exist");
+    expect(responseMessage("plain error")).toBe("plain error");
+    expect(responseMessage({ errors: [] })).toBe("");
+    expect(responseMessage(null)).toBe("");
+  });
+
+  it("treats only explicit missing-reference responses as already absent", () => {
+    expect(isRefAlreadyAbsent(404, { message: "Not Found" })).toBe(true);
+    expect(isRefAlreadyAbsent(422, { message: "Reference does not exist" })).toBe(true);
+    expect(isRefAlreadyAbsent(422, { message: "ref not found" })).toBe(true);
+    expect(isRefAlreadyAbsent(422, { message: "Validation Failed" })).toBe(false);
+    expect(isRefAlreadyAbsent(422, { message: "Reference does not exist", errors: [] })).toBe(true);
+    expect(isRefAlreadyAbsent(403, { message: "Reference does not exist" })).toBe(false);
+    expect(isRefAlreadyAbsent(500, { message: "Reference does not exist" })).toBe(false);
+  });
+
+  it("classifies retryable and non-retryable responses", () => {
+    expect(isRetryableResponse({ status: 429, data: null, link: null })).toBe(true);
+    expect(isRetryableResponse({ status: 500, data: null, link: null })).toBe(true);
+    expect(isRetryableResponse({ status: 502, data: null, link: null })).toBe(true);
+    expect(isRetryableResponse({ status: 403, data: null, link: null, retryAfter: "5" })).toBe(true);
+    expect(isRetryableResponse({ status: 403, data: null, link: null, rateLimitRemaining: "0" })).toBe(true);
+    expect(isRetryableResponse({ status: 403, data: { message: "You have exceeded a secondary rate limit" }, link: null })).toBe(true);
+    expect(isRetryableResponse({ status: 403, data: { message: "You have triggered an abuse detection mechanism" }, link: null })).toBe(true);
+    expect(isRetryableResponse({ status: 403, data: { message: "Resource not accessible by integration" }, link: null })).toBe(false);
+    expect(isRetryableResponse({ status: 404, data: null, link: null })).toBe(false);
+    expect(isRetryableResponse({ status: 422, data: { message: "Reference does not exist" }, link: null })).toBe(false);
+    expect(isRetryableResponse({ status: 204, data: null, link: null })).toBe(false);
   });
 });
 
@@ -632,7 +942,10 @@ describe("CLI", () => {
       expect(dryTransport.requests.some((request) => request.method === "DELETE")).toBe(false);
 
       const applyTransport = makeTransport();
-      const applySummary = await runPruneCli(["--repo", "owner/name", "--apply"], { transport: applyTransport });
+      const applySummary = await runPruneCli(["--repo", "owner/name", "--apply"], {
+        transport: applyTransport,
+        retryPolicy: { writeIntervalMs: 0, sleep: async () => {} },
+      });
       expect(applySummary?.dryRun).toBe(false);
       expect(applySummary?.deletedReleases).toEqual(["@pawover/kit-utils@1.2.0"]);
       expect(applySummary?.deletedTags).toEqual(["@pawover/kit-utils@1.2.0"]);
@@ -649,12 +962,22 @@ describe("CLI", () => {
     const originalFetch = globalThis.fetch;
     try {
       globalThis.fetch = (async () => new Response(JSON.stringify([{ id: 1, tag_name: "x" }]), {
-        status: 200,
-        headers: { "link": "<https://api.github.com/x>; rel=\"next\"" },
+        status: 403,
+        headers: {
+          "link": "<https://api.github.com/x>; rel=\"next\"",
+          "retry-after": "7",
+          "x-ratelimit-remaining": "0",
+        },
       })) as typeof fetch;
       const transport = createPruneTransport("token", "https://api.example.test");
       const response = await transport.request("GET", "/repos/owner/name/releases");
-      expect(response).toEqual({ status: 200, data: [{ id: 1, tag_name: "x" }], link: "<https://api.github.com/x>; rel=\"next\"" });
+      expect(response).toEqual({
+        status: 403,
+        data: [{ id: 1, tag_name: "x" }],
+        link: "<https://api.github.com/x>; rel=\"next\"",
+        retryAfter: "7",
+        rateLimitRemaining: "0",
+      });
 
       globalThis.fetch = (async () => {
         throw new Error("network down");

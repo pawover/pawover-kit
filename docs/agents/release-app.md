@@ -98,8 +98,9 @@ env:
 
 - **触发**：`publish` 成功且 `select-mode.mode == publish` 时自动运行（feature alpha 与 main 正式版发布后都执行；`mode=none` / publish skipped 不跑），与 `prepare-stable` 互不依赖。
 - **凭据**：使用 `github.token`（job 级 `permissions: { contents: write }`，env `GH_TOKEN: ${{ github.token }}`），**不用** App token；checkout `persist-credentials: false`，不跑 `pnpm install` / `build`，直接 `node scripts/pruneReleases.ts --apply`（Node 24 type-strip 直接导入 `scripts/packages.ts`）。
-- **策略**：每个已知发布包各保留最新 1 个稳定版 + 最新 1 个预发布版（semver 最大者），其余 Release 与 git tag 一并删除；无法解析或非已知包名的项原样保留。删除只影响 GitHub Release/tag，不影响 npm 已发布版本。
-- **手动**：`pnpm prune:releases`（默认 dry-run）→ `pnpm prune:releases --apply`（本地 token 回退 `gh auth token`）。
+- **策略**：保留集合仅由已发布（非 draft）Release 计算：每个已知发布包各保留最新 1 个稳定版 + 最新 1 个预发布版（semver 最大者）；其余已知包 Release（含 draft）与不在保留集合的已知包 tag（含孤儿 tag）一并删除；无法解析或非已知包名的项原样保留。删除只影响 GitHub Release/tag，不影响 npm 已发布版本。
+- **幂等与重试**：Release 删除 404、tag 删除 404 或明确「引用不存在」422 视为已不存在；429 / 403 限流 / 5xx 有界退避重试（单请求最多 3 次、整轮累计退避上限 60s，写请求间隔 500ms）；其它非 2xx fail-closed 并报进度。
+- **手动**：`pnpm prune:releases`（默认 dry-run）→ `pnpm prune:releases --apply`（本地 token 回退 `gh auth token`）。存量一次性清理以执行前 dry-run 计划为准（当前 97 个 Release + 97 个 tag：将删 84+84、保留 13+13）。
 
 ## 七、故障排查速查
 
