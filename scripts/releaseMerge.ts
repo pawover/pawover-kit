@@ -1,308 +1,105 @@
 /**
- * 正式版合并脚本（feature → main 正式版发布入口）：
- * 在 feature 分支上运行，完成正式版合并的所有准备动作并自动打开 PR。
+ * 本地正式版准备入口（`pnpm release:merge`）——设计 §3.3.3 的本地调试/应急 CLI。
  *
- * 流程：
- *  1. 前置校验：当前分支为 feature、工作区干净、无未完成合并、本地与 origin/feature
- *     同步（落后或分叉时报错要求先 pull / rebase；本地领先则放行——冲突解决
- *     `git merge --continue` 后重跑本脚本即为此场景）、无未消费 changeset；
- *  2. `git merge origin/main`（冲突时退出，手动解决后重跑本脚本续跑）；
- *  3. 剔除 `.changeset/pre/` 归档（v3.0.0 的 pre 模式 version 产生的消费归档，防止污染 main 的 changeset 判定）；
- *  4. 剥离各包版本号的 prerelease 后缀（0.0.2-alpha.0 → 0.0.2，含根包）；
- *  5. 已发布检查：还原后的版本若已发布到 npm 则报错停止（防静默失败）；
- *  6. 切到 release-main 分支并提交「剔除归档 + 剥离版本」变更（feature 保持 alpha 状态，
- *     正式版发布 PR 被关闭时不会锁死 feature）；
- *  7. 记录本次版本改动的 intent 审查结论（no-change）并提交；
- *  8. 重建远端 release-main 分支（跳过 pre-push 校验）并推送；
- *  9. 自动创建 PR（release-main → main，已存在 open PR 时跳过），输出 PR 链接；
- *  10. 不启用 auto-merge —— 人工合并 PR 是正式版发布的人工确认节点；
- *  11. 收尾：切回 feature 并删除本地 release-main（远端保留至 PR 合并后自动删除）。
+ * 正式流程中由 CI 的 `prepare-stable` / `refresh-stable-pr` 自动准备
+ * `release-main → main` PR 并开启 auto-merge；人工唯一操作 = 审核并 Approve。
+ * 本 CLI **默认 dry-run**：只做本地准备与校验（不推送、不开 PR）；
+ * 显式传 `--apply` 才推送 release-main 并创建/更新 PR（开启 auto-merge）。
  *
  * 用法：
- *   pnpm release:merge
- *
- * 退出码：
- *  0 成功（PR 已创建或已存在）
- *  1 前置校验失败 / 合并冲突 / 版本撞车 / 网络或 API 错误
+ *   pnpm release:merge                                  # 默认 dry-run（本地准备+校验）
+ *   pnpm release:merge --skip-npm-check                 # dry-run 且跳过 npm view（离线调试）
+ *   pnpm release:merge --apply                          # 推送 release-main + 创建/更新 PR
+ *   pnpm release:merge --apply --skip-npm-check         # 不允许：--skip-npm-check 与 --apply 互斥
  */
 
-import { execSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import path from "node:path";
-import { recordReviewOutcomes } from "./intentReview.ts";
-import { PACKAGE_FILES } from "./packages.ts";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  assertFeatureBranchReady,
+  assertFeatureInSyncWithOrigin,
+  assertNoPendingChangesets,
+  gitOrThrow,
+  runStableReleasePrepare
+} from "./releasePrepareCore.ts";
 
-const HEAD_BRANCH = "release-main";
+export const RELEASE_MERGE_USAGE = `用法:
+  pnpm release:merge [--apply] [--skip-npm-check]
 
-/** 正式版合并的版本改动写入 review-state 的统一理由 */
-const RELEASE_REVIEW_REASON
-  = "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据与 typedoc 生成文档变更，"
-    + "无源码实现、skill 或 planning 记录变动。";
+说明:
+  默认 dry-run：只在本地完成合并/冲突处理/版本剥离/账本重算与校验，不推送、不开 PR。
+  --apply            推送 release-main 并创建/更新正式版 PR（开启 auto-merge = merge commit）
+  --skip-npm-check   跳过 npm view 撞车检查（仅限 dry-run 离线调试）
+  正常发布流程不需要手动运行本命令：alpha 发布成功后 CI 自动准备/刷新正式版 PR。`;
 
-function isAncestor (ancestor: string, descendant: string) {
-  try {
-    run(`git merge-base --is-ancestor ${ancestor} ${descendant}`, { stdio: "ignore" });
-
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function run (cmd: string, options = {}) {
-  return execSync(cmd, {
-    encoding: "utf8",
-    stdio: ["pipe", "pipe", "pipe"],
-    ...options,
-  });
-}
-
-function git (...args: string[]) {
-  return run(`git ${args.map((a) => JSON.stringify(a)).join(" ")}`).trim();
-}
-
-function hasMergeInProgress () {
-  try {
-    run("git rev-parse --verify --quiet MERGE_HEAD", { stdio: "ignore" });
-
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function getToken () {
-  if (process.env["GH_TOKEN"]) {
-    return process.env["GH_TOKEN"];
-  }
-  const out = run("git credential fill", { input: "protocol=https\nhost=github.com\n\n" });
-  const match = out.match(/^password=(.+)$/m);
-  if (!match) {
-    throw new Error("git credential 未返回 password，请设置 GH_TOKEN 环境变量");
-  }
-
-  return match[1]!.trim();
-}
-
-async function api (method: string, url: string, body?: unknown) {
-  const token = getToken();
-  const res = await fetch(`https://api.github.com${url}`, {
-    method,
-    headers: {
-      "Authorization": `Bearer ${token}`,
-      "Accept": "application/vnd.github+json",
-      "User-Agent": "pawover-kit-release-merge",
-      "Content-Type": "application/json",
-    },
-    ...(body !== undefined
-      ? {
-        body: JSON.stringify(body),
-      }
-      : {}),
-  });
-  const text = await res.text();
-  if (!res.ok) {
-    throw new Error(`GitHub API ${method} ${url} -> ${res.status}: ${text.slice(0, 300)}`);
-  }
-
-  return text
-    ? JSON.parse(text)
-    : null;
-}
-
-function versionOf (file: string): string {
-  return JSON.parse(readFileSync(file, "utf8")).version;
-}
-
-async function main () {
-  const branch = git("rev-parse", "--abbrev-ref", "HEAD");
-  if (branch !== "feature") {
-    throw new Error(`必须在 feature 分支运行（当前：${branch}）`);
-  }
-  const dirty = run("git status --porcelain").trim();
-  if (dirty) {
-    throw new Error(`工作区不干净，请先提交或暂存改动：\n${dirty}`);
-  }
-  if (hasMergeInProgress()) {
-    throw new Error("检测到未完成的合并，请先 git merge --continue 或 git merge --abort 后重跑");
-  }
-  run("git fetch origin");
-  const localHead = git("rev-parse", "HEAD");
-  // --heads + 精确 ref：`git ls-remote origin feature` 会误匹配 changeset-release/feature 分支
-  const remoteHead = run("git ls-remote --heads origin refs/heads/feature").trim().split(/\s+/)[0] ?? "";
-  if (localHead !== remoteHead) {
-    if (isAncestor(remoteHead, localHead)) {
-      // 本地领先（冲突解决后 git merge --continue 重跑本脚本即此场景）：
-      // 放行，领先提交随 release-main 推送，feature 稍后由用户 push
-      console.log(`   ⚠ 本地 feature（${localHead.slice(0, 7)}）领先 origin/feature（${remoteHead.slice(0, 7)}），`
-        + "放行续跑（领先提交将随 release-main 推送，feature 请稍后 push）");
-    } else if (isAncestor(localHead, remoteHead)) {
-      throw new Error(
-        `本地 feature（${localHead.slice(0, 7)}）落后于 origin/feature（${remoteHead.slice(0, 7)}），`
-        + "请先 git pull --rebase origin feature 后再运行（否则正式版合并内容不完整）",
-      );
-    } else {
-      throw new Error(
-        `本地 feature（${localHead.slice(0, 7)}）与 origin/feature（${remoteHead.slice(0, 7)}）已分叉，`
-        + "请先 git pull --rebase origin feature 后再运行",
-      );
-    }
-  }
-  const pending = readdirSync(".changeset").filter((f) => f.endsWith(".md") && f !== "README.md");
-  if (pending.length > 0) {
-    throw new Error(
-      `存在未消费 changeset：${pending.join(", ")}。正式版合并前必须消费（走 version 通道）`
-      + "或删除，否则会污染 main 的 changeset 判定并触发意外的版本 PR",
-    );
-  }
-
-  console.log("① 合并 main 分支，冲突时版本号取 feature 侧");
-  run("git fetch origin");
-  try {
-    git("merge", "origin/main", "--no-edit");
-  } catch (err) {
-    if (hasMergeInProgress()) {
-      throw new Error(
-        "合并存在冲突：请手动解决（版本号保留 feature 侧），完成后 git add 全部文件并 git merge --continue，再重跑 pnpm release:merge",
-        { cause: err },
-      );
-    }
-    throw err;
-  }
-  console.log("   ✔ 合并完成");
-
-  console.log("② 清理预发布归档并把版本号还原为正式版");
-  const preDir = path.join(".changeset", "pre");
-  if (existsSync(preDir)) {
-    run(`git rm -r -q ${preDir}`);
-    console.log("   ✔ 已清理 .changeset/pre/ 归档（避免影响 main 的 changeset 判定）");
-  }
-  const stripped: { name: string; version: string }[] = [];
-  for (const file of PACKAGE_FILES) {
-    const pkg = JSON.parse(readFileSync(file, "utf8"));
-    const mainVersion = pkg.version.split("-")[0];
-    if (pkg.version !== mainVersion) {
-      pkg.version = mainVersion;
-      writeFileSync(file, `${JSON.stringify(pkg, null, 2)}\n`);
-      stripped.push({ name: pkg.name, version: mainVersion });
-    }
-  }
-  for (const { name, version } of stripped) {
-    console.log(`   ✔ ${name}: 版本号还原为 ${version}`);
-  }
-  if (stripped.length === 0) {
-    console.log("   ✔ 无预发布版本号");
-  }
-
-  console.log("③ 检查本次版本是否已发布");
-  for (const { name, version } of stripped) {
-    let exists = false;
-    try {
-      const out = run(`npm view ${name}@${version} version`);
-      exists = out.trim() !== "";
-    } catch (err) {
-      const stderr = String((err as any).stderr ?? "");
-      if (/E404|is not in this registry/i.test(stderr)) {
-        exists = false;
-      } else {
-        throw new Error(
-          `版本检查失败（无法访问 npm registry，无法确认 ${name}@${version} 是否已发布）：`
-          + stderr.trim().slice(0, 200),
-          { cause: err },
-        );
-      }
-    }
-    if (exists) {
-      throw new Error(
-        `版本已发布：${name}@${version} 在 npm 上已存在。请先合并 main 取稳定版版本号后重试`,
-      );
-    }
-  }
-  console.log("   ✔ 版本号还原后均未发布");
-
-  console.log("④ 在 release-main 提交正式版合并准备");
-  try {
-    run(`git branch -D ${HEAD_BRANCH}`, { stdio: "ignore" });
-  } catch {
-    /* 本地无此分支 */
-  }
-  git("switch", "-c", HEAD_BRANCH);
-  run("git add -A");
-  const staged = run("git diff --cached --name-only").trim();
-  if (staged) {
-    run("git commit -m \"chore: 正式版合并准备\"");
-    console.log("   ✔ 已提交到 release-main（feature 保持 alpha 版本号，待 main 稳定版同步回 feature 后对齐）");
-  } else {
-    console.log("   ✔ 无变更可提交");
-  }
-
-  console.log("⑤ 记录本次版本改动的审查结论");
-  if (recordReviewOutcomes({ base: "origin/main", reason: RELEASE_REVIEW_REASON })) {
-    run("git add .intent/review-state.json");
-    run("git commit -m \"chore(release): 记录正式版合并准备的审查结论\"");
-    console.log("   ✔ 审查结论已提交到 release-main");
-  }
-
-  console.log("⑥ 重建并推送 release-main");
-  try {
-    const remoteHas = run(`git ls-remote --heads origin ${HEAD_BRANCH}`).trim() !== "";
-    if (remoteHas) {
-      // 删除分支不推送任何提交，跳过 pre-push 的 test:ci，避免被无关校验拦截
-      run(`git push --no-verify origin --delete ${HEAD_BRANCH}`);
-    }
-  } catch (err) {
-    throw new Error(
-      `清理远端 ${HEAD_BRANCH} 分支失败：${String((err as any).stderr ?? (err as any).message ?? err).trim().slice(0, 200)}`
-      + "（可能受分支保护，请手动删除后重试）",
-      { cause: err },
-    );
-  }
-  run(`git push -u origin ${HEAD_BRANCH}`);
-  console.log("   ✔ release-main 已推送");
-
-  console.log("⑦ 创建正式版发布 PR，等待人工合并");
-  const rootVersion = versionOf("package.json");
-  const title = `chore: Release merge from feature ${rootVersion}`;
-  const body
-    = "正式版发布 PR：将 feature 最新代码与稳定版本号合入 main，合并后自动发布 latest。\n\n"
-      + "**此 PR 不启用 auto-merge，需人工审查版本号后手动合并。**";
-  const repoUrl = git("config", "--get", "remote.origin.url");
-  const repo = repoUrl.replace(/\.git$/, "").replace(/^.*github\.com[:/]/, "");
-  const owner = repo.split("/")[0];
-  const existing = await api(
-    "GET",
-    `/repos/${repo}/pulls?state=open&head=${owner}:${HEAD_BRANCH}&base=main`,
-  );
-  if (existing.length > 0) {
-    console.log(`   ✔ 已存在 open 正式版发布 PR #${existing[0].number}：${existing[0].html_url}`);
-    console.log("   → 如需重建，请先关闭该 PR 后重跑");
-    await cleanup();
+export async function runReleaseMergeCli (argv: string[]): Promise<void> {
+  if (argv.includes("--help") || argv.includes("-h")) {
+    console.log(RELEASE_MERGE_USAGE);
 
     return;
   }
-  const pr = await api("POST", `/repos/${repo}/pulls`, {
-    title,
-    head: HEAD_BRANCH,
-    base: "main",
-    body,
-  });
-  console.log(`   ✔ PR #${pr.number} 已创建：${pr.html_url}`);
-  console.log("   → 请人工审查版本号后合并（合并后自动发布 latest 正式版）");
-  await cleanup();
-}
+  const apply = argv.includes("--apply");
+  if (argv.includes("--dry-run") && apply) {
+    throw new Error(`--apply 与 --dry-run 不能同时使用（dry-run 不推送/不开 PR，请二选一）\n\n${RELEASE_MERGE_USAGE}`);
+  }
+  const dryRun = !apply;
+  const skipNpmCheck = argv.includes("--skip-npm-check");
+  const unknown = argv.filter((arg) => !["--apply", "--dry-run", "--skip-npm-check"].includes(arg));
+  if (unknown.length > 0) {
+    throw new Error(`未知参数：${unknown.join(" ")}\n\n${RELEASE_MERGE_USAGE}`);
+  }
 
-async function cleanup () {
-  console.log("⑧ 清理本地分支并切回 feature");
-  git("switch", "feature");
+  assertFeatureBranchReady();
   try {
-    run(`git branch -D ${HEAD_BRANCH}`, { stdio: "ignore" });
-    console.log("   ✔ 已切回 feature 并删除本地 release-main（远端保留至 PR 合并后自动删除）");
-  } catch {
-    console.log("   ✔ 已切回 feature（本地 release-main 删除失败，可手动清理）");
+    gitOrThrow(["fetch", "--no-tags", "origin"]);
+  } catch (error) {
+    const message = error instanceof Error
+      ? error.message
+      : String(error);
+    throw new Error(`git fetch origin 失败，无法确认远端 feature 状态；请检查网络/权限后重试：${message}`, { cause: error });
+  }
+  const sync = assertFeatureInSyncWithOrigin();
+  if (sync.ahead) {
+    console.warn(
+      `⚠ 本地 feature（${sync.localHead.slice(0, 7)}）领先 origin/feature（${sync.remoteHead.slice(0, 7)}），`
+      + "放行（领先提交将进入正式版准备）",
+    );
+  }
+  assertNoPendingChangesets("正式版准备前必须消费（走 feature alpha 版本流程）或删除");
+
+  const result = await runStableReleasePrepare({
+    sourceSha: "HEAD",
+    baseRef: "origin/main",
+    branch: "release-main",
+    push: apply,
+    createPr: apply,
+    dryRun,
+    skipNpmCheck,
+    fetch: false,
+  });
+
+  if (result.outcome === "stale") {
+    console.log("✔ 正式版准备：无更高稳定版目标版本（PR 已过时 / 无需发布）。");
+
+    return;
+  }
+  if (result.pr) {
+    console.log(`✔ 正式版发布 PR #${result.pr.number}：${result.pr.html_url}（auto-merge: ${result.pr.autoMerge ?? "-"}）`);
+    console.log("→ 请人工审核并 Approve（auto-merge 会以 merge commit 合并；不要手动 Squash/Rebase）；合并后自动发布 latest。");
+  } else {
+    console.log("→ dry-run 完成：未推送、未创建 PR（使用 --apply 才会推送并创建/更新 PR）。");
   }
 }
 
-main().catch((err) => {
-  console.error(`\n❌ ${err.message}`);
-  process.exit(1);
-});
+const isEntryPoint = process.argv[1] !== undefined
+  && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isEntryPoint) {
+  runReleaseMergeCli(process.argv.slice(2)).catch((error) => {
+    const message = error instanceof Error
+      ? error.message
+      : String(error);
+    console.error(`\n❌ 正式版准备失败：${message}`);
+    process.exit(1);
+  });
+}

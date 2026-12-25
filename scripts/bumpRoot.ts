@@ -12,7 +12,10 @@
  *    根包基版本读取，回退时打印警告但不阻断；
  *  - 目标基版本 = max(applyBump(mainBase, bump), 当前根包基版本)，只升不降；
  *  - pre 系列内计数单调 +1，基版本变化时从 0 起，正式版直接输出目标基版本；
- *  - 强制校验「子包版本变化 ⇒ 根包必变」，不一致时以退出码 1 结束。
+ *  - 强制校验「子包版本变化 ⇒ 根包必变」，不一致时以退出码 1 结束；
+ *  - oldVersion 优先取 `alignBaseline.ts` 写出的 `.cache/align-baseline.json` 快照
+ *    （对齐后、changeset version 前），并校验快照 head == 当前 HEAD 且 base 可解析，
+ *    避免手工单独运行 bumpRoot 时误用残留快照；无效/缺失时回退 git HEAD 并告警。
  *
  * 用法（在 ci:version 中，changeset version 之后）：
  *   node scripts/bumpRoot.ts
@@ -23,9 +26,10 @@
  */
 
 import { execSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { DEFAULT_BASELINE_SNAPSHOT, type BaselineSnapshot } from "./alignBaseline.ts";
 import { SUB_PACKAGE_DIRS, SUB_PACKAGE_NAMES } from "./packages.ts";
 
 const ROOT_PACKAGE = "@pawover/kit";
@@ -212,6 +216,109 @@ function getVersion (pkgPath: string): string {
   return JSON.parse(readFileSync(pkgPath, "utf8")).version;
 }
 
+/**
+ * 读取 `alignBaseline.ts` 写出的「对齐后、changeset version 前」版本快照。
+ * 缺省/损坏时返回 null，由调用方回退到 git HEAD 版本（兼容直接运行 bumpRoot）。
+ */
+export function isSnapshotFresh (
+  snapshot: BaselineSnapshot,
+  currentHead: string,
+  isCommitKnown: (sha: string) => boolean,
+): boolean {
+  if (!/^[a-f0-9]{40,64}$/.test(snapshot.head) || !/^[a-f0-9]{40,64}$/.test(snapshot.base)) {
+    return false;
+  }
+  if (snapshot.head !== currentHead) {
+    return false;
+  }
+
+  return isCommitKnown(snapshot.base);
+}
+
+export function readBaselineSnapshot (snapshotPath = DEFAULT_BASELINE_SNAPSHOT): BaselineSnapshot | null {
+  const file = resolve(snapshotPath);
+  if (!existsSync(file)) {
+    return null;
+  }
+  try {
+    const value = JSON.parse(readFileSync(file, "utf8"));
+    if (
+      typeof value !== "object"
+      || value === null
+      || typeof value.base !== "string"
+      || typeof value.head !== "string"
+      || typeof value.versions !== "object"
+      || value.versions === null
+      || Object.values(value.versions).some((version) => typeof version !== "string")
+    ) {
+      return null;
+    }
+
+    return value as BaselineSnapshot;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * 读取并校验快照新鲜度（head 必须等于当前 HEAD，base 必须可解析）；无效时返回 null
+ * 并打印告警，由调用方回退 git HEAD。
+ */
+export function loadFreshBaselineSnapshot (
+  snapshotPath = DEFAULT_BASELINE_SNAPSHOT,
+  currentHead = gitOrNull(["rev-parse", "HEAD"]),
+): BaselineSnapshot | null {
+  const snapshot = readBaselineSnapshot(snapshotPath);
+  if (!snapshot) {
+    return null;
+  }
+  if (!currentHead || !isSnapshotFresh(snapshot, currentHead, (sha) => gitSucceeds(["rev-parse", "--verify", "--quiet", `${sha}^{commit}`]))) {
+    console.warn(
+      `⚠ 忽略无效/过期快照 ${snapshotPath}（head=${snapshot.head.slice(0, 7)}，current=${(currentHead ?? "").slice(0, 7) || "?"}，`
+      + `base=${snapshot.base.slice(0, 7)} 不可解析或不是当前 HEAD 的基线对齐结果）；回退 git HEAD 版本，请先运行 node scripts/alignBaseline.ts`,
+    );
+
+    return null;
+  }
+
+  return snapshot;
+}
+
+function gitOrNull (args: string[]): string | undefined {
+  try {
+    return execSync(`git ${args.map((arg) => JSON.stringify(arg)).join(" ")}`, {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim() || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function gitSucceeds (args: string[]): boolean {
+  try {
+    execSync(`git ${args.map((arg) => JSON.stringify(arg)).join(" ")}`, { stdio: "ignore" });
+
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** bump 类型推断使用的 oldVersion：优先采用对齐快照，其次才回退 git HEAD。 */
+export function resolveOldVersion (
+  pkgPath: string,
+  snapshot: BaselineSnapshot | null,
+  readHead: (path: string) => string,
+): string {
+  const aligned = snapshot?.versions[pkgPath];
+  if (typeof aligned === "string" && aligned.length > 0) {
+    return aligned;
+  }
+
+  return readHead(pkgPath);
+}
+
 function readGitVersion (pkgPath: string): string {
   const out = execSync(`git show HEAD:${pkgPath}`, { encoding: "utf8" });
 
@@ -234,14 +341,16 @@ function readRefVersion (ref: string): string | undefined {
 
 function main () {
   const rootPackage = JSON.parse(readFileSync("package.json", "utf8"));
-  const rootOld: string = readGitVersion("package.json");
+  const snapshot = loadFreshBaselineSnapshot();
+  const oldVersionOf = (pkgPath: string): string => resolveOldVersion(pkgPath, snapshot, readGitVersion);
+  const rootOld: string = oldVersionOf("package.json");
 
   let changedType: BumpType = "none";
   const preTags = new Set<string>();
 
   for (let i = 0; i < SUB_PACKAGE_NAMES.length; i += 1) {
     const pkgPath = `${SUB_PACKAGE_DIRS[i]}/package.json`;
-    const oldVersion = readGitVersion(pkgPath);
+    const oldVersion = oldVersionOf(pkgPath);
     const newVersion = getVersion(pkgPath);
     if (oldVersion === newVersion) {
       continue;

@@ -79,7 +79,7 @@ jobs:
 
   version:
     name: Create version PR
-    if: github.event_name == 'push' && needs.gate.outputs.ci == 'success' && needs.select-mode.outputs.mode == 'version'
+    if: github.event_name == 'push' && github.ref_name == 'feature' && needs.gate.outputs.ci == 'success' && needs.select-mode.outputs.mode == 'version'
     needs: [ select-mode, gate ]
     runs-on: ubuntu-latest
     permissions:
@@ -181,8 +181,8 @@ jobs:
           pr-base-branch: ${{ github.ref_name }}
 
       - name: Wait for checks, merge, and publish
-        # 仅 feature（alpha 通道）自动合并；main 方向（正式版）的 version PR
-        # 永不自动合并——由人工合并，合并 push 自然触发 publish 通道
+        # 仅 feature（alpha 通道）的版本 PR 自动合并；version job 已限定 github.ref_name == 'feature'
+        #（main 不允许 version PR，D5）。合并与 dispatch 使用 github.token，dispatch 补发 publish。
         if: steps.version.outputs.pr-number != '' && github.ref_name == 'feature'
         env:
           # 合并与 dispatch 必须用 github.token：用 App/PAT 合并产生的 push 会再触发
@@ -306,24 +306,118 @@ jobs:
             fi
           fi
 
-  sync-baseline:
-    name: Sync stable versions to feature
-    # main 正式版发布成功后，把稳定版版本号同步回 feature，
-    # 否则下一轮 alpha 从旧版本号递增、还原成正式版后会撞已发布版本（版本已存在则拦截）。
-    # 发布本身已在此前完成，同步失败不阻断（脚本内部软失败并告警）。
-    if: github.ref_name == 'main'
-    needs: publish
+  prepare-stable:
+    name: Prepare stable release PR
+    needs: [ select-mode, publish ]
+    if: github.ref_name == 'feature' && needs.select-mode.outputs.mode == 'publish' && needs.publish.result == 'success'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     env:
       HUSKY: "0"
     steps:
-      - name: Checkout feature branch
+      - name: Create release App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
+          app-id: ${{ secrets.RELEASE_APP_CLIENT_ID == '' && secrets.RELEASE_APP_ID || '' }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: feature
+          ref: ${{ github.sha }}
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: Sync stable versions to feature
-        run: node scripts/syncBaseline.ts
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.22.2
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Prepare stable release PR
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GIT_ASKPASS: ${{ runner.temp }}/git-askpass.sh
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: "credential.helper"
+          GIT_CONFIG_VALUE_0: ""
+        run: |
+          cat > "$GIT_ASKPASS" <<'ASKPASS_EOF'
+          #!/bin/sh
+          case "$1" in
+            *Username*) echo "x-access-token" ;;
+            *) echo "$GH_TOKEN" ;;
+          esac
+          ASKPASS_EOF
+          chmod +x "$GIT_ASKPASS"
+          node scripts/prepareReleasePr.ts --source-sha "${{ github.sha }}" --base origin/main --push --pr
+
+  refresh-stable-pr:
+    name: Refresh stable release PR
+    if: github.event_name == 'push' && github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      HUSKY: "0"
+    steps:
+      - name: Create release App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
+          app-id: ${{ secrets.RELEASE_APP_CLIENT_ID == '' && secrets.RELEASE_APP_ID || '' }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.22.2
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Refresh stable release PR if open
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GIT_ASKPASS: ${{ runner.temp }}/git-askpass.sh
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: "credential.helper"
+          GIT_CONFIG_VALUE_0: ""
+        run: |
+          cat > "$GIT_ASKPASS" <<'ASKPASS_EOF'
+          #!/bin/sh
+          case "$1" in
+            *Username*) echo "x-access-token" ;;
+            *) echo "$GH_TOKEN" ;;
+          esac
+          ASKPASS_EOF
+          chmod +x "$GIT_ASKPASS"
+          node scripts/prepareReleasePr.ts --refresh --base origin/main --push --pr
+

@@ -4,10 +4,14 @@ import {
   bumpType,
   computeRootVersion,
   getPreCount,
+  isSnapshotFresh,
   parseTriple,
+  readBaselineSnapshot,
+  resolveOldVersion,
   resolveStableBase,
 } from "../../../../scripts/bumpRoot.ts";
 import type { BumpType } from "../../../../scripts/bumpRoot.ts";
+import type { BaselineSnapshot } from "../../../../scripts/alignBaseline.ts";
 
 const MAIN_BASE = "1.4.0";
 
@@ -201,5 +205,85 @@ describe("version helpers", () => {
     expect(applyBump("1.4.0", "major")).toBe("2.0.0");
     expect(applyBump("1.4.0", "minor")).toBe("1.5.0");
     expect(applyBump("1.4.0", "patch")).toBe("1.4.1");
+  });
+});
+
+describe("aligned baseline replay", () => {
+  const snapshot: BaselineSnapshot = {
+    base: "b".repeat(40),
+    head: "c".repeat(40),
+    versions: {
+      "package.json": "1.8.0",
+      "packages/eslint-rules/package.json": "0.4.0",
+      "packages/utils/package.json": "1.3.0",
+    },
+  };
+
+  it("prefers the aligned snapshot over git HEAD when resolving old versions", () => {
+    expect(resolveOldVersion("package.json", snapshot, () => "1.7.0-alpha.9")).toBe("1.8.0");
+    expect(resolveOldVersion("packages/hooks/package.json", snapshot, () => "0.2.0-alpha.7")).toBe("0.2.0-alpha.7");
+    expect(resolveOldVersion("package.json", null, () => "1.7.0-alpha.9")).toBe("1.7.0-alpha.9");
+  });
+
+  it("returns null when the baseline snapshot is missing or malformed", () => {
+    expect(readBaselineSnapshot("nonexistent/.cache/align-baseline.json")).toBeNull();
+  });
+
+  it("rejects stale snapshots by head/base and validates a fresh one", () => {
+    const fresh = {
+      base: "a".repeat(40),
+      head: "c".repeat(40),
+      versions: { "package.json": "1.8.0" },
+    };
+
+    expect(isSnapshotFresh(fresh, "c".repeat(40), () => true)).toBe(true);
+    expect(isSnapshotFresh(fresh, "d".repeat(40), () => true)).toBe(false);
+    expect(isSnapshotFresh(fresh, "c".repeat(40), () => false)).toBe(false);
+    expect(isSnapshotFresh({ ...fresh, head: "not-a-sha" }, "c".repeat(40), () => true)).toBe(false);
+    expect(isSnapshotFresh({ ...fresh, base: "not-a-sha" }, "c".repeat(40), () => true)).toBe(false);
+  });
+
+  it("replays 1.8.0 stale baseline: patch on aligned 0.4.0 is not misread as minor", () => {
+    const oldVersion = resolveOldVersion("packages/eslint-rules/package.json", snapshot, () => "0.3.0-alpha.10");
+    const newVersion = "0.4.1-alpha.0";
+
+    expect(bumpType(oldVersion, newVersion)).toBe("patch");
+    expect(computeRootVersion({
+      mainBase: "1.8.0",
+      currentRoot: "1.8.0",
+      bump: "patch",
+      preTag: "alpha",
+    })).toBe("1.8.1-alpha.0");
+  });
+
+  it("replays 1.8.0 stale baseline: minor from 0.4.0 yields root 1.9.0-alpha.0", () => {
+    const oldVersion = resolveOldVersion("packages/eslint-rules/package.json", snapshot, () => "0.3.0-alpha.10");
+
+    expect(bumpType(oldVersion, "0.5.0-alpha.0")).toBe("minor");
+    expect(computeRootVersion({
+      mainBase: "1.8.0",
+      currentRoot: "1.8.0",
+      bump: "minor",
+      preTag: "alpha",
+    })).toBe("1.9.0-alpha.0");
+  });
+
+  it("keeps mid-cycle feature base ahead of main without resetting pre count regression", () => {
+    const ahead: BaselineSnapshot = {
+      base: "b".repeat(40),
+      head: "c".repeat(40),
+      versions: {
+        "package.json": "1.5.0-alpha.2",
+        "packages/utils/package.json": "1.5.0-alpha.2",
+      },
+    };
+
+    expect(resolveOldVersion("package.json", ahead, () => "1.4.0")).toBe("1.5.0-alpha.2");
+    expect(computeRootVersion({
+      mainBase: "1.4.0",
+      currentRoot: resolveOldVersion("package.json", ahead, () => "1.4.0"),
+      bump: "minor",
+      preTag: "alpha",
+    })).toBe("1.5.0-alpha.3");
   });
 });

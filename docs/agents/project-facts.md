@@ -104,7 +104,7 @@ manager 验收后统一执行的两项：`pnpm check:format` 与带 `--fix` 的 
 | tsconfig 配置 | 根 `tsconfig.json`、`test/tsconfig.json`、`packages/*/tsconfig.json`、`packages/internal/tsconfig.base.json`（`AGENTS.md:73,82` 为陈旧引用，实际严格项在 `packages/internal/tsconfig.base.json`；待单独修订 `AGENTS.md`，不阻塞派单，见「已知问题」1） | `tsconfig.json`、`test/tsconfig.json`、`packages/internal/tsconfig.base.json`、`AGENTS.md:73,78,82,86`；manager 裁定（第 2 轮） |
 | ESLint 配置 | `eslint.config.js`（仓库自身由 Node 直跑 eslint-rules 包源码） | `eslint.config.js`、`AGENTS.md:49,88` |
 | 构建配置 | `turbo.json`、`vitest.config.ts` | `turbo.json`、`vitest.config.ts` |
-| 构建脚本 | `scripts/syncEntry.ts`、`scripts/checkPackageTypes.ts`、`scripts/checkChangesets.ts`、`scripts/checkPack.ts` 及 `scripts/*.ts` 其余脚本 | `scripts/` 目录、`package.json:182,201-207` |
+| 构建脚本 | `scripts/syncEntry.ts`、`scripts/checkPackageTypes.ts`、`scripts/verifyReleasePlan.ts`、`scripts/checkPack.ts`、`scripts/alignBaseline.ts`、`scripts/prepareReleasePr.ts` 及 `scripts/*.ts` 其余脚本 | `scripts/` 目录、`package.json` scripts、`.changeset/README.md` |
 
 ## 6. 中间返工阈值（manager 裁定，照录）
 
@@ -135,7 +135,7 @@ manager 验收后统一执行的两项：`pnpm check:format` 与带 `--fix` 的 
 | :--- | :--- | :--- |
 | 类型测试全反向断言 | `test/types/**` 所有断言必须为 `@ts-expect-error` 反向断言，禁止正向写法 `const x: T = api(...)`；决策见 ADR-0003（`docs/adr/0003-type-tests-reverse-assertion.md`） | `docs/agents/type-tests.md:5-11`、`AGENTS.md:77` |
 | 公开 API 中文 JSDoc 与重载示例 | 结构：功能描述 → 空行 → `@param` / `@returns` / `@throws` → 空行 → `@example`（含 ` ```ts ` 代码块）；JSDoc 紧贴声明，中间不得有空行；多重载签名须逐重载补示例，标注 `// 重载 N: <语义描述>` | `AGENTS.md:103-107` |
-| 提交与 CI 门禁要点 | Husky pre-commit 运行 lint-staged，pre-push 运行 `pnpm test:ci`（紧急可 `--no-verify` 跳过）；Commitizen 提交（配置 `cz.config.cjs`）；CI 在 `pnpm install --frozen-lockfile` 后跑 `pnpm test:ci` 与 `node scripts/verifyReleasePlan.ts` | `AGENTS.md:84-90`、`package.json:181,214-215,284-291`、`.github/workflows/ci.yml:51-60` |
+| 提交与 CI 门禁要点 | Husky pre-commit 运行 lint-staged，pre-push 运行 `pnpm check:changesets && pnpm check:skills` 快速门禁（全量 `test:ci` 由 CI 执行）；Commitizen 提交（配置 `cz.config.cjs`）；CI 在 `pnpm install --frozen-lockfile` 后跑 `pnpm test:ci` 与 `node scripts/verifyReleasePlan.ts`；正式版 PR 由 CI 的 `prepare-stable` / `refresh-stable-pr` 自动准备并开启 auto-merge（merge commit），唯一人工操作 = 审核并 Approve PR。main 分支保护：PR + 1 批准 + required `ci`（dismiss_stale_reviews）；feature 保护关闭 allow_force_pushes | `AGENTS.md`、`package.json` scripts、`.github/workflows/{ci,release}.yml`、`.changeset/README.md`、`docs/agents/release-app.md` |
 
 ## 9. 开发服务器
 

@@ -146,31 +146,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "4589b1281b798c6851a6a469670df099af144aa076193c0a5365aed6b8f18d61",
+      "fingerprint": "388ff365d519e0592a893365f578cea112063989b5b5d4d997705b628e7e92c5",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "47b6830181bc0b6dfe2851a395da6e7644361f5147cab3df44ae8cbcf76773d4",
+        "package.json": "5ed9d894fb542762f40766f527ea8f929a9d017459d1fda77507c98866047089",
         "site/guide/import-paths.md": "ec49f4accb8baf3c05cb26624e76912ff372c2999c909fc3bbd86d7f1424675e",
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
+      "head": "8f0863d478208e7774a1017dc7d73a8e0aa3a35b",
       "outcome": "no-change",
-      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "CI 发布重构：仅工作流、发布脚本、测试与文档调整，不改变公开 API、运行时组件行为或 skill 指引（package.json 仅 scripts 命令变更）",
       "evidence": [
-        "Changed: package.json at 63da0fea6407290708c04cc87f7551ecc05e8f08"
+        "Changed: package.json at 8f0863d478208e7774a1017dc7d73a8e0aa3a35b"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "d710240801071fa785bf4adaa6f43d324f1b220bed9e7bd0c143ffe67819429a",
+      "fingerprint": "92a55760ebee537018235f5996152339ddffea18ed544334982dc1fe3a0876c3",
       "snapshot": {
         "_artifacts/domain_map.yaml": "f07941a0b160da556ee054a648e9dcf413d00bc81b7d85913c11c593fdb7c703",
         "_artifacts/skill_spec.md": "d58a4f9255994ff381bcd14ba35db80ac79f5e26e0b3b419ad7193a86b8a3f93",
         "_artifacts/skill_tree.yaml": "ae5580194302e1f9fb9de0e86b22ef462c7ca2680193c6f452fdffab8f4801cd",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "47b6830181bc0b6dfe2851a395da6e7644361f5147cab3df44ae8cbcf76773d4",
+        "package.json": "5ed9d894fb542762f40766f527ea8f929a9d017459d1fda77507c98866047089",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "8055722f384040eb8e9a13332d90e3aaaf01850e3f508fc5ea61c969ced127a7",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "7ab93983d668b009be3c8326bf74c0a6d49f2dde2861c6514103718a2e58a718",
         "packages/eslint-rules/src/config.ts": "d1659e878d8ee19951d93daaa8f2375306b93ad7f9fe7b06f2499cb5e932f764",
@@ -240,11 +240,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
+      "head": "8f0863d478208e7774a1017dc7d73a8e0aa3a35b",
       "outcome": "no-change",
-      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "CI 发布重构：仅工作流、发布脚本、测试与文档调整，不改变公开 API、运行时组件行为或 skill 指引（package.json 仅 scripts 命令变更）",
       "evidence": [
-        "Changed: package.json at 63da0fea6407290708c04cc87f7551ecc05e8f08"
+        "Changed: package.json at 8f0863d478208e7774a1017dc7d73a8e0aa3a35b"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -1944,51 +1944,51 @@
       ]
     },
     "source:scripts/intentReview.ts": {
-      "fingerprint": "013d21183a3b95699e8cda9c89be0fcac4ce5d1efd66876e76f90f35711ba156",
+      "fingerprint": "74e045ec9fe60aca15582f8c959d42f69c8456a70f853da85ac14e049775008e",
       "snapshot": {
-        "scripts/intentReview.ts": "5ae60d8b50a7f744565da3d54061cafc3a3d38eebf5f71ffa4bea4f3f2ca8feb"
+        "scripts/intentReview.ts": "cd2cad6f5a7cb1890bef01c7447cf7a5974128f1ed3e49385474128c922dc6ba"
       },
-      "head": "72cab7eb9b8e33acb48fbb24e6069f06e5f4057a",
+      "head": "8f0863d478208e7774a1017dc7d73a8e0aa3a35b",
       "outcome": "no-change",
-      "reason": "intent 发版白名单收紧与 reason 文案同步，属工具链修正，无 skill / planning 指导变化",
+      "reason": "CI 发布重构：仅工作流、发布脚本、测试与文档调整，不改变公开 API、运行时组件行为或 skill 指引（package.json 仅 scripts 命令变更）",
       "evidence": [
-        "Changed: scripts/intentReview.ts at 72cab7eb9b8e33acb48fbb24e6069f06e5f4057a"
+        "Changed: scripts/intentReview.ts at 8f0863d478208e7774a1017dc7d73a8e0aa3a35b"
       ]
     },
     "source:scripts/releaseMerge.ts": {
-      "fingerprint": "079035fd794b617bf619cb41f9f0d05de959d5b771313387fbdf76e46ca09ae8",
+      "fingerprint": "3cb4f92c0f18192705c9ec5558beb608ebf5526aaba4e36cd5429f07d4524a90",
       "snapshot": {
-        "scripts/releaseMerge.ts": "7503ba3a77039ab64dc715b3b67c64ecce62d5a38a3c23ccfe8c20b34ee9c8d4"
+        "scripts/releaseMerge.ts": "0082e34bae08ad4e63b6c2fb21bd4128e9a36d5878f3a66f7d25309aad1087dc"
       },
-      "head": "72cab7eb9b8e33acb48fbb24e6069f06e5f4057a",
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
       "outcome": "no-change",
-      "reason": "intent 发版白名单收紧与 reason 文案同步，属工具链修正，无 skill / planning 指导变化",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: scripts/releaseMerge.ts at 72cab7eb9b8e33acb48fbb24e6069f06e5f4057a"
+        "Changed: scripts/releaseMerge.ts at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
       ]
     },
     "source:scripts/syncMain.ts": {
-      "fingerprint": "72dff7501e258aec0702751944f32c4beb7ab97d7c1bbb7611686adf0b94e162",
+      "fingerprint": "1a48b229f3551d8b77561d2bfcaa80dc53e96c4ce9e4d7318cdf9e12c7d5c875",
       "snapshot": {
-        "scripts/syncMain.ts": "7b78c5cd4cb2a0ee56dda31dfb70d8d3145ebab3050dee2c704225bcfa7e8536"
+        "scripts/syncMain.ts": "061262b4b70fa0e71e13bee3c0b8b8b0f4b3dfcc6373ff2020e0615f67e885c8"
       },
-      "head": "72cab7eb9b8e33acb48fbb24e6069f06e5f4057a",
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
       "outcome": "no-change",
-      "reason": "intent 发版白名单收紧与 reason 文案同步，属工具链修正，无 skill / planning 指导变化",
+      "reason": "CI 发布返工（审查/验证缺陷修复）：P0 仅检查变化包、B1 移除自动删除规范化并补记删除审查、B2 refresh 源已在 main 场景、B3 verifyReleasePlan 基准与消费收紧、auto-merge(merge commit) 接入、凭据不落盘、syncMain 复用共享核心；仅脚本/测试/工作流/文档调整，不改变公开 API 或 skill 指引",
       "evidence": [
-        "Changed: scripts/syncMain.ts at 72cab7eb9b8e33acb48fbb24e6069f06e5f4057a"
+        "Changed: scripts/syncMain.ts at b0eef3030b974297018f4e46c18af2068a9b5dec"
       ]
     },
     "source:.changeset/README.md": {
-      "fingerprint": "a067a6eec9fddf6e66981ee47af128e2033ff1e15c2138298ffe8f335161c463",
+      "fingerprint": "048ba951a45d9cbd1e86afdbbba45083bec3abf56763fe1290fa84017dc23557",
       "snapshot": {
-        ".changeset/README.md": "5a2c98e2e0a8387d985a9d0c957556517a24a84550912a631b95fcd695ef9952"
+        ".changeset/README.md": "712fef5d398e36d66a93baaceca642f1155d79a427760b112726c9579e908cf6"
       },
-      "head": "d52d296d08a056fe26fbd9d4ae3b0c274c69dedd",
+      "head": "623ed714fa93ac8371eeb3e8c7f142a59a90c74a",
       "outcome": "no-change",
-      "reason": "bumpRoot 的 pre 计数规则调整（基版本变化归零）与 .changeset/README 同步，属发布脚本行为修正，无 skill / planning 指导变化",
+      "reason": "发布计划校验边缘修复：识别 changeset add --empty 空 changeset（frontmatter 无包条目）作为合法 version 消费；非空 changeset 仍要求 PACKAGE_FILES 版本实际变化；同步单测/集成测试与 .changeset/README 说明；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: .changeset/README.md at d52d296d08a056fe26fbd9d4ae3b0c274c69dedd"
+        "Changed: .changeset/README.md at 623ed714fa93ac8371eeb3e8c7f142a59a90c74a"
       ]
     },
     "source:.github/workflows/ci.yml": {
@@ -2004,68 +2004,65 @@
       ]
     },
     "source:.github/workflows/release.yml": {
-      "fingerprint": "128024866c5dcab1278d1e5c802c01a47e860232321df947c4fae371c4da9320",
+      "fingerprint": "19f2a9abdd3a756c70fa99b29c8d4c9ced2d82c8a82f88b03d7cd2d59b3c6ca5",
       "snapshot": {
-        ".github/workflows/release.yml": "44c6135634083e2f3edf966b6036a9832029fd316993877b8e84d91fced9000c"
+        ".github/workflows/release.yml": "aaa44cf0a05009809f43ea0c2763d0503c1adad92bf0fe27124c99a8d23790cf"
       },
-      "head": "7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
       "outcome": "no-change",
-      "reason": "The workflow only fetches the main ref before versioning so the root baseline is available; no skill guidance or runtime behavior changes.",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: .github/workflows/release.yml at 7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
-        "Scoped to the root-version release fix; unrelated pending items are handled by their own task"
+        "Changed: .github/workflows/release.yml at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
       ]
     },
     "source:docs/agents/ci-review.md": {
-      "fingerprint": "a4095154cf4f81be21b03dbba975ba44cb9b7cc4b0f31b517b7500f740efdeaf",
+      "fingerprint": "bc9360b494ffe7dbb138660efea639cea191d702d94061c12eb1689dac4b5a3b",
       "snapshot": {
-        "docs/agents/ci-review.md": "be78dd08a5ec3b9c08e1dbd4e7068d186653ece3cbe4c909af8ea33e7caa9f7c"
+        "docs/agents/ci-review.md": "2ec9464bd16d50da0720c688772d0dcc5246f4199b1cb514d34967770d3c6a77"
       },
-      "head": "49bd311d883852105e8f8b3a34a94f6cf698821d",
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
       "outcome": "no-change",
-      "reason": "docs/agents 两文档与已安装 intent 0.5.7 对齐：版本号与 workflow pin 更新为 v0.5.7 / ecfcc5a5，dist 旧文件名与行号更新为 review-CqmpzXm_.mjs / review-DGkgzxU7.mjs / maintainer-CaU7fR-Y.mjs 并逐条在 node_modules/@tanstack/intent/dist 0.5.7 下核对；仅修正文档事实引用，未改变任何 skill 指引或库行为。",
+      "reason": "CI 发布返工（审查/验证缺陷修复）：P0 仅检查变化包、B1 移除自动删除规范化并补记删除审查、B2 refresh 源已在 main 场景、B3 verifyReleasePlan 基准与消费收紧、auto-merge(merge commit) 接入、凭据不落盘、syncMain 复用共享核心；仅脚本/测试/工作流/文档调整，不改变公开 API 或 skill 指引",
       "evidence": [
-        "docs/agents/ci-review.md:13,33-36,39,70 与 docs/agents/intent-baseline-flow.md:10,49-50,57 已对齐；dist/workflow-ref.json 为 0.5.7/ecfcc5a5。",
-        "node_modules/@tanstack/intent/dist/review-CqmpzXm_.mjs:281,292-315,355-357,366-374,487-490,497-504,506-509,517-533,563 与 maintainer-CaU7fR-Y.mjs:804-806、review-DGkgzxU7.mjs:24-42 行号逐条核对通过。",
-        "git diff --check 通过；旧词（v0.5.6、b9f205d6、CEi4n4ir、DK4Dt6am、DXmixQ6W）在 docs/agents 命中 0。"
+        "Changed: docs/agents/ci-review.md at b0eef3030b974297018f4e46c18af2068a9b5dec"
       ]
     },
     "source:docs/agents/intent-baseline-flow.md": {
-      "fingerprint": "dd5d48be84ee2f0b6f75ae49bf3299b4953087a75ad206b4e714dac4a0f3bc9e",
+      "fingerprint": "54f35eb1255ad1f9d3e212027d7054c406be724bd8684be9daa5692aae832bfb",
       "snapshot": {
-        "docs/agents/intent-baseline-flow.md": "444af41c43a0c208da4f7e0011f043e44d56d7b61c7c6b9e2c0ad0ba9de39762"
+        "docs/agents/intent-baseline-flow.md": "7a858327c779aa0b8189fe5ff7d4ab171216c80271de4bb416f8da4ae5503638"
       },
-      "head": "49bd311d883852105e8f8b3a34a94f6cf698821d",
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
       "outcome": "no-change",
-      "reason": "docs/agents 两文档与已安装 intent 0.5.7 对齐：版本号由 v0.5.6 改为 v0.5.7、workflow pin 由 b9f205d6 对齐为 ecfcc5a5、dist 旧文件名与行号更新为 review-CqmpzXm_.mjs / review-DGkgzxU7.mjs / maintainer-CaU7fR-Y.mjs 并逐条在 node_modules/@tanstack/intent/dist 0.5.7 下核对；仅修正文档事实引用，未改变任何 skill 指引或库行为。",
+      "reason": "CI 发布返工（审查/验证缺陷修复）：P0 仅检查变化包、B1 移除自动删除规范化并补记删除审查、B2 refresh 源已在 main 场景、B3 verifyReleasePlan 基准与消费收紧、auto-merge(merge commit) 接入、凭据不落盘、syncMain 复用共享核心；仅脚本/测试/工作流/文档调整，不改变公开 API 或 skill 指引",
       "evidence": [
-        "docs/agents/ci-review.md:13,33-36,70 与 docs/agents/intent-baseline-flow.md:10,49-50,57 已对齐；dist/workflow-ref.json 为 0.5.7/ecfcc5a5。",
-        "node_modules/@tanstack/intent/dist/review-CqmpzXm_.mjs:281,292-315,355-357,366-374,487-490,497-504,506-509,517-533,563 与 maintainer-CaU7fR-Y.mjs:804-806、review-DGkgzxU7.mjs:24-42 行号逐条核对通过。",
-        "git diff --check 通过；旧词（v0.5.6、CEi4n4ir、DK4Dt6am、DXmixQ6W）在 docs/agents 命中 0。"
+        "Changed: docs/agents/intent-baseline-flow.md at b0eef3030b974297018f4e46c18af2068a9b5dec"
       ]
     },
     "source:docs/agents/release-app.md": {
-      "fingerprint": "be704029c07048060b20688db3c7c3aef921eabbce96b555623e5457f01fcd89",
+      "fingerprint": "22c459e2af6b3bf469f2ddb464421d6905d2fdebcf3ea0bbe2d3a83a95426e8b",
       "snapshot": {
-        "docs/agents/release-app.md": "60ecd979d39e888e672dd1ac577abdf1136b223c4fc76797eb091737771c7628"
+        "docs/agents/release-app.md": "26b1caeb49337565338859bbf650aae18625cf95243090b54cfea7a2e8a1e821"
       },
-      "head": "b948049dc52d2305377fe1b0b42b76e988e97a44",
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
       "outcome": "no-change",
-      "reason": "T8 第 2 轮修正：release-app.md warning 文案补充（或 RELEASE_APP_ID），与 release.yml 实际告警一致。未改变任何 skill 的对外行为。",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
       "evidence": [
-        "T8 round 2 wording fix"
+        "Changed: docs/agents/release-app.md at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
       ]
     },
     "source:scripts/checkChangesets.ts": {
-      "fingerprint": "18e39fc396456f12bf6839d67c45f5884c45ffa9153f88f6d62fe918e041df96",
+      "fingerprint": "7dde29ec2f89b7d1b1b91e77885f791f7623428c6399ad91d5b5450ee9182984",
       "snapshot": {
-        "scripts/checkChangesets.ts": "ef495404e71650e3d7647d943c61847b42bc39ed6a892a937133f1cb160c36d7"
+        "scripts/checkChangesets.ts": null
       },
-      "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
       "outcome": "no-change",
-      "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
+      "reason": "CI 发布返工：删除 scripts/checkChangesets.ts（frontmatter 校验已并入 scripts/verifyReleasePlan.ts）与 syncBaseline 旧单测（测试迁移至 alignBaseline.test.ts / bumpRoot.test.ts）；属审查记录缺口补齐，不改变 skill 指引。",
       "evidence": [
-        "Changed: scripts/checkChangesets.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
+        "Deleted in 1117a3c: scripts/checkChangesets.ts",
+        "git diff --name-status origin/feature HEAD -- scripts/checkChangesets.ts",
+        "Frontmatter guard lives in scripts/verifyReleasePlan.ts"
       ]
     },
     "source:scripts/recordVersionReview.ts": {
@@ -2081,15 +2078,15 @@
       ]
     },
     "source:scripts/verifyReleasePlan.ts": {
-      "fingerprint": "2f2375eae318a48b09684593efbfde629a2b6b5027bf31f551d19fdfda749631",
+      "fingerprint": "35297c43c019555e762c04f5f9ef96ca41b108c031ed65cbfb97bcc9d2e08c65",
       "snapshot": {
-        "scripts/verifyReleasePlan.ts": "2c228bde65fec751d0bd4cd2b971c3670acbd477c5ca32cc46dbb244743b2820"
+        "scripts/verifyReleasePlan.ts": "e97bd7a483e817be6566c504cc78061c648e75cae832443956c93d6051b56686"
       },
-      "head": "2a8f4f79354a1db4ab0e1fff57229e3e3cfe88ae",
+      "head": "623ed714fa93ac8371eeb3e8c7f142a59a90c74a",
       "outcome": "no-change",
-      "reason": "verifyReleasePlan 收紧 release-main 放行判据（base 与 head 仓库校验）并补对应单测、ci.yml 透传 PR_HEAD_REPO，属 CI 发布门禁修正，无 skill / planning 指导变化",
+      "reason": "发布计划校验边缘修复：识别 changeset add --empty 空 changeset（frontmatter 无包条目）作为合法 version 消费；非空 changeset 仍要求 PACKAGE_FILES 版本实际变化；同步单测/集成测试与 .changeset/README 说明；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: scripts/verifyReleasePlan.ts at 2a8f4f79354a1db4ab0e1fff57229e3e3cfe88ae"
+        "Changed: scripts/verifyReleasePlan.ts at 623ed714fa93ac8371eeb3e8c7f142a59a90c74a"
       ]
     },
     "source:scripts/wait-ci-green.sh": {
@@ -2249,17 +2246,15 @@
       ]
     },
     "source:docs/agents/architecture.md": {
-      "fingerprint": "800a24037b1cb9174cef2ec37b62f9ca182bd314aa89be76da2a631e20efc399",
+      "fingerprint": "42fac86a453947cb16a7652492cf2e5ae039cd8e72152be552ca38034226f9bf",
       "snapshot": {
-        "docs/agents/architecture.md": "843dd8f88f9f0c429f7c5b34c38976b06be3dbb1882c5ce23740d2cfa746ab21"
+        "docs/agents/architecture.md": "ec1f4568580b2650a51137c2618e9b1857dc6db31aa7790200e6b2872d666c23"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "8f0863d478208e7774a1017dc7d73a8e0aa3a35b",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "CI 发布重构：仅工作流、发布脚本、测试与文档调整，不改变公开 API、运行时组件行为或 skill 指引（package.json 仅 scripts 命令变更）",
       "evidence": [
-        "Changed files: docs/agents/architecture.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: docs/agents/architecture.md at 8f0863d478208e7774a1017dc7d73a8e0aa3a35b"
       ]
     },
     "source:eslint.config.js": {
@@ -2407,28 +2402,28 @@
       ]
     },
     "source:scripts/bumpRoot.ts": {
-      "fingerprint": "891a2246a8b3bbe98cc5a95dc0653af4a18968cf13d9ca1ec1e525ac5644690f",
+      "fingerprint": "d11134919526f81b1e2624a8430cc44944b479b7438df1ed65c219b63de7b244",
       "snapshot": {
-        "scripts/bumpRoot.ts": "b51a776defc40d7f1dabb99f951d71fe1a2623c80b934311218dbc37498d00e9"
+        "scripts/bumpRoot.ts": "cd9646476875966953441a30ce7e12e8aa84f44cf7ef41c631e2b4d967330d7c"
       },
-      "head": "d52d296d08a056fe26fbd9d4ae3b0c274c69dedd",
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
       "outcome": "no-change",
-      "reason": "bumpRoot 的 pre 计数规则调整（基版本变化归零）与 .changeset/README 同步，属发布脚本行为修正，无 skill / planning 指导变化",
+      "reason": "CI 发布返工：工作流、发布脚本、测试与文档调整（P0/B1/B2/B3 修复、auto-merge(merge commit) 接入、review-state 校验收紧）；无公开 API 或 skill 指引变化。",
       "evidence": [
-        "Changed: scripts/bumpRoot.ts at d52d296d08a056fe26fbd9d4ae3b0c274c69dedd"
+        "Changed: scripts/bumpRoot.ts",
+        "Review evidence: scripts/releasePrepareCore.ts / releaseReviewState.ts / verifyReleasePlan.ts / release.yml"
       ]
     },
     "source:scripts/checkPack.ts": {
-      "fingerprint": "62377300dde76e39b18818de58d9b9482255c38580c37c32363f2b77eaa8b278",
+      "fingerprint": "7dd965a4a5993f5bf49d5148ea3a064540e7c5d56417484345cc19783f62cc54",
       "snapshot": {
-        "scripts/checkPack.ts": "2937d2480b99e8e2372f937965e9b909728c89b75a3875a90bfcf382a73f50c9"
+        "scripts/checkPack.ts": "a4d89ad12f9407c71cbb6bd7e4b05cb029f853ae9a0329bf79210984d2d0ce08"
       },
-      "head": "b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-      "outcome": "out-of-scope",
-      "reason": "并发会话改动，非本任务流 T1；本会话未修改该文件、不对其语义作结论，留待该改动归属会话按其任务流记录。",
+      "head": "8f0863d478208e7774a1017dc7d73a8e0aa3a35b",
+      "outcome": "no-change",
+      "reason": "CI 发布重构：仅工作流、发布脚本、测试与文档调整，不改变公开 API、运行时组件行为或 skill 指引（package.json 仅 scripts 命令变更）",
       "evidence": [
-        "Changed: scripts/checkPack.ts at b554d5e73eec2b295046dbf41fbb2a1d3b3d6e78",
-        "git log -1 指向 f15135e docs(kit-eslint-rules)（并发会话提交）"
+        "Changed: scripts/checkPack.ts at 8f0863d478208e7774a1017dc7d73a8e0aa3a35b"
       ]
     },
     "source:scripts/checkPackageTypes.ts": {
@@ -2444,28 +2439,27 @@
       ]
     },
     "source:scripts/packages.ts": {
-      "fingerprint": "bd10db13bd364dfe9981a73902dfb54b9bb11499bdf4494cdba4e887ded3f635",
+      "fingerprint": "8940323b1d59df8aa88c5cd0c3426a77c0f63bff836a03ff6025380c9e4c06ed",
       "snapshot": {
-        "scripts/packages.ts": "220cfb6609e8d5e174b466476e63d5ac67ccef5f069b172bc312b591bf924869"
+        "scripts/packages.ts": "7c9b9d0c6233d802b38131eb0bf1f9c5f03bd11354b30503b66b84500f7122ef"
       },
-      "head": "b9bcbb4ead55058858133aad79e68bbb590f775d",
-      "outcome": "out-of-scope",
-      "reason": "属于另一任务流 vite-plugins 的未提交改动，本票不触碰其文件；指引更新由该任务流负责。",
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "outcome": "no-change",
+      "reason": "CI 发布返工（审查/验证缺陷修复）：P0 仅检查变化包、B1 移除自动删除规范化并补记删除审查、B2 refresh 源已在 main 场景、B3 verifyReleasePlan 基准与消费收紧、auto-merge(merge commit) 接入、凭据不落盘、syncMain 复用共享核心；仅脚本/测试/工作流/文档调整，不改变公开 API 或 skill 指引",
       "evidence": [
-        "scripts/packages.ts"
+        "Changed: scripts/packages.ts at b0eef3030b974297018f4e46c18af2068a9b5dec"
       ]
     },
     "source:scripts/syncBaseline.ts": {
-      "fingerprint": "da133754c795db251c8c86b2533724fe508b3d54df18772a4dd3308bf9289b20",
+      "fingerprint": "4209aa03b06e50a16b83e7bc38da3d599beeb1eebf23864e80d2772b2b82639a",
       "snapshot": {
-        "scripts/syncBaseline.ts": "e5c95d91d440fc2c588204ba2fae5b78328052b0647f8481110eb705ad2bd9cc"
+        "scripts/syncBaseline.ts": null
       },
-      "head": "0a77e9603dc312fed104dbce2942744f7c5f4134",
+      "head": "8f0863d478208e7774a1017dc7d73a8e0aa3a35b",
       "outcome": "no-change",
-      "reason": "Script behavior changed to patch only version fields and delete the prerelease archive without merging main. No skill maps this script or describes its internals, so no guidance statement is invalidated; the release docs were updated separately.",
+      "reason": "CI 发布重构：仅工作流、发布脚本、测试与文档调整，不改变公开 API、运行时组件行为或 skill 指引（package.json 仅 scripts 命令变更）",
       "evidence": [
-        "scripts/syncBaseline.ts header design notes",
-        "no skill source lists scripts/syncBaseline.ts"
+        "Changed: scripts/syncBaseline.ts at 8f0863d478208e7774a1017dc7d73a8e0aa3a35b"
       ]
     },
     "source:site/api/eslint-rules.md": {
@@ -2535,29 +2529,27 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "0601dd2f4519f253a39f21746dbad29ed1052adcd53f037439390b6d439c3dc7",
+      "fingerprint": "7f963867cd547bd9f5eafa8f10dbef1c0cb2ad585aea57b44268731643a5009d",
       "snapshot": {
-        "README.md": "e47fcd6088ddc262a8122bd912f3b8306c8b904c7601348c9a37cf077ce1814a"
+        "README.md": "bf995a0bc27ebc997780de88189ab8b1eb187576c52e28f709cb6dd97c7efdf1"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "CI 发布返工（审查/验证缺陷修复）：P0 仅检查变化包、B1 移除自动删除规范化并补记删除审查、B2 refresh 源已在 main 场景、B3 verifyReleasePlan 基准与消费收紧、auto-merge(merge commit) 接入、凭据不落盘、syncMain 复用共享核心；仅脚本/测试/工作流/文档调整，不改变公开 API 或 skill 指引",
       "evidence": [
-        "Changed files: README.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: README.md at b0eef3030b974297018f4e46c18af2068a9b5dec"
       ]
     },
     "source:site/guide/contributing.md": {
-      "fingerprint": "61d20505d97d5fbd71a0ddeb45a4a076128fa1a86e3b3cc461495ff618384ba1",
+      "fingerprint": "a18e3c6ad1ece3a4b5c512513e67451bbf6b97627d9bb432ebab2032fb931344",
       "snapshot": {
-        "site/guide/contributing.md": "c170041aaa31149107976b4fffbdb42cbb185caf7b6f1f59f17661df018ef106"
+        "site/guide/contributing.md": "6b5c781b2f601bb3d641727d6fa8faccfc674021e66ed418d07fe72c44bd508d"
       },
-      "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
       "outcome": "no-change",
-      "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
+      "reason": "CI 发布返工（审查/验证缺陷修复）：P0 仅检查变化包、B1 移除自动删除规范化并补记删除审查、B2 refresh 源已在 main 场景、B3 verifyReleasePlan 基准与消费收紧、auto-merge(merge commit) 接入、凭据不落盘、syncMain 复用共享核心；仅脚本/测试/工作流/文档调整，不改变公开 API 或 skill 指引",
       "evidence": [
-        "Changed: site/guide/contributing.md at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
+        "Changed: site/guide/contributing.md at b0eef3030b974297018f4e46c18af2068a9b5dec"
       ]
     },
     "source:scripts/syncEntry.ts": {
@@ -2575,15 +2567,15 @@
       ]
     },
     "source:scripts/verifyRelease.ts": {
-      "fingerprint": "41e1cf3c250e6142ba60c60dafc3ee24683f5c8d433e2c4cfd61ca4b31f7a5d8",
+      "fingerprint": "a78972d6e48a3ff9db2733b93a4cf551b89ae55662156c90e486512afb44ffa7",
       "snapshot": {
-        "scripts/verifyRelease.ts": "84d222cdebdf9bfb6ddf714f09744ede27c89c33fdb8c70c1116eda685cb8e5e"
+        "scripts/verifyRelease.ts": null
       },
-      "head": "471868d7a729aecb6d07d5e67e4153ea48a85a67",
+      "head": "8f0863d478208e7774a1017dc7d73a8e0aa3a35b",
       "outcome": "no-change",
-      "reason": "文案替换（CI 守卫→前置检查、防撞车→检查版本是否已发布、回推→同步、兜底→手动方式、发布通道→正式版发布），仅 README.md、AGENTS.md、site/guide/contributing.md 的说明性文字变更，不涉及任何 skill 引用的源码、配置或 behavior，无 documented statement 失效。",
+      "reason": "CI 发布重构：仅工作流、发布脚本、测试与文档调整，不改变公开 API、运行时组件行为或 skill 指引（package.json 仅 scripts 命令变更）",
       "evidence": [
-        "Changed: scripts/verifyRelease.ts at 471868d7a729aecb6d07d5e67e4153ea48a85a67"
+        "Changed: scripts/verifyRelease.ts at 8f0863d478208e7774a1017dc7d73a8e0aa3a35b"
       ]
     },
     "source:.changeset/add-currency-format-helpers.md": {
@@ -2745,15 +2737,17 @@
       ]
     },
     "source:test/unit/utils/scripts/syncBaseline.test.ts": {
-      "fingerprint": "f3fa05383b249b8a06aeda6ccbd61c75d43f65b1b4cdefb1d65851727b720807",
+      "fingerprint": "f511db4a9e2e81f9062285bb65546379ef2b688a98d339bd55291106cdc90d60",
       "snapshot": {
-        "test/unit/utils/scripts/syncBaseline.test.ts": "62c4b7c83e274b3109eb14bdaf89afd219de3c1682e96db231667afd13d0dab5"
+        "test/unit/utils/scripts/syncBaseline.test.ts": null
       },
-      "head": "0a77e9603dc312fed104dbce2942744f7c5f4134",
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
       "outcome": "no-change",
-      "reason": "New unit coverage for status parsing, version patching, archive cleanup and guard paths; it locks script behavior rather than documenting user-facing guidance.",
+      "reason": "CI 发布返工：删除 scripts/checkChangesets.ts（frontmatter 校验已并入 scripts/verifyReleasePlan.ts）与 syncBaseline 旧单测（测试迁移至 alignBaseline.test.ts / bumpRoot.test.ts）；属审查记录缺口补齐，不改变 skill 指引。",
       "evidence": [
-        "pnpm vitest run test/unit/utils/scripts/syncBaseline.test.ts — 17 passed"
+        "Deleted in 1117a3c: test/unit/utils/scripts/syncBaseline.test.ts",
+        "git diff --name-status origin/feature HEAD -- test/unit/utils/scripts/syncBaseline.test.ts",
+        "Frontmatter guard lives in scripts/verifyReleasePlan.ts"
       ]
     },
     "source:.changeset/fix-scientific-notation-and-percent-grouping.md": {
@@ -3125,17 +3119,15 @@
       ]
     },
     "source:docs/agents/project-facts.md": {
-      "fingerprint": "7777ca05d055b80efa35d0d4164190b1e6e0444ae1eca218e1d18e7ffe591fc7",
+      "fingerprint": "f164c81a2b1d0a67d5919ec72dd43a872d5484d63d16e4ffeadcd7e6192bb11f",
       "snapshot": {
-        "docs/agents/project-facts.md": "d31ddd5013bdfaf5c4be0c830b3208d57a56f033bc38967f3ce67ed7c8aab810"
+        "docs/agents/project-facts.md": "e55711e982428c21decfe1f500ff6a14370912d61bf834fbe8d5f535c19d0858"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "CI 发布返工（审查/验证缺陷修复）：P0 仅检查变化包、B1 移除自动删除规范化并补记删除审查、B2 refresh 源已在 main 场景、B3 verifyReleasePlan 基准与消费收紧、auto-merge(merge commit) 接入、凭据不落盘、syncMain 复用共享核心；仅脚本/测试/工作流/文档调整，不改变公开 API 或 skill 指引",
       "evidence": [
-        "Changed files: docs/agents/project-facts.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: docs/agents/project-facts.md at b0eef3030b974297018f4e46c18af2068a9b5dec"
       ]
     },
     "source:site/api/zod.md": {
@@ -3201,15 +3193,16 @@
       ]
     },
     "source:test/unit/utils/scripts/bumpRoot.test.ts": {
-      "fingerprint": "e7c22574d65e7ca8d318c0be71e8e6f81959eec8df4e542bb706149f4f267c53",
+      "fingerprint": "7f929446b484c127d0ac4020bf77aa4d86c62e37e7964c3f3e026cee8259dd38",
       "snapshot": {
-        "test/unit/utils/scripts/bumpRoot.test.ts": "62271287e0d8ceb40612453598c0ef92b7305077376fcf6e882ffb7b0a5b5191"
+        "test/unit/utils/scripts/bumpRoot.test.ts": "1c74ba8af842e32df4d58b4f8c4a91e20f6d97d4d1337899d2b86bb1b32a42ae"
       },
-      "head": "d52d296d08a056fe26fbd9d4ae3b0c274c69dedd",
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
       "outcome": "no-change",
-      "reason": "bumpRoot 的 pre 计数规则调整（基版本变化归零）与 .changeset/README 同步，属发布脚本行为修正，无 skill / planning 指导变化",
+      "reason": "CI 发布返工：工作流、发布脚本、测试与文档调整（P0/B1/B2/B3 修复、auto-merge(merge commit) 接入、review-state 校验收紧）；无公开 API 或 skill 指引变化。",
       "evidence": [
-        "Changed: test/unit/utils/scripts/bumpRoot.test.ts at d52d296d08a056fe26fbd9d4ae3b0c274c69dedd"
+        "Changed: test/unit/utils/scripts/bumpRoot.test.ts",
+        "Review evidence: scripts/releasePrepareCore.ts / releaseReviewState.ts / verifyReleasePlan.ts / release.yml"
       ]
     },
     "source:.changeset/eslint-rules-named-export.md": {
@@ -3273,17 +3266,15 @@
       ]
     },
     "source:README.en.md": {
-      "fingerprint": "a39c134a41d319074b15117c03b8450a06dba13b69362f941b4adf4de0690311",
+      "fingerprint": "751894ae2e1d4cf6931a174a09969e548489202793f654c6c503d1fad4a8d2ae",
       "snapshot": {
-        "README.en.md": "6852771e553cae1dfa85c50883ce9e79c3f3e05de6fd3332b2f4a74f1401dc32"
+        "README.en.md": "14d4e706be8365ecf2889a9df65f7a26c31bf8ab9083eadd45fe440ecf48f373"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "CI 发布返工（审查/验证缺陷修复）：P0 仅检查变化包、B1 移除自动删除规范化并补记删除审查、B2 refresh 源已在 main 场景、B3 verifyReleasePlan 基准与消费收紧、auto-merge(merge commit) 接入、凭据不落盘、syncMain 复用共享核心；仅脚本/测试/工作流/文档调整，不改变公开 API 或 skill 指引",
       "evidence": [
-        "Changed files: README.en.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: README.en.md at b0eef3030b974297018f4e46c18af2068a9b5dec"
       ]
     },
     "source:entry/eslint-rules.d.ts": {
@@ -7011,15 +7002,15 @@
       ]
     },
     "source:test/unit/utils/scripts/verifyReleasePlan.test.ts": {
-      "fingerprint": "2ecfaab435faa0526fc79b7a9afc03f4a70c0c8a57c6ca9f64f3b26aa347e786",
+      "fingerprint": "9275bc95afaad0beb6ceca8804a5dec80f807e9c05d77460dac686a1be8de953",
       "snapshot": {
-        "test/unit/utils/scripts/verifyReleasePlan.test.ts": "232f52eb1e8919ebb430f05479a236a277cfde43bb0d954477ebff355ce8cccb"
+        "test/unit/utils/scripts/verifyReleasePlan.test.ts": "c0b96f76aa3312000bb1d627c1ec26343d1ff57db0abcd891deb23e1b4258ec4"
       },
-      "head": "2a8f4f79354a1db4ab0e1fff57229e3e3cfe88ae",
+      "head": "623ed714fa93ac8371eeb3e8c7f142a59a90c74a",
       "outcome": "no-change",
-      "reason": "verifyReleasePlan 收紧 release-main 放行判据（base 与 head 仓库校验）并补对应单测、ci.yml 透传 PR_HEAD_REPO，属 CI 发布门禁修正，无 skill / planning 指导变化",
+      "reason": "发布计划校验边缘修复：识别 changeset add --empty 空 changeset（frontmatter 无包条目）作为合法 version 消费；非空 changeset 仍要求 PACKAGE_FILES 版本实际变化；同步单测/集成测试与 .changeset/README 说明；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: test/unit/utils/scripts/verifyReleasePlan.test.ts at 2a8f4f79354a1db4ab0e1fff57229e3e3cfe88ae"
+        "Changed: test/unit/utils/scripts/verifyReleasePlan.test.ts at 623ed714fa93ac8371eeb3e8c7f142a59a90c74a"
       ]
     },
     "source:.changeset/tree-like-shape-parameter.md": {
@@ -7410,6 +7401,166 @@
       "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
         "Changed: .changeset/pre/eslint-rules-vue-naming-off.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
+      ]
+    },
+    "source:.github/workflows/docs.yml": {
+      "fingerprint": "53e8de712a5cef06c84cfa252ae637dde5329dbc9352a8e7c5253f0f6ce4d622",
+      "snapshot": {
+        ".github/workflows/docs.yml": "c50edba0f9686b53f3efa5cb67154d40d053bb02fddac7473b714ceb43371492"
+      },
+      "head": "8f0863d478208e7774a1017dc7d73a8e0aa3a35b",
+      "outcome": "no-change",
+      "reason": "CI 发布重构：仅工作流、发布脚本、测试与文档调整，不改变公开 API、运行时组件行为或 skill 指引（package.json 仅 scripts 命令变更）",
+      "evidence": [
+        "Changed: .github/workflows/docs.yml at 8f0863d478208e7774a1017dc7d73a8e0aa3a35b"
+      ]
+    },
+    "source:.husky/pre-push": {
+      "fingerprint": "cc6af1f6057ca41cfce85f48dce77ffd3dc6c00761c2423652bf59f4a977b1e1",
+      "snapshot": {
+        ".husky/pre-push": "8262d51cf27a6a3f945ef43949558aed7c205f2a9fb8763c07f0c0383cb619b8"
+      },
+      "head": "8f0863d478208e7774a1017dc7d73a8e0aa3a35b",
+      "outcome": "no-change",
+      "reason": "CI 发布重构：仅工作流、发布脚本、测试与文档调整，不改变公开 API、运行时组件行为或 skill 指引（package.json 仅 scripts 命令变更）",
+      "evidence": [
+        "Changed: .husky/pre-push at 8f0863d478208e7774a1017dc7d73a8e0aa3a35b"
+      ]
+    },
+    "source:scripts/alignBaseline.ts": {
+      "fingerprint": "75a462ed4670d791feeddb441e4d77bfc135891433b23388713fba060e6ac080",
+      "snapshot": {
+        "scripts/alignBaseline.ts": "204b055d588dc16f88c81178f82834577b9ed807eb951f9fb46a5aba1c181fd3"
+      },
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "outcome": "no-change",
+      "reason": "CI 发布返工（审查/验证缺陷修复）：P0 仅检查变化包、B1 移除自动删除规范化并补记删除审查、B2 refresh 源已在 main 场景、B3 verifyReleasePlan 基准与消费收紧、auto-merge(merge commit) 接入、凭据不落盘、syncMain 复用共享核心；仅脚本/测试/工作流/文档调整，不改变公开 API 或 skill 指引",
+      "evidence": [
+        "Changed: scripts/alignBaseline.ts at b0eef3030b974297018f4e46c18af2068a9b5dec"
+      ]
+    },
+    "source:scripts/prepareReleasePr.ts": {
+      "fingerprint": "0e4c27d2c8249fe88a9bc404b58a4a50405952fbff62d423dae8ed4c85a98a12",
+      "snapshot": {
+        "scripts/prepareReleasePr.ts": "de8d402e634e66a126a13306758ddc5a4d4834620e43dc4adf34cb08911b896d"
+      },
+      "head": "5e39e20a6854e95d029862fdb91f81f1cd0f57a7",
+      "outcome": "no-change",
+      "reason": "CI 重构第 3 轮收尾：prepareReleasePr stale 完成文案改为通用（含非祖先路径无更高稳定版），不改变行为与 skill 指引",
+      "evidence": [
+        "Changed: scripts/prepareReleasePr.ts at 5e39e20a6854e95d029862fdb91f81f1cd0f57a7"
+      ]
+    },
+    "source:scripts/releasePrepareCore.ts": {
+      "fingerprint": "5cd9708c842f80b7f563c728f22536f09dcd03fb3b4e541cbecb125c7a4d2e4d",
+      "snapshot": {
+        "scripts/releasePrepareCore.ts": "49b972893d81b466c9f1533c0c454367196fdeafff3fbfed0712eca3615a30f0"
+      },
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
+      "outcome": "no-change",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
+      "evidence": [
+        "Changed: scripts/releasePrepareCore.ts at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
+      ]
+    },
+    "source:scripts/releaseReviewState.ts": {
+      "fingerprint": "e4d73d63d3aee456d8d78b00b49aaef627f08e5849ffc8b60f23509ae77b7db1",
+      "snapshot": {
+        "scripts/releaseReviewState.ts": "b55347489da7d1f0df5ef4408e0c571ee270eee289f10e650ff15c82dcc9b39e"
+      },
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "outcome": "no-change",
+      "reason": "CI 发布返工：工作流、发布脚本、测试与文档调整（P0/B1/B2/B3 修复、auto-merge(merge commit) 接入、review-state 校验收紧）；无公开 API 或 skill 指引变化。",
+      "evidence": [
+        "Changed: scripts/releaseReviewState.ts",
+        "Review evidence: scripts/releasePrepareCore.ts / releaseReviewState.ts / verifyReleasePlan.ts / release.yml"
+      ]
+    },
+    "source:test/unit/utils/scripts/alignBaseline.test.ts": {
+      "fingerprint": "507a8f2c4a118e5e0a04d4874fb7464955e0c9db1e949cd19109ead4dd54f6f8",
+      "snapshot": {
+        "test/unit/utils/scripts/alignBaseline.test.ts": "e717c15bae17aea67b8bb801069664cff779cacc6fe9a65137cfe56460efe3c0"
+      },
+      "head": "8f0863d478208e7774a1017dc7d73a8e0aa3a35b",
+      "outcome": "no-change",
+      "reason": "CI 发布重构：仅工作流、发布脚本、测试与文档调整，不改变公开 API、运行时组件行为或 skill 指引（package.json 仅 scripts 命令变更）",
+      "evidence": [
+        "Changed: test/unit/utils/scripts/alignBaseline.test.ts at 8f0863d478208e7774a1017dc7d73a8e0aa3a35b"
+      ]
+    },
+    "source:test/unit/utils/scripts/releasePrepareCore.test.ts": {
+      "fingerprint": "dad1733d2a25f9c7b11f53063906174741e631334c4ca6e0b780c4ae482fa789",
+      "snapshot": {
+        "test/unit/utils/scripts/releasePrepareCore.test.ts": "031871b68d3929a310af56db378118f22b844d4e9828cfc2d89134ed0d9e913d"
+      },
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "outcome": "no-change",
+      "reason": "CI 发布返工：工作流、发布脚本、测试与文档调整（P0/B1/B2/B3 修复、auto-merge(merge commit) 接入、review-state 校验收紧）；无公开 API 或 skill 指引变化。",
+      "evidence": [
+        "Changed: test/unit/utils/scripts/releasePrepareCore.test.ts",
+        "Review evidence: scripts/releasePrepareCore.ts / releaseReviewState.ts / verifyReleasePlan.ts / release.yml"
+      ]
+    },
+    "source:test/unit/utils/scripts/releaseReviewState.test.ts": {
+      "fingerprint": "1d506edb4235d1e7c78d82b323f17922bec0bd0dbd58acbb3738bf37f8dcd18a",
+      "snapshot": {
+        "test/unit/utils/scripts/releaseReviewState.test.ts": "e82f9708683048df2e1cc8e38efa1fc619a0cc5bd34e7b456da139882fe85a16"
+      },
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "outcome": "no-change",
+      "reason": "CI 发布返工：工作流、发布脚本、测试与文档调整（P0/B1/B2/B3 修复、auto-merge(merge commit) 接入、review-state 校验收紧）；无公开 API 或 skill 指引变化。",
+      "evidence": [
+        "Changed: test/unit/utils/scripts/releaseReviewState.test.ts",
+        "Review evidence: scripts/releasePrepareCore.ts / releaseReviewState.ts / verifyReleasePlan.ts / release.yml"
+      ]
+    },
+    "source:test/integration/scripts/alignBaseline.integration.test.ts": {
+      "fingerprint": "e26c585dfd46ce7c577db439abb5fb5344e0ca9d0335f4edaf4993e0aed4cdcc",
+      "snapshot": {
+        "test/integration/scripts/alignBaseline.integration.test.ts": "2c60c0c0ead85fb0ff5aee767073801a3d283f5015e445920298d70c9602dc68"
+      },
+      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "outcome": "no-change",
+      "reason": "CI 发布返工：工作流、发布脚本、测试与文档调整（P0/B1/B2/B3 修复、auto-merge(merge commit) 接入、review-state 校验收紧）；无公开 API 或 skill 指引变化。",
+      "evidence": [
+        "Changed: test/integration/scripts/alignBaseline.integration.test.ts",
+        "Review evidence: scripts/releasePrepareCore.ts / releaseReviewState.ts / verifyReleasePlan.ts / release.yml"
+      ]
+    },
+    "source:test/integration/scripts/fixture.ts": {
+      "fingerprint": "cb3f6372ead70846f2d275616e7e75e8b66a3d11d98634b7a9fc0ecb2a22a86e",
+      "snapshot": {
+        "test/integration/scripts/fixture.ts": "f437ce96dbaba74dc13b49f4f7f05ffcafa3dabebcd3c6108e97c0b82a195856"
+      },
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
+      "outcome": "no-change",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
+      "evidence": [
+        "Changed: test/integration/scripts/fixture.ts at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
+      ]
+    },
+    "source:test/integration/scripts/releasePrepare.integration.test.ts": {
+      "fingerprint": "67217845121ee7766987d2b98d9b814590b5ba7d79e6a856971e04342d71a8d8",
+      "snapshot": {
+        "test/integration/scripts/releasePrepare.integration.test.ts": "270a87711d82023ab3e43c14e8d635166422391ed97fa89486564c310d7983bd"
+      },
+      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
+      "outcome": "no-change",
+      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
+      "evidence": [
+        "Changed: test/integration/scripts/releasePrepare.integration.test.ts at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
+      ]
+    },
+    "source:test/integration/scripts/verifyReleasePlan.integration.test.ts": {
+      "fingerprint": "d9f3cc39edef36cc39661ef79ca3740140ad405e555b579c3cbd7ff7e78d2cfb",
+      "snapshot": {
+        "test/integration/scripts/verifyReleasePlan.integration.test.ts": "a823500b579f013fe174588240fcd0473901cf4a8d1539c45f57e94d9a77b517"
+      },
+      "head": "623ed714fa93ac8371eeb3e8c7f142a59a90c74a",
+      "outcome": "no-change",
+      "reason": "发布计划校验边缘修复：识别 changeset add --empty 空 changeset（frontmatter 无包条目）作为合法 version 消费；非空 changeset 仍要求 PACKAGE_FILES 版本实际变化；同步单测/集成测试与 .changeset/README 说明；无公开 API 或 skill 指引变化",
+      "evidence": [
+        "Changed: test/integration/scripts/verifyReleasePlan.integration.test.ts at 623ed714fa93ac8371eeb3e8c7f142a59a90c74a"
       ]
     }
   }

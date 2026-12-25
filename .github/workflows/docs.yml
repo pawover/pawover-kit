@@ -3,7 +3,11 @@ name: Docs
 on:
   push:
     branches: [ main ]
-    paths: ["site/**", "packages/**/src/**", "package.json", "pnpm-lock.yaml"]
+    paths:
+      - "site/**"
+      - "docs/**"
+      - ".github/workflows/docs.yml"
+      - "pnpm-lock.yaml"
   workflow_dispatch:
 
 permissions:

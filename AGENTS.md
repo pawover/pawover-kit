@@ -31,16 +31,17 @@ pnpm 单体仓库 (pnpm 12 / Node ≥24.22.2)。Turborepo 构建。7 个发布�
 | `pnpm check:format`                      | prettier（仅 HTML/JSON）带缓存                                                                                                 |
 | `pnpm check:skills`                      | `intent maintainer check` — 校验 intent skill 与源改动审查账本（需已记录 review 结论）                                         |
 | `pnpm changeset`                         | 交互式生成 changeset 变更说明（`.changeset/*.md`，随 PR 提交）                                                                 |
-| `pnpm ci:version`                        | 消费 changeset 并记录版本 PR 审查结论：`changeset version && bumpRoot && verifyRelease && pnpm install && recordVersionReview`（CI 用） |
-| `pnpm check:changesets`                  | `node scripts/checkChangesets.ts` — 拦截 frontmatter 引用根包 `@pawover/kit` 的 changeset（根包不在 workspace 包列表，会使 `changeset status` / `version` 直接抛错） |
+| `pnpm ci:version`                        | 消费 changeset 并记录版本 PR 审查结论：`alignBaseline && changeset version && bumpRoot && pnpm install && recordVersionReview`（CI 用） |
+| `pnpm check:changesets`                  | `node scripts/verifyReleasePlan.ts --frontmatter-only` — 拦截 frontmatter 引用根包 `@pawover/kit` 的 changeset（根包不在 workspace 包列表，会使 `changeset status` / `version` 直接抛错） |
 | `pnpm pre:enter-alpha` / `pnpm pre:exit` | 进出 alpha pre 模式（`pnpm changeset pre enter/exit alpha`）                                                                   |
-| `pnpm sync:main`                         | 非发布内容同步到 main：建 sync-main PR（版本保持 main 侧，不触发正式版发布）                                                     |
+| `pnpm release:merge`                     | 本地正式版准备调试/应急入口（共享 `prepareReleasePr` 核心；**默认 dry-run** 只本地校验不推送/不开 PR，`--apply` 才推送并创建/更新 PR 且开启 auto-merge）；正常流程由 CI 的 `prepare-stable` 自动准备，唯一人工操作 = 审核并 **Approve** 正式版 PR（auto-merge 以 merge commit 合并） |
+| `pnpm sync:main`                         | 非发布内容同步到 main：建 sync-main PR（版本保持 main 侧，不触发正式版发布；人工合并，不启用 auto-merge；`--dry-run` 只本地校验）；前置校验必须在 feature 分支、工作区干净、与 origin/feature 同步（领先放行/落后或分叉拒绝）、无未消费 changeset |
 
 `pnpm check:skills` 与 `pnpm test:ci` 的第二步是同一门禁（第一步为 `pnpm check:changesets` 校验 changeset frontmatter），本地通过即等价于 CI 该步通过。
 
 ## 发布
 
-由 Changesets v3 + GitHub Actions 驱动的**双通道分支模型**：feature = alpha 预发布通道，main = 正式版通道（人工闸门）。改发布流程后需在 CI 中跑 `pnpm test:ci` 验证。全解见 `.changeset/README.md`。
+由 Changesets v3 + GitHub Actions 驱动的**双通道分支模型**：feature = alpha 预发布通道（push 后全自动发布，无需人工干预）；main = 正式版通道（唯一人工操作 = 审核并 **Approve** CI 自动准备好的正式版 PR；CI 已启用 auto-merge（Merge method = MERGE），批准后自动以 merge commit 合并，不要手动 Squash/Rebase）。正式版准备（基线合并、冲突确定性处理、`.changeset/pre/` 清理、版本剥离、review-state 重算、PR 创建/更新与 auto-merge 开启）全部由 `release.yml` 的 `prepare-stable` / `refresh-stable-pr` 自动完成；稳定版基线对齐由 alpha 的 `ci:version`（`scripts/alignBaseline.ts`）自动完成，不再有 `sync-baseline` job。`workflow_dispatch` 与 gate 放行保持现状（人工担责发布）。改发布流程后需在 CI 中跑 `pnpm test:ci` 验证。全解见 `.changeset/README.md`。
 
 ## 架构
 
@@ -89,7 +90,7 @@ tsdown (build:source) → build (turbo) → 根 postbuild（scripts/syncEntry.ts
 - **Node 基准**：24.22.2——`pnpm-workspace.yaml`（`nodeVersion` + `engineStrict`）、根包与 7 个发布包的 `engines`、根 `devEngines`、workflows（setup-node）多处对齐，调整基准需同步修改。
 - **Prettier**：printWidth 120；`.type.ts` 和 `.test.ts` 文件为 240
 - **ESLint**：测试文件中所有规则禁用（eslint.config.js）。`antfu/no-import-dist: 0`。
-- **Git**：`AGENTS.md` 已纳入版本控制（随改动提交）。Husky pre-commit 运行 lint-staged；pre-push 运行 `test:ci`（紧急可用 `--no-verify` 跳过）。Commitizen 提交（中英双语提示）。
+- **Git**：`AGENTS.md` 已纳入版本控制（随改动提交）。Husky pre-commit 运行 lint-staged；pre-push 运行 `pnpm check:changesets && pnpm check:skills` 快速门禁（全量 `test:ci` 由 CI 执行；紧急可用 `--no-verify` 跳过，脚本生成分支推送使用 `--no-verify`）。Commitizen 提交（中英双语提示）。
 - **Peer 依赖**：全部可选（`alova`、`mathjs`、`react`、`typescript`、`vite`、`zod`）。
 
 ## 导入风格

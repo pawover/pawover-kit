@@ -1,5 +1,7 @@
 # CI 缺陷单：GitHub Actions 反复失败的配置性根因（只读审查）
 
+> 历史归档（2026-12-25 CI 重构后）：本文记录 2026-11/12 旧流程的缺陷与修复结论；文中引用的 `scripts/checkChangesets.ts`、`scripts/verifyRelease.ts`、`scripts/syncBaseline.ts` 等脚本及旧 `release.yml`/`releaseMerge.ts`/`syncMain.ts` 行号已被后续重构删除或改写（frontmatter 校验并入 `scripts/verifyReleasePlan.ts`，基线对齐并入 `scripts/alignBaseline.ts`，正式版准备改由 CI 的 `prepare-stable` / `refresh-stable-pr` 自动完成并启用 auto-merge）。当前流程以 `.changeset/README.md`、`docs/agents/release-app.md` 与 `docs/agents/project-facts.md` 为准。
+
 - 任务流：T1（第 1 轮，新建会话）
 - 基线：仓库工作区 HEAD `02fe965`（2026-11-20），仅读证据；未修改任何文件，本文件为唯一写入。
 - 失败 run 核对：44700892996 / 44261426665 / 44120498819 / 44061510412 / 42153920813（Check Skills）、44170328233 / 42152175904（Release version）、44170684536 / 44170686134（action_required）、44700892617 / 42152175843 / 44261425406（同 sha 的 CI success 对照）。
