@@ -1980,15 +1980,15 @@
       ]
     },
     "source:.changeset/README.md": {
-      "fingerprint": "764f6d620cabbfaa20fcd25d9d71b5bd3ed70aee29260f104cb4c1071b4593cc",
+      "fingerprint": "048ba951a45d9cbd1e86afdbbba45083bec3abf56763fe1290fa84017dc23557",
       "snapshot": {
-        ".changeset/README.md": "49eede5b8a21935e7d98e37d1fa72dea447974512ea29c36c931955f76838314"
+        ".changeset/README.md": "712fef5d398e36d66a93baaceca642f1155d79a427760b112726c9579e908cf6"
       },
-      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
+      "head": "623ed714fa93ac8371eeb3e8c7f142a59a90c74a",
       "outcome": "no-change",
-      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
+      "reason": "发布计划校验边缘修复：识别 changeset add --empty 空 changeset（frontmatter 无包条目）作为合法 version 消费；非空 changeset 仍要求 PACKAGE_FILES 版本实际变化；同步单测/集成测试与 .changeset/README 说明；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: .changeset/README.md at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
+        "Changed: .changeset/README.md at 623ed714fa93ac8371eeb3e8c7f142a59a90c74a"
       ]
     },
     "source:.github/workflows/ci.yml": {
@@ -2078,15 +2078,15 @@
       ]
     },
     "source:scripts/verifyReleasePlan.ts": {
-      "fingerprint": "1d6183ab00a63bea06b4281456d293316069c56bcf5ddba65434e1315602dfa9",
+      "fingerprint": "35297c43c019555e762c04f5f9ef96ca41b108c031ed65cbfb97bcc9d2e08c65",
       "snapshot": {
-        "scripts/verifyReleasePlan.ts": "fb092e212d002e131849b948d4e34517190c2cbfd9a99c4ebe71e24cea879c50"
+        "scripts/verifyReleasePlan.ts": "e97bd7a483e817be6566c504cc78061c648e75cae832443956c93d6051b56686"
       },
-      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
+      "head": "623ed714fa93ac8371eeb3e8c7f142a59a90c74a",
       "outcome": "no-change",
-      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
+      "reason": "发布计划校验边缘修复：识别 changeset add --empty 空 changeset（frontmatter 无包条目）作为合法 version 消费；非空 changeset 仍要求 PACKAGE_FILES 版本实际变化；同步单测/集成测试与 .changeset/README 说明；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: scripts/verifyReleasePlan.ts at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
+        "Changed: scripts/verifyReleasePlan.ts at 623ed714fa93ac8371eeb3e8c7f142a59a90c74a"
       ]
     },
     "source:scripts/wait-ci-green.sh": {
@@ -7002,15 +7002,15 @@
       ]
     },
     "source:test/unit/utils/scripts/verifyReleasePlan.test.ts": {
-      "fingerprint": "d2239d0ad1b8d6dc482aac2aa3639763123dbf9523de2fedbef55afb12c571c2",
+      "fingerprint": "9275bc95afaad0beb6ceca8804a5dec80f807e9c05d77460dac686a1be8de953",
       "snapshot": {
-        "test/unit/utils/scripts/verifyReleasePlan.test.ts": "a26896744f34dcf12c9cca4307fff9d215c485020dead0ac2ab61f9955ce7b46"
+        "test/unit/utils/scripts/verifyReleasePlan.test.ts": "c0b96f76aa3312000bb1d627c1ec26343d1ff57db0abcd891deb23e1b4258ec4"
       },
-      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
+      "head": "623ed714fa93ac8371eeb3e8c7f142a59a90c74a",
       "outcome": "no-change",
-      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
+      "reason": "发布计划校验边缘修复：识别 changeset add --empty 空 changeset（frontmatter 无包条目）作为合法 version 消费；非空 changeset 仍要求 PACKAGE_FILES 版本实际变化；同步单测/集成测试与 .changeset/README 说明；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: test/unit/utils/scripts/verifyReleasePlan.test.ts at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
+        "Changed: test/unit/utils/scripts/verifyReleasePlan.test.ts at 623ed714fa93ac8371eeb3e8c7f142a59a90c74a"
       ]
     },
     "source:.changeset/tree-like-shape-parameter.md": {
@@ -7552,15 +7552,15 @@
       ]
     },
     "source:test/integration/scripts/verifyReleasePlan.integration.test.ts": {
-      "fingerprint": "7bf96b6389b99a6f4a7010b0a4e9b43a28699df576493f92a46b3f7b7665ac6d",
+      "fingerprint": "d9f3cc39edef36cc39661ef79ca3740140ad405e555b579c3cbd7ff7e78d2cfb",
       "snapshot": {
-        "test/integration/scripts/verifyReleasePlan.integration.test.ts": "31c36ac29630dd82cf4447d06199e897e273cb4327b61f8acb18cff93f066da0"
+        "test/integration/scripts/verifyReleasePlan.integration.test.ts": "a823500b579f013fe174588240fcd0473901cf4a8d1539c45f57e94d9a77b517"
       },
-      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
+      "head": "623ed714fa93ac8371eeb3e8c7f142a59a90c74a",
       "outcome": "no-change",
-      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
+      "reason": "发布计划校验边缘修复：识别 changeset add --empty 空 changeset（frontmatter 无包条目）作为合法 version 消费；非空 changeset 仍要求 PACKAGE_FILES 版本实际变化；同步单测/集成测试与 .changeset/README 说明；无公开 API 或 skill 指引变化",
       "evidence": [
-        "Changed: test/integration/scripts/verifyReleasePlan.integration.test.ts at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
+        "Changed: test/integration/scripts/verifyReleasePlan.integration.test.ts at 623ed714fa93ac8371eeb3e8c7f142a59a90c74a"
       ]
     }
   }
