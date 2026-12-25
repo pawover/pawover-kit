@@ -237,7 +237,7 @@ export async function runPrepareCli (
 
   if (result.outcome === "stale") {
     console.log(
-      `✔ 正式版 PR 已过时处理完成（dry-run=${options.dryRun}）：source ${result.sourceSha.slice(0, 7)} 已在 main 中且无更高稳定版版本；`
+      `✔ 正式版 PR 已过时处理完成（dry-run=${options.dryRun}）：source ${result.sourceSha.slice(0, 7)} 无更高稳定版目标版本（PR 已过时/无需发布）；`
       + `关闭 PR=${result.staleClosed
         ? `#${result.staleClosed.number}`
         : "无"}，删除远端分支=${result.staleBranchDeleted === true
