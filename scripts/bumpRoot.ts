@@ -23,9 +23,10 @@
  */
 
 import { execSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { DEFAULT_BASELINE_SNAPSHOT, type BaselineSnapshot } from "./alignBaseline.ts";
 import { SUB_PACKAGE_DIRS, SUB_PACKAGE_NAMES } from "./packages.ts";
 
 const ROOT_PACKAGE = "@pawover/kit";
@@ -212,6 +213,48 @@ function getVersion (pkgPath: string): string {
   return JSON.parse(readFileSync(pkgPath, "utf8")).version;
 }
 
+/**
+ * 读取 `alignBaseline.ts` 写出的「对齐后、changeset version 前」版本快照。
+ * 缺省/损坏时返回 null，由调用方回退到 git HEAD 版本（兼容直接运行 bumpRoot）。
+ */
+export function readBaselineSnapshot (snapshotPath = DEFAULT_BASELINE_SNAPSHOT): BaselineSnapshot | null {
+  const file = resolve(snapshotPath);
+  if (!existsSync(file)) {
+    return null;
+  }
+  try {
+    const value = JSON.parse(readFileSync(file, "utf8"));
+    if (
+      typeof value !== "object"
+      || value === null
+      || typeof value.base !== "string"
+      || typeof value.versions !== "object"
+      || value.versions === null
+      || Object.values(value.versions).some((version) => typeof version !== "string")
+    ) {
+      return null;
+    }
+
+    return value;
+  } catch {
+    return null;
+  }
+}
+
+/** bump 类型推断使用的 oldVersion：优先采用对齐快照，其次才回退 git HEAD。 */
+export function resolveOldVersion (
+  pkgPath: string,
+  snapshot: BaselineSnapshot | null,
+  readHead: (path: string) => string,
+): string {
+  const aligned = snapshot?.versions[pkgPath];
+  if (typeof aligned === "string" && aligned.length > 0) {
+    return aligned;
+  }
+
+  return readHead(pkgPath);
+}
+
 function readGitVersion (pkgPath: string): string {
   const out = execSync(`git show HEAD:${pkgPath}`, { encoding: "utf8" });
 
@@ -234,14 +277,16 @@ function readRefVersion (ref: string): string | undefined {
 
 function main () {
   const rootPackage = JSON.parse(readFileSync("package.json", "utf8"));
-  const rootOld: string = readGitVersion("package.json");
+  const snapshot = readBaselineSnapshot();
+  const oldVersionOf = (pkgPath: string): string => resolveOldVersion(pkgPath, snapshot, readGitVersion);
+  const rootOld: string = oldVersionOf("package.json");
 
   let changedType: BumpType = "none";
   const preTags = new Set<string>();
 
   for (let i = 0; i < SUB_PACKAGE_NAMES.length; i += 1) {
     const pkgPath = `${SUB_PACKAGE_DIRS[i]}/package.json`;
-    const oldVersion = readGitVersion(pkgPath);
+    const oldVersion = oldVersionOf(pkgPath);
     const newVersion = getVersion(pkgPath);
     if (oldVersion === newVersion) {
       continue;

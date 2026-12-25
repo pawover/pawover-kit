@@ -1,30 +1,24 @@
 /**
- * 发布计划前置检查（感知 git tag）：
- * 在 CI 的 push 与 pull_request 事件上运行，校验「子包有源码变更 ⇒ 必须有待消费 changeset」，
- * 并对以下情况跳过校验：
- *  - 存在匹配 git tag（当前版本已发布）；
- *  - 变更仅涉及版本文件（版本号递增提交 / release:merge 的剥离提交，
- *    属发布流程自身产物，不要求 changeset）。
+ * 发布计划前置检查（感知 git 历史）：
+ * 在 CI 的 push 与 pull_request 事件上运行：
+ *  1. 始终校验 `.changeset/*.md` frontmatter 不引用根包 `@pawover/kit`（原
+ *     `checkChangesets.ts` 合并到此，`--frontmatter-only` 供 `test:ci` / pre-push 快速调用）；
+ *  2. `main` 上出现待消费 changeset 直接失败（正式版只接受 feature 经 release PR 合并，
+ *     提示改走 feature 版本 PR，D5）；
+ *  3. 存在待消费 changeset → `changeset status` 校验必须成功，任何失败（内容或环境）
+ *     都阻断（D6 fail-closed，不再静默降级跳过）；
+ *  4. 无待消费 changeset 时检查「子包源码变更 ⇒ 必须有 changeset」：
+ *     - 仅版本文件变更 / `.changeset` 已消费的版本提交 / release-main 正式版 PR 放行；
+ *     - 其余存在源码变更的子包没有 changeset 即拦截（已删除「已发布 tag 豁免」，D6）。
  *
- * changeset status 失败必须区分类型：changeset 内容错误（例如 frontmatter 引用了
- * 不在 workspace 包列表中的根包）直接阻断；命令缺失、网络、权限等环境类失败打印
- * warning 后跳过该项校验；无法归类时同样阻断，避免真实错误被降级为放行。
- *
- * 场景：
- *  - 有待消费 changeset → `changeset status` 通过即放行；
- *  - 仅版本文件变更（package.json / CHANGELOG.md / .changeset/**）→ 放行，
- *    否则 bump 提交会把 CI 拦红、进而被 release.yml 的 gate 挡住发布（死锁）；
- *  - 源码变更 + 存在匹配 tag（已发布）→ 放行（alpha 发布完成后的后续开发）；
- *  - 源码变更 + 无 tag → 拦截（开发改动没有 changeset）；
- *  - release-main 正式版发布 PR（版本已剥离 prerelease 后缀）→ 放行，
- *    源码变更已随 alpha 发布验证，合并 main 后由 release 工作流直接 publish。
- *
- * 用法（在 ci.yml 的 verify release plan 步骤中）：
- *   node scripts/verifyReleasePlan.ts
+ * 用法：
+ *   node scripts/verifyReleasePlan.ts                  # CI：完整检查
+ *   node scripts/verifyReleasePlan.ts --frontmatter-only  # test:ci / pre-push：只查 frontmatter
  *
  * 退出码：
- *   0 计划合法（存在待消费 changeset，或仅版本文件变更，或变更子包均已发布）
- *   1 存在子包源码变更但没有 changeset 且当前版本未发布，或 changeset 内容无效
+ *   0 发布计划合法
+ *   1 校验失败（frontmatter 引用根包 / main 出现 pending changeset / changeset status 失败 /
+ *     源码变更无 changeset）
  */
 
 import { execSync } from "node:child_process";
@@ -46,22 +40,22 @@ function mergeBase () {
  * v3.0.0 的 pre 模式 version 会把消费的 changeset 移动到 .changeset/pre/，
  * 这些归档不应被当作待消费 changeset，否则 status 结果会被归档撑起、前置检查失效。
  */
-function pendingChangesets () {
-  if (!existsSync(".changeset")) {
+export function pendingChangesets (dir = ".changeset"): string[] {
+  if (!existsSync(dir)) {
     return [];
   }
 
-  return readdirSync(".changeset").filter((file) => file.endsWith(".md") && file !== "README.md");
+  return readdirSync(dir).filter((file) => file.endsWith(".md") && file !== "README.md");
 }
 
 /**
  * release-main 正式版发布 PR 判定。
  *
- * feature 通道的 alpha 版本经 release:merge 剥离 prerelease 后缀后合并 main，源码变更
- * 已随 alpha 发布验证，由 release 工作流直接 publish，不要求新 changeset。版本后缀校验
- * 不可省略：仅凭分支名放行会让仍带 prerelease 的分支绕过 changeset 检查。base 与 head
- * 仓库同样必须校验：release-main 合向非 main 分支、或 fork 复用同名分支把版本改成
- * 正式版，都不属于本仓库的正式版发布流程。
+ * feature 通道的 alpha 版本经 `prepareReleasePr` 剥离 prerelease 后缀后合并 main，
+ * 源码变更已随 alpha 发布验证，由 release 工作流直接 publish，不要求新 changeset。
+ * 版本后缀校验不可省略：仅凭分支名放行会让仍带 prerelease 的分支绕过 changeset 检查。
+ * base 与 head 仓库同样必须校验：release-main 合向非 main 分支、或 fork 复用同名分支
+ * 把版本改成正式版，都不属于本仓库的正式版发布流程。
  *
  * @param env 进程环境，读取 `GITHUB_HEAD_REF`、`GITHUB_BASE_REF`、`PR_HEAD_REPO`、`GITHUB_REPOSITORY`
  * @param versions 各 `package.json` 的 `version` 集合
@@ -86,66 +80,88 @@ export function isReleaseMergePr (
   return versions.every((version) => !version.includes("-"));
 }
 
-const STATUS_COMMAND = "pnpm changeset status --output=.changeset/status.json";
-
-const CONTENT_FAILURE_PATTERNS = [
-  /not in the workspace/i,
-  /invalid changeset/i,
-  /unable to parse/i,
-];
-
-const ENVIRONMENT_FAILURE_PATTERNS = [
-  /command not found/i,
-  /is not recognized as an internal or external command/i,
-  /cannot find module/i,
-  /enotfound|eai_again|econnrefused|econnreset|etimedout|getaddrinfo|socket hang up/i,
-  /\beacces\b|\beperm\b|\benospc\b/i,
-];
-
-interface StatusFailure {
-  kind: "content" | "environment" | "unknown";
-  detail: string;
+/** 当前事件是否以 main 为目标分支（push main 或 PR base=main）。 */
+export function isMainTarget (env: Record<string, string | undefined>): boolean {
+  return env["GITHUB_REF_NAME"] === "main" || env["GITHUB_BASE_REF"] === "main";
 }
 
-function readErrorField (error: unknown, field: "code" | "stdout" | "stderr"): string {
-  if (typeof error !== "object" || error === null) {
-    return "";
+const PACKAGE_KEY = /^\s*(?:-\s*)?(["']?)([^"'\s:]+)\1\s*:/;
+
+/** 提取 changeset frontmatter 中声明的包名（用于禁止引用根包 `@pawover/kit`）。 */
+export function frontmatterPackageNames (content: string): string[] {
+  const lines = content.replace(/^\uFEFF/, "").split(/\r?\n/);
+  const start = lines.findIndex((line) => line.trim() !== "");
+  if (start === -1 || lines[start]?.trim() !== "---") {
+    return [];
   }
-  const value: unknown = Reflect.get(error, field);
+  const end = lines.findIndex((line, index) => index > start && line.trim() === "---");
+  if (end === -1) {
+    return [];
+  }
 
-  return typeof value === "string"
-    ? value
-    : "";
+  return lines.slice(start + 1, end).flatMap((line) => PACKAGE_KEY.exec(line)?.[2] ?? []);
 }
 
-function runChangesetStatus (): StatusFailure | null {
+export interface ChangesetFile {
+  name: string;
+  content: string;
+}
+
+/** 返回 frontmatter 引用了指定根包名的 changeset 文件名（纯函数，供单测）。 */
+export function findRootPackageChangesets (files: readonly ChangesetFile[], rootPackageName: string): string[] {
+  return files
+    .filter((file) => frontmatterPackageNames(file.content).includes(rootPackageName))
+    .map((file) => file.name);
+}
+
+function validateFrontmatter (): boolean {
+  const changesetDir = ".changeset";
+  const rootPackageName = String(JSON.parse(readFileSync("package.json", "utf8")).name);
+  const files = pendingChangesets(changesetDir).map((file) => ({
+    name: file,
+    content: readFileSync(path.join(changesetDir, file), "utf8"),
+  }));
+  const offenders = findRootPackageChangesets(files, rootPackageName);
+
+  if (offenders.length === 0) {
+    console.log(`✔ changeset frontmatter 校验通过（无引用根包 ${rootPackageName} 的 changeset）`);
+
+    return true;
+  }
+
+  console.error(`❌ changeset frontmatter 引用了根包 ${rootPackageName}：`);
+  for (const file of offenders) {
+    console.error(`   - .changeset/${file}`);
+  }
+  console.error("   根包不在 changesets 的 workspace 包列表中，changeset status / version 会直接失败。");
+  console.error("   请引用 packages/* 下的子包，根包版本由 scripts/bumpRoot.ts 同步。");
+
+  return false;
+}
+
+function runChangesetStatus (): { ok: true } | { ok: false; detail: string } {
+  const command = "pnpm changeset status --output=.changeset/status.json";
   try {
-    process.stdout.write(execSync(STATUS_COMMAND, { encoding: "utf8" }));
+    process.stdout.write(execSync(command, { encoding: "utf8" }));
 
-    return null;
+    return { ok: true };
   } catch (error) {
-    const message = error instanceof Error
-      ? error.message
-      : "";
+    const record = typeof error === "object" && error !== null
+      ? error as { stderr?: unknown; stdout?: unknown; message?: unknown }
+      : {};
     const detail = [
-      readErrorField(error, "stderr"),
-      readErrorField(error, "stdout"),
-      message,
-    ]
-      .join("\n")
-      .trim();
+      typeof record.stderr === "string"
+        ? record.stderr
+        : "",
+      typeof record.stdout === "string"
+        ? record.stdout
+        : "",
+      typeof record.message === "string"
+        ? record.message
+        : "",
+    ].join("\n").trim();
 
-    if (CONTENT_FAILURE_PATTERNS.some((pattern) => pattern.test(detail))) {
-      return { kind: "content", detail };
-    }
-    if (
-      readErrorField(error, "code") === "ENOENT"
-      || ENVIRONMENT_FAILURE_PATTERNS.some((pattern) => pattern.test(detail))
-    ) {
-      return { kind: "environment", detail };
-    }
-
-    return { kind: "unknown", detail };
+    return { ok: false, detail };
   }
 }
 
@@ -158,30 +174,36 @@ function printFailureDetail (detail: string) {
 }
 
 function main () {
-  if (pendingChangesets().length > 0) {
-    const failure = runChangesetStatus();
-    if (failure === null) {
-      console.log("✔ 发布计划校验通过（存在待消费 changeset）");
-      process.exit(0);
-    }
+  const frontmatterOnly = process.argv.includes("--frontmatter-only");
 
-    if (failure.kind === "environment") {
-      console.warn("⚠ changeset status 因环境类问题未能执行，已跳过「changeset 合法性」校验：");
-      printFailureDetail(failure.detail);
-      console.warn("   后续仅按 tag / 版本文件规则判断，changeset 内容不会被验证。");
-    } else {
-      console.error("❌ 发布计划校验失败：changeset status 无法生成发布计划。");
-      if (failure.kind === "content") {
-        console.error("   原因：changeset 内容无效，常见为 frontmatter 引用了不在 workspace 包列表中的根包。");
-      } else {
-        console.error("   原因：未识别的失败，按阻断处理；如确认为环境问题，请人工确认后重试。");
+  if (!validateFrontmatter()) {
+    process.exit(1);
+  }
+  if (frontmatterOnly) {
+    return;
+  }
+
+  const pending = pendingChangesets();
+  if (pending.length > 0) {
+    if (isMainTarget(process.env)) {
+      console.error("❌ main 上存在待消费 changeset，main 不允许生成版本 PR：");
+      for (const file of pending) {
+        console.error(`   - .changeset/${file}`);
       }
-      printFailureDetail(failure.detail);
+      console.error("   请在 feature 分支提交 changeset 并走自动 alpha 发布，再合并正式版 PR（D5）。");
       process.exit(1);
     }
-  } else {
-    console.log("✔ 无需 changeset，跳过校验（无待消费 changeset，已忽略 .changeset/pre/ 归档）");
+    const status = runChangesetStatus();
+    if (!status.ok) {
+      console.error("❌ 发布计划校验失败：changeset status 失败（内容或环境错误均阻断，不再静默跳过）。");
+      printFailureDetail(status.detail);
+      process.exit(1);
+    }
+    console.log("✔ 发布计划校验通过（存在待消费 changeset）");
+    process.exit(0);
   }
+
+  console.log("✔ 无需 changeset，跳过 status 校验（无待消费 changeset，已忽略 .changeset/pre/ 归档）");
 
   const base = mergeBase();
   const changedFiles = execSync(`git diff --name-only ${base} HEAD`, { encoding: "utf8" })
@@ -213,7 +235,7 @@ function main () {
 
   // 无子包源码变更 → 放行。覆盖三类提交：
   //  - 版本发布流程的版本号递增提交（仅 package.json / CHANGELOG / .changeset）；
-  //  - release:merge 的剥离提交（版本文件 + .changeset/pre 删除）；
+  //  - 正式版发布准备提交（版本文件 + .changeset/pre 清理 + review-state）；
   //  - 根目录 / scripts / CI 配置等非子包改动（不触发子包发版，无需 changeset）。
   // changeset 已被消费（版本发布流程产物）→ 源码变更随版本号递增一起放行。
   if (changedSubs.length === 0 || changesetConsumed) {
@@ -233,25 +255,10 @@ function main () {
     process.exit(0);
   }
 
-  const unreleased = [];
-  for (const [dir, name] of changedSubs) {
-    const { version } = JSON.parse(readFileSync(path.join("packages", dir, "package.json"), "utf8"));
-    const tag = `${name}@${version}`;
-    if (execSync(`git tag -l "${tag}"`, { encoding: "utf8" }).trim() !== tag) {
-      unreleased.push({ dir, version });
-    }
-  }
-
-  if (unreleased.length === 0) {
-    const detail = changedSubs.map(([, name]) => name).join(", ") || "无";
-    console.log(`✔ 发布计划校验通过（变更子包均已发布：${detail}）`);
-    process.exit(0);
-  }
-
   console.error("❌ 发布计划校验失败：");
-  console.error("   以下子包存在源码变更但没有待消费 changeset，且当前版本尚未发布：");
-  for (const { dir, version } of unreleased) {
-    console.error(`   - packages/${dir}（${version}）`);
+  console.error("   以下子包存在源码变更但没有待消费 changeset：");
+  for (const [dir] of changedSubs) {
+    console.error(`   - packages/${dir}`);
   }
   console.error("   请运行 pnpm changeset add 添加 changeset（或 changeset add --empty 声明无需发版）。");
   process.exit(1);
