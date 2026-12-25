@@ -28,7 +28,10 @@ export type PackageVersionPatch =
   | { status: "skipped"; reason: string };
 
 export interface BaselineSnapshot {
+  /** 对齐时 `origin/main`（或 --base）解析出的 commit sha。 */
   base: string;
+  /** 写入快照时的 HEAD（bumpRoot 用它拒绝残留快照）。 */
+  head: string;
   versions: Record<string, string>;
 }
 
@@ -200,7 +203,11 @@ export function alignBaseline (options: { base?: string; snapshotPath?: string }
 
   const snapshotPath = resolve(options.snapshotPath ?? DEFAULT_BASELINE_SNAPSHOT);
   mkdirSync(dirname(snapshotPath), { recursive: true });
-  const snapshot: BaselineSnapshot = { base: baseSha, versions };
+  const snapshot: BaselineSnapshot = {
+    base: baseSha,
+    head: git(["rev-parse", "HEAD"]),
+    versions,
+  };
   writeFileSync(snapshotPath, `${JSON.stringify(snapshot, null, 2)}\n`);
 
   console.log(

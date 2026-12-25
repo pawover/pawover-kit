@@ -264,39 +264,6 @@ export function mergeReviewStates (options: MergeReviewStatesOptions): {
   };
 }
 
-/**
- * 对「最终工作树已不存在」的既有 `source:` 记录改写为 `{ [path]: null }` 快照并重算
- * fingerprint，保留原 outcome/reason/evidence/head。用于删除文件（例如重构删除脚本）
- * 后的稳定版准备：intent CLI 以 merge-base 视角看删除时，若账本已有 null 快照记录即
- * 按 fingerprint 命中跳过，不会把已随 feature 发布过的删除误报为白名单外待审项。
- */
-export function normalizeDeletedSourceRecords (
-  state: ReviewState,
-  existsFinal: (filePath: string) => boolean,
-): ReviewState {
-  const items: Record<string, ReviewRecord> = {};
-  for (const [id, record] of Object.entries(state.items)) {
-    if (id.startsWith("source:")) {
-      const filePath = id.slice("source:".length);
-      if (!existsFinal(filePath)) {
-        const snapshot: ReviewSnapshot = { [filePath]: null };
-        const normalizedFingerprint = reviewFingerprint(id, snapshot);
-        if (record.fingerprint !== normalizedFingerprint) {
-          items[id] = {
-            ...record,
-            fingerprint: normalizedFingerprint,
-            snapshot,
-          };
-          continue;
-        }
-      }
-    }
-    items[id] = record;
-  }
-
-  return { ...state, items };
-}
-
 export interface PruneOrphansOptions {
   existsFinal: (filePath: string) => boolean;
   existsBaseline: (filePath: string) => boolean;

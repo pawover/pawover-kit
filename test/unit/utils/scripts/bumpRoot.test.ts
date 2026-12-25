@@ -4,6 +4,7 @@ import {
   bumpType,
   computeRootVersion,
   getPreCount,
+  isSnapshotFresh,
   parseTriple,
   readBaselineSnapshot,
   resolveOldVersion,
@@ -210,6 +211,7 @@ describe("version helpers", () => {
 describe("aligned baseline replay", () => {
   const snapshot: BaselineSnapshot = {
     base: "b".repeat(40),
+    head: "c".repeat(40),
     versions: {
       "package.json": "1.8.0",
       "packages/eslint-rules/package.json": "0.4.0",
@@ -225,6 +227,20 @@ describe("aligned baseline replay", () => {
 
   it("returns null when the baseline snapshot is missing or malformed", () => {
     expect(readBaselineSnapshot("nonexistent/.cache/align-baseline.json")).toBeNull();
+  });
+
+  it("rejects stale snapshots by head/base and validates a fresh one", () => {
+    const fresh = {
+      base: "a".repeat(40),
+      head: "c".repeat(40),
+      versions: { "package.json": "1.8.0" },
+    };
+
+    expect(isSnapshotFresh(fresh, "c".repeat(40), () => true)).toBe(true);
+    expect(isSnapshotFresh(fresh, "d".repeat(40), () => true)).toBe(false);
+    expect(isSnapshotFresh(fresh, "c".repeat(40), () => false)).toBe(false);
+    expect(isSnapshotFresh({ ...fresh, head: "not-a-sha" }, "c".repeat(40), () => true)).toBe(false);
+    expect(isSnapshotFresh({ ...fresh, base: "not-a-sha" }, "c".repeat(40), () => true)).toBe(false);
   });
 
   it("replays 1.8.0 stale baseline: patch on aligned 0.4.0 is not misread as minor", () => {
@@ -255,6 +271,7 @@ describe("aligned baseline replay", () => {
   it("keeps mid-cycle feature base ahead of main without resetting pre count regression", () => {
     const ahead: BaselineSnapshot = {
       base: "b".repeat(40),
+      head: "c".repeat(40),
       versions: {
         "package.json": "1.5.0-alpha.2",
         "packages/utils/package.json": "1.5.0-alpha.2",

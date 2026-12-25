@@ -1,12 +1,12 @@
 /**
  * 正式版发布准备 CLI（CI 自动准备入口与本地调试入口共用）。
  *
- * 正常流程：`.github/workflows/release.yml` 的 `prepare-stable` job 在 alpha 发布成功后
- * 自动调用（无人工触发）：
- *   node scripts/prepareReleasePr.ts --source-sha <已发布 alpha commit> --base origin/main --push --pr
- * main 推进时 `refresh-stable-pr` job 调用：
- *   node scripts/prepareReleasePr.ts --refresh --base origin/main --push --pr
- * 本地调试（不推送/不开 PR）：
+ * 正常流程（CI，无人工触发）：
+ *   `.github/workflows/release.yml` 的 `prepare-stable` job（alpha 发布成功后自动）：
+ *     node scripts/prepareReleasePr.ts --source-sha <已发布 alpha commit> --base origin/main --push --pr
+ *   `refresh-stable-pr` job（push main 时，若存在 open release-main PR）：
+ *     node scripts/prepareReleasePr.ts --refresh --base origin/main --push --pr
+ * 本地调试（不推送、不开 PR）：
  *   node scripts/prepareReleasePr.ts --source-sha HEAD --dry-run --skip-npm-check
  *
  * 用法：
@@ -14,11 +14,27 @@
  *        [--push] [--pr] [--dry-run] [--skip-npm-check] [--no-fetch]
  *   node scripts/prepareReleasePr.ts --refresh [--base origin/main] [--branch release-main]
  *        [--push] [--pr] [--dry-run] [--skip-npm-check] [--no-fetch]
+ *
+ * 唯一人工操作：审核并 Approve 正式版 PR（auto-merge 以 merge commit 自动合并）。
  */
 
-import { findOpenPullRequest, parseSourceShaFromPrBody, runGit, runStableReleasePrepare } from "./releasePrepareCore.ts";
+import { fileURLToPath } from "node:url";
+import {
+  createGithubTransport,
+  findOpenPullRequest,
+  parseSourceShaFromPrBody,
+  runGit,
+  runStableReleasePrepare,
+  type GithubTransport,
+  type StablePrepareResult
+} from "./releasePrepareCore.ts";
 
-interface CliOptions {
+export interface PrepareCliDeps {
+  /** 测试注入的 GitHub 传输层；省略时使用 GH_TOKEN 调真实 API。 */
+  transport?: GithubTransport;
+}
+
+export interface CliOptions {
   sourceSha?: string;
   baseRef: string;
   branch: string;
@@ -31,7 +47,7 @@ interface CliOptions {
   help: boolean;
 }
 
-const USAGE = `用法:
+export const USAGE = `用法:
   node scripts/prepareReleasePr.ts --source-sha <sha> [--base origin/main] [--branch release-main]
        [--push] [--pr] [--dry-run] [--skip-npm-check] [--no-fetch]
   node scripts/prepareReleasePr.ts --refresh [--base origin/main] [--branch release-main]
@@ -42,14 +58,17 @@ const USAGE = `用法:
   --base            稳定版基线 ref（默认 origin/main）
   --branch          生成的发布分支（默认 release-main）
   --push            推送 release-main（默认不推送；--dry-run 时即使传了也跳过）
-  --pr              创建/更新正式版 PR（需要 GH_TOKEN 或 git credential；--dry-run 时跳过）
+  --pr              创建/更新正式版 PR 并开启 auto-merge（需要 GH_TOKEN 或 git credential；--dry-run 时跳过）
   --dry-run         只做本地准备与校验，不推送、不开 PR
-  --skip-npm-check  跳过 npm view 撞车检查（仅限 dry-run/测试；与 --push 互斥）
+  --skip-npm-check  跳过 npm view 撞车检查（仅限本地 dry-run/测试；与 --push 互斥）
   --refresh         查询 open 的 release-main → main PR，读取其中的 Tested-Source-SHA 后刷新该 PR
   --no-fetch        不执行 git fetch origin
-  --help            显示本帮助`;
+  --help            显示本帮助
 
-function parseArgs (argv: string[]): CliOptions {
+正常发布流程不依赖人工运行本脚本：alpha 发布成功后 CI 自动准备/刷新正式版 PR 并开启
+auto-merge（merge commit）；唯一人工操作 = 审核并 Approve 该 PR。`;
+
+export function parseArgs (argv: string[]): CliOptions {
   const options: CliOptions = {
     baseRef: "origin/main",
     branch: "release-main",
@@ -131,8 +150,11 @@ function parseArgs (argv: string[]): CliOptions {
   return options;
 }
 
-async function resolveRefreshSourceSha (options: CliOptions): Promise<string | null> {
-  const pr = await findOpenPullRequest(options.branch, "main");
+async function resolveRefreshSourceSha (
+  options: CliOptions,
+  transport: GithubTransport,
+): Promise<string | null> {
+  const pr = await findOpenPullRequest(transport, options.branch, "main");
   if (!pr) {
     console.log(`✔ 当前没有 open 的 ${options.branch} → main PR，跳过刷新`);
 
@@ -143,7 +165,9 @@ async function resolveRefreshSourceSha (options: CliOptions): Promise<string | n
     throw new Error(`PR #${pr.number} 的 body 中找不到 Tested-Source-SHA，无法自动刷新`);
   }
   if (runGit(["cat-file", "-e", `${sourceSha}^{commit}`]).status !== 0) {
-    runGit(["fetch", "--no-tags", "origin", "+refs/heads/feature:refs/remotes/origin/feature"]);
+    if (options.fetch !== false) {
+      runGit(["fetch", "--no-tags", "origin", "+refs/heads/feature:refs/remotes/origin/feature"]);
+    }
     if (runGit(["cat-file", "-e", `${sourceSha}^{commit}`]).status !== 0) {
       throw new Error(`刷新 PR #${pr.number} 需要的源提交 ${sourceSha} 不在本地对象库中`);
     }
@@ -152,26 +176,31 @@ async function resolveRefreshSourceSha (options: CliOptions): Promise<string | n
   return sourceSha;
 }
 
-async function main () {
-  const options = parseArgs(process.argv.slice(2));
+export async function runPrepareCli (
+  argv: string[],
+  deps: PrepareCliDeps = {},
+): Promise<StablePrepareResult | null> {
+  const options = parseArgs(argv);
   if (options.help) {
     console.log(USAGE);
 
-    return;
+    return null;
   }
+
+  const needsTransport = options.refresh || (options.createPr && !options.dryRun);
+  const transport = deps.transport ?? (needsTransport
+    ? createGithubTransport()
+    : undefined);
 
   let sourceSha = options.sourceSha;
   if (options.refresh) {
-    sourceSha = await resolveRefreshSourceSha(options) ?? undefined;
+    sourceSha = await resolveRefreshSourceSha(options, transport!) ?? undefined;
     if (!sourceSha) {
-      return;
+      return null;
     }
   }
   if (!sourceSha) {
     throw new Error(`缺少 --source-sha（或 --refresh）\n\n${USAGE}`);
-  }
-  if (options.dryRun && options.skipNpmCheck !== true) {
-    // dry-run 默认允许跳过 npm 检查由调用方显式指定 --skip-npm-check，保持真实校验优先
   }
 
   const result = await runStableReleasePrepare({
@@ -183,29 +212,56 @@ async function main () {
     dryRun: options.dryRun,
     skipNpmCheck: options.skipNpmCheck,
     fetch: options.fetch,
+    ...(transport
+      ? { transport }
+      : {}),
   });
 
+  if (result.outcome === "stale") {
+    console.log(
+      `✔ 正式版 PR 已过时处理完成（dry-run=${options.dryRun}）：source ${result.sourceSha.slice(0, 7)} 已在 main 中且无更高稳定版版本；`
+      + `关闭 PR=${result.staleClosed
+        ? `#${result.staleClosed.number}`
+        : "无"}，删除远端分支=${result.staleBranchDeleted === true
+        ? "是"
+        : result.staleBranchDeleted === false
+          ? "无远端分支"
+          : "未操作"}`,
+    );
+
+    return result;
+  }
+
   console.log(
-    `✔ 正式版准备${options.dryRun ? "（dry-run）" : ""}完成：branch=${result.branch}，`
-    + `merge-base=${result.mergeBase.slice(0, 7)}，pushed=${result.pushed}，`
-    + `pr=${result.pr
-      ? `#${result.pr.number} ${result.pr.html_url}`
-      : "未创建"}`,
+    `✔ 正式版准备${options.dryRun
+      ? "（dry-run）"
+      : ""}完成：branch=${result.branch}，`
+      + `merge-base=${result.mergeBase.slice(0, 7)}，pushed=${result.pushed}，`
+      + `pr=${result.pr
+        ? `#${result.pr.number} ${result.pr.html_url}（auto-merge: ${result.pr.autoMerge ?? "-"}）`
+        : "未创建"}`,
   );
-  console.log(`  版本：${result.versions.map((item) => `${item.name}@${item.version}`).join(", ")}`);
+  console.log(`  本轮发布版本：${result.versions.map((item) => `${item.name}@${item.version}`).join(", ")}`);
   if (result.pr) {
-    console.log("  ⚠ 正式版唯一人工操作：审核并 Merge 本 PR，必须选择 Create a merge commit。");
+    console.log("  ⚠ 正式版唯一人工操作：审核并 Approve 本 PR（已开启 auto-merge，批准后自动以 merge commit 合并；不要手动 Squash/Rebase）。");
   }
   if (!options.dryRun && !options.push) {
-    console.log(`  本地准备分支 ${result.branch} 已生成（未推送；本轮结束已清理本地临时分支，可使用 --push --pr 生成远端分支/PR）`);
+    console.log("  未推送（本轮结束已清理本地临时分支）；使用 --push --pr 才会生成远端分支/PR。");
   }
+
+  return result;
 }
 
-main().catch((error) => {
-  const message = error instanceof Error
-    ? error.message
-    : String(error);
-  console.error(`\n❌ 正式版准备失败：${message}`);
+const isEntryPoint = process.argv[1] !== undefined
+  && (await import("node:path")).resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
-  process.exit(1);
-});
+if (isEntryPoint) {
+  runPrepareCli(process.argv.slice(2)).catch((error) => {
+    const message = error instanceof Error
+      ? error.message
+      : String(error);
+    console.error(`\n❌ 正式版准备失败：${message}`);
+
+    process.exit(1);
+  });
+}

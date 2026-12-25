@@ -8,8 +8,15 @@
  *  3. 存在待消费 changeset → `changeset status` 校验必须成功，任何失败（内容或环境）
  *     都阻断（D6 fail-closed，不再静默降级跳过）；
  *  4. 无待消费 changeset 时检查「子包源码变更 ⇒ 必须有 changeset」：
- *     - 仅版本文件变更 / `.changeset` 已消费的版本提交 / release-main 正式版 PR 放行；
- *     - 其余存在源码变更的子包没有 changeset 即拦截（已删除「已发布 tag 豁免」，D6）。
+ *     - 仅版本文件变更 / release-main 正式版 PR 直接放行（已删除「已发布 tag 豁免」，D6）；
+ *     - 其余源码变更只有在 merge-base..HEAD 区间存在真正的 version bump 提交（删除根
+ *       `.changeset/<id>.md` 且该提交所有变更均为发版元数据）时才视为「changeset 已被
+ *       消费」；`.changeset/pre/**` 归档与 `.changeset/README.md` 不作为消费证据；
+ *       version bump 提交之后仍出现的无 changeset 源码改动一律拦截。
+ *
+ * 基准选择：M1 稳态（main 为 merge commit 历史）使用 `git merge-base`；仅当处于首次切换
+ * merge commit 前的「并行 squash 过渡态」（main 树与 feature 某 first-parent 祖先树除
+ * review-state 外完全相同）时才改用 main 树对比，避免把已发布的旧周期改动误当本轮变更。
  *
  * 用法：
  *   node scripts/verifyReleasePlan.ts                  # CI：完整检查
@@ -27,18 +34,19 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PACKAGE_FILES, SUB_PACKAGES, VERSION_FILES } from "./packages.ts";
 
-function mergeBase () {
-  try {
-    return execSync("git merge-base main HEAD", { encoding: "utf8" }).trim();
-  } catch {
-    return execSync("git merge-base refs/remotes/origin/main HEAD", { encoding: "utf8" }).trim();
-  }
+const GIT_MAX_BUFFER = 64 * 1024 * 1024;
+
+function gitText (args: string[]): string {
+  return execFileSync("git", args, {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+    maxBuffer: GIT_MAX_BUFFER,
+  });
 }
 
-function isAncestor (ref: string): boolean {
+function gitSucceeds (args: string[]): boolean {
   try {
-    execFileSync("git", ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`], { stdio: "ignore" });
-    execFileSync("git", ["merge-base", "--is-ancestor", ref, "HEAD"], { stdio: "ignore" });
+    execFileSync("git", args, { stdio: "ignore", maxBuffer: GIT_MAX_BUFFER });
 
     return true;
   } catch {
@@ -46,27 +54,65 @@ function isAncestor (ref: string): boolean {
   }
 }
 
-/**
- * 差分基准：正常 merge commit 流程下 main 是 HEAD 祖先，使用 merge-base（即 main）；
- * 首次切换到 merge commit 前（main 仍是旧 feature 树的 squash 快照、不是 feature 祖先）
- * 时，`merge-base` 会落到更早的旧发布点，把已发布的旧周期改动误当成本轮变更。
- * 此时退回 `origin/main`（或 main）的树对比，只比较当前树相对 main 的净差异。
- */
-function comparisonBase () {
-  let fallback: string | undefined;
+function refExists (ref: string): boolean {
+  return gitSucceeds(["rev-parse", "--verify", "--quiet", `${ref}^{commit}`]);
+}
+
+function isAncestorOfHead (ref: string): boolean {
+  return gitSucceeds(["merge-base", "--is-ancestor", ref, "HEAD"]);
+}
+
+function mergeBaseMain (): string {
   for (const ref of ["main", "refs/remotes/origin/main"]) {
+    if (!refExists(ref)) {
+      continue;
+    }
     try {
-      execFileSync("git", ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`], { stdio: "ignore" });
+      return gitText(["merge-base", ref, "HEAD"]).trim();
     } catch {
       continue;
     }
-    if (isAncestor(ref)) {
-      return ref;
+  }
+  throw new Error("无法解析 main 基准：本地 main 与 refs/remotes/origin/main 均不可用");
+}
+
+/**
+ * 并行 squash 过渡态检测：main 不是 HEAD 祖先，且 main 树与 HEAD 的某个 first-parent
+ * 祖先树除 `.intent/review-state.json` 外完全相同（main 只是旧 feature 树的 squash
+ * 快照、没有独立内容）。返回该 main ref 或 null。
+ */
+export function findParallelSquashBase (): string | null {
+  for (const ref of ["main", "refs/remotes/origin/main"]) {
+    if (!refExists(ref) || isAncestorOfHead(ref)) {
+      continue;
     }
-    fallback ??= ref;
+    let ancestors: string[];
+    try {
+      ancestors = gitText(["rev-list", "--first-parent", "--max-count=200", "HEAD"]).split(/\r?\n/).filter(Boolean);
+    } catch {
+      continue;
+    }
+    for (const ancestor of ancestors) {
+      if (gitSucceeds([
+        "diff",
+        "--quiet",
+        ref,
+        ancestor,
+        "--",
+        ".",
+        ":(exclude).intent/review-state.json",
+      ])) {
+        return ref;
+      }
+    }
   }
 
-  return fallback ?? mergeBase();
+  return null;
+}
+
+/** 差分基准：M1 稳态用 merge-base；仅并行 squash 过渡态退回 main 树对比。 */
+export function comparisonBase (): string {
+  return findParallelSquashBase() ?? mergeBaseMain();
 }
 
 /**
@@ -148,6 +194,119 @@ export function findRootPackageChangesets (files: readonly ChangesetFile[], root
     .map((file) => file.name);
 }
 
+/** 根目录 changeset（不含 README 与 pre/ 归档）：只有它们被删除才可能是 version 消费。 */
+export function isRootChangesetFile (filePath: string): boolean {
+  return /^\.changeset\/[^/]+\.md$/.test(filePath) && filePath !== ".changeset/README.md";
+}
+
+/** 真正的 version bump 提交只允许包含发版元数据文件（版本文件 / .changeset / review-state）。 */
+export function isVersionCommitFile (filePath: string): boolean {
+  return VERSION_FILES.has(filePath)
+    || filePath.startsWith(".changeset/")
+    || filePath === ".intent/review-state.json";
+}
+
+export interface CommitChange {
+  status: string;
+  file: string;
+}
+
+export interface RangeCommit {
+  sha: string;
+  changes: CommitChange[];
+}
+
+/** 列出 base..HEAD 的提交（按时间正序）及每个提交的变更（合并提交取第一父差异）。 */
+export function collectRangeCommits (base: string): RangeCommit[] {
+  const shas = gitText(["rev-list", "--reverse", `${base}..HEAD`])
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  return shas.map((sha) => {
+    const output = gitText([
+      "diff-tree",
+      "--no-commit-id",
+      "--name-status",
+      "-r",
+      "-m",
+      "--first-parent",
+      "--no-renames",
+      sha,
+    ]);
+    const changes = output.split(/\r?\n/).filter(Boolean).map((line) => {
+      const parts = line.split("\t");
+      const status = (parts[0] ?? "").trim();
+
+      return {
+        status: status.split(/\s+/)[0] ?? status,
+        file: (parts[1] ?? "").trim(),
+      };
+    }).filter((change) => change.file.length > 0);
+
+    return { sha, changes };
+  });
+}
+
+export interface ConsumedChangesetsVerdict {
+  /** 区间内被识别为 version bump 提交的 sha 列表（按时间正序）。 */
+  versionCommitShas: string[];
+  /** 在最后一次 version bump 提交之后仍有未覆盖源码改动的子包目录。 */
+  uncoveredDirs: string[];
+}
+
+/**
+ * 判定「子包源码变更是否被 version bump 提交消费」：
+ *  - version bump 提交 = 删除根 `.changeset/<id>.md`（非 README）且所有变更均为发版元数据
+ *    （`VERSION_FILES` / `.changeset/**` / `.intent/review-state.json`）；
+ *  - `.changeset/pre/**` 的任何增删改与 `.changeset/README.md` 删除都不算消费证据；
+ *  - 只有出现在最后一次 version bump 提交之前/之中的源码变更视为已覆盖；之后仍有源码
+ *    变更的子包目录列入 uncoveredDirs（拦截）。
+ */
+export function analyzeConsumedChangesets (
+  commits: readonly RangeCommit[],
+  subDirs: readonly string[],
+): ConsumedChangesetsVerdict {
+  let lastVersionIndex = -1;
+  const versionCommitShas: string[] = [];
+  commits.forEach((commit, index) => {
+    if (commit.changes.length === 0) {
+      return;
+    }
+    const deletesRootChangeset = commit.changes.some(
+      (change) => change.status.startsWith("D") && isRootChangesetFile(change.file),
+    );
+    const onlyVersionFiles = commit.changes.every((change) => isVersionCommitFile(change.file));
+    if (deletesRootChangeset && onlyVersionFiles) {
+      lastVersionIndex = index;
+      versionCommitShas.push(commit.sha);
+    }
+  });
+
+  if (lastVersionIndex === -1) {
+    return {
+      versionCommitShas: [],
+      uncoveredDirs: [...subDirs],
+    };
+  }
+
+  const uncovered = new Set<string>();
+  for (let index = lastVersionIndex + 1; index < commits.length; index += 1) {
+    for (const change of commits[index]?.changes ?? []) {
+      for (const dir of subDirs) {
+        if (change.file.startsWith(`packages/${dir}/`) && !VERSION_FILES.has(change.file)) {
+          uncovered.add(dir);
+        }
+      }
+    }
+  }
+
+  return {
+    versionCommitShas,
+    uncoveredDirs: subDirs.filter((dir) => uncovered.has(dir)),
+  };
+}
+
 function validateFrontmatter (): boolean {
   const changesetDir = ".changeset";
   const rootPackageName = String(JSON.parse(readFileSync("package.json", "utf8")).name);
@@ -176,7 +335,7 @@ function validateFrontmatter (): boolean {
 function runChangesetStatus (): { ok: true } | { ok: false; detail: string } {
   const command = "pnpm changeset status --output=.changeset/status.json";
   try {
-    process.stdout.write(execSync(command, { encoding: "utf8" }));
+    process.stdout.write(execSync(command, { encoding: "utf8", maxBuffer: GIT_MAX_BUFFER }));
 
     return { ok: true };
   } catch (error) {
@@ -240,8 +399,8 @@ function main () {
   console.log("✔ 无需 changeset，跳过 status 校验（无待消费 changeset，已忽略 .changeset/pre/ 归档）");
 
   const base = comparisonBase();
-  const changedFiles = execSync(`git diff --name-only ${base} HEAD`, { encoding: "utf8" })
-    .split("\n")
+  const changedFiles = gitText(["diff", "--name-only", base, "HEAD"])
+    .split(/\r?\n/)
     .map((file) => file.trim())
     .filter(Boolean);
 
@@ -251,33 +410,12 @@ function main () {
     );
   });
 
-  // 版本发布流程产物指纹：changeset 已被消费（新增 .changeset/pre/ 归档
-  // 或删除 .changeset/*.md）或 .changeset 目录有删除。版本号递增提交（含此前
-  // 已配 changeset 的源码变更）是版本发布流程的合法产物，必须放行——
-  // 否则递增提交合并后 CI 被拦红、publish 永远无法触发（死锁）。
-  const changedStatuses = execSync(`git diff --name-status ${base} HEAD`, { encoding: "utf8" })
-    .split("\n")
-    .filter(Boolean);
-  const changesetConsumed = changedStatuses.some((line) => {
-    const [status, file] = line.split("\t");
-    if (!file || !file.startsWith(".changeset/")) {
-      return false;
-    }
-
-    return status?.startsWith("D") || file?.startsWith(".changeset/pre/");
-  });
-
-  // 无子包源码变更 → 放行。覆盖三类提交：
+  // 无子包源码变更 → 放行。覆盖：
   //  - 版本发布流程的版本号递增提交（仅 package.json / CHANGELOG / .changeset）；
   //  - 正式版发布准备提交（版本文件 + .changeset/pre 清理 + review-state）；
   //  - 根目录 / scripts / CI 配置等非子包改动（不触发子包发版，无需 changeset）。
-  // changeset 已被消费（版本发布流程产物）→ 源码变更随版本号递增一起放行。
-  if (changedSubs.length === 0 || changesetConsumed) {
-    console.log(
-      changedSubs.length === 0
-        ? "✔ 发布计划校验通过（无子包源码变更，直接放行）"
-        : "✔ 发布计划校验通过（changeset 已被版本发布流程消费，版本号递增提交放行）",
-    );
+  if (changedSubs.length === 0) {
+    console.log("✔ 发布计划校验通过（无子包源码变更，直接放行）");
     process.exit(0);
   }
 
@@ -289,10 +427,32 @@ function main () {
     process.exit(0);
   }
 
+  // 源码变更 + 无待消费 changeset：只接受「区间内存在真正的 version bump 提交消费了
+  // 根 changeset，且其后没有新的未覆盖源码改动」。`.changeset/pre/**` 归档与
+  // `.changeset/README.md` 不作为消费证据。
+  const subDirs = changedSubs.map(([dir]) => dir);
+  const verdict = analyzeConsumedChangesets(collectRangeCommits(base), subDirs);
+  const covered = verdict.versionCommitShas.length > 0 && verdict.uncoveredDirs.length === 0;
+  if (covered) {
+    console.log(
+      `✔ 发布计划校验通过（changeset 已被 version bump 提交消费：${verdict.versionCommitShas.map((sha) => sha.slice(0, 7)).join(", ")}）`,
+    );
+    process.exit(0);
+  }
+
   console.error("❌ 发布计划校验失败：");
   console.error("   以下子包存在源码变更但没有待消费 changeset：");
-  for (const [dir] of changedSubs) {
+  for (const dir of verdict.uncoveredDirs.length > 0
+    ? verdict.uncoveredDirs
+    : subDirs) {
     console.error(`   - packages/${dir}`);
+  }
+  if (verdict.versionCommitShas.length === 0) {
+    console.error("   （未在区间内找到有效的 version bump 提交；.changeset/pre/** 与 .changeset/README.md 不算消费证据）");
+  } else {
+    console.error(
+      `   （最后一次 version bump 提交 ${verdict.versionCommitShas[verdict.versionCommitShas.length - 1]?.slice(0, 7) ?? "?"} 之后仍有未配 changeset 的源码改动）`,
+    );
   }
   console.error("   请运行 pnpm changeset add 添加 changeset（或 changeset add --empty 声明无需发版）。");
   process.exit(1);

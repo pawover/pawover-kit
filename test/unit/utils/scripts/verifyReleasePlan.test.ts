@@ -3,10 +3,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  analyzeConsumedChangesets,
   findRootPackageChangesets,
   frontmatterPackageNames,
   isMainTarget,
   isReleaseMergePr,
+  isRootChangesetFile,
+  isVersionCommitFile,
   pendingChangesets,
 } from "../../../../scripts/verifyReleasePlan.ts";
 
@@ -113,5 +116,84 @@ describe("isMainTarget", () => {
     expect(isMainTarget({ GITHUB_BASE_REF: "main" })).toBe(true);
     expect(isMainTarget({ GITHUB_REF_NAME: "feature", GITHUB_BASE_REF: "feature" })).toBe(false);
     expect(isMainTarget({})).toBe(false);
+  });
+});
+
+describe("version commit / changeset consumption", () => {
+  const change = (status: string, file: string) => ({ status, file });
+
+  it("recognizes only root non-README changeset files and version metadata files", () => {
+    expect(isRootChangesetFile(".changeset/foo.md")).toBe(true);
+    expect(isRootChangesetFile(".changeset/README.md")).toBe(false);
+    expect(isRootChangesetFile(".changeset/pre/foo.md")).toBe(false);
+    expect(isVersionCommitFile("package.json")).toBe(true);
+    expect(isVersionCommitFile("packages/utils/CHANGELOG.md")).toBe(true);
+    expect(isVersionCommitFile(".changeset/pre/foo.md")).toBe(true);
+    expect(isVersionCommitFile(".intent/review-state.json")).toBe(true);
+    expect(isVersionCommitFile("packages/utils/src/index.ts")).toBe(false);
+    expect(isVersionCommitFile("site/api/utils/index.md")).toBe(false);
+  });
+
+  it("treats a version bump commit as consumed only when root changesets are deleted in a metadata-only commit", () => {
+    const commits = [
+      { sha: "s1", changes: [change("A", "packages/utils/src/index.ts"), change("A", ".changeset/feat.md")] },
+      {
+        sha: "v1",
+        changes: [
+          change("M", "packages/utils/package.json"),
+          change("M", "packages/utils/CHANGELOG.md"),
+          change("D", ".changeset/feat.md"),
+          change("A", ".changeset/pre/feat.md"),
+        ],
+      },
+    ];
+
+    expect(analyzeConsumedChangesets(commits, ["utils"])).toEqual({
+      versionCommitShas: ["v1"],
+      uncoveredDirs: [],
+    });
+  });
+
+  it("does not accept .changeset/pre/** additions or README deletion as consumption evidence", () => {
+    const preOnly = [
+      { sha: "s1", changes: [change("A", "packages/utils/src/index.ts"), change("A", ".changeset/pre/demo.md")] },
+    ];
+    const readmeDeleted = [
+      { sha: "s1", changes: [change("D", ".changeset/README.md"), change("A", "packages/utils/src/index.ts")] },
+    ];
+
+    expect(analyzeConsumedChangesets(preOnly, ["utils"])).toEqual({ versionCommitShas: [], uncoveredDirs: ["utils"] });
+    expect(analyzeConsumedChangesets(readmeDeleted, ["utils"])).toEqual({ versionCommitShas: [], uncoveredDirs: ["utils"] });
+  });
+
+  it("rejects source changes that appear after the last version bump commit", () => {
+    const commits = [
+      { sha: "s1", changes: [change("A", "packages/utils/src/index.ts"), change("A", ".changeset/feat.md")] },
+      {
+        sha: "v1",
+        changes: [
+          change("M", "package.json"),
+          change("D", ".changeset/feat.md"),
+          change("A", ".changeset/pre/feat.md"),
+        ],
+      },
+      { sha: "s2", changes: [change("M", "packages/utils/src/array.ts")] },
+    ];
+
+    expect(analyzeConsumedChangesets(commits, ["utils"])).toEqual({
+      versionCommitShas: ["v1"],
+      uncoveredDirs: ["utils"],
+    });
+  });
+
+  it("ignores a commit that also touches non-metadata files as a version commit", () => {
+    const commits = [
+      {
+        sha: "mixed",
+        changes: [change("D", ".changeset/feat.md"), change("M", "packages/utils/src/index.ts")],
+      },
+    ];
+
+    expect(analyzeConsumedChangesets(commits, ["utils"])).toEqual({ versionCommitShas: [], uncoveredDirs: ["utils"] });
   });
 });

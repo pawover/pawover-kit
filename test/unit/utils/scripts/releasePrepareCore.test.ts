@@ -91,7 +91,9 @@ describe("stable PR body", () => {
     });
 
     expect(parseSourceShaFromPrBody(body)).toBe(SOURCE_SHA);
-    expect(body).toContain("Create a merge commit");
+    expect(body).toContain("auto-merge");
+    expect(body).toContain("Approve");
+    expect(body).toContain("请勿手动点击 Squash / Rebase merge");
     expect(body).toContain("@pawover/kit@1.8.0");
     expect(body).toContain("@pawover/kit-utils@1.3.0");
   });

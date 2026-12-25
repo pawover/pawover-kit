@@ -3,7 +3,6 @@ import {
   auditReviewSnapshots,
   findMissingMainRecords,
   mergeReviewStates,
-  normalizeDeletedSourceRecords,
   normalizedSnapshot,
   parseReviewState,
   pruneOrphanSourceItems,
@@ -185,19 +184,20 @@ describe("snapshot matching, pruning and audit", () => {
     ]);
   });
 
-  it("normalizes deleted source records to null snapshots so merge-base diff does not re-flag them", () => {
-    const deleted = record("source:scripts/old.ts", { "scripts/old.ts": HASH_A }, { reason: "old" });
-    const kept = record("source:scripts/live.ts", { "scripts/live.ts": HASH_A });
-    const result = normalizeDeletedSourceRecords(state({
-      "source:scripts/old.ts": deleted,
-      "source:scripts/live.ts": kept,
-    }), (filePath) => filePath === "scripts/live.ts");
+  it("keeps deleted-but-recorded baseline/base source records and never rewrites existing non-null snapshots", () => {
+    const preserved = record("source:baseline-deleted.md", { "baseline-deleted.md": null });
+    const deletedWithStaleHash = record("source:unreviewed-delete.ts", { "unreviewed-delete.ts": HASH_A });
+    const result = pruneOrphanSourceItems(state({
+      "source:baseline-deleted.md": preserved,
+      "source:unreviewed-delete.ts": deletedWithStaleHash,
+    }), {
+      existsFinal: () => false,
+      existsBaseline: (filePath) => filePath === "baseline-deleted.md",
+      existsBase: () => false,
+    });
 
-    expect(result.items["source:scripts/old.ts"]?.snapshot).toEqual({ "scripts/old.ts": null });
-    expect(result.items["source:scripts/old.ts"]?.fingerprint)
-      .toBe(reviewFingerprint("source:scripts/old.ts", { "scripts/old.ts": null }));
-    expect(result.items["source:scripts/old.ts"]?.reason).toBe("old");
-    expect(result.items["source:scripts/live.ts"]).toBe(kept);
+    expect(result.removed).toEqual(["source:unreviewed-delete.ts"]);
+    expect(result.state.items["source:baseline-deleted.md"]).toBe(preserved);
   });
 
   it("audits snapshot hashes against the final worktree", () => {

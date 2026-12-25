@@ -331,7 +331,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
-          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v5
@@ -348,7 +348,21 @@ jobs:
       - name: Prepare stable release PR
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
-        run: node scripts/prepareReleasePr.ts --source-sha "${{ github.sha }}" --base origin/main --push --pr
+          GIT_ASKPASS: ${{ runner.temp }}/git-askpass.sh
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: "credential.helper"
+          GIT_CONFIG_VALUE_0: ""
+        run: |
+          cat > "$GIT_ASKPASS" <<'ASKPASS_EOF'
+          #!/bin/sh
+          case "$1" in
+            *Username*) echo "x-access-token" ;;
+            *) echo "$GH_TOKEN" ;;
+          esac
+          ASKPASS_EOF
+          chmod +x "$GIT_ASKPASS"
+          node scripts/prepareReleasePr.ts --source-sha "${{ github.sha }}" --base origin/main --push --pr
 
   refresh-stable-pr:
     name: Refresh stable release PR
@@ -374,7 +388,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
-          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v5
@@ -391,5 +405,19 @@ jobs:
       - name: Refresh stable release PR if open
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
-        run: node scripts/prepareReleasePr.ts --refresh --base origin/main --push --pr
+          GIT_ASKPASS: ${{ runner.temp }}/git-askpass.sh
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: "credential.helper"
+          GIT_CONFIG_VALUE_0: ""
+        run: |
+          cat > "$GIT_ASKPASS" <<'ASKPASS_EOF'
+          #!/bin/sh
+          case "$1" in
+            *Username*) echo "x-access-token" ;;
+            *) echo "$GH_TOKEN" ;;
+          esac
+          ASKPASS_EOF
+          chmod +x "$GIT_ASKPASS"
+          node scripts/prepareReleasePr.ts --refresh --base origin/main --push --pr
 
