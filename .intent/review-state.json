@@ -146,31 +146,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "bcd17f0294cb94733255eb9739484e631784784762288898f3d446916e71a716",
+      "fingerprint": "4589b1281b798c6851a6a469670df099af144aa076193c0a5365aed6b8f18d61",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "dfdaa4548a78238448fb828c1630a9dc46d5f3e1faa83ec907610bc23bbb36e5",
+        "package.json": "47b6830181bc0b6dfe2851a395da6e7644361f5147cab3df44ae8cbcf76773d4",
         "site/guide/import-paths.md": "ec49f4accb8baf3c05cb26624e76912ff372c2999c909fc3bbd86d7f1424675e",
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "61fed417f8f35163cfd2ffe4ae746949b80fca28",
+      "head": "2d1a671f68cb77f505c13e2280124b05725e16fa",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at 61fed417f8f35163cfd2ffe4ae746949b80fca28"
+        "Changed: package.json at 2d1a671f68cb77f505c13e2280124b05725e16fa"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9d3a2de03cff219cc62a0324375c843a10e9ec61cf29e66b6188599aa4cb74e2",
+      "fingerprint": "d710240801071fa785bf4adaa6f43d324f1b220bed9e7bd0c143ffe67819429a",
       "snapshot": {
         "_artifacts/domain_map.yaml": "f07941a0b160da556ee054a648e9dcf413d00bc81b7d85913c11c593fdb7c703",
         "_artifacts/skill_spec.md": "d58a4f9255994ff381bcd14ba35db80ac79f5e26e0b3b419ad7193a86b8a3f93",
         "_artifacts/skill_tree.yaml": "ae5580194302e1f9fb9de0e86b22ef462c7ca2680193c6f452fdffab8f4801cd",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "dfdaa4548a78238448fb828c1630a9dc46d5f3e1faa83ec907610bc23bbb36e5",
+        "package.json": "47b6830181bc0b6dfe2851a395da6e7644361f5147cab3df44ae8cbcf76773d4",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "8055722f384040eb8e9a13332d90e3aaaf01850e3f508fc5ea61c969ced127a7",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "7ab93983d668b009be3c8326bf74c0a6d49f2dde2861c6514103718a2e58a718",
         "packages/eslint-rules/src/config.ts": "d1659e878d8ee19951d93daaa8f2375306b93ad7f9fe7b06f2499cb5e932f764",
@@ -240,11 +240,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "61fed417f8f35163cfd2ffe4ae746949b80fca28",
+      "head": "2d1a671f68cb77f505c13e2280124b05725e16fa",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at 61fed417f8f35163cfd2ffe4ae746949b80fca28"
+        "Changed: package.json at 2d1a671f68cb77f505c13e2280124b05725e16fa"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
