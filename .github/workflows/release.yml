@@ -181,8 +181,8 @@ jobs:
           pr-base-branch: ${{ github.ref_name }}
 
       - name: Wait for checks, merge, and publish
-        # 仅 feature（alpha 通道）自动合并；main 方向（正式版）的 version PR
-        # 永不自动合并——由人工合并，合并 push 自然触发 publish 通道
+        # 仅 feature（alpha 通道）的版本 PR 自动合并；version job 已限定 github.ref_name == 'feature'
+        #（main 不允许 version PR，D5）。合并与 dispatch 使用 github.token，dispatch 补发 publish。
         if: steps.version.outputs.pr-number != '' && github.ref_name == 'feature'
         env:
           # 合并与 dispatch 必须用 github.token：用 App/PAT 合并产生的 push 会再触发

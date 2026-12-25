@@ -139,6 +139,7 @@ describe("version commit / changeset consumption", () => {
       { sha: "s1", changes: [change("A", "packages/utils/src/index.ts"), change("A", ".changeset/feat.md")] },
       {
         sha: "v1",
+        packageVersionChanged: true,
         changes: [
           change("M", "packages/utils/package.json"),
           change("M", "packages/utils/CHANGELOG.md"),
@@ -151,6 +152,26 @@ describe("version commit / changeset consumption", () => {
     expect(analyzeConsumedChangesets(commits, ["utils"])).toEqual({
       versionCommitShas: ["v1"],
       uncoveredDirs: [],
+    });
+  });
+
+  it("rejects a metadata-only commit that deletes root changesets without changing any package version", () => {
+    const commits = [
+      { sha: "s1", changes: [change("A", "packages/utils/src/index.ts"), change("A", ".changeset/feat.md")] },
+      {
+        sha: "fake",
+        packageVersionChanged: false,
+        changes: [
+          change("D", ".changeset/feat.md"),
+          change("M", ".changeset/README.md"),
+          change("A", ".changeset/pre/feat.md"),
+        ],
+      },
+    ];
+
+    expect(analyzeConsumedChangesets(commits, ["utils"])).toEqual({
+      versionCommitShas: [],
+      uncoveredDirs: ["utils"],
     });
   });
 
@@ -171,6 +192,7 @@ describe("version commit / changeset consumption", () => {
       { sha: "s1", changes: [change("A", "packages/utils/src/index.ts"), change("A", ".changeset/feat.md")] },
       {
         sha: "v1",
+        packageVersionChanged: true,
         changes: [
           change("M", "package.json"),
           change("D", ".changeset/feat.md"),

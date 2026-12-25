@@ -32,6 +32,8 @@ import {
 export interface PrepareCliDeps {
   /** 测试注入的 GitHub 传输层；省略时使用 GH_TOKEN 调真实 API。 */
   transport?: GithubTransport;
+  /** 测试注入的 transport 工厂（默认 createGithubTransport）；用于验证凭据缺失提示。 */
+  transportFactory?: () => GithubTransport;
 }
 
 export interface CliOptions {
@@ -188,9 +190,25 @@ export async function runPrepareCli (
   }
 
   const needsTransport = options.refresh || (options.createPr && !options.dryRun);
-  const transport = deps.transport ?? (needsTransport
-    ? createGithubTransport()
-    : undefined);
+  let transport = deps.transport;
+  if (!transport && needsTransport) {
+    try {
+      transport = (deps.transportFactory ?? createGithubTransport)();
+    } catch (error) {
+      const message = error instanceof Error
+        ? error.message
+        : String(error);
+      if (options.refresh) {
+        throw new Error(
+          `--refresh 需要查询 open 的 ${options.branch} → main PR 以读取 Tested-Source-SHA：`
+          + "请设置 GH_TOKEN（或可用的 git credential GitHub 凭据），或由调用方注入 transport。"
+          + `原因：${message}`,
+          { cause: error },
+        );
+      }
+      throw error;
+    }
+  }
 
   let sourceSha = options.sourceSha;
   if (options.refresh) {

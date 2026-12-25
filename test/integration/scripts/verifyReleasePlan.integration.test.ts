@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createFixture, runScript } from "./fixture.ts";
 import type { Fixture } from "./fixture.ts";
 import { PACKAGE_FILES } from "../../../scripts/packages.ts";
+import { findParallelSquashBase } from "../../../scripts/verifyReleasePlan.ts";
 
 vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 });
 
@@ -270,6 +271,90 @@ describe("verifyReleasePlan (integration)", () => {
       const fork = runVerify(fx, [], { ...releaseEnv, PR_HEAD_REPO: "someone/kit-fixture" });
       expect(fork.status).toBe(1);
     } finally {
+      fx.cleanup();
+    }
+  });
+
+  it("detects a real parallel-squash base (main is an old feature snapshot, tree equal ignoring review-state, not an ancestor) and blocks unversioned source changes", () => {
+    const fx = createFixture();
+    const previous = process.cwd();
+    try {
+      fx.git("checkout", "-b", "feature");
+      fx.write("README.md", "# alpha snapshot A\n");
+      fx.commit("docs: alpha snapshot A");
+      const snapshotA = fx.head();
+
+      // main 侧做与某个 feature 祖先树相同（忽略 review-state）但历史分叉的 squash 快照提交
+      fx.git("checkout", "main");
+      fx.git("checkout", snapshotA, "--", ".");
+      fx.commit("chore: squash snapshot of A on main");
+
+      fx.git("checkout", "feature");
+      fx.write("packages/utils/src/index.ts", "export const utilsValue = \"unversioned after snapshot\";\n");
+      fx.commit("feat(kit-utils): source change without changeset after parallel snapshot");
+
+      process.chdir(fx.dir);
+      expect(findParallelSquashBase()).toBe("main");
+
+      const result = runVerify(fx);
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain("packages/utils");
+      expect(result.stderr).toContain("未在区间内找到有效的 version bump 提交");
+
+      // 若 main 不是旧快照（main 改动了同一路径形成独立内容），则不得回退到 main 树
+      fx.git("checkout", "main");
+      fx.write("README.md", "# main diverged with own content\n");
+      fx.commit("docs: main own change");
+      fx.git("checkout", "feature");
+      process.chdir(fx.dir);
+      expect(findParallelSquashBase()).toBeNull();
+    } finally {
+      process.chdir(previous);
+      fx.cleanup();
+    }
+  });
+
+  it("accepts a real version bump under the parallel-squash base and blocks late source changes", () => {
+    const fx = createFixture();
+    const previous = process.cwd();
+    try {
+      fx.git("checkout", "-b", "feature");
+      fx.write("README.md", "# alpha snapshot A\n");
+      fx.commit("docs: alpha snapshot A");
+      const snapshotA = fx.head();
+
+      fx.git("checkout", "main");
+      fx.git("checkout", snapshotA, "--", ".");
+      fx.commit("chore: squash snapshot of A on main");
+
+      fx.git("checkout", "feature");
+      fx.write("packages/utils/src/index.ts", "export const utilsValue = \"versioned source change\";\n");
+      addValidChangeset(fx, "feat");
+      fx.commit("feat(kit-utils): source change with changeset");
+
+      const utilsPkg = fx.readJson<{ name: string; version: string }>("packages/utils/package.json");
+      utilsPkg.version = "1.3.1-alpha.0";
+      fx.write("packages/utils/package.json", `${JSON.stringify(utilsPkg, null, 2)}\n`);
+      fx.write("packages/utils/CHANGELOG.md", "# @pawover/kit-utils\n\n## 1.3.1-alpha.0\n\n- fixture change\n");
+      fx.remove(".changeset/feat.md");
+      fx.write(".changeset/pre/feat.md", "---\n\"@pawover/kit-utils\": patch\n---\n\nfixture change\n");
+      fx.commit("chore: version packages (alpha)");
+
+      process.chdir(fx.dir);
+      expect(findParallelSquashBase()).toBe("main");
+
+      const legal = runVerify(fx);
+      expect(legal.status).toBe(0);
+      expect(legal.stdout).toContain("changeset 已被 version bump 提交消费");
+
+      fx.write("packages/utils/src/index.ts", "export const utilsValue = \"late unversioned source change\";\n");
+      fx.commit("feat(kit-utils): late source change without changeset");
+      const late = runVerify(fx);
+      expect(late.status).toBe(1);
+      expect(late.stderr).toContain("packages/utils");
+      expect(late.stderr).toContain("之后仍有未配 changeset 的源码改动");
+    } finally {
+      process.chdir(previous);
       fx.cleanup();
     }
   });

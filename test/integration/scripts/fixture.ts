@@ -300,32 +300,6 @@ export function recordReview (fx: Fixture, options: { base?: string; reason?: st
   return Object.keys(after).filter((id) => JSON.stringify(before[id]) !== JSON.stringify(after[id])).length;
 }
 
-/** 走真实 intent CLI 记录（用于夹具与 CLI 行为校验）。 */
-export function recordReviewViaCli (fx: Fixture, options: { base?: string; reason?: string } = {}): number {
-  const baseArgs = options.base
-    ? ["--base", options.base]
-    : [];
-  const reportResult = runIntent(fx, ["maintainer", "review", "--json", ...baseArgs]);
-  if (reportResult.status !== 0) {
-    throw new Error(`intent review --json failed: ${reportResult.stderr || reportResult.stdout}`);
-  }
-  const report = JSON.parse(reportResult.stdout) as { items: unknown[] };
-  if (report.items.length === 0) {
-    return 0;
-  }
-  const recordResult = runIntent(fx, [
-    "maintainer",
-    "review",
-    ...baseArgs,
-    "--unchanged",
-    options.reason ?? "fixture review record",
-  ]);
-  if (recordResult.status !== 0) {
-    throw new Error(`intent review --unchanged failed: ${recordResult.stderr || recordResult.stdout}`);
-  }
-
-  return report.items.length;
-}
 
 export function pendingCount (fx: Fixture, options: { base?: string } = {}): number {
   const result = runIntent(fx, [
@@ -384,6 +358,11 @@ export interface TransportCall {
   variables?: Record<string, unknown>;
 }
 
+export interface MockGraphqlResult {
+  errors?: { message: string }[];
+  data?: unknown;
+}
+
 export interface MockTransport extends GithubTransport {
   calls: TransportCall[];
   openPrs: {
@@ -397,10 +376,15 @@ export interface MockTransport extends GithubTransport {
     node_id?: string;
     auto_merge?: { merge_method: string } | null;
   }[];
-  /** 当前 open PR 的 body（refresh 场景从 PR body 读取 Tested-Source-SHA）。 */
-  prBodyOverride?: string;
   autoMergeErrors?: string[];
-  omitNodeId?: boolean;
+  /** 模拟 DELETE 远端分支返回指定 HTTP 状态（如 404 表示分支不存在；500 表示删除失败）。 */
+  deleteBranchStatus?: number;
+  /** 测试注入 GraphQL 行为（如模拟 already enabled 竞态同时改写 REST 状态）；返回 undefined 走默认成功路径。 */
+  onGraphqlCall?: (
+    transport: MockTransport,
+    query: string,
+    variables: Record<string, unknown>,
+  ) => MockGraphqlResult | undefined;
   updatedBodies: string[];
   createdPrs: number;
   closedPrs: number[];
@@ -410,8 +394,14 @@ export interface MockTransport extends GithubTransport {
 /**
  * 内存 Mock GitHub transport（不访问网络）：支持 pulls 列表查询（按 head/base 过滤）、
  * 创建/更新 PR、关闭 PR、删除分支、auto-merge 详情与 enablePullRequestAutoMerge 变更。
+ * 注意：REST `auto_merge.merge_method` 使用真实 API 的小写枚举 `merge | squash | rebase`；
+ * GraphQL 成功响应的 `mergeMethod` 为大写枚举 `MERGE`。
  */
-export function createMockTransport (options: { openPr?: Partial<MockTransport["openPrs"][number]> } = {}): MockTransport {
+export function createMockTransport (options: {
+  openPr?: Partial<MockTransport["openPrs"][number]>;
+  onGraphqlCall?: MockTransport["onGraphqlCall"];
+  deleteBranchStatus?: number;
+} = {}): MockTransport {
   const state: MockTransport = {
     calls: [],
     openPrs: [],
@@ -419,6 +409,12 @@ export function createMockTransport (options: { openPr?: Partial<MockTransport["
     createdPrs: 0,
     closedPrs: [],
     deletedBranches: [],
+    ...(options.onGraphqlCall
+      ? { onGraphqlCall: options.onGraphqlCall }
+      : {}),
+    ...(options.deleteBranchStatus !== undefined
+      ? { deleteBranchStatus: options.deleteBranchStatus }
+      : {}),
     async request<T> (method: string, url: string, body?: unknown): Promise<T> {
       state.calls.push({ kind: "request", method, url, body });
       const urlObj = new URL(`https://api.github.com${url}`);
@@ -447,9 +443,7 @@ export function createMockTransport (options: { openPr?: Partial<MockTransport["
           },
           headBranch: input.head,
           base: input.base,
-          ...(state.omitNodeId
-            ? {}
-            : { node_id: `PR_node_${100 + state.createdPrs}` }),
+          node_id: `PR_node_${100 + state.createdPrs}`,
           auto_merge: null as { merge_method: string } | null,
         };
         state.openPrs.push(pr);
@@ -488,7 +482,11 @@ export function createMockTransport (options: { openPr?: Partial<MockTransport["
       }
       const deleteMatch = /\/git\/refs\/heads\/(.+)$/.exec(pathname);
       if (deleteMatch && method === "DELETE") {
-        state.deletedBranches.push(decodeURIComponent(deleteMatch[1] ?? ""));
+        const branch = decodeURIComponent(deleteMatch[1] ?? "");
+        if (state.deleteBranchStatus !== undefined && state.deleteBranchStatus !== 204) {
+          throw new Error(`GitHub API DELETE ${url} -> ${state.deleteBranchStatus}: simulated delete failure`);
+        }
+        state.deletedBranches.push(branch);
 
         return null as T;
       }
@@ -496,6 +494,10 @@ export function createMockTransport (options: { openPr?: Partial<MockTransport["
     },
     async graphql<T> (query: string, variables: Record<string, unknown>): Promise<T> {
       state.calls.push({ kind: "graphql", query, variables });
+      const custom = state.onGraphqlCall?.(state, query, variables);
+      if (custom !== undefined) {
+        return custom as T;
+      }
       if (state.autoMergeErrors && state.autoMergeErrors.length > 0) {
         return {
           errors: state.autoMergeErrors.map((message) => ({ message })),
@@ -509,7 +511,8 @@ export function createMockTransport (options: { openPr?: Partial<MockTransport["
           ],
         } as T;
       }
-      pr.auto_merge = { merge_method: "MERGE" };
+      // REST auto_merge.merge_method 为小写 `merge`（真实 GitHub API 枚举）
+      pr.auto_merge = { merge_method: "merge" };
 
       return {
         data: {
@@ -542,9 +545,4 @@ export function createMockTransport (options: { openPr?: Partial<MockTransport["
   }
 
   return state;
-}
-
-/** 判断 fixture 临时目录是否仍然存在（调试用）。 */
-export function dirExists (dir: string): boolean {
-  return existsSync(dir);
 }

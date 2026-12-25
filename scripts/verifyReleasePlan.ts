@@ -214,6 +214,35 @@ export interface CommitChange {
 export interface RangeCommit {
   sha: string;
   changes: CommitChange[];
+  /** 该提交相对第一父提交，是否至少有一个 `PACKAGE_FILES` 的 `version` 值发生变化（version bump 必要条件）。 */
+  packageVersionChanged?: boolean;
+}
+
+function hasPackageVersionChange (sha: string, changes: readonly CommitChange[]): boolean {
+  const packageChanges = changes.filter(
+    (change) => PACKAGE_FILES.includes(change.file) && !change.status.startsWith("D"),
+  );
+  if (packageChanges.length === 0) {
+    return false;
+  }
+  for (const change of packageChanges) {
+    try {
+      const before = JSON.parse(gitText(["show", `${sha}^:${change.file}`])) as { version?: unknown };
+      const after = JSON.parse(gitText(["show", `${sha}:${change.file}`])) as { version?: unknown };
+      if (
+        typeof before.version === "string"
+        && typeof after.version === "string"
+        && before.version !== after.version
+      ) {
+        return true;
+      }
+    } catch {
+      // 无父提交（root commit）或文件在父提交不存在：无法确认版本号变化，视为不满足
+      continue;
+    }
+  }
+
+  return false;
 }
 
 /** 列出 base..HEAD 的提交（按时间正序）及每个提交的变更（合并提交取第一父差异）。 */
@@ -244,7 +273,11 @@ export function collectRangeCommits (base: string): RangeCommit[] {
       };
     }).filter((change) => change.file.length > 0);
 
-    return { sha, changes };
+    return {
+      sha,
+      changes,
+      packageVersionChanged: hasPackageVersionChange(sha, changes),
+    };
   });
 }
 
@@ -257,8 +290,9 @@ export interface ConsumedChangesetsVerdict {
 
 /**
  * 判定「子包源码变更是否被 version bump 提交消费」：
- *  - version bump 提交 = 删除根 `.changeset/<id>.md`（非 README）且所有变更均为发版元数据
- *    （`VERSION_FILES` / `.changeset/**` / `.intent/review-state.json`）；
+ *  - version bump 提交 = 删除根 `.changeset/<id>.md`（非 README）、所有变更均为发版元数据
+ *    （`VERSION_FILES` / `.changeset/**` / `.intent/review-state.json`），且至少一个
+ *    `PACKAGE_FILES` 的 `version` 相对其父实际变化（防止只删 changeset / 改 README 的假提交）；
  *  - `.changeset/pre/**` 的任何增删改与 `.changeset/README.md` 删除都不算消费证据；
  *  - 只有出现在最后一次 version bump 提交之前/之中的源码变更视为已覆盖；之后仍有源码
  *    变更的子包目录列入 uncoveredDirs（拦截）。
@@ -277,7 +311,7 @@ export function analyzeConsumedChangesets (
       (change) => change.status.startsWith("D") && isRootChangesetFile(change.file),
     );
     const onlyVersionFiles = commit.changes.every((change) => isVersionCommitFile(change.file));
-    if (deletesRootChangeset && onlyVersionFiles) {
+    if (deletesRootChangeset && onlyVersionFiles && commit.packageVersionChanged === true) {
       lastVersionIndex = index;
       versionCommitShas.push(commit.sha);
     }

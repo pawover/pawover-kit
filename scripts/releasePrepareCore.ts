@@ -19,7 +19,7 @@
  */
 
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { RELEASE_METADATA_PATHS, readReviewReport, recordReviewOutcomes } from "./intentReview.ts";
 import {
@@ -436,69 +436,116 @@ const ENABLE_AUTO_MERGE_MUTATION = `mutation EnableAutoMerge($pullRequestId: ID!
   }
 }`;
 
-export interface AutoMergeState {
-  enabled: boolean;
-  mergeMethod: string | null;
+// REST `auto_merge.merge_method`（Pull Request schema）为小写枚举 `merge | squash | rebase`；
+// GraphQL 返回枚举为大写 `MERGE`。统一归一为小写再比较。
+function normalizeMergeMethod (value: string | null | undefined): string | null {
+  if (typeof value !== "string" || value.length === 0) {
+    return null;
+  }
+
+  return value.toLowerCase();
 }
 
-/** 读取 PR 的 auto-merge 状态（REST 返回 auto_merge 字段）。 */
-export async function readAutoMergeState (transport: GithubTransport, number: number): Promise<AutoMergeState> {
-  const repo = repoOf();
-  const detail = await transport.request<PullRequestDetail>("GET", `/repos/${repo}/pulls/${number}`);
-  detail.node_id = detail.node_id ?? "";
+function isAlreadyEnabledAutoMergeMessage (message: string): boolean {
+  return /already[^\n]*(auto-merge|enabled)/i.test(message);
+}
 
-  return {
-    enabled: detail.auto_merge !== null && detail.auto_merge !== undefined,
-    mergeMethod: detail.auto_merge?.merge_method ?? null,
+async function fetchPullRequestDetail (transport: GithubTransport, number: number): Promise<PullRequestDetail> {
+  const repo = repoOf();
+
+  return transport.request<PullRequestDetail>("GET", `/repos/${repo}/pulls/${number}`);
+}
+
+function assertMergeMethodIsMerge (detail: PullRequestDetail, number: number): "already-enabled" {
+  if (detail.auto_merge === null || detail.auto_merge === undefined) {
+    throw new Error(`PR #${number} 的 auto-merge 状态无法确认（REST 未返回 auto_merge）；请重试或人工检查`);
+  }
+  const method = normalizeMergeMethod(detail.auto_merge.merge_method);
+  if (method === "merge") {
+    return "already-enabled";
+  }
+  throw new Error(
+    `PR #${number} 已以 ${method ?? "未知"} 方式开启 auto-merge，非 merge commit；`
+    + "请先关闭该 auto-merge 后重试（不允许 squash/rebase 合并正式版）",
+  );
+}
+
+async function verifyAlreadyEnabledAutoMerge (
+  transport: GithubTransport,
+  number: number,
+  sourceMessage: string,
+): Promise<"already-enabled"> {
+  const detail = await fetchPullRequestDetail(transport, number);
+  if (detail.auto_merge === null || detail.auto_merge === undefined) {
+    throw new Error(
+      `PR #${number} 开启 auto-merge 返回已开启（${sourceMessage}），`
+      + "但重新读取 PR 未发现 auto_merge；无法确认 mergeMethod 为 merge，请重试或人工检查",
+    );
+  }
+
+  return assertMergeMethodIsMerge(detail, number);
+}
+
+interface EnableAutoMergeResponse {
+  errors?: { message?: string }[];
+  data?: {
+    enablePullRequestAutoMerge?: {
+      pullRequest?: {
+        autoMergeRequest?: { mergeMethod?: string } | null;
+      };
+    };
   };
 }
 
 /**
  * 确保正式版 PR 已开启 auto-merge（mergeMethod = MERGE）。幂等：
- *  - 已以 MERGE 开启 → 直接返回 already-enabled；
- *  - 已以其他方式开启 → fail-closed（避免误用 squash/rebase）；
- *  - 未开启 → GraphQL `enablePullRequestAutoMerge`；失败/GraphQL errors 一律抛出（不静默成功）。
+ *  - 已以 merge 开启（REST 小写 / GraphQL 大写均归一）→ 直接返回 already-enabled；
+ *  - 已以其他方式（squash/rebase）开启 → fail-closed（避免误用 squash/rebase）；
+ *  - 未开启 → GraphQL `enablePullRequestAutoMerge(input:{pullRequestId, mergeMethod: MERGE})`；
+ *    失败 / GraphQL errors 一律抛出（不静默成功）；命中「already enabled」类错误时重新 GET
+ *    复核实际 mergeMethod 后再返回或抛错（避免竞态放过 squash/rebase）。
  */
 export async function ensureAutoMerge (
   transport: GithubTransport,
   number: number,
 ): Promise<"enabled" | "already-enabled"> {
-  const repo = repoOf();
-  const detail = await transport.request<PullRequestDetail>("GET", `/repos/${repo}/pulls/${number}`);
+  const detail = await fetchPullRequestDetail(transport, number);
   if (typeof detail.node_id !== "string" || detail.node_id.length === 0) {
     throw new Error(`PR #${number} 缺少 node_id，无法开启 auto-merge`);
   }
   if (detail.auto_merge !== null && detail.auto_merge !== undefined) {
-    if (detail.auto_merge.merge_method === "MERGE") {
-      return "already-enabled";
-    }
-    throw new Error(
-      `PR #${number} 已以 ${detail.auto_merge.merge_method} 方式开启 auto-merge，非 merge commit；`
-      + "请先关闭该 auto-merge 后重试（不允许 squash/rebase 合并正式版）",
-    );
+    return assertMergeMethodIsMerge(detail, number);
   }
 
-  let response: { errors?: { message?: string }[] };
+  let response: EnableAutoMergeResponse;
   try {
-    response = await transport.graphql<{ errors?: { message?: string }[] }>(ENABLE_AUTO_MERGE_MUTATION, {
+    response = await transport.graphql<EnableAutoMergeResponse>(ENABLE_AUTO_MERGE_MUTATION, {
       pullRequestId: detail.node_id,
     });
   } catch (error) {
     const message = error instanceof Error
       ? error.message
       : String(error);
-    if (/already (enabled|in auto-merge)/i.test(message)) {
-      return "already-enabled";
+    if (isAlreadyEnabledAutoMergeMessage(message)) {
+      return verifyAlreadyEnabledAutoMerge(transport, number, message);
     }
     throw new Error(`PR #${number} 开启 auto-merge 失败：${message}`, { cause: error });
   }
   const errors = response.errors ?? [];
   if (errors.length > 0) {
     const message = errors.map((entry) => entry.message ?? "").join("; ");
-    if (/already (enabled|in auto-merge)/i.test(message)) {
-      return "already-enabled";
+    if (isAlreadyEnabledAutoMergeMessage(message)) {
+      return verifyAlreadyEnabledAutoMerge(transport, number, message);
     }
     throw new Error(`PR #${number} 开启 auto-merge 失败（GraphQL）：${message}`);
+  }
+  const returnedMethod = normalizeMergeMethod(
+    response.data?.enablePullRequestAutoMerge?.pullRequest?.autoMergeRequest?.mergeMethod,
+  );
+  if (returnedMethod !== "merge") {
+    throw new Error(
+      `PR #${number} 开启 auto-merge 失败：GraphQL 未确认 mergeMethod=merge（返回：${returnedMethod ?? "无"}）`,
+    );
   }
 
   return "enabled";
@@ -636,6 +683,72 @@ function resolveExistingBranch (): string | null {
   return result.status === 0
     ? result.stdout.trim()
     : null;
+}
+
+/** 根目录待消费 changeset（排除 `.changeset/pre/` 归档目录与说明文件）。 */
+export function listPendingChangesets (): string[] {
+  if (!existsSync(".changeset")) {
+    return [];
+  }
+
+  return readdirSync(".changeset").filter((file) => file.endsWith(".md") && file !== "README.md");
+}
+
+/** 本地发布/同步入口共用前置校验：当前在 feature 分支、工作区干净、无未完成合并。 */
+export function assertFeatureBranchReady (): void {
+  const branch = resolveExistingBranch();
+  if (branch !== "feature") {
+    throw new Error(`必须在 feature 分支运行（当前：${branch ?? "detached HEAD"}）`);
+  }
+  if (gitTrim(["status", "--porcelain"]) !== "") {
+    throw new Error(`工作区不干净，请先提交或暂存改动：\n${gitTrim(["status", "--porcelain"])}`);
+  }
+  if (gitSucceeds(["rev-parse", "--verify", "--quiet", "MERGE_HEAD"])) {
+    throw new Error("检测到未完成的合并，请先 git merge --continue 或 git merge --abort 后重跑");
+  }
+}
+
+/** 拒绝未消费 changeset（上下文文案由调用方给出）。 */
+export function assertNoPendingChangesets (contextMessage: string): void {
+  const pending = listPendingChangesets();
+  if (pending.length > 0) {
+    throw new Error(`存在未消费 changeset：${pending.join(", ")}。${contextMessage}`);
+  }
+}
+
+/**
+ * 校验本地 feature 与 `origin/feature` 的祖先关系：
+ *  - 本地领先（远端是本地祖先）→ 返回 `ahead: true`（调用方打印放行提示）；
+ *  - 本地落后 → 抛错要求先 `git pull --rebase origin feature`；
+ *  - 已分叉 → 抛错要求先同步；
+ *  - `origin/feature` 不存在或 ls-remote 失败 → fail-closed 抛错。
+ */
+export function assertFeatureInSyncWithOrigin (): { localHead: string; remoteHead: string; ahead: boolean } {
+  const localHead = gitTrim(["rev-parse", "HEAD"]);
+  const ls = runGit(["ls-remote", "--heads", "origin", "refs/heads/feature"]);
+  if (ls.status !== 0) {
+    throw new Error(`无法读取 origin/feature（git ls-remote 失败）：${ls.stderr.trim() || ls.stdout.trim() || ls.status}`);
+  }
+  const remoteHead = ls.stdout.trim().split(/\s+/)[0] ?? "";
+  if (remoteHead === "") {
+    throw new Error("origin/feature 不存在或不可读，无法确认本地 feature 与远端同步");
+  }
+  if (localHead === remoteHead) {
+    return { localHead, remoteHead, ahead: false };
+  }
+  if (gitSucceeds(["merge-base", "--is-ancestor", remoteHead, localHead])) {
+    return { localHead, remoteHead, ahead: true };
+  }
+  if (gitSucceeds(["merge-base", "--is-ancestor", localHead, remoteHead])) {
+    throw new Error(
+      `本地 feature（${localHead.slice(0, 7)}）落后于 origin/feature（${remoteHead.slice(0, 7)}），`
+      + "请先 git pull --rebase origin feature 后重跑",
+    );
+  }
+  throw new Error(
+    `本地 feature（${localHead.slice(0, 7)}）与 origin/feature（${remoteHead.slice(0, 7)}）已分叉，`
+    + "请先 git pull --rebase origin feature 后重跑",
+  );
 }
 
 function safeCleanup (originalBranch: string | null, originalSha: string, branch: string): void {
@@ -911,75 +1024,85 @@ export async function runStableReleasePrepare (options: StablePrepareOptions): P
   const featureState = parseReviewState(readCommitFile(sourceSha, REVIEW_STATE_PATH));
   assertCompatibleBaselines(featureState, mainState);
 
+  // N5：先按 source 稳定目标版本与 main 比较。所有包目标版本都不高于 main（无稳定版本可发布）
+  // 时，祖先/非祖先路径统一按「已过时/no-op」处理：不 merge、不提交、不推送；doPr 时关闭
+  // open 正式版 PR 并删除远端 release-main 分支（dry-run 仅日志）。
+  const desiredTargets: ReleaseTarget[] = PACKAGE_FILES.map((file) => {
+    const mainPkg = JSON.parse(readCommitFile(baseSha, file)) as { name: string; version: string };
+    const sourcePkg = JSON.parse(readCommitFile(sourceSha, file)) as { version: string };
+    const targetVersion = normalizeVersionBase(sourcePkg.version);
+    const cmp = compareVersionTriples(targetVersion, mainPkg.version);
+
+    return {
+      file,
+      name: mainPkg.name,
+      mainVersion: mainPkg.version,
+      targetVersion: cmp > 0
+        ? targetVersion
+        : mainPkg.version,
+      changed: cmp > 0,
+    };
+  });
+  if (!desiredTargets.some((target) => target.changed)) {
+    const detail = sourceIsAncestorOfBase
+      ? "source 已在 main 中且没有更高的稳定版目标版本（全部 <= main）"
+      : `source ${sourceSha.slice(0, 7)} 的所有稳定版目标版本均不高于 main 对应版本（全部 <= main），无稳定版本可发布`;
+    log(`ℹ 正式版 PR 已过时：${detail}`);
+    let staleClosed: StablePrepareResult["staleClosed"];
+    let staleBranchDeleted: boolean | undefined;
+    if (doPr && transport) {
+      const open = await findOpenPullRequest(transport, branch, "main");
+      if (open) {
+        await closePullRequest(transport, open.number);
+        log(`  ✔ 已关闭过时 PR #${open.number}：${open.html_url}`);
+        staleClosed = { number: open.number, html_url: open.html_url };
+      } else {
+        log("  ✔ 没有 open 的正式版 PR，无需关闭");
+      }
+      staleBranchDeleted = await deleteRemoteBranch(transport, branch);
+      log(staleBranchDeleted
+        ? `  ✔ 已删除远端分支 ${branch}`
+        : `  ✔ 远端分支 ${branch} 不存在（无需删除）`);
+    } else {
+      log("  （dry-run：不关闭 PR、不删除远端分支）");
+    }
+
+    return {
+      outcome: "stale",
+      branch,
+      baseSha,
+      sourceSha,
+      mergeBase,
+      versions: [],
+      targets: desiredTargets,
+      pushed: false,
+      ...(staleClosed
+        ? { staleClosed }
+        : {}),
+      ...(staleBranchDeleted !== undefined
+        ? { staleBranchDeleted }
+        : {}),
+      reviewStateSummary: { totalItems: 0, prunedOrphans: [] },
+    };
+  }
+
   try {
     gitOrThrow(["switch", "-C", branch, baseSha]);
     let targets: ReleaseTarget[];
 
     if (sourceIsAncestorOfBase) {
       log(`③ ${branch} 起点即 ${baseRef}(${baseSha.slice(0, 7)})，已包含 source ${sourceSha.slice(0, 7)}；仅对齐稳定版版本与账本`);
-      targets = PACKAGE_FILES.map((file) => {
-        const mainVersion = JSON.parse(readCommitFile(baseSha, file)).version as string;
-        const sourceVersion = JSON.parse(readCommitFile(sourceSha, file)).version as string;
-        const targetVersion = normalizeVersionBase(sourceVersion);
-        const cmp = compareVersionTriples(targetVersion, mainVersion);
-        const changed = cmp > 0;
-        if (cmp < 0) {
-          log(`  ℹ ${file}: source 目标版本 ${targetVersion} 不高于 main ${mainVersion}，保持 main 值`);
-        } else if (changed) {
-          writeFileSync(file, setPackageVersion(readFileSync(file, "utf8"), targetVersion));
-          log(`  ✔ ${file}: ${mainVersion} -> ${targetVersion}`);
-        }
+      targets = desiredTargets.map((target) => {
+        if (!target.changed) {
+          log(`  ℹ ${target.file}: source 目标版本不高于 main ${target.mainVersion}，保持 main 值 ${target.mainVersion}`);
 
-        return {
-          file,
-          name: JSON.parse(readCommitFile(baseSha, file)).name as string,
-          mainVersion,
-          targetVersion: changed
-            ? targetVersion
-            : mainVersion,
-          changed,
-        };
+          return target;
+        }
+        writeFileSync(target.file, setPackageVersion(readFileSync(target.file, "utf8"), target.targetVersion));
+        log(`  ✔ ${target.file}: ${target.mainVersion} -> ${target.targetVersion}`);
+
+        return target;
       });
-
-      if (!targets.some((target) => target.changed)) {
-        log("ℹ 正式版 PR 已过时：source 已在 main 中且没有更高的稳定版目标版本（全部 <= main）");
-        let staleClosed: StablePrepareResult["staleClosed"];
-        let staleBranchDeleted: boolean | undefined;
-        if (doPr && transport) {
-          const open = await findOpenPullRequest(transport, branch, "main");
-          if (open) {
-            await closePullRequest(transport, open.number);
-            log(`  ✔ 已关闭过时 PR #${open.number}：${open.html_url}`);
-            staleClosed = { number: open.number, html_url: open.html_url };
-          } else {
-            log("  ✔ 没有 open 的正式版 PR，无需关闭");
-          }
-          staleBranchDeleted = await deleteRemoteBranch(transport, branch);
-          log(staleBranchDeleted
-            ? `  ✔ 已删除远端分支 ${branch}`
-            : `  ✔ 远端分支 ${branch} 不存在（无需删除）`);
-        } else {
-          log("  （dry-run：不关闭 PR、不删除远端分支）");
-        }
-
-        return {
-          outcome: "stale",
-          branch,
-          baseSha,
-          sourceSha,
-          mergeBase,
-          versions: [],
-          targets,
-          pushed: false,
-          ...(staleClosed
-            ? { staleClosed }
-            : {}),
-          ...(staleBranchDeleted !== undefined
-            ? { staleBranchDeleted }
-            : {}),
-          reviewStateSummary: { totalItems: 0, prunedOrphans: [] },
-        };
-      }
     } else {
       log(`③ 准备 ${branch} = ${baseRef}(${baseSha.slice(0, 7)}) + merge ${sourceSha.slice(0, 7)}`);
       const merge = runGit(["merge", "--no-commit", "--no-ff", sourceSha]);
@@ -1018,6 +1141,9 @@ export async function runStableReleasePrepare (options: StablePrepareOptions): P
           changed: compareVersionTriples(result.version, mainVersion) > 0,
         };
       });
+      if (!targets.some((target) => target.changed)) {
+        throw new Error(`无稳定版本可发布：source ${sourceSha.slice(0, 7)} 的稳定目标版本均不高于 main（不应到达此处）`);
+      }
     }
 
     removePreArchive(log);
@@ -1147,15 +1273,22 @@ export async function runMainSyncPrepare (options: MainSyncPrepareOptions = {}):
     ? createGithubTransport()
     : undefined);
 
-  if (gitTrim(["status", "--porcelain"]) !== "") {
-    throw new Error(`工作区不干净，请先提交或暂存改动：\n${gitTrim(["status", "--porcelain"])}`);
-  }
+  assertFeatureBranchReady();
   const originalBranch = resolveExistingBranch();
   const originalSha = gitTrim(["rev-parse", "HEAD"]);
 
   if (options.fetch !== false) {
     gitOrThrow(["fetch", "--no-tags", "origin"]);
   }
+  const sync = assertFeatureInSyncWithOrigin();
+  if (sync.ahead) {
+    log(
+      `⚠ 本地 feature（${sync.localHead.slice(0, 7)}）领先 origin/feature（${sync.remoteHead.slice(0, 7)}），`
+      + "放行（领先提交将进入 sync-main）",
+    );
+  }
+  assertNoPendingChangesets("同步前必须消费（走 version 通道）或删除，否则会污染 main 的 changeset 判定与 D5 校验");
+
   const baseSha = gitTrim(["rev-parse", "--verify", `${baseRef}^{commit}`]);
   const sourceSha = gitTrim(["rev-parse", "--verify", `${options.sourceSha ?? "HEAD"}^{commit}`]);
   const sourceIsAncestorOfBase = runGit(["merge-base", "--is-ancestor", sourceSha, baseSha]).status === 0;

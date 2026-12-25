@@ -13,10 +13,15 @@
  *   pnpm release:merge --apply --skip-npm-check         # 不允许：--skip-npm-check 与 --apply 互斥
  */
 
-import { existsSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { gitTrim, runGit, runStableReleasePrepare } from "./releasePrepareCore.ts";
+import {
+  assertFeatureBranchReady,
+  assertFeatureInSyncWithOrigin,
+  assertNoPendingChangesets,
+  gitOrThrow,
+  runStableReleasePrepare
+} from "./releasePrepareCore.ts";
 
 export const RELEASE_MERGE_USAGE = `用法:
   pnpm release:merge [--apply] [--skip-npm-check]
@@ -27,22 +32,6 @@ export const RELEASE_MERGE_USAGE = `用法:
   --skip-npm-check   跳过 npm view 撞车检查（仅限 dry-run 离线调试）
   正常发布流程不需要手动运行本命令：alpha 发布成功后 CI 自动准备/刷新正式版 PR。`;
 
-function isAncestor (ancestor: string, descendant: string): boolean {
-  return runGit(["merge-base", "--is-ancestor", ancestor, descendant]).status === 0;
-}
-
-function hasMergeInProgress (): boolean {
-  return runGit(["rev-parse", "--verify", "--quiet", "MERGE_HEAD"]).status === 0;
-}
-
-function hasPendingChangesets (): string[] {
-  if (!existsSync(".changeset")) {
-    return [];
-  }
-
-  return readdirSync(".changeset").filter((file) => file.endsWith(".md") && file !== "README.md");
-}
-
 export async function runReleaseMergeCli (argv: string[]): Promise<void> {
   if (argv.includes("--help") || argv.includes("-h")) {
     console.log(RELEASE_MERGE_USAGE);
@@ -50,6 +39,9 @@ export async function runReleaseMergeCli (argv: string[]): Promise<void> {
     return;
   }
   const apply = argv.includes("--apply");
+  if (argv.includes("--dry-run") && apply) {
+    throw new Error(`--apply 与 --dry-run 不能同时使用（dry-run 不推送/不开 PR，请二选一）\n\n${RELEASE_MERGE_USAGE}`);
+  }
   const dryRun = !apply;
   const skipNpmCheck = argv.includes("--skip-npm-check");
   const unknown = argv.filter((arg) => !["--apply", "--dry-run", "--skip-npm-check"].includes(arg));
@@ -57,35 +49,23 @@ export async function runReleaseMergeCli (argv: string[]): Promise<void> {
     throw new Error(`未知参数：${unknown.join(" ")}\n\n${RELEASE_MERGE_USAGE}`);
   }
 
-  if (gitTrim(["rev-parse", "--abbrev-ref", "HEAD"]) !== "feature") {
-    throw new Error(`必须在 feature 分支运行（当前：${gitTrim(["rev-parse", "--abbrev-ref", "HEAD"])}）`);
+  assertFeatureBranchReady();
+  try {
+    gitOrThrow(["fetch", "--no-tags", "origin"]);
+  } catch (error) {
+    const message = error instanceof Error
+      ? error.message
+      : String(error);
+    throw new Error(`git fetch origin 失败，无法确认远端 feature 状态；请检查网络/权限后重试：${message}`, { cause: error });
   }
-  if (gitTrim(["status", "--porcelain"]) !== "") {
-    throw new Error(`工作区不干净，请先提交或暂存改动：\n${gitTrim(["status", "--porcelain"])}`);
+  const sync = assertFeatureInSyncWithOrigin();
+  if (sync.ahead) {
+    console.warn(
+      `⚠ 本地 feature（${sync.localHead.slice(0, 7)}）领先 origin/feature（${sync.remoteHead.slice(0, 7)}），`
+      + "放行（领先提交将进入正式版准备）",
+    );
   }
-  if (hasMergeInProgress()) {
-    throw new Error("检测到未完成的合并，请先 git merge --continue 或 git merge --abort 后重跑");
-  }
-
-  if (runGit(["fetch", "--no-tags", "origin"]).status !== 0) {
-    throw new Error("git fetch origin 失败，无法确认远端 feature 状态；请检查网络/权限后重试");
-  }
-  const localHead = gitTrim(["rev-parse", "HEAD"]);
-  const remoteHead = gitTrim(["ls-remote", "--heads", "origin", "refs/heads/feature"]).split(/\s+/)[0] ?? "";
-  if (localHead !== remoteHead) {
-    if (isAncestor(remoteHead, localHead)) {
-      console.warn(`⚠ 本地 feature（${localHead.slice(0, 7)}）领先 origin/feature（${remoteHead.slice(0, 7)}），放行（领先提交将进入正式版准备）`);
-    } else if (isAncestor(localHead, remoteHead)) {
-      throw new Error(`本地 feature（${localHead.slice(0, 7)}）落后于 origin/feature（${remoteHead.slice(0, 7)}），请先 git pull --rebase origin feature 后重跑`);
-    } else {
-      throw new Error(`本地 feature（${localHead.slice(0, 7)}）与 origin/feature（${remoteHead.slice(0, 7)}）已分叉，请先同步后再运行`);
-    }
-  }
-
-  const pending = hasPendingChangesets();
-  if (pending.length > 0) {
-    throw new Error(`存在未消费 changeset：${pending.join(", ")}。正式版准备前必须消费（走 feature alpha 版本流程）或删除`);
-  }
+  assertNoPendingChangesets("正式版准备前必须消费（走 feature alpha 版本流程）或删除");
 
   const result = await runStableReleasePrepare({
     sourceSha: "HEAD",
@@ -99,7 +79,7 @@ export async function runReleaseMergeCli (argv: string[]): Promise<void> {
   });
 
   if (result.outcome === "stale") {
-    console.log("✔ 正式版 PR 已过时（source 已在 main 且无更高稳定版版本）。");
+    console.log("✔ 正式版准备：无更高稳定版目标版本（PR 已过时 / 无需发布）。");
 
     return;
   }
