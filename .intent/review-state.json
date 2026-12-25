@@ -7454,15 +7454,15 @@
       ]
     },
     "source:scripts/releasePrepareCore.ts": {
-      "fingerprint": "e3075263e10f101dfc577f00815320cce4b9ae6f10f6de965253a08ac576a345",
+      "fingerprint": "269eaad89a70399d46fd3633aa9fd93fdd5c1859c39d1eaf01490198b3a4be82",
       "snapshot": {
-        "scripts/releasePrepareCore.ts": "9d47d660dd62628bef32678e4f75e60682d26d2b09aa40e1f45799554b39c845"
+        "scripts/releasePrepareCore.ts": "9211d5942a2c995e54f0f4ef0718da5ca6ccfb452c5a0b339ac5872c04513ce9"
       },
-      "head": "8f0863d478208e7774a1017dc7d73a8e0aa3a35b",
+      "head": "00b73e47ad61db69c72e0cb7b5d00ebc488ab5d6",
       "outcome": "no-change",
-      "reason": "CI 发布重构：仅工作流、发布脚本、测试与文档调整，不改变公开 API、运行时组件行为或 skill 指引（package.json 仅 scripts 命令变更）",
+      "reason": "CI 发布重构：并行 squash 过渡态冲突处理修正，不改变公开 API、组件行为或 skill 指引",
       "evidence": [
-        "Changed: scripts/releasePrepareCore.ts at 8f0863d478208e7774a1017dc7d73a8e0aa3a35b"
+        "Changed: scripts/releasePrepareCore.ts at 00b73e47ad61db69c72e0cb7b5d00ebc488ab5d6"
       ]
     },
     "source:scripts/releaseReviewState.ts": {
@@ -7490,15 +7490,15 @@
       ]
     },
     "source:test/unit/utils/scripts/releasePrepareCore.test.ts": {
-      "fingerprint": "c815b4d7910f7eb7034e7bc2d5e3393ad6279839e2478362a3a28f1cd32ae796",
+      "fingerprint": "132afee502ea4ce0bb0add381a4366e38557146d42dcfb83dc08f42bb1295497",
       "snapshot": {
-        "test/unit/utils/scripts/releasePrepareCore.test.ts": "18bffe3e4bdbe8c31f1b21f7b1c102c2c3eee68f4fcf8685e1d0885b5e2a4fb0"
+        "test/unit/utils/scripts/releasePrepareCore.test.ts": "d0af0cb5472be4fcf61d743bce35b91e95e4ef0ad6622b4b00d4a6070d4d72ab"
       },
-      "head": "8f0863d478208e7774a1017dc7d73a8e0aa3a35b",
+      "head": "00b73e47ad61db69c72e0cb7b5d00ebc488ab5d6",
       "outcome": "no-change",
-      "reason": "CI 发布重构：仅工作流、发布脚本、测试与文档调整，不改变公开 API、运行时组件行为或 skill 指引（package.json 仅 scripts 命令变更）",
+      "reason": "CI 发布重构：并行 squash 过渡态冲突处理修正，不改变公开 API、组件行为或 skill 指引",
       "evidence": [
-        "Changed: test/unit/utils/scripts/releasePrepareCore.test.ts at 8f0863d478208e7774a1017dc7d73a8e0aa3a35b"
+        "Changed: test/unit/utils/scripts/releasePrepareCore.test.ts at 00b73e47ad61db69c72e0cb7b5d00ebc488ab5d6"
       ]
     },
     "source:test/unit/utils/scripts/releaseReviewState.test.ts": {
