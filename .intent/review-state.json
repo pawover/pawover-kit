@@ -2080,15 +2080,15 @@
       ]
     },
     "source:scripts/verifyReleasePlan.ts": {
-      "fingerprint": "3d68c4b9122a96d22ceaab44a3b7828a4146cae340d1686c30c6397a46df33f0",
+      "fingerprint": "6c47ec0cac2071e6956c37a67aac83572444ddb4e5974387c2b105809b1d2fe6",
       "snapshot": {
-        "scripts/verifyReleasePlan.ts": "83033aea8bdce8a7cb85b363f3cd7dd9beb38299bb4e7e83fe10b64029e867cf"
+        "scripts/verifyReleasePlan.ts": "279e5f52cfed00b4532a501cf3aaa6532e7685e02c12733923c805d0589efb29"
       },
-      "head": "8f0863d478208e7774a1017dc7d73a8e0aa3a35b",
+      "head": "9d64408fb9214a51accc9b4616f97f22154172c2",
       "outcome": "no-change",
-      "reason": "CI 发布重构：仅工作流、发布脚本、测试与文档调整，不改变公开 API、运行时组件行为或 skill 指引（package.json 仅 scripts 命令变更）",
+      "reason": "CI 发布重构：verifyReleasePlan 首次 merge commit 过渡期差异基准兼容，不改变公开 API 或 skill 指引",
       "evidence": [
-        "Changed: scripts/verifyReleasePlan.ts at 8f0863d478208e7774a1017dc7d73a8e0aa3a35b"
+        "Changed: scripts/verifyReleasePlan.ts at 9d64408fb9214a51accc9b4616f97f22154172c2"
       ]
     },
     "source:scripts/wait-ci-green.sh": {
