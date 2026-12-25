@@ -94,6 +94,13 @@ env:
 - **auto-merge 幂等与竞态**：`ensureAutoMerge` 按 REST 小写枚举 `merge | squash | rebase` 与 GraphQL 大写 `MERGE` 归一比较；已开启 `merge` → `already-enabled` 不调用 GraphQL；已开启 `squash/rebase` → fail-closed；GraphQL 返回「already enabled/in auto-merge」类错误时重新 GET PR 复核实际 mergeMethod 为 `merge` 才返回成功，否则抛错；GraphQL 成功但未确认 `mergeMethod=merge` 同样抛错。
 - **排障**：`prepare-stable` 失败先看 job 日志中的冲突分类/校验信息；`refresh-stable-pr` 只在存在 open `release-main` PR 时工作，无 PR 输出「跳过刷新」属正常；`source` 已在 main 中或目标版本不高于 main 会按 stale 关闭过时 PR/删分支。`--refresh` 本地 dry-run 需要 `GH_TOKEN` 或可用 git credential（错误信息会明确提示）。App token 问题按第七节排查。
 
+## 六之三、旧 Release/tag 自动清理（`prune-releases`）
+
+- **触发**：`publish` 成功且 `select-mode.mode == publish` 时自动运行（feature alpha 与 main 正式版发布后都执行；`mode=none` / publish skipped 不跑），与 `prepare-stable` 互不依赖。
+- **凭据**：使用 `github.token`（job 级 `permissions: { contents: write }`，env `GH_TOKEN: ${{ github.token }}`），**不用** App token；checkout `persist-credentials: false`，不跑 `pnpm install` / `build`，直接 `node scripts/pruneReleases.ts --apply`（Node 24 type-strip 直接导入 `scripts/packages.ts`）。
+- **策略**：每个已知发布包各保留最新 1 个稳定版 + 最新 1 个预发布版（semver 最大者），其余 Release 与 git tag 一并删除；无法解析或非已知包名的项原样保留。删除只影响 GitHub Release/tag，不影响 npm 已发布版本。
+- **手动**：`pnpm prune:releases`（默认 dry-run）→ `pnpm prune:releases --apply`（本地 token 回退 `gh auth token`）。
+
 ## 七、故障排查速查
 
 | 现象 | 可能原因 | 处理 |

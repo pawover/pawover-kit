@@ -35,6 +35,7 @@ pnpm 单体仓库 (pnpm 12 / Node ≥24.22.2)。Turborepo 构建。7 个发布�
 | `pnpm check:changesets`                  | `node scripts/verifyReleasePlan.ts --frontmatter-only` — 拦截 frontmatter 引用根包 `@pawover/kit` 的 changeset（根包不在 workspace 包列表，会使 `changeset status` / `version` 直接抛错） |
 | `pnpm pre:enter-alpha` / `pnpm pre:exit` | 进出 alpha pre 模式（`pnpm changeset pre enter/exit alpha`）                                                                   |
 | `pnpm release:merge`                     | 本地正式版准备调试/应急入口（共享 `prepareReleasePr` 核心；**默认 dry-run** 只本地校验不推送/不开 PR，`--apply` 才推送并创建/更新 PR 且开启 auto-merge）；正常流程由 CI 的 `prepare-stable` 自动准备，唯一人工操作 = 审核并 **Approve** 正式版 PR（auto-merge 以 merge commit 合并） |
+| `pnpm prune:releases`                    | 清理旧 GitHub Release 与 git tag（每包保留最新稳定 + 最新预发布，其余 Release+tag 一并删除；默认 dry-run，`--apply` 才删除；`--repo owner/name` 可选；不影响 npm 已发布版本）。发布成功后 `prune-releases` job 自动 `--apply` |
 | `pnpm sync:main`                         | 非发布内容同步到 main：建 sync-main PR（版本保持 main 侧，不触发正式版发布；人工合并，不启用 auto-merge；`--dry-run` 只本地校验）；前置校验必须在 feature 分支、工作区干净、与 origin/feature 同步（领先放行/落后或分叉拒绝）、无未消费 changeset |
 
 `pnpm check:skills` 与 `pnpm test:ci` 的第二步是同一门禁（第一步为 `pnpm check:changesets` 校验 changeset frontmatter），本地通过即等价于 CI 该步通过。
