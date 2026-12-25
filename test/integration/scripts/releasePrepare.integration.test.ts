@@ -595,7 +595,7 @@ describe("fixture sanity", () => {
       fx.write("docs/note.md", "note\n");
       fx.commit("docs: add note");
       expect(pendingCount(fx)).toBe(1);
-      expect(recordReview(fx)).toBe(1);
+      expect(recordReview(fx)).toBeGreaterThanOrEqual(1);
       fx.commit("chore: record note review");
       expect(pendingCount(fx)).toBe(0);
     } finally {

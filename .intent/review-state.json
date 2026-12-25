@@ -7531,28 +7531,27 @@
       ]
     },
     "source:test/integration/scripts/fixture.ts": {
-      "fingerprint": "48c01d3a8b46c29da9d714d78d8ad3de6dab1661a380f6654901a153ec1c394f",
+      "fingerprint": "9cfe29e003aa4f640775e38dc6dc5474bcada28bc920f7418c7ab781ef382298",
       "snapshot": {
-        "test/integration/scripts/fixture.ts": "8822724a28de4feb0f011a62143e82bc4f6b27f2e510792d05949ba372c9310f"
+        "test/integration/scripts/fixture.ts": "546077f0ee9ac0371a320daaee73b53833586108d0d1bee3011068e7e43a1718"
       },
-      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "head": "93ef9cc077dfb176581713cb376a98a9f8556c56",
       "outcome": "no-change",
-      "reason": "CI 发布返工（审查/验证缺陷修复）：P0 仅检查变化包、B1 移除自动删除规范化并补记删除审查、B2 refresh 源已在 main 场景、B3 verifyReleasePlan 基准与消费收紧、auto-merge(merge commit) 接入、凭据不落盘、syncMain 复用共享核心；仅脚本/测试/工作流/文档调整，不改变公开 API 或 skill 指引",
+      "reason": "测试夹具优化：integration fixture 直接以纯函数写 review-state（等价 intent 记录格式）并补 CLI 校验；仅测试代码调整，不改变公开 API/skill 指引",
       "evidence": [
-        "Changed: test/integration/scripts/fixture.ts at b0eef3030b974297018f4e46c18af2068a9b5dec"
+        "Changed: test/integration/scripts/fixture.ts at 93ef9cc077dfb176581713cb376a98a9f8556c56"
       ]
     },
     "source:test/integration/scripts/releasePrepare.integration.test.ts": {
-      "fingerprint": "edcdf147e98763545bc27ef7492cec7b90d2cbbcccb4776fa403a403d93d61d5",
+      "fingerprint": "382d08133d655d66bbc05265cabb860e391b8b3437f9596ced3a9e05377db76e",
       "snapshot": {
-        "test/integration/scripts/releasePrepare.integration.test.ts": "3faba247691a9b427aceb3102394b35d07470aaeaf4d5347a1356429afc55ed5"
+        "test/integration/scripts/releasePrepare.integration.test.ts": "e69d005998ce32275beae8e2c652164a18eeb54d3c1e606fcf3b900d80ff6def"
       },
-      "head": "b0eef3030b974297018f4e46c18af2068a9b5dec",
+      "head": "93ef9cc077dfb176581713cb376a98a9f8556c56",
       "outcome": "no-change",
-      "reason": "CI 发布返工：工作流、发布脚本、测试与文档调整（P0/B1/B2/B3 修复、auto-merge(merge commit) 接入、review-state 校验收紧）；无公开 API 或 skill 指引变化。",
+      "reason": "测试夹具优化：integration fixture 直接以纯函数写 review-state（等价 intent 记录格式）并补 CLI 校验；仅测试代码调整，不改变公开 API/skill 指引",
       "evidence": [
-        "Changed: test/integration/scripts/releasePrepare.integration.test.ts",
-        "Review evidence: scripts/releasePrepareCore.ts / releaseReviewState.ts / verifyReleasePlan.ts / release.yml"
+        "Changed: test/integration/scripts/releasePrepare.integration.test.ts at 93ef9cc077dfb176581713cb376a98a9f8556c56"
       ]
     },
     "source:test/integration/scripts/verifyReleasePlan.integration.test.ts": {
