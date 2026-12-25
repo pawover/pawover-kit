@@ -7440,15 +7440,15 @@
       ]
     },
     "source:scripts/prepareReleasePr.ts": {
-      "fingerprint": "9540de16b4f46d5a94888ad945985e553e9df515011e599ca3beda780ab3dc58",
+      "fingerprint": "0e4c27d2c8249fe88a9bc404b58a4a50405952fbff62d423dae8ed4c85a98a12",
       "snapshot": {
-        "scripts/prepareReleasePr.ts": "9969be9d547d0ba62029c1ea1994b11fe5ef93ac05783ff60b01603e3b980973"
+        "scripts/prepareReleasePr.ts": "de8d402e634e66a126a13306758ddc5a4d4834620e43dc4adf34cb08911b896d"
       },
-      "head": "4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8",
+      "head": "5e39e20a6854e95d029862fdb91f81f1cd0f57a7",
       "outcome": "no-change",
-      "reason": "CI 重构第 3 轮返工：修复 N1（REST auto_merge 小写枚举归一/竞态复核）、N2（sync:main 恢复前置校验）、N3 测试盲点、N4（release:merge --apply/--dry-run 互斥）、N5（无稳定版本可发布按 stale/no-op）、N6、version bump 需 PACKAGE_FILES 版本实际变化、N7 刷新凭据提示与注释/文档同步；无公开 API 或 skill 指引变化",
+      "reason": "CI 重构第 3 轮收尾：prepareReleasePr stale 完成文案改为通用（含非祖先路径无更高稳定版），不改变行为与 skill 指引",
       "evidence": [
-        "Changed: scripts/prepareReleasePr.ts at 4bebf5692d3fd0314c3b1bbcbe4d6796baed62b8"
+        "Changed: scripts/prepareReleasePr.ts at 5e39e20a6854e95d029862fdb91f81f1cd0f57a7"
       ]
     },
     "source:scripts/releasePrepareCore.ts": {
