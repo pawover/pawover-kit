@@ -1,5 +1,30 @@
 # @pawover/kit-types
 
+## 0.3.0-alpha.2
+
+### Minor Changes
+
+- 07e1c1c: 新增 `RequiredNullable<T>`：键去可选并全部必填，值剔除 `undefined`、保留 `null`（与内置 `NonNullable` 相反），只处理第一层。
+
+  - 用于把 zod `.partial()` / `.optional()` 的契约行归一为必填行，同时保留 `.nullable()` 的 null 语义；`Required<T>` 只处理键可选性，`NonNullable<T>` 会连 null 一并剔除，均不满足该组合。
+  - 联合类型逐成员分发，各成员保留自身键；`readonly` 修饰与索引签名保留，签名值同样剔除 `undefined`；内层对象、数组元素不做映射。
+  - 值为纯 `undefined` 的键剔除后为 `never`，键仍然必填。
+  - 全局入口 `@pawover/kit-types/global`（及 `@pawover/kit/types/global`）同步投影该类型；已有同名全局类型的项目需改用模块导入或改名。
+
+## 0.3.0-alpha.1
+
+### Minor Changes
+
+- fb6a08b: `TreeLike` 新增第四泛型参数 `RO extends boolean = false`：`RO` 为 `true` 时每个节点的子节点槽位为 `readonly TreeLike<..., true>[]` 并递归传递，整棵树的子节点数组只读；省略第四参数时与现有三参数行为完全一致。不新增 `ReadonlyTreeLike` 等公开类型名。
+
+## 0.3.0-alpha.0
+
+### Minor Changes
+
+- c512d2a: `TreeLike` 改为单入口 + 形态参数：`TreeLike<T, CK, Shape = "required">`，`Shape` 取 `"required" | "optional" | "nullable"`；新增公开 `TreeChildrenShape` 与 `WithoutKey<T, CK>`。
+
+  破坏性变更：删除 `TreeLikeOptionalChildren`，迁移为 `TreeLike<T, CK, "optional">`；不提供 `TreeLikeNullableChildren`，可空形态使用 `TreeLike<T, CK, "nullable">`。
+
 ## 0.2.0-alpha.0
 
 ### Minor Changes

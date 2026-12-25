@@ -5,9 +5,10 @@ description: >-
   including enabling TypeScript, React, Vue, stylistic, antfu, import, or
   importSort groups; turning off a group's rules while keeping its parser
   (rules: false), controlling the Vue parser, overriding rules per group or per
-  layer, handling React Compiler rules, and applying stylistic (quotes / semi)
-  or vue (naming / templateNaming / attributeNaming / eventNaming) quick
-  switches.
+  layer, handling React Compiler rules, applying stylistic (quotes / semi)
+  quick switches, using the Vue naming switch as a string or
+  { template, attribute, event } object (with "off"), and turning off the Vue
+  template layout rules with vueTemplate.stylistic: false.
 metadata:
   purpose: >-
     Configure ESLint flat config with the self-contained
@@ -195,13 +196,39 @@ left untouched, and `quotes` does not inject `allowTemplateLiterals`. HTML
 attribute quotes stay at `double` regardless of the switch.
 
 `vue.naming` sets `vue/component-name-in-template-casing`,
-`vue/attribute-hyphenation`, and `vue/v-on-event-hyphenation` in one go.
-Override any of them individually with `templateNaming`, `attributeNaming`, or
-`eventNaming` — the per-item option wins over the group-wide `naming`.
+`vue/attribute-hyphenation`, and `vue/v-on-event-hyphenation`. Pass a string
+(`"PascalCase" | "camelCase" | "kebab-case" | "off"`) to set all three slots to
+the same value, or an object `{ template?, attribute?, event? }` to set slots
+independently. Omitted object fields produce no override (the rule map default
+stays — they do not mean `"off"`).
 
-Precedence (highest first): `overrides` > per-item shortcut > group shortcut >
-rule map default. Both shortcut sets remain fully compatible with the existing
-`{ overrides }` shape.
+The legacy flat fields `templateNaming`, `attributeNaming`, and `eventNaming`
+were removed. Migrate them to `naming.template`, `naming.attribute`, and
+`naming.event`; when migrating a config that mixed the old string `naming` with
+a flat field, expand the string into the other two object slots (omitted slots
+fall back to rule map defaults).
+
+The string form and all three object fields (`template`, `attribute`, `event`)
+accept `"off"` (lowercase, case-sensitive): it compiles to rule severity `0`
+with no options, overwriting the rule map default instead of omitting the key.
+It disables only the matching template rule(s) — other Vue rules, the parser,
+and the processor stay unchanged.
+
+```ts
+pawoverESLint({
+  vue: {
+    naming: { template: "off", attribute: "kebab-case", event: "off" },
+  },
+  // component-name-in-template-casing = 0, attribute-hyphenation = "always",
+  // v-on-event-hyphenation = 0
+});
+```
+
+Precedence (highest first): `vueTemplate.overrides` > `vue.overrides` (template
+keys) > `naming` shortcut (string or object field) > rule map default. `"off"` is
+a shortcut value, not a hard disable: `vue.overrides` (template keys) and
+`vueTemplate.overrides` still win and can re-enable the rule. Both shortcut sets
+remain fully compatible with the existing `{ overrides }` shape.
 
 ### Split Vue script and template rules
 
@@ -213,19 +240,46 @@ controls the template rule layer (`pawover/vue/template-rules`). When
 pawoverESLint({ vue: true }); // script + template
 pawoverESLint({ vue: true, vueTemplate: false }); // script only
 pawoverESLint({ vue: false, vueTemplate: true }); // template only
+pawoverESLint({ vue: false, vueTemplate: { stylistic: false } }); // template only, layout rules off
+```
+
+`vueTemplate` accepts an object `{ rules?, overrides?, stylistic? }`.
+`stylistic` defaults to `true`: omitting it or passing `true` adds no overrides.
+`stylistic: false` sets the template layer's 19 `meta.type === "layout"` rules
+(15 enabled + 4 already `0`) to severity `0` with no options, leaving naming
+rules, `suggestion` rules, script-layer layout rules, and the top-level
+`stylistic` group untouched.
+
+```ts
+pawoverESLint({
+  vueTemplate: {
+    stylistic: false,
+    overrides: { "vue/singleline-html-element-content-newline": "warn" },
+  },
+  // the overridden rule is "warn"; the other 18 template layout rules are 0
+});
 ```
 
 - `vue.overrides` is split by rule ownership: template rule keys route to the
   template layer and do nothing when `vueTemplate: false`.
-- `vueTemplate.overrides` is not filtered; pass template rules only.
+- `vueTemplate.overrides` is not filtered; pass template rules only. It wins
+  over `vue.overrides` template keys, which win over `vueTemplate.stylistic`
+  and `naming`.
+- `vueTemplate.stylistic` belongs on `vueTemplate`; `vue: { stylistic: false }`
+  is a type error. With `vueTemplate: false`, `vueTemplate: { rules: false }`,
+  or `vue.parser: false` there is no template layer, so `stylistic: false` has
+  no effect.
 - `vue.parser` defaults to `true` and controls both `vue-eslint-parser` and the
   `vue/vue` processor. `vue: { parser: false }` removes `.vue` from the shared
   file ranges and disables script and template rules; `vue: false,
   vueTemplate: true` turns the parser back on for template-only checks.
 - Extension Rules are measured at 34 script / 6 template; script-layer rules
   can still touch template expressions when `vueTemplate: false`.
-- The `naming` shortcuts need the template layer; `vueTemplate: false` produces no
-  naming overrides.
+- The `naming` shortcuts (string or object, including `"off"`) need the template
+  layer: `vueTemplate: false` or `vueTemplate: { rules: false }` (and
+  `vue.parser: false`) produce no naming overrides and `"off"` has no effect.
+  `vue: { rules: false, naming: "off" }` only skips the script layer, so the
+  template layer still exists and the three rules are `0`.
 
 ### Control React Compiler rules
 
@@ -355,6 +409,40 @@ The preset is self-contained. Installing `@eslint-react`, `typescript-eslint`,
 different version than the one the preset registers. Install only
 `@pawover/kit-eslint-rules` (plus ESLint itself), then add custom plugins in your
 own config layer when needed.
+
+### Using the removed flat Vue naming fields
+
+`templateNaming`, `attributeNaming`, and `eventNaming` are no longer accepted by
+TypeScript and are ignored at runtime. Move them under `naming`, and expand the
+old string form into the other slots when migrating mixed configs:
+
+```ts
+// Removed
+pawoverESLint({ vue: { naming: "kebab-case", attributeNaming: "off" } });
+// Migrated
+pawoverESLint({
+  vue: { naming: { template: "kebab-case", attribute: "off", event: "kebab-case" } },
+});
+```
+
+### Expecting `vue.naming: "off"` to work without the template layer
+
+`"off"` (string or object field) is compiled in the template layer only. With
+`vueTemplate: false`, `vueTemplate: { rules: false }`, or `vue.parser: false` it
+produces no override. It is also not a hard disable: template-key
+`vue.overrides` and `vueTemplate.overrides` can re-enable the rule.
+
+```ts
+pawoverESLint({ vue: { naming: "off" }, vueTemplate: false }); // no naming rules to turn off
+pawoverESLint({ vue: { naming: "off" } }); // template layer follows vue; all three rules are 0
+```
+
+### Expecting `vueTemplate.stylistic` to cover non-layout rules
+
+`vueTemplate.stylistic: false` only turns off the 19 template `meta.type === "layout"`
+rules. It does not disable naming rules, `suggestion` rules, the 28 script-layer
+layout rules, or the top-level `stylistic` group. `vue: { stylistic: false }` is
+not a valid option — put `stylistic` on `vueTemplate`.
 
 ### Enabling React type-aware rules without TypeScript
 

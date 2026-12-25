@@ -13,6 +13,8 @@
  * - 预取只写缓存、`fetching` 与 `onFetch*`，不写主页状态
  * - 缓存命中判断去掉过期探测，预取只依赖 `queryCache` 存在性与 `force`
  * - `pageCount` / `isLastPage` 改为 computed，不再异步镜像为独立状态
+ * - `delay <= 0` 的调度按同步批合并：挂起一个微任务，批内多次触发只发一次（取最终
+ *   page / pageSize）；dispose 清理挂起微任务
  */
 import type { AlovaGenerics, Method } from "alova";
 import type {
@@ -195,6 +197,7 @@ export function createPaginationCore<AG extends AlovaGenerics, ListData extends 
   const isReset = adapter.createRefCell(false);
   const suppressPageWatch = adapter.createRefCell(false);
   const timer = adapter.createRefCell<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const microtaskPending = adapter.createRefCell(false);
   const currentMethod = adapter.createRefCell<Method<AG> | undefined>(undefined);
   const snapshots = adapter.createRefCell<Record<string, PaginationSnapshot<AG>>>({});
   const fetchCount = adapter.createRefCell(0);
@@ -850,6 +853,7 @@ export function createPaginationCore<AG extends AlovaGenerics, ListData extends 
   }
 
   async function abort (): Promise<void> {
+    microtaskPending.current = false;
     const method = currentMethod.current;
     if (method) {
       await Promise.resolve(method.abort?.());
@@ -866,7 +870,16 @@ export function createPaginationCore<AG extends AlovaGenerics, ListData extends 
     }
     const delay = resolveDebounceDelay(optionsRef.current.debounce, changedIndex);
     if (delay <= 0) {
-      void runPage(page.value, false, [] as unknown as [...Args, ...any[]]).catch(noop);
+      if (!microtaskPending.current) {
+        microtaskPending.current = true;
+        void Promise.resolve().then(() => {
+          if (!microtaskPending.current) {
+            return;
+          }
+          microtaskPending.current = false;
+          void runPage(page.value, false, [] as unknown as [...Args, ...any[]]).catch(noop);
+        });
+      }
 
       return;
     }
@@ -921,6 +934,7 @@ export function createPaginationCore<AG extends AlovaGenerics, ListData extends 
 
   const ownsGeneration = config.generation === undefined;
   adapter.onDispose(() => {
+    microtaskPending.current = false;
     if (timer.current !== undefined) {
       clearTimeout(timer.current);
       timer.current = undefined;

@@ -244,15 +244,18 @@ const renamed = TreeUtil.map(tree, (row) => ({ ...row, name: row.name.toUpperCas
 ```
 
 `filter` and `map` return new trees. With the default `pre` strategy, rejecting a
-parent removes its whole subtree. `find` and `forEach` use the original nodes.
+parent removes its whole subtree. Both return nodes typed with an optional
+children key: leaves may carry `children: undefined`, so guard before reading
+children. `find` and `forEach` use the original nodes.
 
 ### Guard types before touching values
 
 `TypeUtil` guards narrow values and encode the project's nullish conventions.
 The optional second argument changes the meaning: `isString(value, true)` rejects
 empty and whitespace-only strings, and `isNumber` rejects `NaN` by default.
-`isFiniteNumber` rejects `null`, `undefined`, `NaN`, and `±Infinity`, so it is
-the guard to use before numeric formatting or arithmetic.
+`isFiniteNumber` accepts `unknown` values and rejects everything that is not a
+finite number (`null`, `undefined`, `NaN`, `±Infinity`, strings, objects), so it
+is the guard to use before numeric formatting or arithmetic.
 
 ```ts
 import { TypeUtil } from "@pawover/kit-utils";
@@ -263,6 +266,8 @@ TypeUtil.isNumber(NaN); // false
 TypeUtil.isNumber(NaN, false); // true
 TypeUtil.isFiniteNumber(1); // true
 TypeUtil.isFiniteNumber(Infinity); // false
+TypeUtil.isFiniteNumber("1"); // false
+TypeUtil.isEnumeration(null); // [false, false]
 TypeUtil.isPlainObject({}); // true
 TypeUtil.isPlainObject(Object.create(null)); // false
 TypeUtil.isPlainObject(Object.create(null), false); // true
@@ -271,6 +276,9 @@ TypeUtil.isPlainObject(Object.create(null), false); // true
 `isPlainObject` checks the prototype by default, so class instances and
 null-prototype objects are rejected unless the second argument is `false`.
 `isDate` rejects `Invalid Date` unless its second argument is `false`.
+`isEnumeration` accepts `unknown` values and returns `[false, false]` for
+`null`, `undefined`, primitives, and arrays; for enum objects it reports
+validity and whether the enum is bidirectional.
 
 ### Validate user input with the format checks
 

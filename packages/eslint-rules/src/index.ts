@@ -15,7 +15,9 @@ export type {
   PawoverESLintTypeScriptOptions,
   PawoverESLintUserConfig,
   PawoverESLintVueNamingCasing,
-  PawoverESLintVueOptions
+  PawoverESLintVueNamingOptions,
+  PawoverESLintVueOptions,
+  PawoverESLintVueTemplateOptions
 } from "./config.ts";
 export type { PawoverESLintReactCompilerPreset } from "./reactCompiler.ts";
 

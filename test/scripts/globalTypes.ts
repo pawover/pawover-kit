@@ -27,7 +27,19 @@ const nullish: Nullish = null;
 const anyObj: AnyObject<"id", number> = { id: 1 };
 const plainObj: PlainObject = { a: 1 };
 const tree: TreeLike<{ id: number }> = { id: 1, children: [{ id: 2, children: [] }] };
-const treeOpt: TreeLikeOptionalChildren<{ id: number }> = { id: 1 };
+const treeOpt: TreeLike<{ id: number }, "children", "optional"> = { id: 1 };
+const treeNullable: TreeLike<{ id: number }, "children", "nullable"> = { id: 1, children: null };
+const treeReadonly: TreeLike<{ id: number }, "children", "required", true> = { id: 1, children: [{ id: 2, children: [] }] };
+const treeReadonlyOptional: TreeLike<{ id: number }, "children", "optional", true> = { id: 1 };
+const treeReadonlyNullable: TreeLike<{ id: number }, "children", "nullable", true> = { id: 1, children: null };
+// @ts-expect-error — 只读子节点数组不可 push
+treeReadonly.children.push({ id: 2, children: [] });
+const treeShape: TreeChildrenShape = "optional";
+const withoutChildren: WithoutKey<{ id: number; children: string[] }, "children"> = { id: 1 };
+const customKey: TreeLike<{ id: number }, "nodes", "optional"> = { id: 1 };
+const selfChildren: TreeLike<{ id: number; children?: string[] }> = { id: 1, children: [{ id: 2, children: [] }] };
+const looseNode: TreeLike<{ [key: string]: unknown; children?: string[] | null }> = { id: 1, children: [{ id: 2, children: [] }] };
+const looseNullable: TreeLike<{ [key: string]: unknown; children?: string[] | null }, "children", "nullable"> = { id: 1, children: null };
 const fn: AnyFunction = () => 1;
 const asyncFn: AnyAsyncFunction = async () => 1;
 const genFn: AnyGeneratorFunction = function* () {
@@ -41,6 +53,7 @@ const hasIdx: HasStringIndex<Record<string, number>> = true;
 const advMode: AdvancedRecordMode = ["!", "W"];
 const advRecord: AdvancedRecord<"id", string> = { id: "1" };
 const apiName: ApiNameCheck<"GET_USER"> = "GET_USER";
+const requiredNullable: RequiredNullable<{ a?: string; b: string | undefined; c: string | null }> = { a: "x", b: "y", c: null };
 // @ts-expect-error — ApiNameCheck 剥离尾随下划线后不再是 "GET_USER_"
 const strippedApiName: "GET_USER_" = "GET_USER" as ApiNameCheck<"GET_USER_">;
 // @ts-expect-error — AdvancedRecord 的 mode 必须符合 AdvancedRecordMode 约束

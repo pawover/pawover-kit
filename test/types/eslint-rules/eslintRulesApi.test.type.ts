@@ -12,6 +12,9 @@ import type {
   PawoverESLintSeverityLevel,
   PawoverESLintSeverityName,
   PawoverESLintUserConfig,
+  PawoverESLintVueNamingCasing,
+  PawoverESLintVueNamingOptions,
+  PawoverESLintVueTemplateOptions,
 } from "@pawover/kit/eslint-rules";
 import type { Linter } from "eslint";
 
@@ -70,6 +73,52 @@ pawoverESLint({ vue: { rules: false } });
 pawoverESLint({ vue: { parser: false }, vueTemplate: true });
 pawoverESLint({ vueTemplate: { overrides: { "vue/no-v-html": "off" } } });
 
+// Vue 命名快捷项：字符串三槽同值与对象分槽形式
+pawoverESLint({ vue: { naming: "off" } });
+pawoverESLint({ vue: { naming: "PascalCase" } });
+pawoverESLint({ vue: { naming: "camelCase" } });
+pawoverESLint({ vue: { naming: "kebab-case" } });
+pawoverESLint({ vue: { naming: {} } });
+pawoverESLint({ vue: { naming: { template: "PascalCase" } } });
+pawoverESLint({ vue: { naming: { attribute: "off" } } });
+pawoverESLint({ vue: { naming: { event: "kebab-case" } } });
+pawoverESLint({
+  vue: {
+    naming: {
+      template: "PascalCase",
+      attribute: "off",
+      event: "kebab-case",
+    },
+  },
+});
+
+// vueTemplate 模板样式开关
+pawoverESLint({ vueTemplate: { stylistic: false } });
+pawoverESLint({ vueTemplate: { stylistic: true } });
+pawoverESLint({
+  vue: false,
+  vueTemplate: {
+    rules: true,
+    stylistic: false,
+    overrides: { "vue/singleline-html-element-content-newline": "warn" },
+  },
+});
+pawoverESLint({ vue: { naming: "off" }, vueTemplate: { stylistic: false } });
+
+declare const vueNamingCasing: PawoverESLintVueNamingCasing;
+// @ts-expect-error — "off" 是 PawoverESLintVueNamingCasing 的合法取值，剔除后不得再接纳联合类型
+const badNarrowWithoutOff: Exclude<PawoverESLintVueNamingCasing, "off"> = vueNamingCasing;
+
+declare const vueNamingOptions: PawoverESLintVueNamingOptions;
+// @ts-expect-error — 命名对象三槽均可省略，四键或其他键不应存在
+const badNamingOptionsKey: keyof PawoverESLintVueNamingOptions = "templateNaming";
+
+// @ts-expect-error — 命名对象整体不是字符串取值
+const badNamingOptionsAsCasing: PawoverESLintVueNamingCasing = vueNamingOptions;
+
+// @ts-expect-error — vueTemplate.stylistic 只接受 boolean，不是 "off"
+const badVueTemplateStylistic: PawoverESLintVueTemplateOptions = { stylistic: "off" };
+
 pawoverESLint({
   react: {
     // @ts-expect-error — compiler 只接受 boolean / "recommended" / "latest"
@@ -115,11 +164,44 @@ pawoverESLint({ typescript: "yes" });
 // @ts-expect-error — 开关必须是 boolean 或选项对象，不是数字
 pawoverESLint({ vue: 1 });
 
-// @ts-expect-error — vueTemplate 开关必须是 boolean 或 { overrides }，不是字符串
+// @ts-expect-error — vueTemplate 开关必须是 boolean 或选项对象，不是字符串
 pawoverESLint({ vueTemplate: "yes" });
 
 // @ts-expect-error — vue.parser 只接受 boolean
 pawoverESLint({ vue: { parser: "yes" } });
+
+// @ts-expect-error — 命名快捷项 off 大小写敏感，只接受小写 "off"
+pawoverESLint({ vue: { naming: "OFF" } });
+
+// @ts-expect-error — 旧扁平字段 templateNaming 已删除，改用 naming.template
+pawoverESLint({ vue: { templateNaming: "PascalCase" } });
+
+// @ts-expect-error — 旧扁平字段 attributeNaming 已删除，改用 naming.attribute
+pawoverESLint({ vue: { attributeNaming: "off" } });
+
+// @ts-expect-error — 旧扁平字段 eventNaming 已删除，改用 naming.event
+pawoverESLint({ vue: { eventNaming: "kebab-case" } });
+
+// @ts-expect-error — naming 不接受 boolean
+pawoverESLint({ vue: { naming: true } });
+
+// @ts-expect-error — 命名对象 template 值大小写敏感
+pawoverESLint({ vue: { naming: { template: "Off" } } });
+
+// @ts-expect-error — 命名对象 attribute 值非法
+pawoverESLint({ vue: { naming: { attribute: "off-case" } } });
+
+// @ts-expect-error — 命名对象 event 不接受 boolean
+pawoverESLint({ vue: { naming: { event: true } } });
+
+// @ts-expect-error — 命名对象不接受未知键
+pawoverESLint({ vue: { naming: { templateNaming: "PascalCase" } } });
+
+// @ts-expect-error — vueTemplate.stylistic 只接受 boolean
+pawoverESLint({ vueTemplate: { stylistic: 1 } });
+
+// @ts-expect-error — vueTemplate.stylistic 不属于 vue 选项
+pawoverESLint({ vue: { stylistic: false } });
 
 // @ts-expect-error — vueTemplate 是顶层开关，不属于 PawoverESLintVueOptions
 pawoverESLint({ vue: { vueTemplate: true } });

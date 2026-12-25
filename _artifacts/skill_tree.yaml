@@ -185,8 +185,10 @@ skills:
           stylistic, antfu, import, or importSort groups; turning off a group's
           rules while keeping its parser (rules: false), controlling the Vue
           parser, overriding rules per group or per layer, handling React
-          Compiler rules, and applying stylistic (quotes / semi) or vue (naming
-          / templateNaming / attributeNaming / eventNaming) quick switches.",
+          Compiler rules, applying stylistic (quotes / semi) quick switches,
+          using the Vue naming switch as a string or { template, attribute,
+          event } object (with \"off\"), and turning off the Vue template layout
+          rules with vueTemplate.stylistic: false.",
         sources:
           [
             src/index.ts,

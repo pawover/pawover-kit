@@ -3,11 +3,11 @@
   "baseline": "948686cbd56793d76e9585d18b4c63fe33073070",
   "items": {
     "skill:packages/eslint-rules/skills/eslint-preset/SKILL.md": {
-      "fingerprint": "bec092a8215f641b1fa073321ff34c8a10530930570107ea5e9ee0a5563b543d",
+      "fingerprint": "3279973f3090f824cac5286ba678a6c6053e63ed8393e478ac5ac240af8e899c",
       "snapshot": {
-        "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
-        "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
-        "packages/eslint-rules/src/config.ts": "4ed0be65f1588bca39dcdbafed5b9ba986d0ffb5aa74d1c721b8da0746f6d2aa",
+        "packages/eslint-rules/skills/eslint-preset/SKILL.md": "8055722f384040eb8e9a13332d90e3aaaf01850e3f508fc5ea61c969ced127a7",
+        "packages/eslint-rules/skills/eslint-preset/references/options.md": "7ab93983d668b009be3c8326bf74c0a6d49f2dde2861c6514103718a2e58a718",
+        "packages/eslint-rules/src/config.ts": "d1659e878d8ee19951d93daaa8f2375306b93ad7f9fe7b06f2499cb5e932f764",
         "packages/eslint-rules/src/core.javascript.ts": "526b39dede35f86baef6b460fd43533c14f73f8e1b88ab2fa18a32990fb3d51e",
         "packages/eslint-rules/src/core.react.ts": "76dcb3c3311553a0e48007e63a97d7558b6abe3283cea1c3098e7108de117708",
         "packages/eslint-rules/src/core.stylistic.ts": "9593096399b8e4eae291b2084d3fccf8d0c7ead27e9c434c440b68cd2f78455f",
@@ -15,22 +15,24 @@
         "packages/eslint-rules/src/core.vue.ts": "43193c79032dd441b4726c2ceb403e28689885b5a7c2c706ea27945443c0e6a2",
         "packages/eslint-rules/src/globExclude.ts": "0eff3dbdcc50a1b0b5f6f4d31de728c11e8bca8d5bedcc3710562d2547db4ef1",
         "packages/eslint-rules/src/globs.ts": "d200bf2c02c3238fd9989d5762ae0cab8ed44bc98c1dab1524cfb1dc60f05425",
-        "packages/eslint-rules/src/index.ts": "37eb587cdab247b64f5c22fd539a23baf395f1c8550cd59318528e164cddce36",
+        "packages/eslint-rules/src/index.ts": "8bfcf4f948b578a080f2299cbbe17f4da703292ec147a49be7139e7961e02041",
         "packages/eslint-rules/src/reactCompiler.ts": "038a11c0b137fe5d8ba36ab51d12f1324fae6beb7ac2efd4fbc9fe614779e2a1"
       },
-      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
-      "outcome": "no-change",
-      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "R-04 fix: the Vue naming section now states that the string form and all three object fields (template, attribute, event) accept \"off\" (no old four-slot wording), consistent with the B1 object naming API and removed flat fields; all other guidance is unchanged and accurate.",
       "evidence": [
-        "Changed: packages/eslint-rules/src/config.ts, packages/eslint-rules/src/core.javascript.ts, packages/eslint-rules/src/core.react.ts, packages/eslint-rules/src/core.stylistic.ts, packages/eslint-rules/src/core.typescript.ts, packages/eslint-rules/src/core.vue.ts, packages/eslint-rules/src/globExclude.ts, packages/eslint-rules/src/globs.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
+        "packages/eslint-rules/skills/eslint-preset/SKILL.md:198-223 (R-04 wording fixed at 211-215)",
+        "packages/eslint-rules/src/config.ts (B1 naming API and off behavior unchanged)",
+        "pnpm exec intent maintainer validate packages/eslint-rules/skills/eslint-preset: Validated 1 skill file - all passed"
       ]
     },
     "skill:packages/hooks/skills/alova-hooks/SKILL.md": {
-      "fingerprint": "f3badfcb477af88ad5df51a5958f3a95e342823e7dbf7291f481d205ef753e0a",
+      "fingerprint": "26fc45caa09491b0491dd5dd0796aba38109b41f4fe89dd5de12a7ce85389c1f",
       "snapshot": {
-        "packages/hooks/skills/alova-hooks/SKILL.md": "b7a3053f9051301b61c0dc55766886146cfea80ce6e49dc6a565221c2a608bd5",
+        "packages/hooks/skills/alova-hooks/SKILL.md": "db85209e8c0e815792366865b6f5bc8b29f97b67dd51781f19435c96af23202f",
         "packages/hooks/src/alova-react/index.ts": "140eb41ed18449bd3fc0f5bc92e0eb3edb9a5fe6a1a3ba8b322beee6892e6c02",
-        "packages/hooks/src/alova-react/useAlovaPagination.ts": "044351edaee59834ee4aa825fd20d7a2b8abd27d63358d1b2454efa35d4913dd",
+        "packages/hooks/src/alova-react/useAlovaPagination.ts": "88adf99f88858bdd53824fcd0659b6a66ac81f3839315b786a6876672e311cc1",
         "packages/hooks/src/alova-react/useAlovaRequest.ts": "f7bfd5a6583636f349d4f5a2bec6f9f38e9c52138f17985d8bb4aac734d97e36",
         "packages/hooks/src/alova-react/useAlovaWatcher.ts": "a713b411379039f1dcc3d7487c3710298d26a4049807b289b771defe06f549a2",
         "packages/hooks/src/alova-vue/index.ts": "140eb41ed18449bd3fc0f5bc92e0eb3edb9a5fe6a1a3ba8b322beee6892e6c02",
@@ -38,17 +40,16 @@
         "packages/hooks/src/alova/generation/types.ts": "4d20640377b993cfe65272e497128809442b74e6be6f5d99e1014e6f8c86ed3e",
         "packages/hooks/src/alova/generation/vue.ts": "a3456c3acc546f1e176eb6d0b7e3998c0d87b64667d68d0d96465e6a863cfd8e",
         "packages/hooks/src/alova/hookOptions.ts": "947d231a49a8842dc55e494f938691651acfe9c0ec9e573d22ed0cd507938a33",
-        "packages/hooks/src/alova/pagination/NOTICE.md": "f8cd59e697df265b439deae143970d892796add1d1ac867b3f06c333750e94f2",
-        "packages/hooks/src/alova/pagination/createPaginationCore.ts": "2e136745e2267486d4595e4be1ee8ac4373efb64f3b557e21c9bcddcbe85f860",
+        "packages/hooks/src/alova/pagination/NOTICE.md": "9ed9340a60de44e6579ddde7578d511e13b39a690ad61ea44e182aa6e55aaded",
+        "packages/hooks/src/alova/pagination/createPaginationCore.ts": "5563ebcabaf3616b5eb8b178b80be0c52e1ab609029b02ee42b9c541f30b0d21",
         "packages/hooks/src/alova/types.ts": "fb45fcc93600f60f95f7f3c4ba2e95f3d710b864f4a72740dfaa34c2a7b9f47f"
       },
-      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
-      "outcome": "no-change",
-      "reason": "D2/D3 分页类型修正：`refresh` / `reload` 声明为 `Promise<Responded | undefined>`（与代次被取代时 resolve undefined 的运行时一致），`onFetch*` 链式返回重声明为分页结果类型。现有 alova-hooks 指引只列出这些方法/回调，未承诺旧返回类型，用法与示例不变，故无需改正文。",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
+      "outcome": "updated",
+      "reason": "Pagination 节补限定半句：合并只覆盖 watch 触发的 `delay <= 0` 调度，显式 `send` / `refresh` / `reload` 不参与合并；`site/api/hooks.md` 同步同一限定。",
       "evidence": [
-        "Changed: packages/hooks/src/alova-react/useAlovaPagination.ts, packages/hooks/src/alova/types.ts",
-        "HEAD c7fba36",
-        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+        "`packages/hooks/skills/alova-hooks/SKILL.md:296-298` 含 `Only watch-triggered delay <= 0 scheduling is coalesced; explicit send, refresh, and reload calls are not merged`；`site/api/hooks.md:65` 末句为中文对应表述。",
+        "`pnpm test` 62 文件 / 1621 用例通过；`pnpm test:ci` EXIT=0。"
       ]
     },
     "skill:packages/hooks/skills/react-hooks/SKILL.md": {
@@ -71,32 +72,33 @@
       ]
     },
     "skill:packages/types/skills/types/SKILL.md": {
-      "fingerprint": "b4d61d3c2bc66f54305d014c6b78736ffddab8d0feea590ccdeee1c9ef3a4605",
+      "fingerprint": "4c4c2d3574353dbe1e1f8a501a9ac6b40a7ff31770238196f572d3476f8ec63f",
       "snapshot": {
-        "packages/types/skills/types/SKILL.md": "d97520ba13484355bb6f7d26a4bb669f170f9acdcd4f86a774cfd4628bc64343",
-        "packages/types/skills/types/references/global-entries.md": "c35f709bad8e313466571c1219523fa9b10ec8dd92564fdd52245d4358e36657",
+        "packages/types/skills/types/SKILL.md": "42e876594b1764481cf9fca628b8661b1cd1dca1b59688008ddf3c934613f1d5",
+        "packages/types/skills/types/references/global-entries.md": "77a95628a974a37b91f651c699ba10a963c34cefdbb9c990b0490f98231898b4",
         "packages/types/src/advancedRecord.ts": "8d94ef620eb9f3c22b11f6f0ff53e0d4acb461962b59b6a86c18971f14208209",
         "packages/types/src/api.ts": "9a9462d60c348178bbe79c54d023ed6cbe3ee68d5d5ccee9fbb4aa0a3229c117",
-        "packages/types/src/base.ts": "07c3138822fd041743e5865a70540972c041b6ed91970bbb9b226a29c922bd61",
-        "packages/types/src/global.d.ts": "0869a57c80ba8dc0f9a8e141c7fba1ff7333843a659db807038d947f2c6c932e",
+        "packages/types/src/base.ts": "95449090d64f9cede8c54449522dc207da065abf8570b994c2f65942e096154b",
+        "packages/types/src/global.d.ts": "95e694f38dffead1b64df5e2a1c49da891262fe91b144d5092825ab9f314432b",
         "packages/types/src/index.ts": "095bb65ae649db21da5773c8cdb1cb1c9538ea9460013e78fafabd721b6f6acd",
         "packages/types/src/react-global.d.ts": "8eb42020b7caf561d703b98e4485e928c1b9d35b1bc822da199e7393322a0343",
         "packages/types/src/react.ts": "b9e814cf3c9e688af92b632b88bb565ec709bbb096989de54d644b84d0a5b07d"
       },
-      "head": "948686cbd56793d76e9585d18b4c63fe33073070",
-      "outcome": "updated",
-      "reason": "Authored the type utilities skill: object/tree/function/React-prop shapes and the global tsconfig entries are covered with source-backed pitfalls.",
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
+      "outcome": "no-change",
+      "reason": "本轮只改 `base.ts` / `global.d.ts` 的 JSDoc 首段：补一句「支持用例为对象字面量与接口；数组、元组与函数结构上满足约束但不属支持用例」。skill 的 17 条清单、ESM 用法与全局入口描述仍准确，指导无需再改；上一批已把清单从 16 同步为 17。",
       "evidence": [
-        "head 948686c; intent validate passed 7 skills; examples compile; pnpm test:ci passed (33 test files, 910 tests, build, smoke, global-type consumer checks, pack checks); pnpm test:types and pnpm check:types passed."
+        "`packages/types/src/base.ts:288` 与 `packages/types/src/global.d.ts:324` 为同一句（两处文本一致）；skill 文件本轮无 diff。",
+        "`pnpm test:types` 与 `pnpm test:global-types` 通过（12 场景）。"
       ]
     },
     "skill:packages/utils/skills/utils/SKILL.md": {
-      "fingerprint": "f7e51e7f45f155b2240eb3e20b008f17af2ed263b304d974cef7771080ad158c",
+      "fingerprint": "3eda38674592c01a8154742813aa079c570780a468d514a08523836971377ba5",
       "snapshot": {
-        "packages/utils/skills/utils/SKILL.md": "ccb5b3cdd12aeec801ff0526c2769495ee953c42d93e35d9995c116ef31b3dd7",
+        "packages/utils/skills/utils/SKILL.md": "d7ed941ef47a1a9c39f09abfa5c84b72e414a60337a697532b98533a481622e0",
         "packages/utils/skills/utils/references/array-object-string.md": "dd0f7cdc7219aa2807fd588c161dc6f636b08c85663f0e8082f1d9ac178a8654",
-        "packages/utils/skills/utils/references/specialized.md": "9055e2fa37d976f5edf644982bd73b975f591a66fa38ce49fb2938a3bf92a7b9",
-        "packages/utils/skills/utils/references/tree.md": "b32dd052826820ddb80dabd916f0095c757f817c93ea4d356865a6f9894c8f32",
+        "packages/utils/skills/utils/references/specialized.md": "e35a4986ab066fb1fce6709d863ae1f50dd39fc97ee4e305ddf912bbdc444215",
+        "packages/utils/skills/utils/references/tree.md": "ed1fdf65885b47c9350f41f81c0e5161453db35bf677177fbc8b6339e28b9f7a",
         "packages/utils/src/array/arrayUtil.ts": "475b85944493787c340cb7c362a466309518749dee605ab826ecfe591062af84",
         "packages/utils/src/currency/currencyUtil.ts": "dfa3c1588fae99bcb9657ca46e3d531d282ef11ad4ebc6f9eef3ec274598885d",
         "packages/utils/src/dateTime/dateTimeUtil.ts": "3dfab7fb064994b61752525a3ca19e9f70689579ee3ca09b9c40c76183ecb9b2",
@@ -104,22 +106,25 @@
         "packages/utils/src/function/functionUtil.ts": "db02ff82dde16c794882661798a221cbbe7d40ecc363fa0c0cf0a084ef38a5de",
         "packages/utils/src/i18n/i18nUtil.ts": "0eb51c87d024c4b3f4f041fb2924e165eb4be6e557b230e107163fb93b307f2b",
         "packages/utils/src/index.ts": "e8a53823442f10d08157fbade8c75e8fd4fa2d4ff9b03470f5d34b3316173f2e",
-        "packages/utils/src/math/mathUtil.ts": "deda21808bcaba4a9a34a32897e600feee812fab75c84dc66cbb82974c36e37d",
+        "packages/utils/src/math/mathUtil.ts": "73685fd11a7c35803ce6634ebba1b1c35645e08663adb0d1df903e7d50b3a1d2",
         "packages/utils/src/mime/mimeUtil.ts": "1ef24061e78355b324ec592096da4d27346ac455dcabbdf85eeec6465f5b819a",
         "packages/utils/src/number/numberUtil.ts": "731f4d95a8f8444254340baa5879c445a84412a90b7ba48099444e8c0548f8f6",
         "packages/utils/src/object/objectUtil.ts": "89116e79d13110398639f572bf731a8e70fbb8132bf2b8a68795d808cd233952",
         "packages/utils/src/string/stringUtil.ts": "60faa41ea3d2def95d6d3981d1bb1518888ef230942841497c90cf498d22d3c9",
         "packages/utils/src/theme/themeUtil.ts": "e9e8d4bcace5f727377762287f6f3eb3cb2f7bba0c891aa2e700987cf366d6a8",
-        "packages/utils/src/tree/treeUtil.ts": "836ce41dfa1ce96491ebf9959a9b2357a9ac4924fd7d3745a35c0e0f671adcf1",
-        "packages/utils/src/type/typeUtil.ts": "35a62814c9146a731e334126791ae6049f9bab099f2981dda2587f5c6487a2d2",
+        "packages/utils/src/tree/treeUtil.ts": "3abf0fb0b9b8dd5e9683a143b66ce30e85dc43568cf7754819de7fc978e4786e",
+        "packages/utils/src/type/typeUtil.ts": "bae30e49e35f30ac999dbd3bbb3dbcbdeabb84b04209dd5baa0c916a1c6294cd",
         "packages/utils/src/validate/validateUtil.ts": "a884e3747bbc40c537dfa6196ce42e6863d65ca01a9eced2add0091b02f8889f",
         "packages/utils/src/vite/viteUtil.ts": "343eead87f17bdd153d552e9c7dc0973418a2a0040c4c8b60a7350f208757fcf"
       },
-      "head": "b3925531300f7f9dda3413cb5e5fd3c62f03962c",
-      "outcome": "no-change",
-      "reason": "eslint-rules comma-dangle 细化配置与仓库内尾随逗号同步，不改变 skills/kit 引导",
+      "head": "d82c87ada69f5a6541dbdcbcade4a6e895873839",
+      "outcome": "updated",
+      "reason": "SKILL.md Guard types 节补充 `isEnumeration`：接受 `unknown`，`null` / `undefined` / 原始值 / 数组返回 `[false, false]`，枚举对象返回有效性与双向性；示例补 `TypeUtil.isEnumeration(null) // [false, false]`。第 1 轮 `isFiniteNumber` 说明与示例保留。",
       "evidence": [
-        "Changed: packages/utils/src/tree/treeUtil.ts at b3925531300f7f9dda3413cb5e5fd3c62f03962c"
+        "packages/utils/skills/utils/SKILL.md:256-270,279-281",
+        "packages/utils/src/type/typeUtil.ts:440-463",
+        "pnpm exec intent validate packages/utils/skills/utils -> Validated 1 skill file, all passed",
+        "pnpm test:types、pnpm test（62 files / 1623 tests）通过"
       ]
     },
     "skill:packages/zod/skills/zod-schemas/SKILL.md": {
@@ -141,34 +146,34 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "d08b84fbb29de09a5764bd5105e8905dfa6b5668f3c7109abfe5f393981f0399",
+      "fingerprint": "4589b1281b798c6851a6a469670df099af144aa076193c0a5365aed6b8f18d61",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "f77757d289174c10f70d3cfd3c9e9be02805daa96c33bda75edf77ae6d6ac9ba",
+        "package.json": "47b6830181bc0b6dfe2851a395da6e7644361f5147cab3df44ae8cbcf76773d4",
         "site/guide/import-paths.md": "ec49f4accb8baf3c05cb26624e76912ff372c2999c909fc3bbd86d7f1424675e",
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "08b4b235c70df55d21b49ee9bbd66c35a69cd14b",
+      "head": "2d1a671f68cb77f505c13e2280124b05725e16fa",
       "outcome": "no-change",
       "reason": "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at 08b4b235c70df55d21b49ee9bbd66c35a69cd14b"
+        "Changed: package.json at 2d1a671f68cb77f505c13e2280124b05725e16fa"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "35e8888b1739172c9b9618f19a514ce2c4dd356c3077baea22c037015d05b157",
+      "fingerprint": "d710240801071fa785bf4adaa6f43d324f1b220bed9e7bd0c143ffe67819429a",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "d8d20d0d2e7adc0e9261b1ec4dfb6c692b4a291fdde24e92f67f5bb85e42c949",
-        "_artifacts/skill_spec.md": "c6c9d31773d3a2736560afa25d154b1048a4ad60d0609d1749de85000e302ec9",
-        "_artifacts/skill_tree.yaml": "7e44144f9bd57a5822a4f6c37b5334beeee436929b879cc0bb79429e87ec7c3e",
+        "_artifacts/domain_map.yaml": "f07941a0b160da556ee054a648e9dcf413d00bc81b7d85913c11c593fdb7c703",
+        "_artifacts/skill_spec.md": "d58a4f9255994ff381bcd14ba35db80ac79f5e26e0b3b419ad7193a86b8a3f93",
+        "_artifacts/skill_tree.yaml": "ae5580194302e1f9fb9de0e86b22ef462c7ca2680193c6f452fdffab8f4801cd",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "f77757d289174c10f70d3cfd3c9e9be02805daa96c33bda75edf77ae6d6ac9ba",
-        "packages/eslint-rules/skills/eslint-preset/SKILL.md": "b31456c8e207faddc570bbc55370fe2a2127c532a17e28e2a7e046f6a8323791",
-        "packages/eslint-rules/skills/eslint-preset/references/options.md": "9ae57bfe6be3607b60fb960bcd3a0ac1296df7770219e847cc8cdaa186ba17ec",
-        "packages/eslint-rules/src/config.ts": "4ed0be65f1588bca39dcdbafed5b9ba986d0ffb5aa74d1c721b8da0746f6d2aa",
+        "package.json": "47b6830181bc0b6dfe2851a395da6e7644361f5147cab3df44ae8cbcf76773d4",
+        "packages/eslint-rules/skills/eslint-preset/SKILL.md": "8055722f384040eb8e9a13332d90e3aaaf01850e3f508fc5ea61c969ced127a7",
+        "packages/eslint-rules/skills/eslint-preset/references/options.md": "7ab93983d668b009be3c8326bf74c0a6d49f2dde2861c6514103718a2e58a718",
+        "packages/eslint-rules/src/config.ts": "d1659e878d8ee19951d93daaa8f2375306b93ad7f9fe7b06f2499cb5e932f764",
         "packages/eslint-rules/src/core.javascript.ts": "526b39dede35f86baef6b460fd43533c14f73f8e1b88ab2fa18a32990fb3d51e",
         "packages/eslint-rules/src/core.react.ts": "76dcb3c3311553a0e48007e63a97d7558b6abe3283cea1c3098e7108de117708",
         "packages/eslint-rules/src/core.stylistic.ts": "9593096399b8e4eae291b2084d3fccf8d0c7ead27e9c434c440b68cd2f78455f",
@@ -176,12 +181,12 @@
         "packages/eslint-rules/src/core.vue.ts": "43193c79032dd441b4726c2ceb403e28689885b5a7c2c706ea27945443c0e6a2",
         "packages/eslint-rules/src/globExclude.ts": "0eff3dbdcc50a1b0b5f6f4d31de728c11e8bca8d5bedcc3710562d2547db4ef1",
         "packages/eslint-rules/src/globs.ts": "d200bf2c02c3238fd9989d5762ae0cab8ed44bc98c1dab1524cfb1dc60f05425",
-        "packages/eslint-rules/src/index.ts": "37eb587cdab247b64f5c22fd539a23baf395f1c8550cd59318528e164cddce36",
+        "packages/eslint-rules/src/index.ts": "8bfcf4f948b578a080f2299cbbe17f4da703292ec147a49be7139e7961e02041",
         "packages/eslint-rules/src/reactCompiler.ts": "038a11c0b137fe5d8ba36ab51d12f1324fae6beb7ac2efd4fbc9fe614779e2a1",
-        "packages/hooks/skills/alova-hooks/SKILL.md": "b7a3053f9051301b61c0dc55766886146cfea80ce6e49dc6a565221c2a608bd5",
+        "packages/hooks/skills/alova-hooks/SKILL.md": "db85209e8c0e815792366865b6f5bc8b29f97b67dd51781f19435c96af23202f",
         "packages/hooks/skills/react-hooks/SKILL.md": "a76e75cd4bf04823d15100e3d66ac3e02fed90ba8e8e414f327c6d6ee465716c",
         "packages/hooks/src/alova-react/index.ts": "140eb41ed18449bd3fc0f5bc92e0eb3edb9a5fe6a1a3ba8b322beee6892e6c02",
-        "packages/hooks/src/alova-react/useAlovaPagination.ts": "044351edaee59834ee4aa825fd20d7a2b8abd27d63358d1b2454efa35d4913dd",
+        "packages/hooks/src/alova-react/useAlovaPagination.ts": "88adf99f88858bdd53824fcd0659b6a66ac81f3839315b786a6876672e311cc1",
         "packages/hooks/src/alova-react/useAlovaRequest.ts": "f7bfd5a6583636f349d4f5a2bec6f9f38e9c52138f17985d8bb4aac734d97e36",
         "packages/hooks/src/alova-react/useAlovaWatcher.ts": "a713b411379039f1dcc3d7487c3710298d26a4049807b289b771defe06f549a2",
         "packages/hooks/src/alova-vue/index.ts": "140eb41ed18449bd3fc0f5bc92e0eb3edb9a5fe6a1a3ba8b322beee6892e6c02",
@@ -189,27 +194,27 @@
         "packages/hooks/src/alova/generation/types.ts": "4d20640377b993cfe65272e497128809442b74e6be6f5d99e1014e6f8c86ed3e",
         "packages/hooks/src/alova/generation/vue.ts": "a3456c3acc546f1e176eb6d0b7e3998c0d87b64667d68d0d96465e6a863cfd8e",
         "packages/hooks/src/alova/hookOptions.ts": "947d231a49a8842dc55e494f938691651acfe9c0ec9e573d22ed0cd507938a33",
-        "packages/hooks/src/alova/pagination/NOTICE.md": "f8cd59e697df265b439deae143970d892796add1d1ac867b3f06c333750e94f2",
-        "packages/hooks/src/alova/pagination/createPaginationCore.ts": "2e136745e2267486d4595e4be1ee8ac4373efb64f3b557e21c9bcddcbe85f860",
+        "packages/hooks/src/alova/pagination/NOTICE.md": "9ed9340a60de44e6579ddde7578d511e13b39a690ad61ea44e182aa6e55aaded",
+        "packages/hooks/src/alova/pagination/createPaginationCore.ts": "5563ebcabaf3616b5eb8b178b80be0c52e1ab609029b02ee42b9c541f30b0d21",
         "packages/hooks/src/alova/types.ts": "fb45fcc93600f60f95f7f3c4ba2e95f3d710b864f4a72740dfaa34c2a7b9f47f",
         "packages/hooks/src/react/useLatest.ts": "640efb534bf4d68b2aa9c01c4301fade99f15503662901febeff93cb97695fb5",
         "packages/hooks/src/react/useMount.ts": "cbdfc50057014a3d6fe80547ec68af8052f002db8062ee03c6ff01fc8ce5f0c1",
         "packages/hooks/src/react/useResponsive.ts": "8973b933c253160661dc59a19c7962cf4922d4b6b39126f5ad5a763b06e44062",
         "packages/hooks/src/react/useTitle.ts": "e349d196acd3e42ae49a1b0efed386589224752b7215a6039bdb53fd1d8d021b",
         "packages/hooks/src/react/useUnmount.ts": "d5d813dfe2a89ae070adfd1f6a37094ff00311e8df3437b3963b73fc75c75266",
-        "packages/types/skills/types/SKILL.md": "d97520ba13484355bb6f7d26a4bb669f170f9acdcd4f86a774cfd4628bc64343",
-        "packages/types/skills/types/references/global-entries.md": "c35f709bad8e313466571c1219523fa9b10ec8dd92564fdd52245d4358e36657",
+        "packages/types/skills/types/SKILL.md": "42e876594b1764481cf9fca628b8661b1cd1dca1b59688008ddf3c934613f1d5",
+        "packages/types/skills/types/references/global-entries.md": "77a95628a974a37b91f651c699ba10a963c34cefdbb9c990b0490f98231898b4",
         "packages/types/src/advancedRecord.ts": "8d94ef620eb9f3c22b11f6f0ff53e0d4acb461962b59b6a86c18971f14208209",
         "packages/types/src/api.ts": "9a9462d60c348178bbe79c54d023ed6cbe3ee68d5d5ccee9fbb4aa0a3229c117",
-        "packages/types/src/base.ts": "07c3138822fd041743e5865a70540972c041b6ed91970bbb9b226a29c922bd61",
-        "packages/types/src/global.d.ts": "0869a57c80ba8dc0f9a8e141c7fba1ff7333843a659db807038d947f2c6c932e",
+        "packages/types/src/base.ts": "95449090d64f9cede8c54449522dc207da065abf8570b994c2f65942e096154b",
+        "packages/types/src/global.d.ts": "95e694f38dffead1b64df5e2a1c49da891262fe91b144d5092825ab9f314432b",
         "packages/types/src/index.ts": "095bb65ae649db21da5773c8cdb1cb1c9538ea9460013e78fafabd721b6f6acd",
         "packages/types/src/react-global.d.ts": "8eb42020b7caf561d703b98e4485e928c1b9d35b1bc822da199e7393322a0343",
         "packages/types/src/react.ts": "b9e814cf3c9e688af92b632b88bb565ec709bbb096989de54d644b84d0a5b07d",
-        "packages/utils/skills/utils/SKILL.md": "ccb5b3cdd12aeec801ff0526c2769495ee953c42d93e35d9995c116ef31b3dd7",
+        "packages/utils/skills/utils/SKILL.md": "d7ed941ef47a1a9c39f09abfa5c84b72e414a60337a697532b98533a481622e0",
         "packages/utils/skills/utils/references/array-object-string.md": "dd0f7cdc7219aa2807fd588c161dc6f636b08c85663f0e8082f1d9ac178a8654",
-        "packages/utils/skills/utils/references/specialized.md": "9055e2fa37d976f5edf644982bd73b975f591a66fa38ce49fb2938a3bf92a7b9",
-        "packages/utils/skills/utils/references/tree.md": "b32dd052826820ddb80dabd916f0095c757f817c93ea4d356865a6f9894c8f32",
+        "packages/utils/skills/utils/references/specialized.md": "e35a4986ab066fb1fce6709d863ae1f50dd39fc97ee4e305ddf912bbdc444215",
+        "packages/utils/skills/utils/references/tree.md": "ed1fdf65885b47c9350f41f81c0e5161453db35bf677177fbc8b6339e28b9f7a",
         "packages/utils/src/array/arrayUtil.ts": "475b85944493787c340cb7c362a466309518749dee605ab826ecfe591062af84",
         "packages/utils/src/currency/currencyUtil.ts": "dfa3c1588fae99bcb9657ca46e3d531d282ef11ad4ebc6f9eef3ec274598885d",
         "packages/utils/src/dateTime/dateTimeUtil.ts": "3dfab7fb064994b61752525a3ca19e9f70689579ee3ca09b9c40c76183ecb9b2",
@@ -217,14 +222,14 @@
         "packages/utils/src/function/functionUtil.ts": "db02ff82dde16c794882661798a221cbbe7d40ecc363fa0c0cf0a084ef38a5de",
         "packages/utils/src/i18n/i18nUtil.ts": "0eb51c87d024c4b3f4f041fb2924e165eb4be6e557b230e107163fb93b307f2b",
         "packages/utils/src/index.ts": "e8a53823442f10d08157fbade8c75e8fd4fa2d4ff9b03470f5d34b3316173f2e",
-        "packages/utils/src/math/mathUtil.ts": "deda21808bcaba4a9a34a32897e600feee812fab75c84dc66cbb82974c36e37d",
+        "packages/utils/src/math/mathUtil.ts": "73685fd11a7c35803ce6634ebba1b1c35645e08663adb0d1df903e7d50b3a1d2",
         "packages/utils/src/mime/mimeUtil.ts": "1ef24061e78355b324ec592096da4d27346ac455dcabbdf85eeec6465f5b819a",
         "packages/utils/src/number/numberUtil.ts": "731f4d95a8f8444254340baa5879c445a84412a90b7ba48099444e8c0548f8f6",
         "packages/utils/src/object/objectUtil.ts": "89116e79d13110398639f572bf731a8e70fbb8132bf2b8a68795d808cd233952",
         "packages/utils/src/string/stringUtil.ts": "60faa41ea3d2def95d6d3981d1bb1518888ef230942841497c90cf498d22d3c9",
         "packages/utils/src/theme/themeUtil.ts": "e9e8d4bcace5f727377762287f6f3eb3cb2f7bba0c891aa2e700987cf366d6a8",
-        "packages/utils/src/tree/treeUtil.ts": "836ce41dfa1ce96491ebf9959a9b2357a9ac4924fd7d3745a35c0e0f671adcf1",
-        "packages/utils/src/type/typeUtil.ts": "35a62814c9146a731e334126791ae6049f9bab099f2981dda2587f5c6487a2d2",
+        "packages/utils/src/tree/treeUtil.ts": "3abf0fb0b9b8dd5e9683a143b66ce30e85dc43568cf7754819de7fc978e4786e",
+        "packages/utils/src/type/typeUtil.ts": "bae30e49e35f30ac999dbd3bbb3dbcbdeabb84b04209dd5baa0c916a1c6294cd",
         "packages/utils/src/validate/validateUtil.ts": "a884e3747bbc40c537dfa6196ce42e6863d65ca01a9eced2add0091b02f8889f",
         "packages/utils/src/vite/viteUtil.ts": "343eead87f17bdd153d552e9c7dc0973418a2a0040c4c8b60a7350f208757fcf",
         "packages/zod/skills/zod-schemas/SKILL.md": "28ff071ee5f4c42b69e2ff2113ce857a23130c6bc552692d4231c458957782cb",
@@ -235,11 +240,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "08b4b235c70df55d21b49ee9bbd66c35a69cd14b",
+      "head": "2d1a671f68cb77f505c13e2280124b05725e16fa",
       "outcome": "no-change",
       "reason": "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at 08b4b235c70df55d21b49ee9bbd66c35a69cd14b"
+        "Changed: package.json at 2d1a671f68cb77f505c13e2280124b05725e16fa"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -279,51 +284,51 @@
       ]
     },
     "source:packages/eslint-rules/CHANGELOG.md": {
-      "fingerprint": "e4766f77c167c2f8d4ffec4044e8a7cb65872ca979fd70ed9e44b0f7f354a55f",
+      "fingerprint": "ab6ea8bcdd5e6e68acf013a7d6a73a77c298be7b44aed4afa9d517e3c9580271",
       "snapshot": {
-        "packages/eslint-rules/CHANGELOG.md": "3ce50647df2833161465a650f6279c31ee9f101f73f449a32f04629ff941ac71"
+        "packages/eslint-rules/CHANGELOG.md": "349dcb773c3463c2696d60f0b7f1f4f58b4fc1343cc4474a7f1f8297609b57ea"
       },
-      "head": "99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1",
+      "head": "61fed417f8f35163cfd2ffe4ae746949b80fca28",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/eslint-rules/CHANGELOG.md at 99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1"
+        "Changed: packages/eslint-rules/CHANGELOG.md at 61fed417f8f35163cfd2ffe4ae746949b80fca28"
       ]
     },
     "source:packages/hooks/CHANGELOG.md": {
-      "fingerprint": "e4d8fbe66fd699765fad9e222012fe558450e6553ee485e0b26ca68ad8508591",
+      "fingerprint": "fb1e6ba8015921fb77c5e383c49e7a04d249232aadb73a2732c34f78d533b56d",
       "snapshot": {
-        "packages/hooks/CHANGELOG.md": "86f81dcb30ad7a7f184468629491c9b8b3d370e8ff0544e8ea576876baeb47c7"
+        "packages/hooks/CHANGELOG.md": "0d4f74791ca7e5ef79c6e0bed0aa71c42430bbcb4c2e4ed40289763484231ef4"
       },
-      "head": "773f3b16df262e7d0a99b5e699b36d9c8b8282fc",
+      "head": "a75f8dc49bb74785ed3b84e203b3365608c0d29b",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/hooks/CHANGELOG.md at 773f3b16df262e7d0a99b5e699b36d9c8b8282fc"
+        "Changed: packages/hooks/CHANGELOG.md at a75f8dc49bb74785ed3b84e203b3365608c0d29b"
       ]
     },
     "source:packages/types/CHANGELOG.md": {
-      "fingerprint": "b07a8fced50c636d66e6a5f162fd3fd784ec45b763e407f0c872bb41b4649898",
+      "fingerprint": "21b3e257f8b2d0869931fe09cda398b50fdcf4a0a5e9fa6b81d10864c024f5ef",
       "snapshot": {
-        "packages/types/CHANGELOG.md": "54e20e6196b0e126fdec62885228b2a28d0eb6efb39367773123edcfa286aae2"
+        "packages/types/CHANGELOG.md": "b0461af2ef420c6e4b1e19f25a74819d1e916e83ba6d422cef45c594c0210526"
       },
-      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
+      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
       "outcome": "no-change",
-      "reason": "guidance already updated manually in previous round to reflect vue processor and extraFileExtensions changes",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/types/CHANGELOG.md at c993ccd3f70eda776a13d0570a89ef052016849b"
+        "Changed: packages/types/CHANGELOG.md at f8e405a62be21073b444d6edc8b48d961a00ffa2"
       ]
     },
     "source:packages/utils/CHANGELOG.md": {
-      "fingerprint": "de1b33124bfd6ad15b3d8c807d4ccac0c7a5390f9829fe205a1cb99c26dd25bb",
+      "fingerprint": "c431e6501cbfa683f01814921f06e1c6e1814af9468e92261dadfabba089bf78",
       "snapshot": {
-        "packages/utils/CHANGELOG.md": "32deb45eb084565906398dec0c5f2ac5d685e94c1cd29fa1e0b95d14cfe73b04"
+        "packages/utils/CHANGELOG.md": "848c6200e5536506ff00ba18302d3e4c4a0ccc47c0bee41da10b262ef050a556"
       },
-      "head": "940ac3cda89fc802418a9421a43215bb5dea2c8a",
+      "head": "a75f8dc49bb74785ed3b84e203b3365608c0d29b",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: packages/utils/CHANGELOG.md at 940ac3cda89fc802418a9421a43215bb5dea2c8a"
+        "Changed: packages/utils/CHANGELOG.md at a75f8dc49bb74785ed3b84e203b3365608c0d29b"
       ]
     },
     "source:packages/zod/CHANGELOG.md": {
@@ -519,63 +524,73 @@
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_EXCLUDE.md": {
-      "fingerprint": "649abbad5c346fb66d1ea86c2ac5a3234fd19d526eb872203654e4da4a0f3aff",
+      "fingerprint": "d6c91f92aa8a1eab1adeb04ec94d2a86bd527636394873d1197f4fa0f6270b95",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_EXCLUDE.md": "83d4220570383b1fa1c2a507e487aee5807e9793160373804819b7b3c19b55eb"
+        "site/api/eslint-rules/variables/GLOB_EXCLUDE.md": "d807f2e92b1ceb3f25ea15b5b14513c689039739475174f6e08ca2fbe3876f9d"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_EXCLUDE.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/variables/GLOB_EXCLUDE.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_JSX.md": {
-      "fingerprint": "bd1d4af9b323b4b824943b4fefb4eba86fdc908790daea91000992db4b089b98",
+      "fingerprint": "4269971648013f0c7f34f43fca648d3427fe13a53d537b7ec02da65397a44edc",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_JSX.md": "21248e6e6f3f2e00aa6cb5d904323b1a49b8849083917d6aeb7316b04dc11f6c"
+        "site/api/eslint-rules/variables/GLOB_JSX.md": "c20aed1350f950b1659b60f66b6e0310c39a1bad469ee60b972b3dd7996bc9ad"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_JSX.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/variables/GLOB_JSX.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_SOURCE.md": {
-      "fingerprint": "b2d11b2aefb4a6c1d5b56f8689aef614de8138e4833c93d0c8c503e48a720e06",
+      "fingerprint": "5534820fa3709678c4505d004fb606dbe1575da762f6c1be2043183e11646b8a",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_SOURCE.md": "e783a26dcb5593fc3d6a43f15346ce18ddf60edee1a240f4c41bb34ed0f9a19b"
+        "site/api/eslint-rules/variables/GLOB_SOURCE.md": "4d9d26ff42fb76da4d2e55ad197b989971a6c1c30c577692f84753af4975cf51"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_SOURCE.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/variables/GLOB_SOURCE.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md": {
-      "fingerprint": "0d4ba8201bc91d1f28b82b1d60989632297a57da080ab06502fe751a4c5f4056",
+      "fingerprint": "0d889cb908bbfe13986ae2c13387bb3d1ac1f72e4c610030bdef242c8ca4fef9",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md": "30e1fc841de63d58116acbfa5a732c6b2a6b078c3f6a2628af49fcab0c47b576"
+        "site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md": "e0df3d82240c5f20901df5e1dc69ecd2f0f5e0183aa240846a53c5d878dd3369"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/variables/GLOB_TYPESCRIPT.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/variables/GLOB_VUE.md": {
-      "fingerprint": "98bc589638d5e022bb85c7d7ca205dba4bb45af913794e86b59bb30c3f27b6bb",
+      "fingerprint": "09c408e4ff613279341452cc76f4488382a282f49cd98bb024d39bc25ce30bd0",
       "snapshot": {
-        "site/api/eslint-rules/variables/GLOB_VUE.md": "2482680a0b2e813b0a50320e7124c56e813fa68e85013b1bdf0d8bc80ecb980b"
+        "site/api/eslint-rules/variables/GLOB_VUE.md": "8ba0cd018304f500b4f88c9db7941fee389685fb18e08fe319772b5ff4e1dd1f"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/variables/GLOB_VUE.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/variables/GLOB_VUE.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/hooks/alova/functions/useAlovaPagination.md": {
@@ -903,27 +918,27 @@
       ]
     },
     "source:site/api/types/index/type-aliases/TreeLike.md": {
-      "fingerprint": "4d06f8a2a4320f10c5d675d674254390191995b9af0ab5150b4299e5c9f2ce9b",
+      "fingerprint": "b884eed6b55abb712c06470380d075b16917c5a0df904f6f4899670c512b449f",
       "snapshot": {
-        "site/api/types/index/type-aliases/TreeLike.md": "4211539bbe712699ecc21a9d61fb13568e534e214feac88a1bd0d9f216876be3"
+        "site/api/types/index/type-aliases/TreeLike.md": "5ea00c51183a1bd466f2352e61cf4c78a19c3a8eead6148da920e73667dfac69"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "fb6a08b2891d66ec44fb016b431db971c6515993",
       "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "reason": "site/api TreeLike 页随源码 JSDoc 与第四泛型重新生成，无独立指导变化",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/TreeLike.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/types/index/type-aliases/TreeLike.md at fb6a08b2891d66ec44fb016b431db971c6515993"
       ]
     },
     "source:site/api/types/index/type-aliases/TreeLikeOptionalChildren.md": {
-      "fingerprint": "eb300f47b7b53145136c4fdf08b3ffe20e587d749b18ab4ecded40d12289b27f",
+      "fingerprint": "c6b1dc3d59597ddccf585084f954819fd7241d26dd446c9fbead11330a22c1ad",
       "snapshot": {
-        "site/api/types/index/type-aliases/TreeLikeOptionalChildren.md": "bc01f8ac9092a54034fe21a40227fd0d8808f6d9a5d7f2ef056b40f271647339"
+        "site/api/types/index/type-aliases/TreeLikeOptionalChildren.md": null
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "Changed: site/api/types/index/type-aliases/TreeLikeOptionalChildren.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/types/index/type-aliases/TreeLikeOptionalChildren.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:site/api/types/react/type-aliases/Props.md": {
@@ -1095,27 +1110,29 @@
       ]
     },
     "source:site/api/utils/index/classes/TreeUtil.md": {
-      "fingerprint": "4937c8350f076e894da761d073b900fbceeb02824db16964592698f5984de74d",
+      "fingerprint": "b91c8d14c9ba2e998c134764768bb33ebce0fc18970db9f131a717fae2610c7e",
       "snapshot": {
-        "site/api/utils/index/classes/TreeUtil.md": "3ef20550622732e61ae347dbbb7d6a6d03f56f745288e64f99978baef5f8750a"
+        "site/api/utils/index/classes/TreeUtil.md": "003b7cb42ea5b38a95d47024cdef223b19c9553046ce7b9ba0f65b1478ed2944"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "c047b440de49f1c8180047dcc73fd341f9716e59",
       "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "reason": "site/api 为 typedoc 生成的 API 文档，随 TreeLike 源码 JSDoc 重新生成，无独立指导变化",
       "evidence": [
-        "Changed: site/api/utils/index/classes/TreeUtil.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/utils/index/classes/TreeUtil.md at c047b440de49f1c8180047dcc73fd341f9716e59"
       ]
     },
     "source:site/api/utils/index/classes/TypeUtil.md": {
-      "fingerprint": "6eb363596575fd50f5053b6306032666ad20a1d3ce0c223ca901d6e1201b5655",
+      "fingerprint": "a5aaedc3708e0e0ad8a86d5991eda1165ba6a77200fb532e7f597bf4694c8b50",
       "snapshot": {
-        "site/api/utils/index/classes/TypeUtil.md": "70faa89383877e7cf8b4fc36bb09102f57108511f2289dae9e3565cba1adffd3"
+        "site/api/utils/index/classes/TypeUtil.md": "23f3575dbf6841dd1be27939f0b15fee399333ea0c6783454d652a64f03c66f6"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "d82c87ada69f5a6541dbdcbcade4a6e895873839",
       "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "reason": "docs:gen 重新生成 TypeUtil.md：`isFiniteNumber` 与 `isEnumeration` 参数显示为 `unknown`，JSDoc bullet 与示例已同步，Defined in 行号随源码更新；其它包与 utils 其它页面的 SHA/行号噪声已回退，仅保留该页差异。生成物与 skill 描述一致，无需改 guidance。",
       "evidence": [
-        "Changed: site/api/utils/index/classes/TypeUtil.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/utils/index/classes/TypeUtil.md:310-341,468-500",
+        "pnpm docs:gen 后回退 164 个非 TypeUtil.md 的 site/api 文件；git status 仅该页一处生成物差异",
+        "pnpm test:types EXIT=0"
       ]
     },
     "source:site/api/utils/index/classes/ValidateUtil.md": {
@@ -1287,15 +1304,15 @@
       ]
     },
     "source:site/api/utils/math/classes/MathUtil.md": {
-      "fingerprint": "30aee6464ccfc8c937ddac334404f724c7ab0f57f5ba091fabfec9e2b8119b0b",
+      "fingerprint": "81bed1699d5ab3915226cd3f79cfb4443043f0ced81751f6d29cc13f9a935d0f",
       "snapshot": {
-        "site/api/utils/math/classes/MathUtil.md": "44e44a12df613c8680766f7a555b9e087b281ef6bdf9ac9e766ab97027b6b0d6"
+        "site/api/utils/math/classes/MathUtil.md": "d3cc5c61d91cd28a4eb07fe42b883a11f101ce6d9382f2bb6393fa801467d363"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "ce3c06f1a8bb85c5fa2d8952f3cd74b41674a9f0",
       "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "reason": "Regenerating Typedoc at ce3c06f only re-pins the eight Defined in links to that commit and keeps the same declarations; the new toBignumberOrNull page content was already documented by the JSDoc and the skill reference, so no guidance changes.",
       "evidence": [
-        "Changed: site/api/utils/math/classes/MathUtil.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/utils/math/classes/MathUtil.md; verified all 8 anchors point to ce3c06f with line numbers 22/43/86/129/130/154/176/200 matching declarations in git show ce3c06f:packages/utils/src/math/mathUtil.ts; pnpm docs:gen."
       ]
     },
     "source:site/api/utils/vite/classes/ViteUtil.md": {
@@ -1683,15 +1700,16 @@
       ]
     },
     "source:test/unit/eslint-rules/eslintRules.test.ts": {
-      "fingerprint": "c8612c55a9af8ecfed955254d4c522a0b713ffdb8d0f018cb382eed144ce795f",
+      "fingerprint": "6b83ff1fc66dc07f7a9ad22dad53349fff7c1fc2b1fbfeeef13c411458308599",
       "snapshot": {
-        "test/unit/eslint-rules/eslintRules.test.ts": "cc4b5a2efc479161b7be1c6b5fe748f68bbc403216c126d9960357ac8a3f4273"
+        "test/unit/eslint-rules/eslintRules.test.ts": "8c1d7df56131c48ecee9df28cea0c417face21461d69a04ddf7f36688556d105"
       },
-      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
       "outcome": "no-change",
-      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
+      "reason": "Restored the template-layer layout classification guard to full-set equality against the 19-rule list and added a brief comment explaining base-rule meta lookup; test expectations and behavior coverage are otherwise unchanged, so no separate guidance change is needed.",
       "evidence": [
-        "Changed: test/unit/eslint-rules/eslintRules.test.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
+        "test/unit/eslint-rules/eslintRules.test.ts (classification guard full-set equality; 124 tests)",
+        "pnpm exec vitest run test/unit/eslint-rules/eslintRules.test.ts: 124 passed; mutation removing vue/html-quotes from VUE_TEMPLATE_LAYOUT_RULE_IDS turned 6 tests red and green on revert"
       ]
     },
     "source:.changeset/bump-eslint-plugins.md": {
@@ -1719,99 +1737,105 @@
       ]
     },
     "source:packages/eslint-rules/CONTEXT.md": {
-      "fingerprint": "67c61c5833c6e27196d8c1fc948f8bff89a4a5a56943557b513a51c090ff7013",
+      "fingerprint": "77f41e896ecb144b716452d444391a08ff1ba709b928aded62bdd4d2489666b9",
       "snapshot": {
-        "packages/eslint-rules/CONTEXT.md": "08a31e25d965a89698d6ef94dbb0193f7a1af4b7e1ca4392a0a66c3a469a6a51"
+        "packages/eslint-rules/CONTEXT.md": "77a9bb57ce8b8b7a047b22ea0bc82c70656ee3eddc1d4440c65467b040eda12f"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
-      "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "按裁定 0002 重写领域文档：风格快捷开关改为 naming 单字段（字符串三槽同值或 PawoverESLintVueNamingOptions 对象 template/attribute/event，未传键不覆写），写明旧扁平字段 templateNaming/attributeNaming/eventNaming 已移除及迁移方式；补 off 小写精确匹配、编译为 0 且不带选项、可被 overrides 覆盖、模板层边界；模板规则层补 vueTemplate.stylistic（默认 true，false 关闭 19 条模板 layout 规则，附 19 条清单、优先级与边界）；显式不联动保留 vue/html-quotes 不与 stylistic.quotes 联动但归 vueTemplate.stylistic 管理。",
       "evidence": [
-        "Changed: packages/eslint-rules/CONTEXT.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "packages/eslint-rules/CONTEXT.md:64（模板规则层 stylistic 与 19 条清单）、94-100（风格快捷开关与显式不联动）",
+        ".scratch/eslint-vue-naming-off/spec.md §4.1-4.6、§6",
+        "人工核对三处手写文档与生成页同口径，无新增同义词"
       ]
     },
     "source:pnpm-workspace.yaml": {
-      "fingerprint": "2384b63578947dc09b597833536834ff345a974bd18e8ecc19d0fed04bf002e8",
+      "fingerprint": "4f2b80940165685130945899283569beede3724b75ca83a68b65d2272d2604d4",
       "snapshot": {
-        "pnpm-workspace.yaml": "5f24193dd002f1bd7cafd2ea5ff8893ab40791b4ae7e6c0afddcb0c27e2f4ff0"
+        "pnpm-workspace.yaml": "6394cbc3aa27b52a7a599d4b414521d2f64f7886976f4ac41a9da95f2954bd12"
       },
-      "head": "bb8367c995710c27fba9281aaaa068b5b77f9603",
-      "outcome": "updated",
-      "reason": "T5 构建与测试配套：新入口构建配置、entry 元数据、测试运行器与类型检查范围；不影响技能用法描述。",
+      "head": "2385d8ac8176237eff66b17bdb155bfa3d25b79b",
+      "outcome": "no-change",
+      "reason": "`minimumReleaseAgeExclude` 键整体从 `pnpm-workspace.yaml` 删除（0 增 / 27 删）：键名 1 行、包 specifier 25 条（14 条 `@changesets/*`、10 条 `@typescript-eslint/*` 与未加引号的 `typescript-eslint@8.73.0`）与 1 行 TODO 注释。该键只控制 pnpm 的发布回龄豁免，不改包源码、API、示例或 skill 指导。",
       "evidence": [
-        "Changed files at bb8367c995710c27fba9281aaaa068b5b77f9603: pnpm-workspace.yaml"
+        "`git diff --numstat pnpm-workspace.yaml` 输出 `0\\t27`；删除行含 `minimumReleaseAgeExclude:`、14 条 `@changesets/*`、11 条 typescript-eslint 相关 specifier 与 1 行 TODO 注释。",
+        "`Select-String pnpm-workspace.yaml -Pattern 'minimumReleaseAge'` 无匹配；同一检索在 7 个 SKILL.md 与 `packages/eslint-rules/skills/eslint-preset/references/options.md` 中同样无匹配。"
       ]
     },
     "source:site/api/eslint-rules/index.md": {
-      "fingerprint": "9619c71186abba8a9610f6b55e1841dcdc54ff9f4225c480ed992c597e1682f5",
+      "fingerprint": "e78a3cf455e362952ef4187fc0a34bb060813154cc42e1022525cf21780591ab",
       "snapshot": {
-        "site/api/eslint-rules/index.md": "0826fece539758f259a65a523c944bffec697eddd31ab88b97c5256246957e28"
+        "site/api/eslint-rules/index.md": "433470b29ed039a85b54f5ee5514532c22397b3a63e73dea501a18c7cc1c60f1"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
-      "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "重生成 API 索引：新增 PawoverESLintVueNamingOptions 与 PawoverESLintVueTemplateOptions 两个接口的目录链接。",
       "evidence": [
-        "Changed: site/api/eslint-rules/index.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "site/api/eslint-rules/index.md:15,17（新增两条接口链接）",
+        "packages/eslint-rules/src/index.ts:15-21（新增类型导出）"
       ]
     },
     "source:site/api/eslint-rules/interfaces/StylisticOptions.md": {
-      "fingerprint": "3cd2687068d74d4a145b19c9aa731a7c11b5546d1d7793502a65d15536857e63",
+      "fingerprint": "dd9a2e4afe496abb7ba810bedc1ff30e69cd95f9a2c730946a565d801583f146",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/StylisticOptions.md": null
+        "site/api/eslint-rules/interfaces/StylisticOptions.md": "75fa06d1adf8490439bd073723f0eb9b77d488ef9d77789ddec9596dc2fa33b4"
       },
-      "head": "08b4b235c70df55d21b49ee9bbd66c35a69cd14b",
+      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
-      "reason": "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "Auto-generated API doc; the underlying type is now source-grounded in the skill references.",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/StylisticOptions.md at 08b4b235c70df55d21b49ee9bbd66c35a69cd14b"
+        "regenerated from updated source"
       ]
     },
     "source:site/api/eslint-rules/interfaces/VueOptions.md": {
-      "fingerprint": "ac132e85695bd746fdc320207f3dd5085b0d6ac24c3e17feab76adee13b7f16e",
+      "fingerprint": "8fa53df3a617e8bf3a840f0200ec18974a57aac7886902417ba54fe3525eaee0",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/VueOptions.md": null
+        "site/api/eslint-rules/interfaces/VueOptions.md": "ff6322bbf11941f62dca317a1998dc54646ce8d2399a6888efa0081efcc7ac60"
       },
-      "head": "08b4b235c70df55d21b49ee9bbd66c35a69cd14b",
+      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
-      "reason": "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "Auto-generated API doc; the underlying type is now source-grounded in the skill references.",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/VueOptions.md at 08b4b235c70df55d21b49ee9bbd66c35a69cd14b"
+        "regenerated from updated source"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/StylisticQuotes.md": {
-      "fingerprint": "40357ed8106456b580f2d69f5c86402715b2a8d3fe028235a48469c4cf2fc7c1",
+      "fingerprint": "fabac45d635064207e58379acb6693a34c2e0e1ca4f7f6ccc5c5a6ef3e1ae3ee",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/StylisticQuotes.md": null
+        "site/api/eslint-rules/type-aliases/StylisticQuotes.md": "92c45fd332a63f46103809fe8c329801abd5d1f3663c5f5c803d7ae076000131"
       },
-      "head": "08b4b235c70df55d21b49ee9bbd66c35a69cd14b",
+      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
-      "reason": "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "Auto-generated API doc; the underlying type is now source-grounded in the skill references.",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/StylisticQuotes.md at 08b4b235c70df55d21b49ee9bbd66c35a69cd14b"
+        "regenerated from updated source"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/VueNamingCasing.md": {
-      "fingerprint": "985f77c26eb9ac39c9721bf0a4997819ad700824d819c2b71eb1cf3fd6d42455",
+      "fingerprint": "ae9a60a6654389f19d02ff703c9677356fc375a9078caf6b29b0465d5ae22bbe",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/VueNamingCasing.md": null
+        "site/api/eslint-rules/type-aliases/VueNamingCasing.md": "bf1956a0e8dec01015ae53780f101f4e16b1941fed50d1df54c5ecd24fde9efb"
       },
-      "head": "08b4b235c70df55d21b49ee9bbd66c35a69cd14b",
+      "head": "c993ccd3f70eda776a13d0570a89ef052016849b",
       "outcome": "no-change",
-      "reason": "release 准备：剔除 .changeset/pre 归档并剥离 prerelease 版本号，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "Auto-generated API doc; the underlying type is now source-grounded in the skill references.",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/VueNamingCasing.md at 08b4b235c70df55d21b49ee9bbd66c35a69cd14b"
+        "regenerated from updated source"
       ]
     },
     "source:site/examples/eslint-config.md": {
-      "fingerprint": "1c8f5803ffc702bf1d9793f07c8cbc001e8fb5e6a2b6ca64852b7cda538ac658",
+      "fingerprint": "a78f8837cd712fd9e2d5117ccdc02b65c9999ca6d0c4ab207673120e0864f73c",
       "snapshot": {
-        "site/examples/eslint-config.md": "9960f31e81acaf13cb4f03975fb2df4e6f107fa4b3b2cf5efbbaac58f2d55a08"
+        "site/examples/eslint-config.md": "a87bdb486a57534d0eb8d949278fcc4a6f61fd0014a3ec59219d96c5a814b19c"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
-      "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "按裁定 0002 重写站点示例：Vue 项目节补 vueTemplate.stylistic 示例与默认 true/19 条规则/边界；风格快捷开关节改为 naming 字符串或 { template?, attribute?, event? } 对象、旧扁平字段移除与 B1 迁移对照表、off 语义、优先级与模板层边界。",
       "evidence": [
-        "Changed: site/examples/eslint-config.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "site/examples/eslint-config.md:115-127（vueTemplate.stylistic）、178-221（命名与迁移、off、优先级、显式不联动）",
+        ".scratch/eslint-vue-naming-off/spec.md §4.1-4.6、§8",
+        "对照 config.ts 新命名/样式开关实现与 JSDoc"
       ]
     },
     "source:site/guide/introduction.md": {
@@ -1956,16 +1980,15 @@
       ]
     },
     "source:.changeset/README.md": {
-      "fingerprint": "aa0932a2aafcaef6fb881c7907ccc8c4ef9626239347ad01687c747f9b5da88f",
+      "fingerprint": "a067a6eec9fddf6e66981ee47af128e2033ff1e15c2138298ffe8f335161c463",
       "snapshot": {
-        ".changeset/README.md": "e2b2357a75cfb59b47973736f54bb86457f1ebd391c9d56f23f7adc7e4dc07cc"
+        ".changeset/README.md": "5a2c98e2e0a8387d985a9d0c957556517a24a84550912a631b95fcd695ef9952"
       },
-      "head": "7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
-      "outcome": "updated",
-      "reason": "Release documentation now states the root version is computed once against the main stable baseline and that the prerelease counter never resets, including major bumps.",
+      "head": "d52d296d08a056fe26fbd9d4ae3b0c274c69dedd",
+      "outcome": "no-change",
+      "reason": "bumpRoot 的 pre 计数规则调整（基版本变化归零）与 .changeset/README 同步，属发布脚本行为修正，无 skill / planning 指导变化",
       "evidence": [
-        "Changed: .changeset/README.md at 7a1a7bc2641ed67c89c31784d1ac1e98f5253d5f",
-        "Scoped to the root-version release fix; unrelated pending items are handled by their own task"
+        "Changed: .changeset/README.md at d52d296d08a056fe26fbd9d4ae3b0c274c69dedd"
       ]
     },
     "source:.github/workflows/ci.yml": {
@@ -1994,27 +2017,31 @@
       ]
     },
     "source:docs/agents/ci-review.md": {
-      "fingerprint": "36913945eae6358251cea18362a2d19d22accc783008fde659810acfbcbec25b",
+      "fingerprint": "a4095154cf4f81be21b03dbba975ba44cb9b7cc4b0f31b517b7500f740efdeaf",
       "snapshot": {
-        "docs/agents/ci-review.md": "30019419ca0f4c8ce8504e01397161a6cd40f44e64b07eba3d5eba74ef83e9c2"
+        "docs/agents/ci-review.md": "be78dd08a5ec3b9c08e1dbd4e7068d186653ece3cbe4c909af8ea33e7caa9f7c"
       },
-      "head": "02fe96550587b8757ef3b1940a1f79956a2863d7",
+      "head": "49bd311d883852105e8f8b3a34a94f6cf698821d",
       "outcome": "no-change",
-      "reason": "CI/发布链路修复与文档同步：在 T1-A/T1-B/T1-C/T1-D 缺陷条目后添加已修复指针，指向任务流 T2/T3/T4 的实施文档与脚本。不改结论。",
+      "reason": "docs/agents 两文档与已安装 intent 0.5.7 对齐：版本号与 workflow pin 更新为 v0.5.7 / ecfcc5a5，dist 旧文件名与行号更新为 review-CqmpzXm_.mjs / review-DGkgzxU7.mjs / maintainer-CaU7fR-Y.mjs 并逐条在 node_modules/@tanstack/intent/dist 0.5.7 下核对；仅修正文档事实引用，未改变任何 skill 指引或库行为。",
       "evidence": [
-        "Changed: docs/agents/ci-review.md at 02fe965"
+        "docs/agents/ci-review.md:13,33-36,39,70 与 docs/agents/intent-baseline-flow.md:10,49-50,57 已对齐；dist/workflow-ref.json 为 0.5.7/ecfcc5a5。",
+        "node_modules/@tanstack/intent/dist/review-CqmpzXm_.mjs:281,292-315,355-357,366-374,487-490,497-504,506-509,517-533,563 与 maintainer-CaU7fR-Y.mjs:804-806、review-DGkgzxU7.mjs:24-42 行号逐条核对通过。",
+        "git diff --check 通过；旧词（v0.5.6、b9f205d6、CEi4n4ir、DK4Dt6am、DXmixQ6W）在 docs/agents 命中 0。"
       ]
     },
     "source:docs/agents/intent-baseline-flow.md": {
-      "fingerprint": "6e137bc3c83a75dccb073c660bc2acc71a8e9be2418397ab2c8bb1af5a03ec21",
+      "fingerprint": "dd5d48be84ee2f0b6f75ae49bf3299b4953087a75ad206b4e714dac4a0f3bc9e",
       "snapshot": {
-        "docs/agents/intent-baseline-flow.md": "27025e4fbb21eff4c5801cdddfa2d145c23c3cadc3e0a404fff84179579d1821"
+        "docs/agents/intent-baseline-flow.md": "444af41c43a0c208da4f7e0011f043e44d56d7b61c7c6b9e2c0ad0ba9de39762"
       },
-      "head": "72cab7eb9b8e33acb48fbb24e6069f06e5f4057a",
+      "head": "49bd311d883852105e8f8b3a34a94f6cf698821d",
       "outcome": "no-change",
-      "reason": "docs/agents/intent-baseline-flow.md 同步 intent 发版白名单与固定理由描述、更新行号引用，仅文档一致性修正，无 skill / planning 指导变化",
+      "reason": "docs/agents 两文档与已安装 intent 0.5.7 对齐：版本号由 v0.5.6 改为 v0.5.7、workflow pin 由 b9f205d6 对齐为 ecfcc5a5、dist 旧文件名与行号更新为 review-CqmpzXm_.mjs / review-DGkgzxU7.mjs / maintainer-CaU7fR-Y.mjs 并逐条在 node_modules/@tanstack/intent/dist 0.5.7 下核对；仅修正文档事实引用，未改变任何 skill 指引或库行为。",
       "evidence": [
-        "Changed: docs/agents/intent-baseline-flow.md at 72cab7eb9b8e33acb48fbb24e6069f06e5f4057a"
+        "docs/agents/ci-review.md:13,33-36,70 与 docs/agents/intent-baseline-flow.md:10,49-50,57 已对齐；dist/workflow-ref.json 为 0.5.7/ecfcc5a5。",
+        "node_modules/@tanstack/intent/dist/review-CqmpzXm_.mjs:281,292-315,355-357,366-374,487-490,497-504,506-509,517-533,563 与 maintainer-CaU7fR-Y.mjs:804-806、review-DGkgzxU7.mjs:24-42 行号逐条核对通过。",
+        "git diff --check 通过；旧词（v0.5.6、CEi4n4ir、DK4Dt6am、DXmixQ6W）在 docs/agents 命中 0。"
       ]
     },
     "source:docs/agents/release-app.md": {
@@ -2308,15 +2335,15 @@
       ]
     },
     "source:packages/utils/src/tree/filter.ts": {
-      "fingerprint": "8af67d7ec35e4c31a3b1609d0a969d82c8fe5f08ddbaac2af9207c8efb533815",
+      "fingerprint": "5b57fba807bf6dd79b3bb74d6855ed1aa5150857e2afd4da70ba8c6332ba125e",
       "snapshot": {
-        "packages/utils/src/tree/filter.ts": "e7f5101022bf01571eb843371853ffb665f3fd5ad72d17f2f8c71af42b58c20c"
+        "packages/utils/src/tree/filter.ts": "567363f86788a575f76dabca2f3c242f5a44264ae75be619dd8771f354bdcb83"
       },
-      "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
-      "outcome": "no-change",
-      "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "Changed: packages/utils/src/tree/filter.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
+        "Changed: packages/utils/src/tree/filter.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:packages/utils/src/tree/find.ts": {
@@ -2344,15 +2371,15 @@
       ]
     },
     "source:packages/utils/src/tree/map.ts": {
-      "fingerprint": "e5a82d29e42d92658081d4b2860b22fd2474295044f399149de651c29e3cce7b",
+      "fingerprint": "e9e8ef92f5446b2ca3bc9da2fd62932ef036dc045bd86a4c566dd6e48f3bd788",
       "snapshot": {
-        "packages/utils/src/tree/map.ts": "7dba40c4509ccc477fcaf30fab8ee3d288fd316e3523eca2fdc7d6ce4d72bc93"
+        "packages/utils/src/tree/map.ts": "c2b8b7db43c2fa1d234b6f0fe4d2b6ccf69c42b83475596f1ae6b3ce0fb6c586"
       },
-      "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
-      "outcome": "no-change",
-      "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "Changed: packages/utils/src/tree/map.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
+        "Changed: packages/utils/src/tree/map.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:packages/utils/src/tree/utils.ts": {
@@ -2380,16 +2407,15 @@
       ]
     },
     "source:scripts/bumpRoot.ts": {
-      "fingerprint": "da570629dfe6b1977afc21c3fb07bdcf3c9b7d490cbb05a8d01a31537272c977",
+      "fingerprint": "891a2246a8b3bbe98cc5a95dc0653af4a18968cf13d9ca1ec1e525ac5644690f",
       "snapshot": {
-        "scripts/bumpRoot.ts": "e438f8cb7639f681256241fa460cf26b5ab976046a5b6153cb4eac87b226d848"
+        "scripts/bumpRoot.ts": "b51a776defc40d7f1dabb99f951d71fe1a2623c80b934311218dbc37498d00e9"
       },
-      "head": "e594b261a8f9a662f43da88ffc099c2150a6bbe8",
+      "head": "d52d296d08a056fe26fbd9d4ae3b0c274c69dedd",
       "outcome": "no-change",
-      "reason": "Graduation path now returns max(current base, main baseline) so a stable release never lands below main. Release tooling only; no skill guidance or package runtime behavior changes.",
+      "reason": "bumpRoot 的 pre 计数规则调整（基版本变化归零）与 .changeset/README 同步，属发布脚本行为修正，无 skill / planning 指导变化",
       "evidence": [
-        "Changed: scripts/bumpRoot.ts at e594b261a8f9a662f43da88ffc099c2150a6bbe8",
-        "Scoped to scripts/bumpRoot.ts and its unit tests"
+        "Changed: scripts/bumpRoot.ts at d52d296d08a056fe26fbd9d4ae3b0c274c69dedd"
       ]
     },
     "source:scripts/checkPack.ts": {
@@ -2443,27 +2469,28 @@
       ]
     },
     "source:site/api/eslint-rules.md": {
-      "fingerprint": "13e93d3943a2edd2fa414a339209f3b0d61645a5db3b33a53e8e81c4a961a373",
+      "fingerprint": "908916ff7c234f52df7937396248a6b75674a2c4646e1421f7d1f847dedc367a",
       "snapshot": {
-        "site/api/eslint-rules.md": "f2e9f892638522ed7486264d179d7d8ee4d883df92bf21ca973dd5ba660d7a70"
+        "site/api/eslint-rules.md": "f820f2e69df540b0c47a8a630f32e8698c328f68bb9bf467f8091a908ba39bb6"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
-      "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "更新手写 API 概览：类型清单补 PawoverESLintVueNamingOptions / PawoverESLintVueTemplateOptions；新增「Vue 命名与模板样式开关」小节，写明 naming 对象/字符串写法、旧扁平移除迁移表、off 语义、vueTemplate.stylistic 默认 true/19 条规则/边界与优先级。",
       "evidence": [
-        "Changed: site/api/eslint-rules.md at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "site/api/eslint-rules.md:25（新类型导出）、106-125（Vue 命名与模板样式开关与迁移表）",
+        ".scratch/eslint-vue-naming-off/spec.md §4、§9"
       ]
     },
     "source:test/scripts/globalTypes.ts": {
-      "fingerprint": "18b2808ebed8473e96e18cb064becece8a5fcaf686698f394f3db3e570987408",
+      "fingerprint": "e704d0af9bd40998dff7d4e0c541be3ba685db86c8c6583eaa09a49a3f62e3e9",
       "snapshot": {
-        "test/scripts/globalTypes.ts": "c2455fd72c263b2c8d43e1da7435cbc9f2a57bc461210cd497500f727084ea1d"
+        "test/scripts/globalTypes.ts": "14a3829a5cbf471f6723ebf3394a87b4197e819c02e927f0618f717bb9d81516"
       },
-      "head": "acbfdf17c84ec93186210a676e54e4d25efd4dcc",
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
       "outcome": "no-change",
-      "reason": "以 PR base（main 1a2f77c）为基准审查 feature 累积差异：eslint-rules 的 React Compiler 切换、void-use-memo、incompatible-library 级别、GLOB_* 与 FlatConfigComposer 已在 eslint-preset skill 覆盖；TreeUtil rows 转换与 filter/map 语义已在 utils skill 覆盖；其余 scripts/test/config 改动为内部工具与等效格式化，不改变用户可见 guidance。",
+      "reason": "baseUsage 新增一行 `RequiredNullable` 消费，让全局入口对该类型有防线；未改校验逻辑或场景定义，指导无变更。",
       "evidence": [
-        "Changed: test/scripts/globalTypes.ts at acbfdf17c84ec93186210a676e54e4d25efd4dcc"
+        "`test/scripts/globalTypes.ts:56` 新增消费行；`pnpm test:global-types` 12 个场景全部通过。"
       ]
     },
     "source:test/scripts/smoke.ts": {
@@ -2481,15 +2508,16 @@
       ]
     },
     "source:test/types/eslint-rules/eslintRulesApi.test.type.ts": {
-      "fingerprint": "2809702c035d1c12e0d23c3c943ef594c49dc10fb538b862f4c5b02acb9b709e",
+      "fingerprint": "7dbccd9255078e1576d9303fc34537f15400a4170ced9bc1e86d6db10ff1d86f",
       "snapshot": {
-        "test/types/eslint-rules/eslintRulesApi.test.type.ts": "50fcbe54de7e98d3ad2d9388dc060acc8e6b14d26ce85a033a190f92950cbe21"
+        "test/types/eslint-rules/eslintRulesApi.test.type.ts": "27be7d48b1e2024954d730f55ce23a81168124ca5f571915cb374d3c0132c010"
       },
-      "head": "24d09901a9a55c741acca64d01cf8ada7e8df919",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
       "outcome": "no-change",
-      "reason": "T5 rebase 后重算审查账本，skill 指导内容未变",
+      "reason": "Type tests cover new naming types, valid string/object calls, removed flat fields and invalid values via reverse assertions, plus vueTemplate.stylistic valid/invalid calls; guidance lives in the eslint-preset skill, not in the test file.",
       "evidence": [
-        "Changed: test/types/eslint-rules/eslintRulesApi.test.type.ts at 24d09901a9a55c741acca64d01cf8ada7e8df919"
+        "test/types/eslint-rules/eslintRulesApi.test.type.ts",
+        "pnpm test:types passed"
       ]
     },
     "source:vitest.config.ts": {
@@ -2607,15 +2635,16 @@
       ]
     },
     "source:test/types/utils/utilsApi.test.type.ts": {
-      "fingerprint": "35fe6def4e26049c85baf3a74a5a566fd0bb9a84f319c79a7070e555d32c2f35",
+      "fingerprint": "7a420652aec331001210ed42b9404ce611306a924f655c90b49063805dc91953",
       "snapshot": {
-        "test/types/utils/utilsApi.test.type.ts": "5423d45bb52389afa3ae147e5d04b62868381ad29a4166b38668ffe75b9e7330"
+        "test/types/utils/utilsApi.test.type.ts": "0f1e69e07087b3309d054485856bad5ff3c3ca27812591f82f5977b629702234"
       },
-      "head": "4ff4bd16e2f00f0a781561cf4726c62666d4e233",
+      "head": "d82c87ada69f5a6541dbdcbcade4a6e895873839",
       "outcome": "no-change",
-      "reason": "Reverse assertion for Intl.Locale positional input matches the documented guard.",
+      "reason": "N1：在 isFiniteNumber 真分支补一条反向断言，覆盖谓词退化为 `value is any` 时 number 收窄丢失；与 SKILL.md 描述一致，无新 guidance。",
       "evidence": [
-        "test/types/utils/utilsApi.test.type.ts Intl.Locale case"
+        "test/types/utils/utilsApi.test.type.ts:35-36",
+        "变异：谓词改 `value is any` → utilsApi.test.type.ts:35 TS2578（Unused '@ts-expect-error'）报红，恢复后 pnpm test:types EXIT=0"
       ]
     },
     "source:test/unit/utils/currencyUtil.test.ts": {
@@ -2631,27 +2660,28 @@
       ]
     },
     "source:test/unit/utils/mathUtil.test.ts": {
-      "fingerprint": "52be37fe020fb9a4945263dcf1b9d871de291e9f36f6af02fb872304eb8421e9",
+      "fingerprint": "82b33bed351658fd963d16cff9c947cb029d37a7ed1e62b2d436441d295dd17a",
       "snapshot": {
-        "test/unit/utils/mathUtil.test.ts": "ca5c388ba2b43ab7f6a8ef21ac054bda28cfc03858e11730b2824434fbbf5c63"
+        "test/unit/utils/mathUtil.test.ts": "da414cf58283e268567dfa7551f7bcedf61e32013e98adeafd1650ae873766cd"
       },
-      "head": "16b228fcd9f0ff110b566ca3876fd8ba7f1f3f34",
+      "head": "ce3c06f1a8bb85c5fa2d8952f3cd74b41674a9f0",
       "outcome": "no-change",
-      "reason": "Tests assert exact scientific-notation conversion for numbers and numeric strings, matching the documented behavior.",
+      "reason": "Adds the number -0 zero case, the +.5 / -.5 shorthand cases, and the missing-bignumber fallback case; these cover behavior the reference already states, so the guidance itself is unchanged.",
       "evidence": [
-        "pnpm vitest run test/unit/utils/mathUtil.test.ts — passed"
+        "test/unit/utils/mathUtil.test.ts; pnpm exec vitest run test/unit/utils/mathUtil.test.ts -> 41 passed; pnpm test:types passed."
       ]
     },
     "source:test/unit/utils/typeUtil.test.ts": {
-      "fingerprint": "56164d2d798f4819fccef5a8523a08f7e9e73a189d13fcab9b7f1b741e2ed046",
+      "fingerprint": "f1ceea375e0a780c621dca469f32bb52f800240e5690429da5e144eae50d1b61",
       "snapshot": {
-        "test/unit/utils/typeUtil.test.ts": "095920fc82e0425c49cb2b7a8b6153ccb4fb0b81177bab0305dddaa226614ff8"
+        "test/unit/utils/typeUtil.test.ts": "2d55fe48ffbacdaf2e8bfbfab1c4a429877cad3ceec2de6a071bec13029798cb"
       },
-      "head": "03d2633f00010910a3e50a543c8112dceebc9abe",
+      "head": "d82c87ada69f5a6541dbdcbcade4a6e895873839",
       "outcome": "no-change",
-      "reason": "Tests cover isFiniteNumber, which SKILL.md documents as the guard before numeric formatting.",
+      "reason": "单测去掉 `as any` 并覆盖 `isEnumeration` 的 null / undefined / 字符串 / 数字 / 数组 / `unknown` 输入返回 `[false, false]`，与 SKILL.md 描述一致。",
       "evidence": [
-        "pnpm vitest run test/unit/utils/typeUtil.test.ts — passed"
+        "test/unit/utils/typeUtil.test.ts:482-505",
+        "pnpm exec vitest run test/unit/utils/typeUtil.test.ts -> 208 passed；pnpm test -> 62 files / 1623 tests passed"
       ]
     },
     "source:.changeset/update-vue-define-macros-order.md": {
@@ -2787,15 +2817,15 @@
       ]
     },
     "source:test/unit/utils/treeUtil.test.ts": {
-      "fingerprint": "4db105f256f81b9c0ad7d325ae3742f73cdbf64f2e62a1c5ae5330d31855c5b8",
+      "fingerprint": "600c0256c9cee389176382d6fdcd38ae0b4e8b7e6722904757f7a42f92e29405",
       "snapshot": {
-        "test/unit/utils/treeUtil.test.ts": "bc8aa31347f60097b880800aec7774d009d35a385116aad7da25da735b66a479"
+        "test/unit/utils/treeUtil.test.ts": "a10c5f42ff7ef7068ed487ddbae114457ab87c4c2a2da440831aba475baca7c2"
       },
-      "head": "4ff4bd16e2f00f0a781561cf4726c62666d4e233",
-      "outcome": "no-change",
-      "reason": "Frozen-array runtime case backs the documented readonly input support.",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "test/unit/utils/treeUtil.test.ts readonly input case"
+        "Changed: test/unit/utils/treeUtil.test.ts at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:.changeset/add-clamp-unique-and-tree-options.md": {
@@ -2811,31 +2841,27 @@
       ]
     },
     "source:site/api/hooks.md": {
-      "fingerprint": "6c4318daef6805205acf0a59e9fd72e2f93a4196d18efb07e5b51b67320cd3f0",
+      "fingerprint": "fb80d94a8eba975fd48a17a6d1e4e17b3d2a6b30578d26a88a7a9c7fa2f59a6b",
       "snapshot": {
-        "site/api/hooks.md": "e62a6dbc790538d0f429748c9440de55ac03afd5c5bef8322f9758a686867337"
+        "site/api/hooks.md": "bdd1119930988471721a80bc14a20464bad067fbbe7dc7f78d64a8be4c0fd511"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "pagination 段落末尾补半句限定（仅 watch 触发的 `delay <= 0` 调度合并，显式 `send` / `refresh` / `reload` 不参与）；属文档与实现对齐，不新增契约。",
       "evidence": [
-        "Changed files: site/api/hooks.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "`site/api/hooks.md:65` 末句含「显式调用 `send` / `refresh` / `reload` 不参与合并」。"
       ]
     },
     "source:site/guide/faq.md": {
-      "fingerprint": "949f8409508c92fffbb0267b69582366ae9479c2c23c7e49b70a6c0df9407ffe",
+      "fingerprint": "9ea9c3f9fb12f46dcf522144ef87520520c14484e8fee8bd9fb1e0d3b6cc6922",
       "snapshot": {
-        "site/guide/faq.md": "1afe477f9a6979a329b3091e5ce73dd333b5743b733a13e920a45c0e7cb12ee2"
+        "site/guide/faq.md": "c5072f1893de77426239d880d65836bc10bac1ee089ec996fd9b33948e6207f6"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "Changed files: site/guide/faq.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "Changed: site/guide/faq.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:.changeset/pre/add-clamp-unique-and-tree-options.md": {
@@ -3175,16 +3201,15 @@
       ]
     },
     "source:test/unit/utils/scripts/bumpRoot.test.ts": {
-      "fingerprint": "75ad487e7afd74527ab33c28eba37b4ea441ad897c9307e30921ba26f2347deb",
+      "fingerprint": "e7c22574d65e7ca8d318c0be71e8e6f81959eec8df4e542bb706149f4f267c53",
       "snapshot": {
-        "test/unit/utils/scripts/bumpRoot.test.ts": "2a0d423bd37731422745d0b0b158bd9f7197a77c7e816ec802ea1d3b47d9918f"
+        "test/unit/utils/scripts/bumpRoot.test.ts": "62271287e0d8ceb40612453598c0ef92b7305077376fcf6e882ffb7b0a5b5191"
       },
-      "head": "e594b261a8f9a662f43da88ffc099c2150a6bbe8",
+      "head": "d52d296d08a056fe26fbd9d4ae3b0c274c69dedd",
       "outcome": "no-change",
-      "reason": "Graduation path now returns max(current base, main baseline) so a stable release never lands below main. Release tooling only; no skill guidance or package runtime behavior changes.",
+      "reason": "bumpRoot 的 pre 计数规则调整（基版本变化归零）与 .changeset/README 同步，属发布脚本行为修正，无 skill / planning 指导变化",
       "evidence": [
-        "Changed: test/unit/utils/scripts/bumpRoot.test.ts at e594b261a8f9a662f43da88ffc099c2150a6bbe8",
-        "Scoped to scripts/bumpRoot.ts and its unit tests"
+        "Changed: test/unit/utils/scripts/bumpRoot.test.ts at d52d296d08a056fe26fbd9d4ae3b0c274c69dedd"
       ]
     },
     "source:.changeset/eslint-rules-named-export.md": {
@@ -3430,15 +3455,15 @@
       ]
     },
     "source:packages/eslint-rules/src/core.vueTemplate.ts": {
-      "fingerprint": "c48a6c69e65f771187f9ed92324356e406e3fcd5763d471c69834eb5c0e13552",
+      "fingerprint": "bf74ae73f5dafba3eba459ea8313eeaa4c3be37116283522ad00a2597c5c9e75",
       "snapshot": {
-        "packages/eslint-rules/src/core.vueTemplate.ts": "9b200e188530f8d9eafabd52700270f6d521a64035fe36eb031232cf254c4136"
+        "packages/eslint-rules/src/core.vueTemplate.ts": "0af7550d2ee8ef73a365a61e04102659365bcd4944f5a9872fd22dcea97c7391"
       },
-      "head": "daac02731b0074537ba6c198c0aa063fe5510e26",
+      "head": "2385d8ac8176237eff66b17bdb155bfa3d25b79b",
       "outcome": "no-change",
-      "reason": "本批为预设内部结构调整：eslint-rules 的 core.imports.ts / core.importsSort.ts 更名为 core.import.ts / core.importSort.ts，各 core.* 由默认导出改为具名导出，pawoverESLint 的对外契约、opt-in 组、快捷开关与层名均未变；oxlint import 组将 import/no-empty-named-blocks、import/no-self-import、import/no-cycle 由 0 显式开启为 2，属规则表内容变更，已同步 site/api/oxlint-rules.md 与统计守卫，skills/kit 用法引导无需调整。",
+      "reason": "vue/no-literals-in-template 由 1 改为 0，仅改默认 severity；eslint-preset skill 按组与层描述行为（vue/vueTemplate 开关、overrides 路由、Extension Rules 计数），不列单条规则的默认值或启用条数，指导仍准确，消费端可用 vueTemplate.overrides 显式恢复。",
       "evidence": [
-        "Changed: packages/eslint-rules/src/core.vueTemplate.ts at daac02731b0074537ba6c198c0aa063fe5510e26"
+        "git diff packages/eslint-rules/src/core.vueTemplate.ts 为 1 行（1→0）；Select-String packages/eslint-rules/skills -Pattern 'no-literals-in-template' 无匹配；vitest run test/unit/eslint-rules 100 passed。"
       ]
     },
     "source:packages/oxlint-rules/CONTEXT.md": {
@@ -3706,219 +3731,251 @@
       ]
     },
     "source:site/api/eslint-rules/functions/pawoverESLint.md": {
-      "fingerprint": "0566070ead26d3681fae71f117ef252723077f76a9bf6b540b440f7487819afe",
+      "fingerprint": "23a12856e6510a77ba429b05ae25f1ac8979517b8e0236e8f292443682483510",
       "snapshot": {
-        "site/api/eslint-rules/functions/pawoverESLint.md": "a972f60803e8465b60c1cc8c4185d8869b3e7fe4b602a3d507768986f2ffe525"
+        "site/api/eslint-rules/functions/pawoverESLint.md": "219ab14acddc49bc75e79ac0d453ee381bba8ec1e243229ba4b24af370708409"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "重生成函数 API 页：同步 T1-1 第 15 轮消费端口径 JSDoc（具名配置层等）与 Defined in 行号/sha 到当前 HEAD。",
       "evidence": [
-        "Changed: site/api/eslint-rules/functions/pawoverESLint.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/eslint-rules/functions/pawoverESLint.md:11",
+        "packages/eslint-rules/src/config.ts:858",
+        "链接核对脚本 ALL LINKS OK"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintOptions.md": {
-      "fingerprint": "b03df9afc744087c258a67926e195c7baf5d7b85de4cd29761510640aaf2fef7",
+      "fingerprint": "6d48a2ae6018aec0b8398a7aebdf1ab74f85fcc450e4a6d2cb304b904d0d2d0f",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintOptions.md": "214a479b1d603af18d15722263df3361489861070bb2cc9f5a0b659b8cff6396"
+        "site/api/eslint-rules/interfaces/PawoverESLintOptions.md": "00e199d1640ce9784ffec0d2e3f70f5bba82ec88a5e048a2f7c5dbfab8c82a2c"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "重生成 API 页：vue.vueTemplate 联合类型更新为 boolean | PawoverESLintVueTemplateOptions，同步 T1-1 第 15 轮公开 JSDoc（vue naming 与 vueTemplate.stylistic 说明）及 Defined in 行号/sha。",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintOptions.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/eslint-rules/interfaces/PawoverESLintOptions.md（vue/VueTemplate 字段与 JSDoc）",
+        "packages/eslint-rules/src/config.ts:528-558",
+        "链接核对脚本 ALL LINKS OK sha=d8ea37f60b51be5f75af7abca49e1d858d44d4dc"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md": {
-      "fingerprint": "bcb864a8e1394d7ce1e86f35e99cd5b0b3da2f85c3d01193fe0e060d60d005e6",
+      "fingerprint": "dd1df3bcf8e4fe15e99ec2e261bd8e7e1446cab09194d7c4899bd2dee2ccb02a",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md": "e360a6fffa529aaeffd57205d5b3db001ca768f600e129b61b70f8f2c89251ab"
+        "site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md": "a847355f20e61240e7743b1379e7e9c0de3f873ed365e5f1ba16e1bbc1813119"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页重生成：type-aliases / interfaces / variables 页面的 Defined in 行号与链接 sha 随当前 HEAD 与 config.ts 新布局同步；页面 JSDoc 内容无其它变化。",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/interfaces/PawoverESLintReactOptions.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "链接核对脚本：site/api/eslint-rules 共 64 处 Defined in 全部指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md": {
-      "fingerprint": "ad0a34a0268244248828371c9d17e868220db5e48742497f8f5b576523d76d59",
+      "fingerprint": "41b0f7c07c57af6372f763314101c276780da981b37b46c96229f69bcc153dd3",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md": "b1f003454bcda04036a3a0361e28d2048d747795d3c83013dc4cdce41201f266"
+        "site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md": "8631934abfc5e5f13cc6f706b1ee6306ca6244ec7b6677d601efcde6a7495aee"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "重生成 API 页：因 PawoverESLintVueTemplateOptions 继承该接口，Extended by 清单新增对应链接；Defined in 行号/sha 同步。",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/eslint-rules/interfaces/PawoverESLintRulesOverrideOptions.md",
+        "packages/eslint-rules/src/config.ts:465"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md": {
-      "fingerprint": "b00239a07f909f736905a822bb919fc6acb18b3230c429a00b0faab67b511806",
+      "fingerprint": "7b23848feb64044625077eec6992c0967fca94752391e387897f2abf2b3f5b71",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md": "9341e9b2b619f924bb4d99d85adfdee6238454b14c1af49a6428e46a6a8bd19c"
+        "site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md": "d11c24ad486ad48195ebf538f57fec5584c4fe082d4417865038316efac81d94"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "重生成 API 页：同步 T1-1 第 15 轮公开 JSDoc 消费端表述（风格设置与 overrides 优先级）及 Defined in 行号/sha。",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/eslint-rules/interfaces/PawoverESLintStylisticOptions.md",
+        "packages/eslint-rules/src/config.ts:265-286"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md": {
-      "fingerprint": "d120b0325abc941326f37d6f7ee210555c8c25f5721b71a3ecef10a62c289540",
+      "fingerprint": "3641ff18afbdcb3f4ddd8beeb4c92ca16859579728cbc526379a4421d30e8916",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md": "fbd1ae97073dd655c0c99ba7540b29622146e044b0e81e3a4fab42cf81c1540a"
+        "site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md": "b3fdc2b94e9a15c457657cc686ca3be9d1d1dc3171a053ec84c35cab5173196e"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页重生成：type-aliases / interfaces / variables 页面的 Defined in 行号与链接 sha 随当前 HEAD 与 config.ts 新布局同步；页面 JSDoc 内容无其它变化。",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/interfaces/PawoverESLintTypeScriptOptions.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "链接核对脚本：site/api/eslint-rules 共 64 处 Defined in 全部指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md": {
-      "fingerprint": "06b291003399186fe41102129949e8fb1f6ec3d1d3a269889e9853cb71b674d3",
+      "fingerprint": "78369d84a64f95f2f9a0cf212758728b6a2497c1b0b242e583982350d35ca30e",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md": "738affa60cf65b8b9e0f67969bd6cb3bc471381b2e5420f5b6f0477c533fdd95"
+        "site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md": "58a4e214e56e761afe23d8c2cbb74331c475153e43e583688ff29f195a05d460"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "重生成 API 页：naming 类型改为 PawoverESLintVueNamingOptions | PawoverESLintVueNamingCasing，删除旧扁平字段页面项，更新实例与 JSDoc（对象/字符串与 off 语义）；Defined in 行号/sha 同步当前 HEAD。",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/eslint-rules/interfaces/PawoverESLintVueOptions.md（naming? 联合类型、无 templateNaming/attributeNaming/eventNaming 属性项）",
+        "packages/eslint-rules/src/config.ts:390-448",
+        "链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md": {
-      "fingerprint": "316672a9d781c07bacefe8363826f29e859f4e661a058b52df87eed29ea11565",
+      "fingerprint": "4fc7052c77b7b271b2f6eab4b86c0605f55d6208828898a9548e4e4c20e8a9e3",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md": "889e3248a6b932b182080acb883142fc0d7a0a7c372d571844bc4fd8c98a54e0"
+        "site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md": "0e29fa266f04d6ee8eba598f261918d1a5eb4f85eb718f5c6790bca286d822d0"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintConfigLayer.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md": {
-      "fingerprint": "43cc99a1172032a73e429950b7c69085f494a68de6ef2ecb1e3bd07b651ba393",
+      "fingerprint": "d342273f33a03556663ab549a46295803f2c896ee8f2446b55a90223c29aae0f",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md": "998a8af3f049174551b40ed4ec7afcdf02d8d812fab5863f5e5ce578498eb6c0"
+        "site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md": "929befb5a29510e2baf532c8f9b78ee6379943dadcf745b023e6ea086434c133"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintConfigNames.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md": {
-      "fingerprint": "019049ee455bc8ede1c804f6b1227b96a0a6511cf83954f556674a88408d60ad",
+      "fingerprint": "9356074a42e95055190b47afe958d0363976edaa9764eca9b6cba2c4c8e63fbb",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md": "426afb05a712868269f98c04ecb4a1f4c7bf08736402fca503c168b4bcbe10a2"
+        "site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md": "cdce0ccbad6c3afb6a89f4c0ebb492be22aa680a37e7117a9ab96683e404b117"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintReactCompilerPreset.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md": {
-      "fingerprint": "b60d8e0dec8aa5c2686bd86388c5a863e1dae9be354565eb6b122d4581213450",
+      "fingerprint": "ebe1c7d62f65de5bea0883dbcc59eaa32f7a90332dcf32bb6976541e6256a4c0",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md": "00c19b01f9969c29d4d2c7968801460e36a57553700709e270c575dcaf737ab0"
+        "site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md": "5cf8fb6b446c29d1a221aaae722b5caf06fc901b176483bfdc28fd46ba0c7cd7"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页重生成：type-aliases / interfaces / variables 页面的 Defined in 行号与链接 sha 随当前 HEAD 与 config.ts 新布局同步；页面 JSDoc 内容无其它变化。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintRuleConfig.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "链接核对脚本：site/api/eslint-rules 共 64 处 Defined in 全部指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md": {
-      "fingerprint": "427e8d8d8bf449ea3e161bd766bddd7c8623e7428278e6a238c32dd39aaf71e0",
+      "fingerprint": "89b19a4642d097c77decf64f2234d6f15a207bd2936f34782929ee23e0ce56df",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md": "f17e05fa927a808f64a5f6fda46115984f75ab6ec8916e31e109f1d14acd185b"
+        "site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md": "f8df5d9ada63cb7ee96a0554412883bc7167fad640d1341dcb8461c69db5aa36"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "重生成 API 页：同步 T1-1 第 15 轮公开 JSDoc 表述（ESLint flat config 规则表类型）及 Defined in 行号/sha。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/eslint-rules/type-aliases/PawoverESLintRuleMap.md",
+        "packages/eslint-rules/src/config.ts:29"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md": {
-      "fingerprint": "9fb033e48483b6c7b5ced0b0a5a3ec4a13338ab99fed770c367eee1221de8ec9",
+      "fingerprint": "0d18fe244ae0d53c4b8e98bb0a6509fce3d49311867953f81503955419633978",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md": "f8f8f4259320187a350d4673dad10dd9ae49f247609b50dd991274a63e8f2ce0"
+        "site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md": "708c5389ecbaa6d9300ca3c53daefb3e26d5fe2f6b96e74320b7ac5c3f84c93d"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页重生成：type-aliases / interfaces / variables 页面的 Defined in 行号与链接 sha 随当前 HEAD 与 config.ts 新布局同步；页面 JSDoc 内容无其它变化。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintSeverity.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "链接核对脚本：site/api/eslint-rules 共 64 处 Defined in 全部指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md": {
-      "fingerprint": "324e722ace9658b4928cfc1fffd55bde042760bf2c0c120dc5df93738750a522",
+      "fingerprint": "e04b532156d6b7a8400aa630bd355908077b05a4344084105c0dc6ad5336bf57",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md": "7a2e6f5434ab626b10be5366661ee05e7a4026d44c4a6039c5f1f3c95f16e93c"
+        "site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md": "bdf4ebb7d1f7b42acbdbefe8054e59c4cfd1c75547d7e6f49783704162097756"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页重生成：type-aliases / interfaces / variables 页面的 Defined in 行号与链接 sha 随当前 HEAD 与 config.ts 新布局同步；页面 JSDoc 内容无其它变化。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintSeverityLevel.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "链接核对脚本：site/api/eslint-rules 共 64 处 Defined in 全部指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md": {
-      "fingerprint": "35cb2bde84eae7411a71c2202edf33e3f383654f9fe71483f67f810d77a62793",
+      "fingerprint": "da6d94045cb1e26c6f2ff19f996c3201b814d7398474e43e61b9741af9b0341c",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md": "bb334d3707cc80df45abe5b335e139a309da60c9017469d1903e6b01adf1ce9e"
+        "site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md": "c816b8483e2b8578728b2003a42f491430781313477fc9a265c7c95a9c09072d"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页重生成：type-aliases / interfaces / variables 页面的 Defined in 行号与链接 sha 随当前 HEAD 与 config.ts 新布局同步；页面 JSDoc 内容无其它变化。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintSeverityName.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "链接核对脚本：site/api/eslint-rules 共 64 处 Defined in 全部指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md": {
-      "fingerprint": "35dd1393eda7c38200e036709b3ca52b68e3de758b20b59e7295271b79528380",
+      "fingerprint": "e27e2e65759cc21db6cdef4a0260e66bd49a2ad680d07c3eb408195fa10f6e82",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md": "2215ed726607b6ab88dcee67a96c4c0e35e91c6d27e800b28b0797c8fce5800f"
+        "site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md": "8580ba841d4647c0ef5011983ec401294973c4be94205f924c4927c66dbc54b3"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintStylisticQuotes.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md": {
-      "fingerprint": "3247643c0f46fd23d6e733288ed8c3095fc4dac17bf918ff7783a2768ff17640",
+      "fingerprint": "5b34e05d4e1fa0f937d50d380f189c73e824a87ad37aba4185342f35c729a716",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md": "2f6e597515619ab090da1bfced9ad1b69aea355be9f07bfc51ea768b09e2a9fb"
+        "site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md": "da85a4702fad527e976dbe1766b29095606d40c701b102e46e2e22d1ce577ca8"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintUserConfig.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md": {
-      "fingerprint": "bfb40915ae463bf692fccdf6a1788186fadb1c96aaa0e44bca5a7ab85ee4363b",
+      "fingerprint": "f089becd2c751890e8fc2fe722ca4f47ee9530c1c26a26f81240b712615f38d4",
       "snapshot": {
-        "site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md": "c801ac524db9ccc858f9471f67d472fe3e4e3a7698273a813e89bc71a7606256"
+        "site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md": "950a6dd8b5b4a35a9bffafedef768051af88e74dd38fa3c7095970a65d1c80c8"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "重生成类型别名页：JSDoc 更新为「Vue 组件命名风格或关闭选项」，写明三命名检查与 off 大小写敏感/可被 overrides 重开，示例含 off；Defined in 行号/sha 同步当前 HEAD。",
       "evidence": [
-        "Changed: site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "site/api/eslint-rules/type-aliases/PawoverESLintVueNamingCasing.md:9-22",
+        "packages/eslint-rules/src/config.ts:351-364"
       ]
     },
     "source:site/api/import-map.md": {
@@ -4657,15 +4714,15 @@
       ]
     },
     "source:test/unit/eslint-rules/__snapshots__/eslintRules.test.ts.snap": {
-      "fingerprint": "c8e587d068172fbac390c3efd5797623c6fa82ff5dc59dc1bb307491333396f1",
+      "fingerprint": "189835bb34546f6ce233667004490adddc2c7e2fa340681d02960d9234663d05",
       "snapshot": {
-        "test/unit/eslint-rules/__snapshots__/eslintRules.test.ts.snap": "8b65e8a37481eb9469a6c29b3de1578d2f88816c12b9ebd9435dec61fa6f1b43"
+        "test/unit/eslint-rules/__snapshots__/eslintRules.test.ts.snap": "65022ef385502d98065bb983e1608991d94fee6a32f29f49e73c5070bdd78ab5"
       },
-      "head": "1778057bc57662b784abad52c005ee24ac724d65",
+      "head": "2385d8ac8176237eff66b17bdb155bfa3d25b79b",
       "outcome": "no-change",
-      "reason": "已合并的源码/测试改动（oxlint 收尾修复、vite-plugins 与类型测试）；相关用法已在对应技能中覆盖，无需新增或修改指导。",
+      "reason": "快照随规则默认值同步（vue/no-literals-in-template 1→0），是 source 项规则变更的测试证据，不含指导内容。",
       "evidence": [
-        "test/unit/eslint-rules/__snapshots__/eslintRules.test.ts.snap"
+        "git diff test/unit/eslint-rules/__snapshots__/eslintRules.test.ts.snap 为 1 行；vitest run test/unit/eslint-rules 100 passed（改动前同用例 1 failed，证明断言真实生效）。"
       ]
     },
     "source:test/unit/vite-plugins/cssLayerOrder.test.ts": {
@@ -4681,15 +4738,15 @@
       ]
     },
     "source:site/examples/tree.md": {
-      "fingerprint": "8ce80e9f9764add3e11827caa3fe06e5929a50a3e85d959bdb37380ef3cecf94",
+      "fingerprint": "6de334a005a4d14df373f3953fa94335d2bffaa58d56d30347325f6f415ae811",
       "snapshot": {
-        "site/examples/tree.md": "9a5e0e8a20c95b655ad1c478b6cdf9071b95b4cc43b9d020b00f16adf168c98e"
+        "site/examples/tree.md": "12e68b5dd132241246fd160fd9af561ecf9339d66f9569eca56fb72faae25cfb"
       },
-      "head": "6d0ed61bb1759bf4232032affbe1d587d6f8e27f",
-      "outcome": "no-change",
-      "reason": "仅中文数字写法统一（6 个方法 → 六个方法），不改变技术结论或 API 描述。",
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
       "evidence": [
-        "site/examples/tree.md:3 文案变更，无 API 或示例调整"
+        "Changed: site/examples/tree.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
       ]
     },
     "source:.changeset/pre/eslint-rules-named-export.md": {
@@ -4873,15 +4930,17 @@
       ]
     },
     "source:site/api/eslint-rules/interfaces/PawoverESLintJavaScriptOptions.md": {
-      "fingerprint": "cddfe64ea2dfd5bae5e5a04327f81b08d23c2ce043295fb6a13c108fc8add398",
+      "fingerprint": "b25a12719134121d994b38cd8b4c9aa8e247cfd5b1af155f2b53675650b07bca",
       "snapshot": {
-        "site/api/eslint-rules/interfaces/PawoverESLintJavaScriptOptions.md": "6b1600771d986dbb265386b97f460fbc2f77d2ba58e4a87035267ae2851ac513"
+        "site/api/eslint-rules/interfaces/PawoverESLintJavaScriptOptions.md": "effc196964a343d6e8ca46bdabce574ca21d49a5fbefb5417da051e9d3a71d75"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "no-change",
-      "reason": "还原 pnpm docs:gen 对非 hooks 包（eslint-rules / types / utils / vite-plugins / zod）生成页的提交号噪声：这些文件 diff 仅 Defined in 的 blob hash 变化，已回到 HEAD 内容，未改变任何技能指引；hooks 入口相关生成页保留。",
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "API 生成页行号/sha 同步：typedoc 等价重生成后 Defined in 仅更新为当前源码行号与当前 HEAD sha（含修正既有行号漂移），页面 JSDoc 内容未改变；eslint-rules 生成页统一到同一基线。",
       "evidence": [
-        "Changed: site/api/eslint-rules/interfaces/PawoverESLintJavaScriptOptions.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "Changed: site/api/eslint-rules/interfaces/PawoverESLintJavaScriptOptions.md at d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+        "site/api/eslint-rules 链接核对脚本：全部 Defined in 指向 HEAD d8ea37f 且源码行号有效（ALL LINKS OK）",
+        "typedoc 重生成：--disableGit --gitRevision d8ea37f60b51be5f75af7abca49e1d858d44d4dc --sourceLinkTemplate .../packages/eslint-rules/src/{path}#L{line}"
       ]
     },
     "source:.changeset/pre/eslint-rules-javascript-default.md": {
@@ -5511,15 +5570,15 @@
       ]
     },
     "source:packages/hooks/CONTEXT.md": {
-      "fingerprint": "0a626e634441d0cbba7a5beb975720e3c02585483e29e6206d9657a27e2bdde9",
+      "fingerprint": "12189a564c6b764388fa2df9786705b42a7cbd5d179e5c286de05a190c51cc21",
       "snapshot": {
-        "packages/hooks/CONTEXT.md": "3613582eb97c8f63d84b3757b22f6a5d17bfe6a26bb470c8666e14a461788466"
+        "packages/hooks/CONTEXT.md": "c883aa657e57a740e02d392cbf2374587ca02e9d47333a12e697e0cf40b96f6e"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
-      "outcome": "updated",
-      "reason": "packages/hooks/CONTEXT.md gained entry-layout and migration glossary terms for alova-react / alova-vue / alova-generation / alova-generation/vue; the guidance change is documented in the alova-hooks skill and the planning record.",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
+      "outcome": "no-change",
+      "reason": "pagination fork 节补一句合并语义与边界（微任务合并、dispose 清理、数组混合延迟反序仍双发、可靠单发用单值正数 debounce），为内部架构文档，不新增任务或失败模式。",
       "evidence": [
-        "Changed: packages/hooks/CONTEXT.md at 46d315bccfa7b674b0c533e891b23a40773a16a1"
+        "`packages/hooks/CONTEXT.md:61` 含「按同步批合并」与「反序仍双发」；`domain_map.yaml` 未新增条目（sync 0 files）。"
       ]
     },
     "source:packages/hooks/docs/adr/0001-alova-hooks-generation.md": {
@@ -5537,17 +5596,15 @@
       ]
     },
     "source:packages/hooks/src/alova-vue/useAlovaPagination.ts": {
-      "fingerprint": "8ac876cd3e278d65fe7370418a92d754b9b6c14e3f73dc52680706a9cf60c32d",
+      "fingerprint": "02c57cf9d1e1aa8ad653238af8b880b3094f20d092d0661368bedc606e519831",
       "snapshot": {
-        "packages/hooks/src/alova-vue/useAlovaPagination.ts": "6e6020bd6917ac8c6b78b04b13bd5cf57d2057cf0224755943e794dffd170008"
+        "packages/hooks/src/alova-vue/useAlovaPagination.ts": "99ebf986c552c02e8c173c4fed344a010f7d23132efbffd3bd058d20e992102d"
       },
-      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "D2/D3 分页类型修正：`refresh` / `reload` 声明为 `Promise<Responded | undefined>`（与代次被取代时 resolve undefined 的运行时一致），`onFetch*` 链式返回重声明为分页结果类型。现有 alova-hooks 指引只列出这些方法/回调，未承诺旧返回类型，用法与示例不变，故无需改正文。",
+      "reason": "只改函数 JSDoc（补同批合并与边界两句），无类型、导出或运行时变化；生成页已由 docs:gen 同步。",
       "evidence": [
-        "Changed: packages/hooks/src/alova-vue/useAlovaPagination.ts",
-        "HEAD c7fba36",
-        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+        "`git diff packages/hooks/src/alova-vue/useAlovaPagination.ts` 仅 JSDoc 两行；`pnpm test:types` 与 `pnpm check:types` 通过；生成页 `Defined in` 指向 112 行与源码一致。"
       ]
     },
     "source:packages/hooks/src/alova-vue/useAlovaRequest.ts": {
@@ -5727,17 +5784,15 @@
       ]
     },
     "source:site/examples/alova-request.md": {
-      "fingerprint": "bf254d56b6fbf23d833dd5d86c07132c7cdb00f567abf387bf30433c635ebb57",
+      "fingerprint": "6cbaea4ba0166a78bc99583a84526369d064295211952f5dbce6977f4351c6fd",
       "snapshot": {
-        "site/examples/alova-request.md": "575cbb3446104c6336dc8f4ddcfcd4a70156d06d9a5d03371328c98b1ff4f288"
+        "site/examples/alova-request.md": "ceece7ec93ec482ac1f85dd73ec71f4e46dd0942797540469aa804b8f51ac81d"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "示例页分页节补同批修改合并提示，并写明数组混合延迟反序仍双发、可靠单发用单值正数 debounce。",
       "evidence": [
-        "Changed files: site/examples/alova-request.md",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "`site/examples/alova-request.md:112` 段落含「反序仍双发」与「debounce: 16」示例。"
       ]
     },
     "source:test/types/hooks/alova.test.type.ts": {
@@ -5809,17 +5864,15 @@
       ]
     },
     "source:test/unit/hooks/alova-vue/useAlovaPagination.test.ts": {
-      "fingerprint": "d48143e892d98af50bb4e63a81704dd8d73accf25f000c36a5b9696089263d40",
+      "fingerprint": "e85a28fcc09c9676ead53083d59ba642c2270c3829777498bd9e49d53a956f0e",
       "snapshot": {
-        "test/unit/hooks/alova-vue/useAlovaPagination.test.ts": "376a166b821d2faf4529653093d6af8f6db28e623c6a2e2615a7e7730b7d19f5"
+        "test/unit/hooks/alova-vue/useAlovaPagination.test.ts": "437a4574407f39e5cd7526edc407e0672c287e4a378e09dda956620809a07ec6"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "新增 S7–S11 五条 Vue 集成用例（两种赋值顺序、update、单值 debounce 任意顺序、scope.stop 取消挂起发送），真实 flush sync 适配器。",
       "evidence": [
-        "Changed files: test/unit/hooks/alova-vue/useAlovaPagination.test.ts",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "`pnpm test` 该文件 14 tests 全绿；移除合并或移除 dispose 清理时对应用例变红（变异记录）。"
       ]
     },
     "source:test/unit/hooks/alova-vue/useAlovaRequest.test.ts": {
@@ -5959,17 +6012,16 @@
       ]
     },
     "source:test/unit/hooks/pagination/paginationCore.test.ts": {
-      "fingerprint": "6ef8728ef27e3faaf6880460dabc3ff627707a6a6ecee4a81d99d577e5351a8a",
+      "fingerprint": "8d9acf53c1680f91f2dd6058e881162e201cecaeedca0608b8b61501449b4e12",
       "snapshot": {
-        "test/unit/hooks/pagination/paginationCore.test.ts": "52843998f34164dae3b9ace6d121bf994e1b7f74550552303c11f0e5f00eb9d4"
+        "test/unit/hooks/pagination/paginationCore.test.ts": "343a38ae3751a3b58badc617da14f9816dabe2ef4adfd40dd854bed14c94c8aa"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "新增 N1 防误伤用例「abort 后同批再赋值仍发送一次且取最终值」：先存在在途请求使 abort 进入 await 分支，abort 后同一同步批再赋 pageSize，断言只新增一次发送且参数取最终值（page 2 / pageSize 20）。实现未改，测试文件不含指导内容。",
       "evidence": [
-        "Changed files: test/unit/hooks/pagination/paginationCore.test.ts",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "`test/unit/hooks/pagination/paginationCore.test.ts:633` 起为新增用例；`pnpm vitest run test/unit/hooks/pagination` 29 passed。",
+        "把 `abort()` 中 `microtaskPending.current = false` 移入 `await` 之后时，该用例变红（expected length 3, got 2），其余 28 passed；恢复后 29 passed。"
       ]
     },
     "source:.changeset/pre/alova-hooks-generation.md": {
@@ -6421,17 +6473,15 @@
       ]
     },
     "source:site/api/hooks/alova-react/functions/useAlovaPagination.md": {
-      "fingerprint": "0aa551c362d8d4987a1f878e902d7cd49c92407a815a1a9ae1f81715ad1d5142",
+      "fingerprint": "934e67a230850b360150215999a73f18348215a4b87a61498c4d6b6ccd0be5ea",
       "snapshot": {
-        "site/api/hooks/alova-react/functions/useAlovaPagination.md": "030f7c488d4a64bb5a0fa97bce2268cfd76388ed8fa90be405b8dd2bc7b8c516"
+        "site/api/hooks/alova-react/functions/useAlovaPagination.md": "cb59bcfd18afd8a75c55a5f39fc27e5019aca3bb94f1724f6f01370259c75e8b"
       },
-      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "reason": "typedoc 生成页随入口 JSDoc 更新（两行说明 + Defined in 行号 109），属生成物。",
       "evidence": [
-        "Changed: site/api/hooks/alova-react/functions/useAlovaPagination.md",
-        "HEAD c7fba36",
-        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+        "页面 `Defined in: alova-react/useAlovaPagination.ts:109` 与源码一致；diff 仅含两行说明与行号。"
       ]
     },
     "source:site/api/hooks/alova-react/functions/useAlovaRequest.md": {
@@ -6659,17 +6709,15 @@
       ]
     },
     "source:test/unit/hooks/alova-react/useAlovaPagination.test.tsx": {
-      "fingerprint": "165c29b980cad89f6ddbc89c692aee5d07ad1b33ca7acfbdaaa3b0373da9b651",
+      "fingerprint": "cee6c396e714dc38c23528dfcb933d56d0d30b7faefe091733c1de56a31b24a1",
       "snapshot": {
-        "test/unit/hooks/alova-react/useAlovaPagination.test.tsx": "169e9596d02b943e2d724fe3fbdd197fe7f44b75212aa5c5662181b980ce9472"
+        "test/unit/hooks/alova-react/useAlovaPagination.test.tsx": "f02245b1f2a77fff0b6f2d268b54144cd0c792f17243f86476587462e9150986"
       },
-      "head": "46d315bccfa7b674b0c533e891b23a40773a16a1",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "T1–T3 source/config/test and docs:gen output reviewed as the source evidence for the entry layout change; the skill and planning guidance changes are recorded separately, so these files need no guidance edit.",
+      "reason": "新增 S12 回归用例：同批 `update({ pageSize: 4, page: 2 })` 只发送一次且参数为最终值。",
       "evidence": [
-        "Changed files: test/unit/hooks/alova-react/useAlovaPagination.test.tsx",
-        "pnpm exec intent validate: Validated 7 skill files - all passed",
-        "pnpm docs:gen regenerated site/api/hooks/alova-react"
+        "新增用例通过（`pnpm test` 1620 passed）；该文件 13 tests 全绿。"
       ]
     },
     "source:test/unit/hooks/alova-react/useAlovaRequest.test.tsx": {
@@ -6855,17 +6903,15 @@
       ]
     },
     "source:site/api/hooks/alova-vue/functions/useAlovaPagination.md": {
-      "fingerprint": "63cc728f1acea492e484e9f1bfe097c577a00a7cae08556ae8e9072a510d6611",
+      "fingerprint": "e225a8d7b4033d4ee7235d683cfc01c8398c766dc62a3685f4f6f43c55acfa23",
       "snapshot": {
-        "site/api/hooks/alova-vue/functions/useAlovaPagination.md": "9a8c09ad0431ec228c5c258d0eaf6e806c239e67c02ce36d4aca2345ec1ae4ee"
+        "site/api/hooks/alova-vue/functions/useAlovaPagination.md": "6640f59610c469d0da3b50ef7a5f15cdad3346b720e7f7a4099cda796702d517"
       },
-      "head": "c7fba3657b6e7ecee2bea1f98f2fc3b9709c4d8e",
+      "head": "109885466562801ffca4e2b95a14b1978fa71e6c",
       "outcome": "no-change",
-      "reason": "由 `pnpm docs:gen` 从当前源码 JSDoc/类型生成，反映分页类型修正与新入口页；属生成物，技能指引已覆盖入口与用法，无独立 guidance 变化。",
+      "reason": "typedoc 生成页随入口 JSDoc 更新（两行说明 + Defined in 行号 112），属生成物。",
       "evidence": [
-        "Changed: site/api/hooks/alova-vue/functions/useAlovaPagination.md",
-        "HEAD c7fba36",
-        "Reviewed diff via `pnpm exec intent maintainer review --json`; no guidance edit required in this round."
+        "页面 `Defined in: alova-vue/useAlovaPagination.ts:112` 与源码一致；diff 仅含两行说明与行号。"
       ]
     },
     "source:site/api/hooks/alova-vue/functions/useAlovaRequest.md": {
@@ -6974,6 +7020,396 @@
       "reason": "verifyReleasePlan 收紧 release-main 放行判据（base 与 head 仓库校验）并补对应单测、ci.yml 透传 PR_HEAD_REPO，属 CI 发布门禁修正，无 skill / planning 指导变化",
       "evidence": [
         "Changed: test/unit/utils/scripts/verifyReleasePlan.test.ts at 2a8f4f79354a1db4ab0e1fff57229e3e3cfe88ae"
+      ]
+    },
+    "source:.changeset/tree-like-shape-parameter.md": {
+      "fingerprint": "7c8a2f5e720f679aa52c5b6eb9f9d875cee08adf1bb174484579012b86f18e2a",
+      "snapshot": {
+        ".changeset/tree-like-shape-parameter.md": null
+      },
+      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/tree-like-shape-parameter.md at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
+      ]
+    },
+    "source:.changeset/tree-util-optional-return.md": {
+      "fingerprint": "9914fd19f1990ed45a62f51f535764d2510a9494819d62b579abba9290f63d60",
+      "snapshot": {
+        ".changeset/tree-util-optional-return.md": null
+      },
+      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/tree-util-optional-return.md at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
+      ]
+    },
+    "source:docs/adr/0012-tree-like-shape-parameter.md": {
+      "fingerprint": "4004e370e489461db3d01c8f0e989d57b09b7d35bbac75e5c278a099810bb903",
+      "snapshot": {
+        "docs/adr/0012-tree-like-shape-parameter.md": "79552786f5f77402dc78050e96070016f3c132893f70c641ca50c408b2f13456"
+      },
+      "head": "8153d080c153c2b62f4f9afe167a878c483469c7",
+      "outcome": "updated",
+      "reason": "TreeLike 收敛为单入口并新增第三泛型参数 Shape，删除旧名 TreeLikeOptionalChildren；TreeUtil.map/filter 返回 optional 形态。已同步技能、site API 与示例、CONTEXT、ADR 0012、domain_map 与 skill_spec，并补类型与运行时断言和 changeset；test:types、check:types、check:types:packages、test:global-types、treeUtil 单测与只读 lint 通过。",
+      "evidence": [
+        "Changed: docs/adr/0012-tree-like-shape-parameter.md at 8153d080c153c2b62f4f9afe167a878c483469c7"
+      ]
+    },
+    "source:packages/types/CONTEXT.md": {
+      "fingerprint": "f5bd803e8abb7747e64adc0deca46b7b6cb729a6cca74d7220e5a23fc570c508",
+      "snapshot": {
+        "packages/types/CONTEXT.md": "85b0073010af653ca0276af640ff89dc3961097b0e6fca5b0ff5d33bd7a2b7ae"
+      },
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
+      "outcome": "no-change",
+      "reason": "把架构文档里的「16 个基础类型」改为 17，属与实现同步的数量笔误修正，文档语义未变，不承载新指导。",
+      "evidence": [
+        "`packages/types/CONTEXT.md:9` 为「17 个基础类型」；`rg \"16 个基础\" packages/types` 无命中（EXIT=1）。"
+      ]
+    },
+    "source:site/api/types.md": {
+      "fingerprint": "b1cbf449ec3701045d00e09b335501bd6418fe982ecf0d782dc98494a268dd74",
+      "snapshot": {
+        "site/api/types.md": "bf3ee36d3e05652d7e0edc51b813a989df707a24c17b57b44c21ec60a1cc568f"
+      },
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
+      "outcome": "no-change",
+      "reason": "手写索引页把导出数改为 20、全局基础类型数改为 17，并新增 `RequiredNullable` 表格行；这是站点文档，skill 清单已在 skill 项同步，页面本身不承载额外指导。",
+      "evidence": [
+        "`site/api/types.md:3`（20 个导出）、`:16`（新增行）、`:59`（17 个基础类型）；`Select-String site/api/types.md -Pattern 'RequiredNullable'` 命中表格行。"
+      ]
+    },
+    "source:site/api/types/index/index.md": {
+      "fingerprint": "47affd307515adae5d37db32ea072b5298ac76b4c93f5465c9ddf172b07c932f",
+      "snapshot": {
+        "site/api/types/index/index.md": "59b55d660ae51dbbcba4d2adfd60e14724a1c47faf8ef09fddefe8bbe6ca0459"
+      },
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
+      "outcome": "no-change",
+      "reason": "typedoc 生成的索引清单新增 `RequiredNullable` 一行，生成物不手改，不含指导内容。",
+      "evidence": [
+        "`git diff site/api/types/index/index.md` 仅 1 行新增；同目录 `type-aliases/RequiredNullable.md` 存在。"
+      ]
+    },
+    "source:site/api/types/index/type-aliases/TreeChildrenShape.md": {
+      "fingerprint": "245d2f4b83828673c5ec3a598a30dfdfca2714042991b3e57988f4cc1d49179b",
+      "snapshot": {
+        "site/api/types/index/type-aliases/TreeChildrenShape.md": "226d743bc5e637a0213c66fe6f2f0d53009897639e64b96a4b7b8413cbfe1546"
+      },
+      "head": "c047b440de49f1c8180047dcc73fd341f9716e59",
+      "outcome": "no-change",
+      "reason": "site/api 为 typedoc 生成的 API 文档，随 TreeLike 源码 JSDoc 重新生成，无独立指导变化",
+      "evidence": [
+        "Changed: site/api/types/index/type-aliases/TreeChildrenShape.md at c047b440de49f1c8180047dcc73fd341f9716e59"
+      ]
+    },
+    "source:site/api/types/index/type-aliases/WithoutKey.md": {
+      "fingerprint": "0debcb053612e60410870900de43084ff6fe46d4f6f15e48e5c7c1b06c9cb120",
+      "snapshot": {
+        "site/api/types/index/type-aliases/WithoutKey.md": "3b8f4092c7fff885533eae6db762e96547ee14de2556fbb3d0e2cc9559e7c369"
+      },
+      "head": "c047b440de49f1c8180047dcc73fd341f9716e59",
+      "outcome": "no-change",
+      "reason": "site/api 为 typedoc 生成的 API 文档，随 TreeLike 源码 JSDoc 重新生成，无独立指导变化",
+      "evidence": [
+        "Changed: site/api/types/index/type-aliases/WithoutKey.md at c047b440de49f1c8180047dcc73fd341f9716e59"
+      ]
+    },
+    "source:test/types/types/globalTypes.test.type.ts": {
+      "fingerprint": "ba4c8436fd6406f7e676beca260c6a75be73a6f10fe66caf26067ccf6f5638a7",
+      "snapshot": {
+        "test/types/types/globalTypes.test.type.ts": "4281181fe80030b2f38d51c337572a06add192de0bdde9a2cc1258e8231c0f48"
+      },
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
+      "outcome": "no-change",
+      "reason": "注释收紧为断言实际覆盖的范围：该全局断言只验证「键必填」（缺 a 报错），原注释「键必填，值剔除 undefined」超出覆盖；本轮只改注释，未新增值轴断言（改动更小的一侧）。测试文件不含指导内容。",
+      "evidence": [
+        "`test/types/types/globalTypes.test.type.ts:75` 现为「RequiredNullable — 键必填」，`:77` 断言缺必填键报错；`pnpm test:types` 通过。"
+      ]
+    },
+    "source:test/types/types/typesApi.test.type.ts": {
+      "fingerprint": "7ae7f52e3bcc97d952d3082994e64cf488182ed75accc243d2f8d6f1bee3cf25",
+      "snapshot": {
+        "test/types/types/typesApi.test.type.ts": "c84c913b366015ce5f7dbbe41b43c7d7d378485a90840a16e0f88c0f8ab1a9da"
+      },
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
+      "outcome": "no-change",
+      "reason": "新增 8 条反向断言（S1–S8），是类型 seam 的执行证据，不含指导内容。",
+      "evidence": [
+        "断言位于 `test/types/types/typesApi.test.type.ts:273-305`；`pnpm test:types` 通过。",
+        "三组变异分别使 284（NonNullable）、279+301（未去 undefined）、289（一层递归）变红，恢复后转绿。"
+      ]
+    },
+    "source:.changeset/pre/tree-like-shape-parameter.md": {
+      "fingerprint": "dcf3ba5bb38a05f676b31d7a40daba0e991c6ab9f73e1223fbf81fc7656125cd",
+      "snapshot": {
+        ".changeset/pre/tree-like-shape-parameter.md": "331ac923bd876ce9d18a12c6ff0be336c42ec41cb7d6f9cd897cb559a658b123"
+      },
+      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/tree-like-shape-parameter.md at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
+      ]
+    },
+    "source:.changeset/pre/tree-util-optional-return.md": {
+      "fingerprint": "674a1c30f81b8f1660c9053fb96b71efd97485e2889850d3baf1c01a6ed66211",
+      "snapshot": {
+        ".changeset/pre/tree-util-optional-return.md": "b33c3ebed79ced6cc99aab947b5b82018e08146a0c8c63655038745e636b44f6"
+      },
+      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/tree-util-optional-return.md at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
+      ]
+    },
+    "source:.changeset/tree-like-readonly.md": {
+      "fingerprint": "1bd00a139e3c6c5727e7f6f7641bf12da9a2b5b54dd98c29fcb69567f16b5fe8",
+      "snapshot": {
+        ".changeset/tree-like-readonly.md": null
+      },
+      "head": "41d8a5d8fdcaad584513f7da5c6f0568072b7da1",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/tree-like-readonly.md at 41d8a5d8fdcaad584513f7da5c6f0568072b7da1"
+      ]
+    },
+    "source:docs/adr/0013-tree-like-readonly.md": {
+      "fingerprint": "e39349c42c9684b6f77884fd56b544438fc15f3d20f3b0e28bbcea0b42a3ddb8",
+      "snapshot": {
+        "docs/adr/0013-tree-like-readonly.md": "385f10ffa992d96fb8db157cc8174c4fb3e524e67c63cffd0c0e8b0f797fbbd4"
+      },
+      "head": "392ebddb044850fd034ba8ae1f7e0aa5f22207ed",
+      "outcome": "updated",
+      "reason": "新增 ADR-0013 记录只读轴的取舍（第四泛型 vs 独立别名 vs 形态组合 vs 深只读），说明 `RO` 只作用于子节点数组、宽 `boolean` 会分发；技能与 CONTEXT 已同步该决策。",
+      "evidence": [
+        "Changed: docs/adr/0013-tree-like-readonly.md",
+        "ADR-0013 与 packages/types/CONTEXT.md、packages/types/skills/types/SKILL.md 表述一致"
+      ]
+    },
+    "source:.changeset/pre/tree-like-readonly.md": {
+      "fingerprint": "48c79f36e92e41d36e37186b317ced701f1c2fce04c8b05a00f04eb0510ad9fe",
+      "snapshot": {
+        ".changeset/pre/tree-like-readonly.md": "67ac1a71a04b3a723699b4c3c3218880827c8e371f7405c62555b7dbef67f266"
+      },
+      "head": "41d8a5d8fdcaad584513f7da5c6f0568072b7da1",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/tree-like-readonly.md at 41d8a5d8fdcaad584513f7da5c6f0568072b7da1"
+      ]
+    },
+    "source:.changeset/strict-bignumber-parse.md": {
+      "fingerprint": "3859cc0e716b8dfc0fd4683bb866f71fe71de8bcb799297bb2bf4d6b06cdf7df",
+      "snapshot": {
+        ".changeset/strict-bignumber-parse.md": null
+      },
+      "head": "90a74e107b7deccca960e3ca45da23704f224b08",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/strict-bignumber-parse.md at 90a74e107b7deccca960e3ca45da23704f224b08"
+      ]
+    },
+    "source:docs/adr/0014-strict-bignumber-parse-dual-track.md": {
+      "fingerprint": "49230a98e65eb040078809c33b96247de16a54c5c806b4cb2735dfab706cd4bd",
+      "snapshot": {
+        "docs/adr/0014-strict-bignumber-parse-dual-track.md": "51b931758f0e87c01219602f4636ec2bef30a372633cdc51bd905ec0f673bfe6"
+      },
+      "head": "ce3c06f1a8bb85c5fa2d8952f3cd74b41674a9f0",
+      "outcome": "out-of-scope",
+      "reason": "The ADR belongs to the separate docs batch (#163) and records the dual-track decision; the utils skill reference points to it but no guidance text in this batch derives from its wording, so this round only records that the docs revision leaves the skill coverage valid.",
+      "evidence": [
+        "docs/adr/0014-strict-bignumber-parse-dual-track.md (working tree, owned by #163); packages/utils/skills/utils/references/specialized.md already documents toBignumber vs toBignumberOrNull."
+      ]
+    },
+    "source:.changeset/pre/strict-bignumber-parse.md": {
+      "fingerprint": "1786a116b23d6ca6c7c8b9b57c48e1ffc91f211700a78ee4b2e4e8f647addbcd",
+      "snapshot": {
+        ".changeset/pre/strict-bignumber-parse.md": "75a461349fae53bd98218600c21a05cf68731a281d5569a804e34abb19042b0c"
+      },
+      "head": "90a74e107b7deccca960e3ca45da23704f224b08",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/strict-bignumber-parse.md at 90a74e107b7deccca960e3ca45da23704f224b08"
+      ]
+    },
+    "source:.changeset/eslint-rules-vue-template-literals.md": {
+      "fingerprint": "4e67defcfe9facbf985bb6e71c44766491021de70ea9526aab4aef25f807316e",
+      "snapshot": {
+        ".changeset/eslint-rules-vue-template-literals.md": null
+      },
+      "head": "5a252293487d6a7db3565978bb75c40218981f44",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/eslint-rules-vue-template-literals.md at 5a252293487d6a7db3565978bb75c40218981f44"
+      ]
+    },
+    "source:.gitignore": {
+      "fingerprint": "1f7cc9d254cc1a12aa906e8437dfcd4401d333e06ba5dea12ead8cba2ffcd27a",
+      "snapshot": {
+        ".gitignore": "139f0583572412f7ca6b360678069751bf63a149ea390ffa49b613c55f2d52ed"
+      },
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "out-of-scope",
+      "reason": "Pre-existing working-tree modification adding .scratch to .gitignore; not part of this ticket and unrelated to the eslint-rules guidance change.",
+      "evidence": [
+        ".gitignore diff is +.scratch"
+      ]
+    },
+    "source:.changeset/pre/eslint-rules-vue-template-literals.md": {
+      "fingerprint": "0c5d0759d173986e3230a44c7188a60f31c91ab1213d5a0748e913a1bad40130",
+      "snapshot": {
+        ".changeset/pre/eslint-rules-vue-template-literals.md": "c65bd241759501fc692b93f60da30d0f51795c8a041dbee99d9f10852947f749"
+      },
+      "head": "5a252293487d6a7db3565978bb75c40218981f44",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/eslint-rules-vue-template-literals.md at 5a252293487d6a7db3565978bb75c40218981f44"
+      ]
+    },
+    "source:.changeset/required-nullable-shallow.md": {
+      "fingerprint": "b9d82cbb82465df76e12f7395df9a590bee9ea6e1d8cb1ee39a5a9dec1e3475f",
+      "snapshot": {
+        ".changeset/required-nullable-shallow.md": null
+      },
+      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/required-nullable-shallow.md at f8e405a62be21073b444d6edc8b48d961a00ffa2"
+      ]
+    },
+    "source:site/api/types/index/type-aliases/RequiredNullable.md": {
+      "fingerprint": "915457ac51391301e8467ba51013ab227fe20e2d946bef3ad8e6c7b22711da08",
+      "snapshot": {
+        "site/api/types/index/type-aliases/RequiredNullable.md": "721bdeb474b7a1ac314d473d321c3a49dc0770d04be62c22bcc1a9e5583c2c37"
+      },
+      "head": "b930a44da9e9119fb341a95b06de9cf2907810fb",
+      "outcome": "no-change",
+      "reason": "typedoc 生成页随 JSDoc 增行把 `Defined in` 更新为 base.ts:308；内容仍是签名 + 四条 example，非手写指导。其它包页面因 commit SHA 变化被重写，已在生成后回退，只保留该页。",
+      "evidence": [
+        "页面 `Defined in: base.ts:308` 与 `packages/types/src/base.ts:308`（`export type RequiredNullable` 行）一致；`git status` 中 site/api 下仅该页与 index 索引行保留。"
+      ]
+    },
+    "source:.changeset/pre/required-nullable-shallow.md": {
+      "fingerprint": "466dc16c1940d3fb2ceb075374555e4276f96ce59a1dba0f0c736230a49e37c5",
+      "snapshot": {
+        ".changeset/pre/required-nullable-shallow.md": "e714b977dac0886fd01d031df56a4d0b6cc91265786064d77854c01344f8a0f0"
+      },
+      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/required-nullable-shallow.md at f8e405a62be21073b444d6edc8b48d961a00ffa2"
+      ]
+    },
+    "source:.changeset/hooks-pagination-same-batch-merge.md": {
+      "fingerprint": "c161cf85a2eee5ab6f9c8e36cc34ff03ce6cb2a6b7a6ceee17c429fd3041ba7d",
+      "snapshot": {
+        ".changeset/hooks-pagination-same-batch-merge.md": null
+      },
+      "head": "c8bace0973d711d60330529b6cd042f17878d967",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/hooks-pagination-same-batch-merge.md at c8bace0973d711d60330529b6cd042f17878d967"
+      ]
+    },
+    "source:.changeset/pre/hooks-pagination-same-batch-merge.md": {
+      "fingerprint": "e22896b3df408d9082bda18f4c7831b8f38e36b6dca7af2b55fbc61025dac7e4",
+      "snapshot": {
+        ".changeset/pre/hooks-pagination-same-batch-merge.md": "28ef7e909971db8263077a2dcc14e9fbb6106e941c092d0f7228fe5cc6b0affe"
+      },
+      "head": "c8bace0973d711d60330529b6cd042f17878d967",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/hooks-pagination-same-batch-merge.md at c8bace0973d711d60330529b6cd042f17878d967"
+      ]
+    },
+    "source:.changeset/type-util-is-finite-number-unknown.md": {
+      "fingerprint": "1e8c4726eb25c99325515260165d5d1662e963b1ecee309f63348cb3dda12524",
+      "snapshot": {
+        ".changeset/type-util-is-finite-number-unknown.md": null
+      },
+      "head": "a75f8dc49bb74785ed3b84e203b3365608c0d29b",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/type-util-is-finite-number-unknown.md at a75f8dc49bb74785ed3b84e203b3365608c0d29b"
+      ]
+    },
+    "source:.changeset/pre/type-util-is-finite-number-unknown.md": {
+      "fingerprint": "2c7d698378792520a652b176444c509c534d52d8717a5698983f457562c35f49",
+      "snapshot": {
+        ".changeset/pre/type-util-is-finite-number-unknown.md": "dce30fbbeb1c8bab80367a357600299d77b741ea8ad751af17fb712e7dad2dfe"
+      },
+      "head": "a75f8dc49bb74785ed3b84e203b3365608c0d29b",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/type-util-is-finite-number-unknown.md at a75f8dc49bb74785ed3b84e203b3365608c0d29b"
+      ]
+    },
+    "source:.changeset/eslint-rules-vue-naming-off.md": {
+      "fingerprint": "579985d73c4fdd62f4ab4ee877172a60ec3bf23703d16b8b240b60e4345a6fcd",
+      "snapshot": {
+        ".changeset/eslint-rules-vue-naming-off.md": null
+      },
+      "head": "61fed417f8f35163cfd2ffe4ae746949b80fca28",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/eslint-rules-vue-naming-off.md at 61fed417f8f35163cfd2ffe4ae746949b80fca28"
+      ]
+    },
+    "source:site/api/eslint-rules/interfaces/PawoverESLintVueNamingOptions.md": {
+      "fingerprint": "2aadae292abed41f1f6bb48e3970c89c7f9a759a50063a038b332519d9162abd",
+      "snapshot": {
+        "site/api/eslint-rules/interfaces/PawoverESLintVueNamingOptions.md": "db5d5b5992e22fabfc91bd6a67bb50cdb25fa23e7632be0d583b9acc5a047ee3"
+      },
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "新增公开类型生成页：PawoverESLintVueNamingOptions（template? / attribute? / event?）与 JSDoc 示例，Defined in 指向当前 HEAD 的 config.ts:381 及属性行。",
+      "evidence": [
+        "site/api/eslint-rules/interfaces/PawoverESLintVueNamingOptions.md:9,32,42,52",
+        "packages/eslint-rules/src/config.ts:366-388",
+        "site/api/eslint-rules/index.md 已列出该接口"
+      ]
+    },
+    "source:site/api/eslint-rules/interfaces/PawoverESLintVueTemplateOptions.md": {
+      "fingerprint": "cd9065ebba0b85dfa93021dd0941f2517f6b6c8eeb8fb900ef65afb287b263d3",
+      "snapshot": {
+        "site/api/eslint-rules/interfaces/PawoverESLintVueTemplateOptions.md": "6c344211e776db47173ab1ae2b154d03b508f3342b440db93cec80ccd1de6942"
+      },
+      "head": "d8ea37f60b51be5f75af7abca49e1d858d44d4dc",
+      "outcome": "updated",
+      "reason": "新增公开类型生成页：PawoverESLintVueTemplateOptions（继承 rules/overrides，新增 stylistic? 默认 true）与 JSDoc 示例，Defined in 指向当前 HEAD 的 config.ts:465 及属性行。",
+      "evidence": [
+        "site/api/eslint-rules/interfaces/PawoverESLintVueTemplateOptions.md:9,36,50,72",
+        "packages/eslint-rules/src/config.ts:450-477",
+        "site/api/eslint-rules/index.md 已列出该接口"
+      ]
+    },
+    "source:.changeset/pre/eslint-rules-vue-naming-off.md": {
+      "fingerprint": "87946d7391a91af13408a10414d15f89c0e565802c48007d6c30e9c7ba0382b6",
+      "snapshot": {
+        ".changeset/pre/eslint-rules-vue-naming-off.md": "17fa378be93101872d71a553a2b7e70695f54ae1558ee12ff81a97639c9c35f5"
+      },
+      "head": "61fed417f8f35163cfd2ffe4ae746949b80fca28",
+      "outcome": "no-change",
+      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "evidence": [
+        "Changed: .changeset/pre/eslint-rules-vue-naming-off.md at 61fed417f8f35163cfd2ffe4ae746949b80fca28"
       ]
     }
   }

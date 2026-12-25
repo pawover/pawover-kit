@@ -1,5 +1,79 @@
 # @pawover/kit-eslint-rules
 
+## 0.3.0-alpha.10
+
+### Minor Changes
+
+- 61fed41: `vue` 组命名快捷项改为 `naming` 单字段（字符串总开关或 `{ template?, attribute?, event? }` 对象，保留 `"off"`），并新增 `vueTemplate.stylistic` 模板样式规则开关。
+
+  ### Breaking Changes
+
+  移除旧扁平命名字段 `templateNaming` / `attributeNaming` / `eventNaming`（无别名/兼容桥），改用 `naming` 对象的三键：
+
+  | 旧写法（0.2.0-alpha.3 起）                           | 新写法                                                                             |
+  | ---------------------------------------------------- | ---------------------------------------------------------------------------------- |
+  | `naming: "kebab-case"`                               | 不变（三槽同值）                                                                   |
+  | `naming: "off"`                                      | 不变（三槽全 `0`）                                                                 |
+  | `naming: "kebab-case", attributeNaming: "off"`       | `naming: { template: "kebab-case", attribute: "off", event: "kebab-case" }`        |
+  | `naming: "kebab-case", templateNaming: "PascalCase"` | `naming: { template: "PascalCase", attribute: "kebab-case", event: "kebab-case" }` |
+  | `templateNaming: "PascalCase"`                       | `naming: { template: "PascalCase" }`                                               |
+  | `attributeNaming: "off"`                             | `naming: { attribute: "off" }`                                                     |
+  | `eventNaming: "kebab-case"`                          | `naming: { event: "kebab-case" }`                                                  |
+
+  > 迁移注意：旧字符串 `naming` 是「三槽同值」。混用旧扁平单项时，等价迁移需把字符串效果展开到对象其余两键，否则未传键会回到规则映射默认值（如属性/事件默认 `"never"`）。
+
+  ### 新能力
+  - `PawoverESLintVueNamingCasing` 保留 `"PascalCase" | "camelCase" | "kebab-case" | "off"`；新增导出 `PawoverESLintVueNamingOptions`（`template?` / `attribute?` / `event?`）。
+  - `naming` 为字符串时三槽同值；为对象时各槽独立，未传字段不产生覆写（保持默认，不是 `"off"`）；`"off"` 编译为规则值 `0`（不带选项），不走连字符转换，可被 `vue.overrides` 模板键或 `vueTemplate.overrides` 覆盖恢复。
+  - 优先级：`vueTemplate.overrides` > `vue.overrides` 模板键 > `naming` 快捷项（字符串或对象字段）> 规则映射默认值。
+  - 命名快捷项依赖模板层：`vueTemplate: false`、`vueTemplate: { rules: false }` 或 `vue.parser: false` 时无落点；`vue: { rules: false, naming: ... }` 时模板层仍生成。
+  - 新增导出 `PawoverESLintVueTemplateOptions extends PawoverESLintRulesOverrideOptions`，含 `stylistic?: boolean`（默认 `true`）。`vueTemplate: { stylistic: false }` 将模板层 19 条 `meta.type === "layout"` 规则（15 条启用 + 4 条默认 `0`）显式编译为 `0`（不带选项），不纳入脚本层 28 条 layout 扩展规则与 `suggestion` 规则；`stylistic` 省略或 `true` 不产生覆写，默认装配不变；可被 `vue.overrides` 模板键或 `vueTemplate.overrides` 覆盖恢复。
+  - 未传命名快捷项与 `vue: true` 的装配结果不变。
+
+## 0.3.0-alpha.9
+
+### Patch Changes
+
+- Updated dependencies [c467a36]
+  - @pawover/kit-utils@1.3.0-alpha.4
+
+## 0.3.0-alpha.8
+
+### Patch Changes
+
+- @pawover/kit-utils@1.3.0-alpha.3
+
+## 0.3.0-alpha.7
+
+### Minor Changes
+
+- 752df17: `vueTemplate` 组的 `vue/no-literals-in-template` 由警告 `1` 改为关闭 `0`。
+
+  - 变化面：`v-bind`（`:`）绑定值中的对象、数组、函数与箭头函数字面量不再触发告警，例如 `:data="{...}"`、`:items="[1, 2]"`、`:on-change="() => {}"`。依据 `eslint-plugin-vue@10.12.1` 的 `dist/rules/no-literals-in-template.js`：规则只遍历带表达式的 `v-bind` 属性。
+  - 不变面：插值 `{{ ... }}`、`class` / `style` 绑定、`ignores` 选项命中的属性名，以及引用了上层模板变量的表达式，上游实现本就不检查，因此不受本次变更影响。
+  - 升级影响：开启 `vueTemplate`（或 `vue`，`vueTemplate` 默认跟随 `vue`）的项目，上述 `v-bind` 写法从「告警」变为「不检查」，不影响构建与已通过 CI 的项目。
+  - 仍需该检查时，用 `vueTemplate.overrides` 或 `vue.overrides` 显式配置 `"vue/no-literals-in-template": 1` 即可恢复警告。
+
+## 0.3.0-alpha.6
+
+### Patch Changes
+
+- Updated dependencies [ce3c06f]
+  - @pawover/kit-utils@1.3.0-alpha.2
+
+## 0.3.0-alpha.5
+
+### Patch Changes
+
+- @pawover/kit-utils@1.3.0-alpha.1
+
+## 0.3.0-alpha.4
+
+### Patch Changes
+
+- Updated dependencies [c512d2a]
+  - @pawover/kit-utils@1.3.0-alpha.0
+
 ## 0.3.0-alpha.3
 
 ### Minor Changes

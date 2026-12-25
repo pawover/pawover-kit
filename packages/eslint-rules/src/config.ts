@@ -17,7 +17,7 @@ import { plugins, reactTypeCheckedNames, reactTypeCheckedOff, reactWithoutTypeCh
 import { getReactCompilerDisabledRuleMap, getReactCompilerRuleMap, type PawoverESLintReactCompilerPreset } from "./reactCompiler.ts";
 
 /**
- * flat config 规则表类型（规则映射统一转换的目标类型）
+ * ESLint flat config 规则表类型
  *
  * @example
  * ```ts
@@ -264,8 +264,7 @@ export type PawoverESLintStylisticQuotes = "single" | "double";
 /**
  * stylistic 规则组选项
  *
- * 除通用 `overrides` 外提供常用风格快捷项；快捷项在装配阶段编译为规则配置，
- * 优先级低于 `overrides`、高于规则映射默认值。
+ * 除通用 `overrides` 外提供常用风格设置；`overrides` 优先级最高，可覆盖这里的风格设置。
  *
  * @example
  * ```ts
@@ -350,29 +349,76 @@ export interface PawoverESLintReactOptions extends PawoverESLintRulesOverrideOpt
 }
 
 /**
- * Vue 组件命名风格
+ * Vue 组件命名风格或关闭选项
  *
- * 同时适用于模板标签、组件属性与自定义事件三处命名快捷项。
+ * 用于模板标签、组件属性与自定义事件的命名检查：`"PascalCase"` / `"camelCase"` / `"kebab-case"`
+ * 选择命名风格，`"off"` 关闭对应检查。`"off"` 区分大小写，仅小写形式有效；关闭的检查可在
+ * `overrides` 中重新开启。
  *
  * @example
  * ```ts
  * const casing: PawoverESLintVueNamingCasing = "kebab-case";
+ * const off: PawoverESLintVueNamingCasing = "off";
  * ```
  */
-export type PawoverESLintVueNamingCasing = "PascalCase" | "camelCase" | "kebab-case";
+export type PawoverESLintVueNamingCasing = "PascalCase" | "camelCase" | "kebab-case" | "off";
+
+/**
+ * Vue 命名分项设置
+ *
+ * 分别设置模板标签（`template`）、组件属性（`attribute`）与自定义事件（`event`）的命名检查。
+ * 未设置的项沿用预设默认行为（不会关闭检查）；传 `"off"` 可单独关闭对应检查。`{}` 合法，等同不设置。
+ *
+ * @example
+ * ```ts
+ * const naming: PawoverESLintVueNamingOptions = {
+ *   template: "PascalCase",
+ *   attribute: "off",
+ *   event: "kebab-case",
+ * };
+ * ```
+ */
+export interface PawoverESLintVueNamingOptions {
+  /** 模板标签命名风格；预设默认 `"PascalCase"`；传 `"off"` 关闭该检查 */
+  template?: PawoverESLintVueNamingCasing;
+  /** 组件属性命名风格：`"kebab-case"` 要求连字符属性名，其余风格不强制；预设默认不强制；传 `"off"` 关闭该检查 */
+  attribute?: PawoverESLintVueNamingCasing;
+  /** 自定义事件命名风格：`"kebab-case"` 要求连字符事件名，其余风格不强制；预设默认不强制；传 `"off"` 关闭该检查 */
+  event?: PawoverESLintVueNamingCasing;
+}
 
 /**
  * vue 规则组选项
  *
- * 命名快捷项分别映射到模板标签、组件属性与自定义事件三条模板规则：单项优先于总开关 `naming`，
- * `overrides` 优先于全部快捷项。
+ * 命名设置 `naming` 支持两种写法：
+ * - 字符串：模板标签、组件属性与自定义事件使用同一命名风格（或同时关闭）。
+ * - 对象 `{ template?, attribute?, event? }`：分别设置；未设置的项沿用预设默认行为。
  *
- * 命名快捷项依赖 `vueTemplate` 规则层（默认随 `vue` 启用）；`vueTemplate: false` 时不产生任何覆写。
+ * 取值 `"PascalCase" | "camelCase" | "kebab-case" | "off"`；`"off"` 关闭对应检查，区分大小写。
+ * 优先级：`vueTemplate.overrides` > `vue.overrides`（模板规则）> `naming` > 预设默认；
+ * 关闭的检查可在 `overrides` 中重新开启。命名设置仅对模板生效，`vueTemplate: false` 时不生效。
  *
  * @example
  * ```ts
- * // 属性与事件使用 kebab-case，仅模板标签保留 PascalCase
- * const options: PawoverESLintVueOptions = { naming: "kebab-case", templateNaming: "PascalCase" };
+ * // 三处使用同一命名风格
+ * const options: PawoverESLintVueOptions = { naming: "kebab-case" };
+ * ```
+ *
+ * @example
+ * ```ts
+ * // 分别设置：模板标签 PascalCase、组件属性关闭、自定义事件 kebab-case
+ * const perSlot: PawoverESLintVueOptions = {
+ *   naming: { template: "PascalCase", attribute: "off", event: "kebab-case" },
+ * };
+ * ```
+ *
+ * @example
+ * ```ts
+ * // 关闭全部命名检查，仅重新开启组件属性检查
+ * const offOptions: PawoverESLintVueOptions = {
+ *   naming: "off",
+ *   overrides: { "vue/attribute-hyphenation": "error" },
+ * };
  * ```
  *
  * @example
@@ -391,14 +437,43 @@ export interface PawoverESLintVueOptions extends PawoverESLintRulesOverrideOptio
    * @default true
    */
   parser?: boolean;
-  /** 命名总开关：一次设定模板标签 / 组件属性 / 自定义事件三条规则 */
-  naming?: PawoverESLintVueNamingCasing;
-  /** 模板标签命名（`vue/component-name-in-template-casing`），优先于 `naming` */
-  templateNaming?: PawoverESLintVueNamingCasing;
-  /** 组件属性命名（`vue/attribute-hyphenation`），优先于 `naming` */
-  attributeNaming?: PawoverESLintVueNamingCasing;
-  /** 自定义事件命名（`vue/v-on-event-hyphenation`），优先于 `naming` */
-  eventNaming?: PawoverESLintVueNamingCasing;
+  /**
+   * Vue 命名设置：三处统一风格或分别设置
+   *
+   * 可传 `"PascalCase" | "camelCase" | "kebab-case" | "off"`（模板标签、组件属性与自定义事件使用同一设置），
+   * 或 `{ template?, attribute?, event? }`（分别设置；未传的项沿用预设默认行为）。`"off"` 关闭对应命名检查，
+   * `overrides` 可覆盖此设置。
+   */
+  naming?: PawoverESLintVueNamingCasing | PawoverESLintVueNamingOptions;
+}
+
+/**
+ * `vueTemplate` 模板选项
+ *
+ * 支持通用 `rules` / `overrides`，另提供 `stylistic` 开关控制预设的 Vue 模板格式（排版）检查。
+ * `stylistic` 默认 `true`（保持预设行为）；传 `false` 关闭这些格式检查，不影响命名检查、顶层
+ * `stylistic` 组或 `.vue` 的 script 规则；可通过 `vueTemplate.overrides` 或 `vue.overrides` 重新开启单条规则。
+ *
+ * @example
+ * ```ts
+ * const options: PawoverESLintVueTemplateOptions = {
+ *   stylistic: false,
+ *   overrides: { "vue/singleline-html-element-content-newline": "warn" },
+ * };
+ * ```
+ */
+export interface PawoverESLintVueTemplateOptions extends PawoverESLintRulesOverrideOptions {
+  /**
+   * 是否启用预设的 Vue 模板格式（排版）检查，默认 `true`
+   *
+   * 省略或 `true` 保持预设行为（不额外调整任何规则）；传 `false` 关闭预设的模板格式检查
+   * （换行、缩进、引号、属性换行等），可在 `vueTemplate.overrides` 或 `vue.overrides` 中重新开启单条规则。
+   * 不影响 Vue 命名检查、顶层 `stylistic` 组或 `.vue` 的 script 规则；无模板可检查时（`vueTemplate: false`、
+   * `vueTemplate: { rules: false }` 或 `vue.parser: false`）设置不生效。
+   *
+   * @default true
+   */
+  stylistic?: boolean;
 }
 
 /**
@@ -406,7 +481,7 @@ export interface PawoverESLintVueOptions extends PawoverESLintRulesOverrideOptio
  *
  * 所有规则组默认关闭，通过对应字段显式开启；javascript 的基础 parser 层常驻，
  * 可用 `javascript.parser: false` 单独关闭。
- * 每个规则组都接受 `{ overrides }` 形式，在预设内部完成规则覆盖，避免后置配置层与 flat config 插件作用域的问题。
+ * 每个规则组都接受 `{ overrides }` 形式，同名规则以 `overrides` 为准。
  *
  * @example
  * ```ts
@@ -451,8 +526,11 @@ export interface PawoverESLintOptions {
   /** 启用 `react` 规则组（注册 `@eslint-react` 与 `eslint-plugin-react-hooks` 两个插件，默认开启 React Compiler 规则切换）；与 `typescript` 同开时，依赖类型信息的规则作用于 ts/tsx/jsx */
   react?: boolean | PawoverESLintReactOptions;
   /**
-   * 启用 `vue` 规则组的 script 规则（vue / vue+ts 单文件组件；同时接入 vue-eslint-parser，
-   * 与 `typescript` 同开时自动为 TypeScript parser 放行 `.vue` 扩展名；支持 `naming` 命名快捷项）
+   * 启用 `vue` 规则组（Vue 单文件组件的 script 与模板检查；同时接入 vue-eslint-parser，
+   * 与 `typescript` 同开时自动支持 `.vue` 扩展名）
+   *
+   * 支持 `naming` 命名设置：可传字符串统一设置模板标签/组件属性/自定义事件命名，或传
+   * `{ template?, attribute?, event? }` 分别设置；取值含 `"off"`（关闭对应检查）。
    *
    * `parser: false` 关闭 vue-eslint-parser 与 `vue/vue` processor，`.vue` 不进入文件范围，
    * script / template 规则均不生效；`rules: false` 只关闭 script 规则层，parser / processor 保留。
@@ -465,7 +543,10 @@ export interface PawoverESLintOptions {
    *
    * 未显式传入时跟随 `vue`：`vue: true` 默认启用，`vue: false` 默认关闭。
    * 可独立开启（`vue: false, vueTemplate: true`），此时只检查模板；`vueTemplate: false` 时只检查 script，
-   * 且 `vue` 的 `naming` 命名快捷项无落点。
+   * 且 `vue` 的 `naming` 设置（含 `"off"`）不生效。
+   *
+   * 传对象可设置 `rules`、`overrides` 与 `stylistic`：`stylistic` 默认 `true`；传 `false` 关闭预设的
+   * Vue 模板格式检查，可被 `overrides` 重新开启；不影响命名检查与顶层 `stylistic` 组。
    *
    * `vue.parser: false` 时即使本开关为 `true` 也不挂载 parser，模板规则不生效；
    * `rules: false` 只关闭模板规则层，parser 保留。
@@ -474,7 +555,7 @@ export interface PawoverESLintOptions {
    *
    * @default 跟随 `vue`
    */
-  vueTemplate?: boolean | PawoverESLintRulesOverrideOptions;
+  vueTemplate?: boolean | PawoverESLintVueTemplateOptions;
 }
 
 /** 将布尔 / 对象选项归一化为选项对象。 */
@@ -546,56 +627,139 @@ function resolveStylisticShortcuts (options: Partial<PawoverESLintStylisticOptio
   return rules;
 }
 
-/** 把命名风格转换为 `always`（kebab-case）/ `never`（PascalCase、camelCase）连字符选项。 */
-function toHyphenationOption (casing: PawoverESLintVueNamingCasing): "always" | "never" {
+/** 把命名风格转换为 `always`（kebab-case）/ `never`（PascalCase、camelCase）连字符选项；`"off"` 不走本转换。 */
+function toHyphenationOption (casing: Exclude<PawoverESLintVueNamingCasing, "off">): "always" | "never" {
   return casing === "kebab-case"
     ? "always"
     : "never";
 }
 
 /**
- * 把 vue 命名快捷项编译为规则覆写
+ * 把 vue 命名设置编译为规则覆写
  *
- * 单项（`templateNaming` / `attributeNaming` / `eventNaming`）优先于总开关 `naming`；
- * 两者都未传时返回空表，保证装配结果与规则映射默认值完全一致。
+ * 不变量与边界：
+ * - `naming` 省略时返回空表，装配结果与规则映射默认值逐条一致；
+ * - 字符串三槽同值；对象各槽独立，未传字段不写入规则表（保持默认，不等价 `"off"`）；
+ * - `"off"` 必须在分支内先判并输出 `0`（不带选项），不得进入 `toHyphenationOption`（否则会误编译为 `"never"`）；
+ * - 仅在 `enableVue` 为真时调用并合并进 `pawover/vue/template-rules`；合并顺序为预设默认 → 本函数结果
+ *   → `vueTemplate.stylistic` → `vue.overrides` 模板键 → `vueTemplate.overrides`。
  *
  * @param options vue 规则组选项（布尔形式已归一化为空对象）
- * @returns 命名快捷项对应的规则覆写表
+ * @returns 命名设置对应的规则覆写表
  *
  * @example
  * ```ts
  * const rules = resolveVueNamingShortcuts({ naming: "kebab-case" });
  * // 三条规则同时切换为 kebab-case
  * ```
+ *
+ * @example
+ * ```ts
+ * const rules = resolveVueNamingShortcuts({ naming: { template: "PascalCase", attribute: "off" } });
+ * // 模板标签切换为 PascalCase，属性规则为 0，事件规则保持默认
+ * ```
  */
 function resolveVueNamingShortcuts (options: Partial<PawoverESLintVueOptions>): PawoverESLintRuleMap {
   const rules: PawoverESLintRuleMap = {};
-  const templateNaming = options.templateNaming ?? options.naming;
-  const attributeNaming = options.attributeNaming ?? options.naming;
-  const eventNaming = options.eventNaming ?? options.naming;
+  const { naming } = options;
+
+  if (naming === undefined) {
+    return rules;
+  }
+
+  const templateNaming = typeof naming === "string"
+    ? naming
+    : naming.template;
+  const attributeNaming = typeof naming === "string"
+    ? naming
+    : naming.attribute;
+  const eventNaming = typeof naming === "string"
+    ? naming
+    : naming.event;
 
   if (templateNaming !== undefined) {
-    rules["vue/component-name-in-template-casing"] = [
-      2,
-      templateNaming,
-      { registeredComponentsOnly: false },
-    ];
+    rules["vue/component-name-in-template-casing"] = templateNaming === "off"
+      ? 0
+      : [
+        2,
+        templateNaming,
+        { registeredComponentsOnly: false },
+      ];
   }
 
   if (attributeNaming !== undefined) {
-    rules["vue/attribute-hyphenation"] = [
-      2,
-      toHyphenationOption(attributeNaming),
-      { ignore: [] },
-    ];
+    rules["vue/attribute-hyphenation"] = attributeNaming === "off"
+      ? 0
+      : [
+        2,
+        toHyphenationOption(attributeNaming),
+        { ignore: [] },
+      ];
   }
 
   if (eventNaming !== undefined) {
-    rules["vue/v-on-event-hyphenation"] = [
-      2,
-      toHyphenationOption(eventNaming),
-      { autofix: true },
-    ];
+    rules["vue/v-on-event-hyphenation"] = eventNaming === "off"
+      ? 0
+      : [
+        2,
+        toHyphenationOption(eventNaming),
+        { autofix: true },
+      ];
+  }
+
+  return rules;
+}
+
+/**
+ * 模板层 `meta.type === "layout"` 的 19 条规则清单（15 条默认启用 + 4 条默认 `0`，`eslint-plugin-vue@10.12.1`）
+ *
+ * 由 `vueTemplate.stylistic: false` 统一写 `0`；升级上游插件后由单测分类守卫显式复核清单等值。
+ */
+const VUE_TEMPLATE_LAYOUT_RULE_IDS = [
+  "vue/first-attribute-linebreak",
+  "vue/html-closing-bracket-newline",
+  "vue/html-closing-bracket-spacing",
+  "vue/html-indent",
+  "vue/html-quotes",
+  "vue/html-self-closing",
+  "vue/max-attributes-per-line",
+  "vue/multiline-html-element-content-newline",
+  "vue/mustache-interpolation-spacing",
+  "vue/no-multi-spaces",
+  "vue/no-spaces-around-equal-signs-in-attribute",
+  "vue/singleline-html-element-content-newline",
+  "vue/block-tag-newline",
+  "vue/padding-line-between-blocks",
+  "vue/comma-style",
+  "vue/padding-line-between-tags",
+  "vue/v-for-delimiter-style",
+  "vue/max-len",
+  "vue/no-extra-parens",
+] as const;
+
+/**
+ * 把 `vueTemplate.stylistic` 编译为规则覆写
+ *
+ * 仅 `stylistic === false` 时产出覆写：19 条模板 layout 规则一律写 `0`（不带选项，包含原本已为 `0` 的 4 条，
+ * 使结果不依赖默认表）；省略或 `true` 返回空表，保证默认装配逐条不变。
+ * 合并位置在 `vue.overrides` 模板键与 `vueTemplate.overrides` 之前，保证用户显式覆盖可恢复单条规则。
+ *
+ * @param options vueTemplate 选项（布尔形式已归一化为空对象）
+ * @returns 模板 layout 规则关闭表；`stylistic` 非 `false` 时为空表
+ *
+ * @example
+ * ```ts
+ * const rules = resolveVueTemplateStylisticShortcuts({ stylistic: false });
+ * // 19 条模板 layout 规则均为 0
+ * ```
+ */
+function resolveVueTemplateStylisticShortcuts (options: Partial<PawoverESLintVueTemplateOptions>): PawoverESLintRuleMap {
+  const rules: PawoverESLintRuleMap = {};
+
+  if (options.stylistic === false) {
+    for (const ruleId of VUE_TEMPLATE_LAYOUT_RULE_IDS) {
+      rules[ruleId] = 0;
+    }
   }
 
   return rules;
@@ -647,8 +811,8 @@ function mergeExtraFileExtensions (provided: unknown, required: readonly string[
  * 返回 composer（继承 Promise，可直接用于 `eslint.config.js` 的默认导出），也可链式调用
  * `append` / `prepend` / `override` / `renamePlugins` 等能力继续组合。
  *
- * 各规则组拆为 `setup` 层（只注册插件，不带 `files`）、`parser` 层（解析器）与
- * `rules` / `type-aware` 层（规则与文件范围），因此后置配置可以直接使用预设已注册的插件规则；
+ * 各规则组以具名配置层产出（如 `pawover/typescript/rules`、`pawover/vue/template-rules`），
+ * 可配合 `override(name, config)` 精确调整；后置配置可以直接使用预设已注册的插件规则，
  * 若需注册自定义插件，在自己的配置层中挂载即可。
  *
  * @param options 预设选项；缺省时返回忽略层与常驻的 javascript parser 层，规则组均需显式开启
@@ -718,7 +882,7 @@ export function pawoverESLint (
   const enableReactRules = reactOptions.rules ?? true;
   const reactCompilerPreset = resolveReactCompilerPreset(reactOptions.compiler);
   const vueOptions = resolveOptions<PawoverESLintVueOptions>(options.vue);
-  const vueTemplateOptions = resolveOptions<PawoverESLintRulesOverrideOptions>(options.vueTemplate);
+  const vueTemplateOptions = resolveOptions<PawoverESLintVueTemplateOptions>(options.vueTemplate);
   const enableVue = Boolean(options.vue);
   const enableVueRules = vueOptions.rules ?? true;
   const enableVueTemplateRules = vueTemplateOptions.rules ?? true;
@@ -953,11 +1117,14 @@ export function pawoverESLint (
       configs.push({
         name: LAYER_NAMES.vue.templateRules,
         files: [GLOB_VUE],
+        // 合并顺序（后者优先）：预设默认 → 命名设置 → 模板样式开关 → vue.overrides 模板键 → vueTemplate.overrides；
+        // 命名设置只在 enableVue 时读取，vue: false + vueTemplate 单独启用时不生效。
         rules: {
           ...vueTemplate,
           ...(enableVue
             ? resolveVueNamingShortcuts(vueOptions)
             : {}),
+          ...resolveVueTemplateStylisticShortcuts(vueTemplateOptions),
           ...Object.fromEntries(templateOverrideEntries),
           ...vueTemplateOptions.overrides,
         },

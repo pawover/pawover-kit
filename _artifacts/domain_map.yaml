@@ -104,8 +104,9 @@ skills:
     covers:
       - "AnyObject"
       - "PlainObject"
-      - "TreeLike"
-      - "TreeLikeOptionalChildren"
+      - "TreeLike (required / optional / nullable children shapes)"
+      - "TreeChildrenShape"
+      - "WithoutKey"
       - "AnyFunction family"
       - "AdvancedRecord"
       - "ApiNameCheck"
@@ -127,11 +128,11 @@ skills:
         status: active
         skills: [types]
       - mistake: "Expect TreeLike children to be optional"
-        mechanism: "TreeLike requires the children key; sparse input should use TreeLikeOptionalChildren."
+        mechanism: "TreeLike requires the children key by default; the third type parameter selects the optional or nullable shape, and there is no separate optional type name."
         wrong_pattern: |
           const leaf: TreeLike<{ id: number }> = { id: 1 };
         correct_pattern: |
-          const leaf: TreeLikeOptionalChildren<{ id: number }> = { id: 1 };
+          const leaf: TreeLike<{ id: number }, "children", "optional"> = { id: 1 };
         source: "packages/types/src/base.ts"
         priority: HIGH
         status: active
@@ -183,6 +184,7 @@ skills:
       - "I18nUtil"
       - "MimeUtil"
       - "ThemeUtil"
+      - "MathUtil.toBignumberOrNull strict parsing (finite numbers and trimmed numeric strings only; null for everything else; no dirty-text extraction)"
       - "MathUtil / ViteUtil subpaths"
     tasks:
       - "Transform arrays and objects without mutating the input"
@@ -224,6 +226,17 @@ skills:
           // Keep the parent when its descendants must remain, or filter rows before building the tree.
           TreeUtil.filter(tree, (row) => row.visible || hasVisibleDescendant(row));
         source: "packages/utils/src/tree/filter.ts"
+        priority: HIGH
+        status: active
+        skills: [utils]
+      - mistake: "Treat TreeUtil.map / filter results as a required tree"
+        mechanism: "All strategies may write children: undefined on leaves, so the return type uses optional children and is not assignable to a required tree."
+        wrong_pattern: |
+          const tree: TreeLike<Node>[] = TreeUtil.map(rows, (row) => row);
+        correct_pattern: |
+          const tree: TreeLike<Node, "children", "optional">[] = TreeUtil.map(rows, (row) => row);
+          // or guard children before reading: if (node.children) { ... }
+        source: "packages/utils/src/tree/treeUtil.ts; packages/utils/src/tree/map.ts; packages/utils/src/tree/filter.ts"
         priority: HIGH
         status: active
         skills: [utils]
@@ -275,6 +288,18 @@ skills:
           new Intl.NumberFormat("en-US", { notation: "compact" }).format(1234567); // "1.2M"
         source: "packages/utils/src/currency/currencyUtil.ts"
         priority: MEDIUM
+        status: active
+        skills: [utils]
+      - mistake: "Treat MathUtil.toBignumber as a strict parser"
+        mechanism: "toBignumber returns BigNumber(0) when parsing fails and still extracts digits from dirty text, so real zeros and failures are indistinguishable."
+        wrong_pattern: |
+          const amount = MathUtil.toBignumber(math, "$1,234.56"); // 1234.56
+          const invalid = MathUtil.toBignumber(math, "abc"); // BigNumber(0), not a failure signal
+        correct_pattern: |
+          const amount = MathUtil.toBignumberOrNull(math, "$1,234.56"); // null
+          const zero = MathUtil.toBignumberOrNull(math, "0"); // BigNumber(0)
+        source: "packages/utils/src/math/mathUtil.ts"
+        priority: HIGH
         status: active
         skills: [utils]
 
@@ -491,7 +516,10 @@ skills:
       - "Vue parser switch"
       - "Glob constants"
       - "Composer operations"
-      - "Style quick switches (stylistic quotes/semi, vue naming/templateNaming/attributeNaming/eventNaming)"
+      - "Style quick switches (stylistic quotes/semi, vue naming string or { template, attribute, event } object with off, vueTemplate stylistic)"
+      - "Vue naming object per-slot semantics, omitted-field defaults, and removed flat fields (templateNaming/attributeNaming/eventNaming)"
+      - "Vue naming off semantics (rule severity 0 with no options, template-layer only, overridable by overrides)"
+      - "Vue template layout switch (vueTemplate.stylistic: false, 19 template meta.type layout rules, template-layer only)"
       - "extraFileExtensions case-sensitive de-duplication"
     tasks:
       - "Create an ESLint flat config for TypeScript and React"
@@ -499,6 +527,7 @@ skills:
       - "Override rules per group or per layer"
       - "Configure React Compiler and Vue linting"
       - "Apply stylistic or vue naming shortcuts with the documented precedence"
+      - "Configure Vue naming per slot and turn off Vue template layout rules"
     failure_modes:
       - mistake: "Expect JavaScript rules without enabling javascript"
         mechanism: "javascript rules are opt-in; only the parser layer exists by default."
@@ -559,6 +588,38 @@ skills:
           pawoverESLint({ stylistic: { quotes: "single" } });
           // or, to override, drop the shortcut and drive the rule from overrides
         source: "packages/eslint-rules/src/config.ts (resolveStylisticShortcuts, resolveVueNamingShortcuts, mergeGroupOverrides)"
+        priority: MEDIUM
+        status: active
+        skills: [eslint-preset]
+      - mistake: "Expect vue naming off to work without the template layer or act as a hard disable"
+        mechanism: "The Vue naming shortcut (string or object field) compiles only in pawover/vue/template-rules; off emits rule severity 0 without options to overwrite the rule map default, so vueTemplate: false / vueTemplate.rules: false / vue.parser: false leave it with no target, while vue.overrides template keys and vueTemplate.overrides can still win and re-enable the rule."
+        wrong_pattern: |
+          pawoverESLint({ vue: { naming: "off" }, vueTemplate: false }); // expecting naming rules off
+        correct_pattern: |
+          pawoverESLint({ vue: { naming: "off" } }); // template layer follows vue; all three rules are 0
+        source: "packages/eslint-rules/src/config.ts (resolveVueNamingShortcuts)"
+        priority: MEDIUM
+        status: active
+        skills: [eslint-preset]
+      - mistake: "Use the removed flat Vue naming fields templateNaming / attributeNaming / eventNaming"
+        mechanism: "The flat per-slot fields were removed in favour of naming.{template,attribute,event}; TypeScript rejects them and JavaScript configs silently ignore them, so the naming override never applies."
+        wrong_pattern: |
+          pawoverESLint({ vue: { naming: "kebab-case", attributeNaming: "off" } });
+        correct_pattern: |
+          pawoverESLint({
+            vue: { naming: { template: "kebab-case", attribute: "off", event: "kebab-case" } },
+          });
+        source: "packages/eslint-rules/src/config.ts (PawoverESLintVueOptions.naming)"
+        priority: HIGH
+        status: active
+        skills: [eslint-preset]
+      - mistake: "Expect vueTemplate.stylistic: false to disable script layout rules or work without the template layer"
+        mechanism: "vueTemplate.stylistic only emits 0 for the 19 template-layer meta.type layout rules; it needs the template layer (vueTemplate: false, vueTemplate: rules false, or vue.parser: false have no target), does not touch naming/suggestion/script layout rules or the top-level stylistic group, and can be overridden by vueTemplate.overrides or vue.overrides template keys. vue: { stylistic: false } is a type error."
+        wrong_pattern: |
+          pawoverESLint({ vue: { stylistic: false } });
+        correct_pattern: |
+          pawoverESLint({ vueTemplate: { stylistic: false } });
+        source: "packages/eslint-rules/src/config.ts (resolveVueTemplateStylisticShortcuts)"
         priority: MEDIUM
         status: active
         skills: [eslint-preset]

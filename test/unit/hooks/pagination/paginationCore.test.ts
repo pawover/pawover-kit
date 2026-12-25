@@ -577,4 +577,131 @@ describe("pagination fork 核心", () => {
     adapter.runMounts();
     expect(calls).toHaveLength(1);
   });
+
+  it("缺省 debounce：同批先 pageSize 后 page 合并为一次且取最终值", async () => {
+    const { core, calls, adapter } = createHarness(async () => ({ data: [{ id: 1 }], total: 10 }));
+
+    core.pageSize.value = 20;
+    adapter.notifyWatches();
+    core.page.value = 2;
+    adapter.notifyWatches();
+    expect(calls).toHaveLength(0);
+    await flushMicrotasks();
+
+    expect(calls).toEqual([{ page: 2, pageSize: 20, force: false }]);
+  });
+
+  it("缺省 debounce：同批先 page 后 pageSize 合并为一次且取最终值", async () => {
+    const { core, calls, adapter } = createHarness(async () => ({ data: [{ id: 1 }], total: 10 }));
+
+    core.page.value = 2;
+    adapter.notifyWatches();
+    core.pageSize.value = 20;
+    adapter.notifyWatches();
+    expect(calls).toHaveLength(0);
+    await flushMicrotasks();
+
+    expect(calls).toEqual([{ page: 2, pageSize: 20, force: false }]);
+  });
+
+  it("挂起微任务期间 dispose 取消发送", async () => {
+    const { core, calls, adapter } = createHarness(async () => ({ data: [{ id: 1 }], total: 10 }));
+
+    core.pageSize.value = 20;
+    adapter.notifyWatches();
+    core.page.value = 2;
+    adapter.notifyWatches();
+    adapter.runDisposes();
+    await flushMicrotasks();
+
+    expect(calls).toHaveLength(0);
+  });
+
+  it("挂起微任务期间 abort 取消发送", async () => {
+    const { core, calls, adapter } = createHarness(async () => ({ data: [{ id: 1 }], total: 10 }));
+
+    core.pageSize.value = 20;
+    adapter.notifyWatches();
+    core.page.value = 2;
+    adapter.notifyWatches();
+    await core.abort();
+    await flushMicrotasks();
+
+    expect(calls).toHaveLength(0);
+  });
+
+  it("abort 后同批再赋值仍发送一次且取最终值", async () => {
+    const gate = deferred<{ data: Row[]; total: number }>();
+    const { core, calls, adapter } = createHarness(async () => gate.promise);
+
+    void core.send();
+    await flushMicrotasks();
+
+    core.page.value = 2;
+    adapter.notifyWatches();
+    await flushMicrotasks();
+    const before = calls.length;
+
+    void core.abort();
+    core.pageSize.value = 20;
+    adapter.notifyWatches();
+    await flushMicrotasks();
+
+    expect(calls).toHaveLength(before + 1);
+    expect(calls.at(-1)).toEqual({ page: 2, pageSize: 20, force: false });
+  });
+
+  it("单值正数 debounce：同批两次触发在延迟后只发一次且取最终值", async () => {
+    vi.useFakeTimers();
+    const { core, calls, adapter } = createHarness(async () => ({ data: [{ id: 1 }], total: 10 }), {
+      debounce: 20,
+    });
+
+    core.pageSize.value = 20;
+    adapter.notifyWatches();
+    core.page.value = 2;
+    adapter.notifyWatches();
+    await vi.advanceTimersByTimeAsync(19);
+    expect(calls).toHaveLength(0);
+    await vi.advanceTimersByTimeAsync(1);
+
+    expect(calls).toEqual([{ page: 2, pageSize: 20, force: false }]);
+    vi.useRealTimers();
+  });
+
+  it("debounce 数组 [0, 1]：先 pageSize 后 page 只发一次且取最终值", async () => {
+    vi.useFakeTimers();
+    const { core, calls, adapter } = createHarness(async () => ({ data: [{ id: 1 }], total: 10 }), {
+      debounce: [0, 1],
+    });
+
+    core.pageSize.value = 20;
+    adapter.notifyWatches();
+    core.page.value = 2;
+    adapter.notifyWatches();
+    await flushMicrotasks();
+    expect(calls).toEqual([{ page: 2, pageSize: 20, force: false }]);
+    await vi.advanceTimersByTimeAsync(5);
+
+    expect(calls).toHaveLength(1);
+    vi.useRealTimers();
+  });
+
+  it("debounce 数组 [0, 1]：先 page 后 pageSize 仍双发（数组混合延迟不合并）", async () => {
+    vi.useFakeTimers();
+    const { core, calls, adapter } = createHarness(async () => ({ data: [{ id: 1 }], total: 10 }), {
+      debounce: [0, 1],
+    });
+
+    core.page.value = 2;
+    adapter.notifyWatches();
+    core.pageSize.value = 20;
+    adapter.notifyWatches();
+    await flushMicrotasks();
+    expect(calls).toEqual([{ page: 2, pageSize: 20, force: false }]);
+    await vi.advanceTimersByTimeAsync(1);
+
+    expect(calls).toHaveLength(2);
+    vi.useRealTimers();
+  });
 });

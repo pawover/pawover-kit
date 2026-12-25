@@ -6,7 +6,7 @@
 
 # Interface: PawoverESLintTypeScriptOptions
 
-Defined in: [config.ts:301](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L301)
+Defined in: [config.ts:300](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L300)
 
 TypeScript 规则组选项
 
@@ -30,7 +30,7 @@ const options: PawoverESLintTypeScriptOptions = {
 
 > `optional` **filesTypeAware?**: `string`[]
 
-Defined in: [config.ts:305](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L305)
+Defined in: [config.ts:304](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L304)
 
 类型感知规则的文件范围；默认 [GLOB\_TYPESCRIPT](../variables/GLOB_TYPESCRIPT.md)
 
@@ -40,7 +40,7 @@ Defined in: [config.ts:305](https://github.com/pawover/pawover-kit/blob/41fc50c2
 
 > `optional` **overrides?**: `Partial`\<`RulesConfig`\>
 
-Defined in: [config.ts:224](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L224)
+Defined in: [config.ts:224](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L224)
 
 覆盖该规则组的规则（与预设规则表浅合并，同名规则以本参数为准）
 
@@ -54,7 +54,7 @@ Defined in: [config.ts:224](https://github.com/pawover/pawover-kit/blob/41fc50c2
 
 > `optional` **overridesTypeAware?**: `Partial`\<`RulesConfig`\>
 
-Defined in: [config.ts:303](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L303)
+Defined in: [config.ts:302](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L302)
 
 仅覆盖类型感知规则（作用于 `filesTypeAware` 限定的文件）
 
@@ -64,7 +64,7 @@ Defined in: [config.ts:303](https://github.com/pawover/pawover-kit/blob/41fc50c2
 
 > `optional` **parserOptions?**: `Record`\<`string`, `unknown`\>
 
-Defined in: [config.ts:312](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L312)
+Defined in: [config.ts:311](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L311)
 
 透传给 TypeScript parser 的解析选项；与默认值浅合并，同名键以本参数为准
 
@@ -77,7 +77,7 @@ Defined in: [config.ts:312](https://github.com/pawover/pawover-kit/blob/41fc50c2
 
 > `optional` **rules?**: `boolean`
 
-Defined in: [config.ts:222](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L222)
+Defined in: [config.ts:222](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L222)
 
 是否写入该规则组的规则层，默认 `true`
 

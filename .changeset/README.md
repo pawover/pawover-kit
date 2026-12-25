@@ -133,15 +133,15 @@ flowchart TD
 | alpha bump（pre 模式） | `0.0.1` | patch | `0.0.2-alpha.0` |
 | alpha bump（pre 模式） | `0.0.1` | minor | `0.1.0-alpha.0` |
 | alpha bump（pre 模式） | `0.0.2-alpha.0` | patch | `0.0.2-alpha.1`（pre 计数递增，主数字不变） |
-| alpha bump（pre 模式） | `0.1.0-alpha.0` | minor | `0.2.0-alpha.1`（pre 计数在整轮 pre 内单调递增，不归零） |
+| alpha bump（pre 模式） | `0.1.0-alpha.0` | minor | `0.2.0-alpha.0`（基版本变化，pre 计数从 0 起） |
 | alpha bump（pre 模式） | `1.5.0-alpha.0` | minor | `1.5.0-alpha.1`（main 基线 `1.4.0` 本轮已升过一次，后续 minor 只递增计数） |
-| alpha bump（pre 模式） | `1.4.1-alpha.1` | minor | `1.5.0-alpha.2`（基版本升高，pre 计数不归零） |
-| alpha bump（pre 模式） | `1.5.0-alpha.0` | major | `2.0.0-alpha.1`（major 升基版本，pre 计数同样不归零） |
+| alpha bump（pre 模式） | `1.4.1-alpha.1` | minor | `1.5.0-alpha.0`（基版本升高，pre 计数从 0 起） |
+| alpha bump（pre 模式） | `1.5.0-alpha.0` | major | `2.0.0-alpha.0`（major 升基版本，pre 计数同样从 0 起） |
 | 正式版合并剥离 | `0.0.2-alpha.0` | — | `0.0.2`（数字不变，剥 prerelease） |
 
-- 根包版本由 `bumpRoot.ts` 按**子包最高 bump 类型**同步，pre 计数取自**根包自身**并单调 +1（与 changesets 子包行为一致）：非 pre 时 patch 主数字 +1 且计数从 0 起（`0.9.0 → 0.9.1-alpha.0`）；pre 内 patch 主数字不变、计数 +1（`0.9.1-alpha.0 → 0.9.1-alpha.1`）；pre 内 minor 升次数字、计数 +1（`1.0.1-alpha.0 → 1.1.0-alpha.1`）。
+- 根包版本由 `bumpRoot.ts` 按**子包最高 bump 类型**同步，pre 计数取自**根包自身**：非 pre 时 patch 主数字 +1 且计数从 0 起（`0.9.0 → 0.9.1-alpha.0`）；pre 内基版本不变时计数 +1（`0.9.1-alpha.0 → 0.9.1-alpha.1`）；基版本变化时计数从 0 起（`1.0.1-alpha.0 → 1.1.0-alpha.0`）。
 - 根包版本以 **main 稳定基线**（读取顺序 `refs/remotes/origin/main` → `refs/heads/main` → 当前根包基版本，缺失时告警回退）为基准计算：同一 pre 周期内相对该基线只升一次最高 bump，后续 minor 只递增 pre 计数——`1.4.0` 基线下连续 minor 依次为 `1.5.0-alpha.0 → 1.5.0-alpha.1 → 1.5.0-alpha.2`，正式版仍为 `1.5.0`，不会跳到 `1.6.0`。
-- 基版本升高时 pre 计数**不归零**：`1.4.1-alpha.1 + minor → 1.5.0-alpha.2`、`1.5.0-alpha.0 + major → 2.0.0-alpha.1` 均沿用当前系列计数 +1，与 Changesets 对子包的行为一致；换 pre tag 或进入新周期才从 0 起。
+- 基版本变化时 pre 计数从 0 起：`1.4.1-alpha.1 + minor → 1.5.0-alpha.0`、`1.5.0-alpha.0 + major → 2.0.0-alpha.0`；基版本不变时沿用当前系列计数 +1，换 pre tag 同样从 0 起。新基版本系列独立计数，版本号可直接读出该系列的第几次预发布。
 - 剥离后的版本必须大于 main 已发布版本（单调），且不等于任何已发布版本（防撞车）。
 - **release:merge 合并冲突必须取 feature 侧版本**——pre 计数从当前版本号推导，取 main 侧会把已发布的 alpha 版本号丢弃，导致下一轮重复 bump 到已发布版本：
 

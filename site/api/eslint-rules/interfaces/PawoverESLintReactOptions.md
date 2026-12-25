@@ -6,7 +6,7 @@
 
 # Interface: PawoverESLintReactOptions
 
-Defined in: [config.ts:327](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L327)
+Defined in: [config.ts:326](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L326)
 
 React 规则组选项
 
@@ -30,7 +30,7 @@ const options: PawoverESLintReactOptions = {
 
 > `optional` **compiler?**: `boolean` \| [`PawoverESLintReactCompilerPreset`](../type-aliases/PawoverESLintReactCompilerPreset.md)
 
-Defined in: [config.ts:347](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L347)
+Defined in: [config.ts:346](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L346)
 
 React Compiler 规则切换
 
@@ -61,7 +61,7 @@ const legacy: PawoverESLintReactOptions = { compiler: false };
 
 > `optional` **overrides?**: `Partial`\<`RulesConfig`\>
 
-Defined in: [config.ts:224](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L224)
+Defined in: [config.ts:224](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L224)
 
 覆盖该规则组的规则（与预设规则表浅合并，同名规则以本参数为准）
 
@@ -75,7 +75,7 @@ Defined in: [config.ts:224](https://github.com/pawover/pawover-kit/blob/41fc50c2
 
 > `optional` **overridesTypeAware?**: `Partial`\<`RulesConfig`\>
 
-Defined in: [config.ts:349](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L349)
+Defined in: [config.ts:348](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L348)
 
 仅覆盖依赖类型信息的 react 规则（仅在开启 `typescript` 时生效）
 
@@ -85,7 +85,7 @@ Defined in: [config.ts:349](https://github.com/pawover/pawover-kit/blob/41fc50c2
 
 > `optional` **rules?**: `boolean`
 
-Defined in: [config.ts:222](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L222)
+Defined in: [config.ts:222](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L222)
 
 是否写入该规则组的规则层，默认 `true`
 

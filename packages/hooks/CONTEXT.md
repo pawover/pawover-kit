@@ -58,4 +58,4 @@ watcher 与 pagination 的公开选项类型已移除 `abortLast`（`abortLast?:
 
 ### pagination fork
 
-`useAlovaPagination` 不复用上游 `usePagination` 的公开实现，而是 fork Alova 3.5.5 的分页源码并改造：状态原语与触发源由适配层注入，发送与状态提交接入本包代次，预取独立于主状态。保留分页公开能力，去掉了内部 stateCache 共享、`__referingObj` 与 `then` / suspense。升级上游前须 diff 上游分页实现与快照管理器并同步文件头。
+`useAlovaPagination` 不复用上游 `usePagination` 的公开实现，而是 fork Alova 3.5.5 的分页源码并改造：状态原语与触发源由适配层注入，发送与状态提交接入本包代次，预取独立于主状态。保留分页公开能力，去掉了内部 stateCache 共享、`__referingObj` 与 `then` / suspense。`delay <= 0` 的分页调度按同步批合并（微任务，批内多次触发只发一次、取最终 page / pageSize），dispose 清理挂起微任务；`debounce` 数组混合延迟（如 `[0, 1]`）反序仍双发，可靠单发用单值正数 `debounce`。升级上游前须 diff 上游分页实现与快照管理器并同步文件头。

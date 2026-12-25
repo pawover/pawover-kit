@@ -87,6 +87,8 @@ export type UseAlovaPaginationResult<AG extends AlovaGenerics, L extends any[], 
  * Alova 分页 Hook（Vue）。
  *
  * 默认在组件挂载后请求当前页；并发请求中只有最新一次会写入分页状态。
+ * 同批修改 `page` 与 `pageSize`（含 `update` 同时写入）在 `debounce` 缺省或 `delay <= 0` 时合并为微任务中的一次请求并取最终值；
+ * 单值正数 `debounce` 同样只发一次，混合延迟数组（如 `[0, 1]`）反序仍双发，可靠单发请用单值正数 `debounce`。
  * 不支持 `abortLast`，需要取消时显式调用 `abort()` 或 `generation.invalidate()`。
  * 在 `setup` 中调用；配置只在 setup 时读取一次，请传稳定的回调，需要随组件状态变化的值请在回调中读取。
  *

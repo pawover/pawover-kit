@@ -109,6 +109,8 @@ function UserList() {
 
 保留 `append` / `reload` / `insert` / `remove` / `replace` / `actions` / `status` / `removing` / `replacing` / `fetching` / `onFetch*` / `preload*` / `middleware` / `debounce`；不保留内部 stateCache 共享、`__referingObj`、`then` / suspense。
 
+同批修改 `page` 与 `pageSize`（或 `update({ page, pageSize })`）时，`debounce` 缺省为 0 也会合并为一次请求并取最终值。`debounce` 数组混合延迟（如 `[0, 1]`）反序仍双发（先 `page` 后 `pageSize`）；需要任意赋值顺序都可靠单发时请用单值正数 `debounce: N`（如 `debounce: 16`）。
+
 ## 状态监听请求
 
 `useAlovaWatcher` 监听状态变化自动发送（**不默认** `immediate`）：

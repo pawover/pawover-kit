@@ -1,5 +1,47 @@
 # @pawover/kit-utils
 
+## 1.3.0-alpha.4
+
+### Patch Changes
+
+- c467a36: `TypeUtil` 两个方法的参数放宽为 `unknown`，与同族类型守卫一致，运行时判定不变：
+
+  - `TypeUtil.isFiniteNumber` 参数由 `number | null | undefined` 放宽为 `unknown`；`unknown`、字符串、对象等非 number 实参可直接传入并返回 `false`，为真时仍收窄为 `number`。
+  - `TypeUtil.isEnumeration` 参数由 `PlainObject` 放宽为 `unknown`；`null`、`undefined`、字符串、数字、数组等非枚举输入可直接传入并返回 `[false, false]`。
+
+## 1.3.0-alpha.3
+
+### Patch Changes
+
+- Updated dependencies [07e1c1c]
+  - @pawover/kit-types@0.3.0-alpha.2
+
+## 1.3.0-alpha.2
+
+### Minor Changes
+
+- ce3c06f: `MathUtil` 新增 `toBignumberOrNull(mathJsInstance, value): BigNumber | null`：只接受有限 `number` 与 `trim` 后匹配数值格式的字符串，其余输入（`null`、`undefined`、空串、`"false"`、`"NaN"`、`"Infinity"`、`"$1,234.56"`、`"abc-123"`、`"0x10"`、`Symbol`、布尔值等）返回 `null`，不抛错也不从脏文本抽数。`0`、`"0"`、`"0.0"`、`"00"`、`"-0"` 返回 `BigNumber(0)`，可与解析失败区分。旧 `toBignumber` / `toDecimal` / `toEvaluate` 的签名与运行时行为不变。
+
+## 1.3.0-alpha.1
+
+### Patch Changes
+
+- Updated dependencies [fb6a08b]
+  - @pawover/kit-types@0.3.0-alpha.1
+
+## 1.3.0-alpha.0
+
+### Minor Changes
+
+- c512d2a: `TreeUtil.map` / `TreeUtil.filter` 的返回类型收窄为 `TreeLike<..., "optional">`。
+
+  破坏性变更：结果不可再赋给必填树类型，未判空读取子节点会报错。运行时写入行为不变（叶子节点仍写入 `children: undefined`）。
+
+### Patch Changes
+
+- Updated dependencies [c512d2a]
+  - @pawover/kit-types@0.3.0-alpha.0
+
 ## 1.2.0-alpha.3
 
 ### Minor Changes

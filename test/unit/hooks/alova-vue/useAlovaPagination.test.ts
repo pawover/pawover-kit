@@ -279,4 +279,116 @@ describe("useAlovaPagination（Vue）fork 行为", () => {
     await flushMicrotasks();
     expect(lazyPager).not.toHaveBeenCalled();
   });
+
+  it("缺省 debounce：同批先 pageSize 后 page 只发送一次且取最终值", async () => {
+    const pager = createPager(async () => ({ data: [{ id: 1 }], total: 10 }));
+    const { result } = runInScope(() => useAlovaPagination(pager as never, {
+      immediate: false,
+      initialPageSize: 2,
+      preloadPreviousPage: false,
+      preloadNextPage: false,
+    }));
+
+    await result.send();
+    const before = pager.mock.calls.length;
+    result.pageSize.value = 4;
+    result.page.value = 2;
+    await flushMicrotasks();
+
+    expect(pager).toHaveBeenCalledTimes(before + 1);
+    expect(pager).toHaveBeenLastCalledWith(2, 4);
+  });
+
+  it("缺省 debounce：同批先 page 后 pageSize 只发送一次且取最终值", async () => {
+    const pager = createPager(async () => ({ data: [{ id: 1 }], total: 10 }));
+    const { result } = runInScope(() => useAlovaPagination(pager as never, {
+      immediate: false,
+      initialPageSize: 2,
+      preloadPreviousPage: false,
+      preloadNextPage: false,
+    }));
+
+    await result.send();
+    const before = pager.mock.calls.length;
+    result.page.value = 2;
+    result.pageSize.value = 4;
+    await flushMicrotasks();
+
+    expect(pager).toHaveBeenCalledTimes(before + 1);
+    expect(pager).toHaveBeenLastCalledWith(2, 4);
+  });
+
+  it("缺省 debounce：update 同时写 pageSize 与 page 只发送一次且取最终值", async () => {
+    const pager = createPager(async () => ({ data: [{ id: 1 }], total: 10 }));
+    const { result } = runInScope(() => useAlovaPagination(pager as never, {
+      immediate: false,
+      initialPageSize: 2,
+      preloadPreviousPage: false,
+      preloadNextPage: false,
+    }));
+
+    await result.send();
+    const before = pager.mock.calls.length;
+    result.update({ pageSize: 4, page: 2 });
+    await flushMicrotasks();
+
+    expect(pager).toHaveBeenCalledTimes(before + 1);
+    expect(pager).toHaveBeenLastCalledWith(2, 4);
+  });
+
+  it("单值正数 debounce：任意顺序同批赋值只发送一次且取最终值", async () => {
+    vi.useFakeTimers();
+
+    const firstPager = createPager(async () => ({ data: [{ id: 1 }], total: 10 }));
+    const { result: first } = runInScope(() => useAlovaPagination(firstPager as never, {
+      immediate: false,
+      initialPageSize: 2,
+      preloadPreviousPage: false,
+      preloadNextPage: false,
+      debounce: 1,
+    }));
+    await first.send();
+    const firstBefore = firstPager.mock.calls.length;
+    first.pageSize.value = 4;
+    first.page.value = 2;
+    await vi.advanceTimersByTimeAsync(1);
+    expect(firstPager).toHaveBeenCalledTimes(firstBefore + 1);
+    expect(firstPager).toHaveBeenLastCalledWith(2, 4);
+
+    const secondPager = createPager(async () => ({ data: [{ id: 1 }], total: 10 }));
+    const { result: second } = runInScope(() => useAlovaPagination(secondPager as never, {
+      immediate: false,
+      initialPageSize: 2,
+      preloadPreviousPage: false,
+      preloadNextPage: false,
+      debounce: 1,
+    }));
+    await second.send();
+    const secondBefore = secondPager.mock.calls.length;
+    second.page.value = 2;
+    second.pageSize.value = 4;
+    await vi.advanceTimersByTimeAsync(1);
+    expect(secondPager).toHaveBeenCalledTimes(secondBefore + 1);
+    expect(secondPager).toHaveBeenLastCalledWith(2, 4);
+
+    vi.useRealTimers();
+  });
+
+  it("作用域销毁取消同批挂起的发送", async () => {
+    const pager = createPager(async () => ({ data: [{ id: 1 }], total: 10 }));
+    const { scope, result } = runInScope(() => useAlovaPagination(pager as never, {
+      immediate: false,
+      initialPageSize: 2,
+      preloadPreviousPage: false,
+      preloadNextPage: false,
+    }));
+
+    await result.send();
+    const before = pager.mock.calls.length;
+    result.page.value = 2;
+    scope.stop();
+    await flushMicrotasks();
+
+    expect(pager).toHaveBeenCalledTimes(before);
+  });
 });

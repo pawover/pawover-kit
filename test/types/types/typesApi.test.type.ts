@@ -13,8 +13,10 @@ import type {
   IsPrimitive,
   PlainObject,
   Primitive,
+  RequiredNullable,
+  TreeChildrenShape,
   TreeLike,
-  TreeLikeOptionalChildren,
+  WithoutKey,
 } from "@pawover/kit/types";
 
 interface TreeNode {
@@ -60,12 +62,113 @@ const badTreeNarrowChildren: { id: number; name: string; children: [] } = {
 // @ts-expect-error — TreeLike requires children key
 const badTree: TreeLike<{ id: number }> = { id: 1 };
 
-// TreeLikeOptionalChildren — node field types must not narrow
-// @ts-expect-error — TreeLikeOptionalChildren<TreeNode> must keep id: number
-const badOptTreeId: { id: string } = { id: 2, name: "leaf" } as TreeLikeOptionalChildren<TreeNode>;
+// TreeLike 形态参数 — required / optional / nullable 互不等价
+// @ts-expect-error — required 形态不接受 children: null
+const badRequiredNull: TreeLike<TreeNode> = { id: 1, name: "root", children: null };
 
-// @ts-expect-error — child node is missing required id
-const badOptTree: TreeLikeOptionalChildren<{ id: number }> = { id: 1, children: [{}] };
+// @ts-expect-error — optional 不等于 nullable，children 不可为 null
+const badOptionalNull: TreeLike<TreeNode, "children", "optional"> = { id: 1, name: "root", children: null };
+
+// @ts-expect-error — nullable 不等于可省略，叶子必须保留 children
+const badNullableLeaf: TreeLike<TreeNode, "children", "nullable"> = { id: 1, name: "root" };
+
+// @ts-expect-error — nullable 的值只能是子节点数组或 null
+const badNullableChild: TreeLike<TreeNode, "children", "nullable"> = { id: 1, name: "root", children: ["x"] };
+
+// @ts-expect-error — 形态参数只接受 required / optional / nullable
+const badShape: TreeChildrenShape = "bogus";
+
+// @ts-expect-error — TreeLike 的形态参数受 TreeChildrenShape 约束
+type BadShapeTree = TreeLike<TreeNode, "children", "bogus">;
+
+// TreeLike optional shape — node field types must not narrow
+// @ts-expect-error — optional 形态必须保持 id: number
+const badOptTreeId: { id: string } = { id: 2, name: "leaf" } as TreeLike<TreeNode, "children", "optional">;
+
+// @ts-expect-error — optional 形态的子节点缺 id
+const badOptTree: TreeLike<{ id: number }, "children", "optional"> = { id: 1, children: [{}] };
+
+// TreeLike 联合节点 — 分发后各成员字段保留
+type UnionTreeNode = { kind: "a"; a: number } | { kind: "b"; b: string };
+
+// @ts-expect-error — 联合成员缺各自特有字段
+const badUnionMember: TreeLike<UnionTreeNode> = { kind: "a", children: [] };
+
+// @ts-expect-error — 联合成员的 required 形态缺 children
+const badUnionChildren: TreeLike<UnionTreeNode> = { kind: "a", a: 1 };
+
+// TreeLike 自定义子节点键
+// @ts-expect-error — 子节点键为 nodes 时不接受 children
+const badCustomKey: TreeLike<{ id: number }, "nodes"> = { id: 1, children: [] };
+
+// @ts-expect-error — nullable 形态下自定义子节点键仍必填
+const badCustomNullable: TreeLike<{ id: number }, "nodes", "nullable"> = { id: 1 };
+
+// TreeLike 索引签名 — 形态字段接管节点自有 children
+interface LooseTreeNode {
+  [key: string]: unknown;
+  children?: string[] | null;
+}
+
+// @ts-expect-error — required 形态接管自有 children，不接受 null
+const badLooseRequiredNull: TreeLike<LooseTreeNode> = { id: 1, children: null };
+
+// @ts-expect-error — 形态接管自有 children，元素必须是树节点
+const badLooseChild: TreeLike<LooseTreeNode, "children", "nullable"> = { id: 1, children: ["x"] };
+
+// TreeLike — children 必须是可变数组
+declare const readonlyTreeChildren: readonly TreeLike<{ id: number }>[];
+
+// @ts-expect-error — readonly 数组不能作为 children
+const badReadonlyChildren: TreeLike<{ id: number }> = { id: 1, children: readonlyTreeChildren };
+
+// TreeLike 只读轴 — 第四参数为 true 时子节点数组只读并递归传递
+declare const readonlyTree: TreeLike<TreeNode, "children", "required", true>;
+
+// @ts-expect-error — 只读子节点数组没有 push
+readonlyTree.children.push({ id: 2, name: "leaf", children: [] });
+
+// @ts-expect-error — 只读子节点数组不可按下标写入
+readonlyTree.children[0] = { id: 2, name: "leaf", children: [] };
+
+// @ts-expect-error — 递归子节点的 children 仍是只读数组
+readonlyTree.children[0].children.push({ id: 3, name: "leaf", children: [] });
+
+// @ts-expect-error — 只读树不可赋给可变树
+const badReadonlyToMutable: TreeLike<TreeNode> = readonlyTree;
+
+// @ts-expect-error — optional × readonly 仍不接受 children: null
+const badReadonlyOptionalNull: TreeLike<TreeNode, "children", "optional", true> = { id: 1, name: "root", children: null };
+
+declare const readonlyNullableTree: TreeLike<TreeNode, "children", "nullable", true>;
+
+// @ts-expect-error — nullable × readonly 的非空分支同样是只读数组
+readonlyNullableTree.children?.push({ id: 2, name: "leaf", children: null });
+
+// @ts-expect-error — nullable × readonly 叶子仍必须保留 children 键
+const badReadonlyNullableLeaf: TreeLike<TreeNode, "children", "nullable", true> = { id: 1, name: "root" };
+
+// @ts-expect-error — 第四参数受 boolean 约束
+type BadReadonlyAxis = TreeLike<TreeNode, "children", "required", "readonly">;
+
+// WithoutKey — 普通对象精确移除自有键
+type NodeWithChildren = { id: number; children: string[] };
+
+// @ts-expect-error — WithoutKey 已移除 children
+const badWithoutKey: WithoutKey<NodeWithChildren, "children"> = { id: 1, children: [] };
+
+// WithoutKey — 联合类型逐成员分发
+type WithoutKeyUnion = { kind: "a"; a: number } | { kind: "b"; b: string };
+
+// @ts-expect-error — 分发后成员字段 a 仍必填
+const badWithoutKeyUnion: WithoutKey<WithoutKeyUnion, "b"> = { kind: "a" };
+
+// TreeLike 旧名已删除，optional 形态只经第三参数表达
+// @ts-expect-error — TreeLikeOptionalChildren 不再是模块导出
+import type { TreeLikeOptionalChildren } from "@pawover/kit/types";
+
+// @ts-expect-error — 不提供 TreeLikeNullableChildren
+import type { TreeLikeNullableChildren } from "@pawover/kit/types";
 
 // Function types — generic bounds must not collapse to any
 // @ts-expect-error — AnyFunction<[string], string> must not collapse to AnyFunction<[number], number>
@@ -166,3 +269,37 @@ const badPropsWithRef: PropsWithRef<{}, HTMLInputElement> = { ref: { current: do
 
 // @ts-expect-error — ref current must be HTMLDivElement | null
 const badPropsWithRefCurrent: PropsWithRef<{}, HTMLDivElement> = { ref: { current: 1 } };
+
+// RequiredNullable — keys become required, undefined is stripped, null survives, mapping stays shallow
+// @ts-expect-error — optional key a must become required
+const badRequiredNullableMissing: RequiredNullable<{ a?: string }> = {};
+
+type RequiredNullableHasUndefined = undefined extends RequiredNullable<{ a: string | undefined }>["a"] ? true : false;
+declare const requiredNullableHasUndefined: RequiredNullableHasUndefined;
+// @ts-expect-error — value axis must strip undefined
+const badRequiredNullableUndefined: true = requiredNullableHasUndefined;
+
+type RequiredNullableKeepsNull = null extends RequiredNullable<{ a: string | null }>["a"] ? true : false;
+declare const requiredNullableKeepsNull: RequiredNullableKeepsNull;
+// @ts-expect-error — null must be kept, unlike NonNullable
+const badRequiredNullableNull: false = requiredNullableKeepsNull;
+
+type RequiredNullableInnerOptional = {} extends RequiredNullable<{ a: { b?: string } }>["a"] ? true : false;
+declare const requiredNullableInnerOptional: RequiredNullableInnerOptional;
+// @ts-expect-error — mapping must stay shallow, so inner b remains optional
+const badRequiredNullableDeep: false = requiredNullableInnerOptional;
+
+// @ts-expect-error — union members distribute, so both b and c become required
+const badRequiredNullableUnion: RequiredNullable<{ a?: string; b: number } | { a?: string; c: boolean }> = { a: "x" };
+
+declare const requiredNullableReadonly: RequiredNullable<{ readonly a?: string }>;
+// @ts-expect-error — readonly modifiers must be preserved
+requiredNullableReadonly.a = "x";
+
+type RequiredNullableIndexStrips = RequiredNullable<{ [k: string]: string | undefined }> extends { [k: string]: string } ? true : false;
+declare const requiredNullableIndexStrips: RequiredNullableIndexStrips;
+// @ts-expect-error — index signature values must also strip undefined
+const badRequiredNullableIndex: false = requiredNullableIndexStrips;
+
+// @ts-expect-error — primitives are rejected by the object constraint
+type BadRequiredNullablePrimitive = RequiredNullable<string>;

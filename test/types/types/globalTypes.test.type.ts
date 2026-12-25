@@ -28,9 +28,25 @@ const badGlobalPlainObject: string = ({} as PlainObject).key;
 // @ts-expect-error — 全局 TreeLike 缺少 children
 const badGlobalTreeLike: TreeLike<{ id: number }> = { id: 1 };
 
-// TreeLikeOptionalChildren — 子节点字段类型不塌缩
-// @ts-expect-error — 全局 TreeLikeOptionalChildren 子节点缺 id
-const badGlobalTreeLikeOptional: TreeLikeOptionalChildren<{ id: number }> = { id: 1, children: [{}] };
+// TreeLike 形态参数 — 子节点字段类型不塌缩、nullable 不等于可省略
+// @ts-expect-error — 全局 optional 形态子节点缺 id
+const badGlobalTreeLikeOptional: TreeLike<{ id: number }, "children", "optional"> = { id: 1, children: [{}] };
+
+// @ts-expect-error — 全局 nullable 形态叶子必须保留 children
+const badGlobalTreeLikeNullable: TreeLike<{ id: number }, "children", "nullable"> = { id: 1 };
+
+// TreeLike 只读轴 — 全局声明的第四参数生效
+declare const globalReadonlyTree: TreeLike<{ id: number }, "children", "required", true>;
+
+// @ts-expect-error — 全局只读树的子节点数组不可 push
+globalReadonlyTree.children.push({ id: 2, children: [] });
+
+// TreeLike 旧名已删除
+// @ts-expect-error — 全局入口不再声明 TreeLikeOptionalChildren
+const badGlobalRemovedOptional: TreeLikeOptionalChildren<{ id: number }> = { id: 1 };
+
+// @ts-expect-error — 全局入口不声明 TreeLikeNullableChildren
+const badGlobalRemovedNullable: TreeLikeNullableChildren<{ id: number }> = { id: 1 };
 
 // AnyFunction — 返回类型受 R 约束
 // @ts-expect-error — 全局 AnyFunction<[], number> 必须返回 number
@@ -55,6 +71,10 @@ const badGlobalIsPrimitive: IsPrimitive<string> = false;
 // HasStringIndex — 条件求值不塌缩
 // @ts-expect-error — 具名对象无 string 索引签名，应为 false
 const badGlobalHasStringIndex: HasStringIndex<{ a: 1 }> = true;
+
+// RequiredNullable — 键必填
+// @ts-expect-error — 全局 RequiredNullable 的 a 必须必填
+const badGlobalRequiredNullable: RequiredNullable<{ a?: string }> = {};
 
 // AdvancedRecordMode — 元组约束
 // @ts-expect-error — 第二元素应为 "W" | "R"

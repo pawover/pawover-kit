@@ -126,7 +126,7 @@ export class TypeUtil {
 
   /**
    * 检查 value 是否为有限数字
-   * - 排除 `null`、`undefined`、`NaN` 与 `±Infinity`
+   * - 排除 `null`、`undefined`、`NaN`、`±Infinity` 以及所有非 number 类型
    *
    * @param value 待检查值
    * @returns 是否为有限数字
@@ -136,9 +136,10 @@ export class TypeUtil {
    * TypeUtil.isFiniteNumber(Number.NaN); // false
    * TypeUtil.isFiniteNumber(Infinity); // false
    * TypeUtil.isFiniteNumber(null); // false
+   * TypeUtil.isFiniteNumber("1"); // false
    * ```
    */
-  static isFiniteNumber (value: number | null | undefined): value is number {
+  static isFiniteNumber (value: unknown): value is number {
     return typeof value === "number" && Number.isFinite(value);
   }
 
@@ -438,6 +439,7 @@ export class TypeUtil {
 
   /**
    * 判断一个对象是否为有效的枚举
+   * - 非对象（`null`、`undefined`、原始值）返回 `[false, false]`
    * - 枚举成员不能为空
    * - 枚举成员的键不能具有数值名
    * - 枚举成员的值必须类型一致且为 `string` 或 `number` 类型
@@ -450,14 +452,16 @@ export class TypeUtil {
    * ```ts
    * enum A { X, Y }
    * TypeUtil.isEnumeration(A); // [true, true]
+   * TypeUtil.isEnumeration(null); // [false, false]
    * ```
    */
-  static isEnumeration (enumeration: PlainObject): [boolean, boolean] {
+  static isEnumeration (enumeration: unknown): [boolean, boolean] {
     if (typeof enumeration !== "object" || enumeration === null) {
       return [false, false];
     }
 
-    const keys = Object.keys(enumeration);
+    const record = enumeration as PlainObject;
+    const keys = Object.keys(record);
 
     // 枚举成员不能为空
     if (keys.length === 0) {
@@ -487,7 +491,7 @@ export class TypeUtil {
     const values: (string | number)[] = [];
 
     for (const key of originalKeys) {
-      const value = enumeration[key];
+      const value = record[key];
       const type = typeof value;
 
       // 值必须是 string 或 number
@@ -524,7 +528,7 @@ export class TypeUtil {
       const reverseMappedNames = new Set<string>();
 
       for (const numKey of numericKeys) {
-        const reverseValue = enumeration[numKey];
+        const reverseValue = record[numKey];
 
         // 反向映射的值必须是字符串（即原始键名）
         if (typeof reverseValue !== "string") {

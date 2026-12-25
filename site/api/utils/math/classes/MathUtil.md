@@ -6,7 +6,7 @@
 
 # Class: MathUtil
 
-Defined in: [math/mathUtil.ts:22](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/math/mathUtil.ts#L22)
+Defined in: [math/mathUtil.ts:22](https://github.com/pawover/pawover-kit/blob/ce3c06f1a8bb85c5fa2d8952f3cd74b41674a9f0/packages/utils/src/math/mathUtil.ts#L22)
 
 数学工具类
 - 基于 [`mathjs`](https://mathjs.org)
@@ -27,7 +27,7 @@ Defined in: [math/mathUtil.ts:22](https://github.com/pawover/pawover-kit/blob/17
 
 > `static` **fromPercent**(`value`, `precision?`): `number` \| `null`
 
-Defined in: [math/mathUtil.ts:157](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/math/mathUtil.ts#L157)
+Defined in: [math/mathUtil.ts:200](https://github.com/pawover/pawover-kit/blob/ce3c06f1a8bb85c5fa2d8952f3cd74b41674a9f0/packages/utils/src/math/mathUtil.ts#L200)
 
 将百分数转换为小数
 - 计算 `Number((value / 100).toFixed(precision))`，消除浮点尾巴
@@ -68,7 +68,7 @@ MathUtil.fromPercent(null); // null
 
 > `static` **toBignumber**(`mathJsInstance`, `value`, `fallback?`): `BigNumber`
 
-Defined in: [math/mathUtil.ts:43](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/math/mathUtil.ts#L43)
+Defined in: [math/mathUtil.ts:43](https://github.com/pawover/pawover-kit/blob/ce3c06f1a8bb85c5fa2d8952f3cd74b41674a9f0/packages/utils/src/math/mathUtil.ts#L43)
 
 将任意类型的值转换为 `math.bignumber`
 - 数字与纯数值字符串直接交给 `bignumber`，避免科学计数法被 `StringUtil.toNumber` 剥掉量级
@@ -114,13 +114,55 @@ MathUtil.toBignumber(math, "$1,234.56");
 
 ***
 
+### toBignumberOrNull()
+
+> `static` **toBignumberOrNull**(`mathJsInstance`, `value`): `BigNumber` \| `null`
+
+Defined in: [math/mathUtil.ts:86](https://github.com/pawover/pawover-kit/blob/ce3c06f1a8bb85c5fa2d8952f3cd74b41674a9f0/packages/utils/src/math/mathUtil.ts#L86)
+
+将有限数值或纯数值字符串转换为 `math.bignumber`，无法解析时返回 `null`
+- 只接受有限 `number` 与 `trim` 后匹配数值格式的字符串，两者直接交给 `bignumber`
+- 不从不合规文本抽数，`"$1,234.56"`、`"abc-123"` 返回 `null`
+
+#### Parameters
+
+##### mathJsInstance
+
+`MathJsInstance`
+
+mathJs 实例
+
+##### value
+
+`unknown`
+
+待转换的值
+
+#### Returns
+
+`BigNumber` \| `null`
+
+转换后的 BigNumber；无法解析时返回 `null`
+
+#### Example
+
+```ts
+import { create, all } from "mathjs";
+const math = create(all);
+MathUtil.toBignumberOrNull(math, "0.1"); // BigNumber(0.1)
+MathUtil.toBignumberOrNull(math, "0"); // BigNumber(0)
+MathUtil.toBignumberOrNull(math, "abc"); // null
+```
+
+***
+
 ### toDecimal()
 
 #### Call Signature
 
 > `static` **toDecimal**(`mathJsInstance`, `value`, `precision?`, `isFormat?`): `string`
 
-Defined in: [math/mathUtil.ts:86](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/math/mathUtil.ts#L86)
+Defined in: [math/mathUtil.ts:129](https://github.com/pawover/pawover-kit/blob/ce3c06f1a8bb85c5fa2d8952f3cd74b41674a9f0/packages/utils/src/math/mathUtil.ts#L129)
 
 将任意类型的值转换为十进制数字字符串
 
@@ -170,7 +212,7 @@ MathUtil.toDecimal(math, 0.12345, 2, false); // BigNumber(0.12345)
 
 > `static` **toDecimal**(`mathJsInstance`, `value`, `precision?`, `isFormat?`): `BigNumber`
 
-Defined in: [math/mathUtil.ts:87](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/math/mathUtil.ts#L87)
+Defined in: [math/mathUtil.ts:130](https://github.com/pawover/pawover-kit/blob/ce3c06f1a8bb85c5fa2d8952f3cd74b41674a9f0/packages/utils/src/math/mathUtil.ts#L130)
 
 将任意类型的值转换为十进制数字字符串
 
@@ -222,7 +264,7 @@ MathUtil.toDecimal(math, 0.12345, 2, false); // BigNumber(0.12345)
 
 > `static` **toEvaluate**(`mathJsInstance`, `expr`, `scope?`): `string`
 
-Defined in: [math/mathUtil.ts:111](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/math/mathUtil.ts#L111)
+Defined in: [math/mathUtil.ts:154](https://github.com/pawover/pawover-kit/blob/ce3c06f1a8bb85c5fa2d8952f3cd74b41674a9f0/packages/utils/src/math/mathUtil.ts#L154)
 
 数学表达式求值
 
@@ -267,7 +309,7 @@ MathUtil.toEvaluate(math, "a + b", { a: 1, b: 2 }); // "3"
 
 > `static` **toPercent**(`value`, `precision?`): `number` \| `null`
 
-Defined in: [math/mathUtil.ts:133](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/math/mathUtil.ts#L133)
+Defined in: [math/mathUtil.ts:176](https://github.com/pawover/pawover-kit/blob/ce3c06f1a8bb85c5fa2d8952f3cd74b41674a9f0/packages/utils/src/math/mathUtil.ts#L176)
 
 将小数转换为百分数
 - 计算 `Number((value * 100).toFixed(precision))`，消除浮点尾巴

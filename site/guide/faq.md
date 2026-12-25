@@ -54,6 +54,10 @@ MimeUtil.fromExtension(".HTML"); // 同上
 
 不会。转换类方法（`rowsToTree` / `treeToRows` / `filter` / `map`）输出新对象引用；查询类方法（`find` / `forEach`）使用原引用、不产出新树。
 
+## `TreeUtil.map` / `filter` 的返回值为什么不是必填树？
+
+三种策略都不保证每个节点都有 `children` 数组：叶子节点会写入 `children: undefined`。因此返回类型为 `TreeLike<..., "optional">`，不可赋给必填树类型；读取 `children` 前需判空或判数组。需要可空语义（`children: null`）时用 `TreeLike<..., "nullable">` 标注自己的数据结构。
+
 ## 如何只引入某个工具类？
 
 `@pawover/kit-utils` 是单包多类结构，按需 tree-shaking 即可（产物为 ESM，支持摇树）。若想进一步瘦身，可直接从子路径引入 `math` / `vite` 专属工具类。

@@ -112,6 +112,16 @@ export default pawoverESLint({
 - `vue.overrides` 按规则归属分区：模板规则键路由到模板层，`vueTemplate: false` 时不生效。
 - `vueTemplate.overrides` 不做规则归属过滤，应只传模板规则。
 - Extension Rules 实测为 34 条 script / 6 条 template；`vueTemplate: false` 时 script 层规则仍可能处理模板表达式。
+- `vueTemplate` 也可传对象 `{ rules?, overrides?, stylistic? }`（`PawoverESLintVueTemplateOptions`）：`stylistic` 默认 `true`，省略或 `true` 不产生任何覆写；传 `false` 关闭模板层 19 条格式（排版）规则（换行、缩进、引号、属性换行等，15 条默认启用 + 4 条默认关闭），不带规则选项，可通过 `vueTemplate.overrides` 或 `vue.overrides` 模板键重新开启单条。它不影响命名检查、顶层 `stylistic` 组或 `.vue` 的 script 规则（脚本层 28 条 layout 扩展规则不纳入）；`vue: false, vueTemplate: { stylistic: false }` 仍生效，`vueTemplate: false`、`vueTemplate: { rules: false }` 或 `vue.parser: false` 时无模板层、不生效；`stylistic` 只能放在 `vueTemplate`（`vue: { stylistic: false }` 是类型错误）。
+
+```ts
+export default pawoverESLint({
+  vueTemplate: {
+    stylistic: false, // 关闭模板层 19 条格式规则
+    overrides: { "vue/singleline-html-element-content-newline": "warn" }, // 可重新开启单条
+  },
+});
+```
 
 ## 换行规则与 Prettier 对齐
 
@@ -165,20 +175,48 @@ export default pawoverESLint({
 
 ### 风格快捷开关
 
-`stylistic` 组提供 `quotes` / `semi` 两个常用风格快捷项，`vue` 组提供 `naming` / `templateNaming` / `attributeNaming` / `eventNaming` 命名快捷项——它们在装配阶段被编译为对应的规则覆写，省去手写规则元组：
+`stylistic` 组提供 `quotes` / `semi` 两个常用风格快捷项，`vue` 组提供 `naming` 命名快捷项，`vueTemplate` 提供 `stylistic` 模板样式开关——它们在装配阶段被编译为对应的规则覆写，省去手写规则元组（新类型 `PawoverESLintVueNamingOptions`、`PawoverESLintVueTemplateOptions` 随包导出）：
 
 ```ts
 export default pawoverESLint({
   stylistic: { quotes: "single", semi: false },
-  vue: { naming: "kebab-case" },
+  vue: {
+    naming: { template: "PascalCase", attribute: "off", event: "kebab-case" },
+  },
+  vueTemplate: { stylistic: false },
 });
 ```
 
 - `stylistic.quotes` 同时切换 `stylistic/quotes` 与 `stylistic/jsx-quotes`（`"single"` → `prefer-single`，`"double"` → `prefer-double`），不注入 `allowTemplateLiterals`。
 - `stylistic.semi: false` 除关闭 `stylistic/semi` 外，还会联动 `stylistic/member-delimiter-style`（多行 `delimiter: "none"` + `requireLast: false`、单行 `delimiter: "comma"`）。
-- `vue.naming` 一次设定模板标签 / 属性 / 事件三条规则；`templateNaming` / `attributeNaming` / `eventNaming` 可单独覆盖某一项。命名快捷项依赖模板层，`vueTemplate: false` 时不产生覆写。
+- `vue.naming` 有两种写法：字符串 `"PascalCase" | "camelCase" | "kebab-case" | "off"`（`template` / `attribute` / `event` 三槽同值）或对象 `{ template?, attribute?, event? }`（分别设置；三键均可省略，`{}` 合法且不产生覆写；未传字段保持预设默认，不等价 `"off"`）。槽位与规则对应：`template` → `vue/component-name-in-template-casing`，`attribute` → `vue/attribute-hyphenation`，`event` → `vue/v-on-event-hyphenation`。
+- 旧扁平字段 `templateNaming` / `attributeNaming` / `eventNaming` 已移除（无别名；JS 配置运行时也会被忽略），改用 `naming.template` / `naming.attribute` / `naming.event`。旧配置混用字符串 `naming` 与扁平单项时，需把字符串效果展开到其余两键，否则未传键会回到默认值（例如属性/事件默认不强制连字符）。
+- `"off"`（小写精确匹配、大小写敏感）编译为对应模板规则的严重级别数值 `0`（不带规则选项），覆盖预设规则映射默认值而不是省略或回退默认；字符串 `"off"` 关闭三条命名规则，对象槽位 `"off"` 只关闭对应的一条；可被 `vueTemplate.overrides` 或 `vue.overrides` 模板键覆盖恢复，不影响 `vue` 组其它规则、parser 与 processor；`stylistic.quotes` / `semi` 不提供 `"off"`。
+- 命名快捷项依赖模板层：`vueTemplate: false`、`vueTemplate: { rules: false }`、`vue.parser: false` 时不产生覆写（无落点）；`vue: { rules: false, naming: ... }` 中 `rules: false` 仅跳过 script 规则层，模板层仍生成并应用命名设置；`vue: false, vueTemplate: true` 不读取 `vue` 的命名快捷项。
+- `vueTemplate.stylistic`（默认 `true`）省略或 `true` 不产生覆写；传 `false` 关闭模板层 19 条格式（排版）规则（换行、缩进、引号、属性换行等，15 条默认启用 + 4 条默认关闭），不带选项；可被 `vueTemplate.overrides` 或 `vue.overrides` 模板键重新开启单条；不影响命名检查、顶层 `stylistic` 组或 `.vue` 的 script 规则（脚本层 28 条 layout 扩展规则不纳入）；`vueTemplate: false`、`vueTemplate: { rules: false }`、`vue.parser: false` 时无模板层、不生效，`vue: false, vueTemplate: { stylistic: false }` 仍生效；`stylistic` 只能放在 `vueTemplate`（`vue: { stylistic: false }` 是类型错误）。
 
-优先级（高到低）：`overrides` > 单项 > 总开关 > 预设默认值。显式不联动：`stylistic/semi-spacing`、`semi-style`、`no-extra-semi`、`quote-props`、`vue/html-quotes`（HTML 属性引号恒为 double）。
+```ts
+export default pawoverESLint({
+  vue: {
+    naming: "off", // 三条命名规则均为 0
+    overrides: { "vue/attribute-hyphenation": "error" }, // overrides 可覆盖 off 恢复该条
+  },
+});
+```
+
+旧写法（B1 迁移对照）：
+
+| 旧写法（已移除的扁平字段） | 新写法 |
+| --- | --- |
+| `naming: "kebab-case"` | 不变（三槽同值） |
+| `naming: "off"` | 不变（三条命名规则均为 `0`） |
+| `templateNaming: "PascalCase"` | `naming: { template: "PascalCase" }` |
+| `attributeNaming: "off"` | `naming: { attribute: "off" }` |
+| `eventNaming: "kebab-case"` | `naming: { event: "kebab-case" }` |
+| `naming: "kebab-case", attributeNaming: "off"` | `naming: { template: "kebab-case", attribute: "off", event: "kebab-case" }` |
+| `vue: { naming: "kebab-case", templateNaming: "PascalCase" }` | `vue: { naming: { template: "PascalCase", attribute: "kebab-case", event: "kebab-case" } }` |
+
+优先级（高到低）：`stylistic` 组 `overrides` > 快捷项 > 预设默认值；`vue` 命名快捷项：`vueTemplate.overrides` > `vue.overrides` 模板键 > `naming` 快捷项（字符串或对象字段）> 规则映射默认值；`vueTemplate.stylistic`：`vueTemplate.overrides` > `vue.overrides` 模板键 > `vueTemplate.stylistic` > 规则映射默认值。显式不联动：`stylistic/semi-spacing`、`semi-style`、`no-extra-semi`、`quote-props` 保持预设默认；`vue/html-quotes`（HTML 属性引号恒为 double）不与 `stylistic.quotes` 联动，但归 `vueTemplate.stylistic` 管理。
 
 快捷项也可与 `{ overrides }` 共存——同一规则在两边都出现时，`overrides` 优先：
 
@@ -190,7 +228,7 @@ export default pawoverESLint({
   },
   vue: {
     naming: "kebab-case",
-    templateNaming: "PascalCase", // 单项优先于 naming
+    overrides: { "vue/attribute-hyphenation": "error" }, // overrides 优先于命名快捷项
   },
 });
 ```

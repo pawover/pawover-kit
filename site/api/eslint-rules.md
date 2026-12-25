@@ -22,7 +22,7 @@
 | 命名导出 `pawoverESLint(options?, ...userConfigs)` | flat config 工厂：返回 `FlatConfigComposer`（继承 Promise，可直接导出，也可链式 `append` / `override` / `renamePlugins`）；每组建 `setup`（插件注册，无 `files`）/ `rules`（规则 + 文件范围）/ `parser` / `type-aware` 层（`javascript` 拆 `parser` + `rules`）。**不提供默认导出** |
 | `GLOB_EXCLUDE` | 全局忽略目录 glob 集合（`pawover/ignores` 层的 `ignores` 值） |
 | `GLOB_SOURCE` / `GLOB_TYPESCRIPT` / `GLOB_VUE` / `GLOB_JSX` | 各规则组使用的文件 glob 常量 |
-| 类型 | `PawoverESLintOptions` / `PawoverESLintJavaScriptOptions` / `PawoverESLintConfigNames` / `PawoverESLintConfigLayer` / `PawoverESLintUserConfig` / `PawoverESLintRuleMap` / `PawoverESLintRulesOverrideOptions` / `PawoverESLintTypeScriptOptions` / `PawoverESLintReactOptions` / `PawoverESLintReactCompilerPreset` / `PawoverESLintVueOptions` / `PawoverESLintVueNamingCasing` / `PawoverESLintStylisticOptions` / `PawoverESLintStylisticQuotes` / `PawoverESLintSeverity` 族 / `PawoverESLintRuleConfig` |
+| 类型 | `PawoverESLintOptions` / `PawoverESLintJavaScriptOptions` / `PawoverESLintConfigNames` / `PawoverESLintConfigLayer` / `PawoverESLintUserConfig` / `PawoverESLintRuleMap` / `PawoverESLintRulesOverrideOptions` / `PawoverESLintTypeScriptOptions` / `PawoverESLintReactOptions` / `PawoverESLintReactCompilerPreset` / `PawoverESLintVueOptions` / `PawoverESLintVueNamingCasing` / `PawoverESLintVueNamingOptions` / `PawoverESLintVueTemplateOptions` / `PawoverESLintStylisticOptions` / `PawoverESLintStylisticQuotes` / `PawoverESLintSeverity` 族 / `PawoverESLintRuleConfig` |
 
 旧类型名（`PawoverOptions`、`RuleMap`、`ConfigLayer` 等）已删除，不保留别名；CJS 侧使用 `require("@pawover/kit/eslint-rules").pawoverESLint`。
 
@@ -102,6 +102,24 @@ pawoverESLint({
 - `vue: true, vueTemplate: false`：只检查 script；Extension Rules 实测 34 条在 script 层、6 条在 template 层，script 层规则仍可能处理模板表达式。
 - `vue.overrides` 按规则归属分区：模板规则键路由到模板层，`vueTemplate: false` 时不生效。
 - `vueTemplate.overrides` 不做规则归属过滤，应只传模板规则。
+
+### Vue 命名与模板样式开关
+
+- `vue.naming` 接受字符串 `"PascalCase" | "camelCase" | "kebab-case" | "off"`（模板标签、组件属性、自定义事件三槽同值）或对象 `PawoverESLintVueNamingOptions` `{ template?, attribute?, event? }`（各槽独立；未传键不产生覆写、保持预设默认，不等价 `"off"`；`{}` 合法且不产生覆写）。`"off"` 小写精确匹配、大小写敏感，编译为对应模板规则严重级别 `0` 且不带选项，可被 `vue.overrides` 模板键或 `vueTemplate.overrides` 重新开启。
+- 旧扁平字段 `templateNaming` / `attributeNaming` / `eventNaming` 已移除且无别名（JS 配置运行时也会被忽略）；迁移到 `naming.template` / `naming.attribute` / `naming.event`。旧配置混用字符串 `naming` 与扁平单项时，需把字符串效果展开到其余两键，否则未传键会回到预设默认值。
+- `vueTemplate.stylistic?: boolean`（`PawoverESLintVueTemplateOptions`，默认 `true`）：省略或 `true` 不产生覆写；`false` 将模板层 19 条 `meta.type === "layout"` 格式规则（换行、缩进、引号、属性换行等；15 条默认启用 + 4 条默认关闭）显式编译为 `0`（不带选项），可被 `vueTemplate.overrides` 或 `vue.overrides` 模板键重新开启单条。不纳入脚本层 28 条 layout 扩展规则、`suggestion` 规则与顶层 `stylistic` 组，不影响命名检查；`stylistic` 只能放在 `vueTemplate`（`vue: { stylistic: false }` 类型错误）。
+- 命名快捷项与 `vueTemplate.stylistic` 依赖模板层：`vueTemplate: false`、`vueTemplate: { rules: false }`、`vue.parser: false` 时不生效；`vue: { rules: false, naming: ... }` 仅跳过 script 规则层，模板层仍生成并应用；`vue: false, vueTemplate: { stylistic: false }` 仍生效。
+- 优先级：`vueTemplate.overrides` > `vue.overrides` 模板键 > `naming` 快捷项（字符串或对象字段）/ `vueTemplate.stylistic` > 规则映射默认值。
+
+| 旧写法（已移除的扁平字段） | 新写法（B1） |
+| --- | --- |
+| `naming: "kebab-case"` | 不变（三槽同值） |
+| `naming: "off"` | 不变（三条命名规则均为 `0`） |
+| `templateNaming: "PascalCase"` | `naming: { template: "PascalCase" }` |
+| `attributeNaming: "off"` | `naming: { attribute: "off" }` |
+| `eventNaming: "kebab-case"` | `naming: { event: "kebab-case" }` |
+| `naming: "kebab-case", attributeNaming: "off"` | `naming: { template: "kebab-case", attribute: "off", event: "kebab-case" }` |
+| `vue: { naming: "kebab-case", templateNaming: "PascalCase" }` | `vue: { naming: { template: "PascalCase", attribute: "kebab-case", event: "kebab-case" } }` |
 
 ## 与 Oxlint 预设的关系
 

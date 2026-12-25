@@ -285,6 +285,18 @@ const { page, data, total, update, send, generation } = useAlovaPagination(
 Explicit sharing works the same as request/watcher hooks: pass one `generation`
 to a pagination hook and a request hook and they invalidate each other.
 
+Same-batch updates to `page` and `pageSize` (including
+`update({ page, pageSize })`) are coalesced into one request when the debounce
+delay is omitted or `<= 0`: the send is deferred to a microtask after the
+current synchronous batch, so the request carries the final values (Vue matches
+React). A single positive `debounce: N` also yields one request in any order.
+Mixed delay arrays such as `debounce: [0, 1]` are not coalesced: changing
+`pageSize` then `page` sends once, but the reverse order (page then pageSize)
+still sends twice (microtask send plus timer send). Use a single positive
+`debounce: N` when order-independent single sends are required. Only
+watch-triggered `delay <= 0` scheduling is coalesced; explicit `send`,
+`refresh`, and `reload` calls are not merged.
+
 ## Migrating from hand-written generations
 
 1. Delete the manual `generation.run(...)` / `isCurrent` wrappers; the hook

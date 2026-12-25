@@ -482,16 +482,23 @@ describe("TypeUtil", () => {
   describe("isEnumeration", () => {
     it("should return [true, true] for numeric enum", () => {
       enum A { X, Y }
-      expect(TypeUtil.isEnumeration(A as any)).toEqual([true, true]);
+      expect(TypeUtil.isEnumeration(A)).toEqual([true, true]);
     });
 
     it("should return [true, false] for string enum", () => {
       enum B { X = "x", Y = "y" }
-      expect(TypeUtil.isEnumeration(B as any)).toEqual([true, false]);
+      expect(TypeUtil.isEnumeration(B)).toEqual([true, false]);
     });
 
-    it("should return [false, false] for non-object", () => {
-      expect(TypeUtil.isEnumeration(null as any)).toEqual([false, false]);
+    it("should return [false, false] for non-object and unknown values", () => {
+      const unknownValue: unknown = "x";
+
+      expect(TypeUtil.isEnumeration(null)).toEqual([false, false]);
+      expect(TypeUtil.isEnumeration(undefined)).toEqual([false, false]);
+      expect(TypeUtil.isEnumeration("x")).toEqual([false, false]);
+      expect(TypeUtil.isEnumeration(1)).toEqual([false, false]);
+      expect(TypeUtil.isEnumeration([1, 2])).toEqual([false, false]);
+      expect(TypeUtil.isEnumeration(unknownValue)).toEqual([false, false]);
     });
 
     it("should return [false, false] for empty object", () => {
@@ -935,6 +942,16 @@ describe("TypeUtil", () => {
     it("should return false for null and undefined", () => {
       expect(TypeUtil.isFiniteNumber(null)).toBe(false);
       expect(TypeUtil.isFiniteNumber(undefined)).toBe(false);
+    });
+
+    it("should return false for string, object, and unknown values", () => {
+      const unknownString: unknown = "1";
+      const unknownObject: unknown = {};
+
+      expect(TypeUtil.isFiniteNumber("1")).toBe(false);
+      expect(TypeUtil.isFiniteNumber({})).toBe(false);
+      expect(TypeUtil.isFiniteNumber(unknownString)).toBe(false);
+      expect(TypeUtil.isFiniteNumber(unknownObject)).toBe(false);
     });
   });
 });

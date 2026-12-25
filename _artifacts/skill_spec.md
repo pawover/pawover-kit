@@ -22,11 +22,11 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | Skill           | Type      | Package                     | What it covers                                                                                                                                                                                                       | Failure modes |
 | --------------- | --------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
 | `kit`           | lifecycle | `@pawover/kit`              | Root vs subpackage imports, subpath map, optional peers, global type entries, ESM/CJS                                                                                                                                | 4             |
-| `types`         | core      | `@pawover/kit-types`        | `AnyObject`, `PlainObject`, tree types, function types, `AdvancedRecord`, `ApiNameCheck`, React props, global entries                                                                                                | 4             |
-| `utils`         | core      | `@pawover/kit-utils`        | `ArrayUtil`, `StringUtil`, `ObjectUtil`, `TreeUtil`, `TypeUtil`, `ValidateUtil`, specialized classes                                                                                                                 | 6             |
+| `types`         | core      | `@pawover/kit-types`        | `AnyObject`, `PlainObject`, `TreeLike` with children shapes, `TreeChildrenShape`, `WithoutKey`, function types, `AdvancedRecord`, `ApiNameCheck`, React props, global entries                                                                | 4             |
+| `utils`         | core      | `@pawover/kit-utils`        | `ArrayUtil`, `StringUtil`, `ObjectUtil`, `TreeUtil`, `TypeUtil`, `ValidateUtil`, specialized classes                                                                                                                 | 10            |
 | `react-hooks`   | framework | `@pawover/kit-hooks`        | `useMount`, `useUnmount`, `useLatest`, `useResponsive`, `useTitle`                                                                                                                                                   | 4             |
 | `alova-hooks`   | framework | `@pawover/kit-hooks`        | React `/alova-react` and Vue `/alova-vue` hooks, built-in request generations, explicit sharing, `track` / `ctx`, forked generation-aware pagination, `/alova-generation` primitives and the `/alova-generation/vue` helper, options timing, no `abortLast` | 9             |
-| `eslint-preset` | core      | `@pawover/kit-eslint-rules` | Factory, group options, `rules: false` switches, Vue parser switch, group/layer overrides, React Compiler switch, globs, style quick switches (`resolveStylisticShortcuts` / `resolveVueNamingShortcuts` / `mergeGroupOverrides` in `src/config.ts`) | 7             |
+| `eslint-preset` | core      | `@pawover/kit-eslint-rules` | Factory, group options, `rules: false` switches, Vue parser switch, group/layer overrides, React Compiler switch, globs, style quick switches (`resolveStylisticShortcuts` / `resolveVueNamingShortcuts` / `resolveVueTemplateStylisticShortcuts` / `mergeGroupOverrides` in `src/config.ts`): Vue `naming` string or `{ template, attribute, event }` object with `"off"` (flat fields removed), `vueTemplate.stylistic` 19 template layout rules | 9             |
 | `zod-schemas`   | core      | `@pawover/kit-zod`          | Ids, scalar schemas, safe-int `int*` schemas, nullable variants, object records                                                                                                                                        | 4             |
 
 ## Failure mode inventory
@@ -34,11 +34,11 @@ non-obvious failure modes that are not visible from the type signatures alone.
 | Skill           | Count | Highest-priority examples                                                                                                                                    |
 | --------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `kit`           | 4     | Empty hooks root; root entry only re-exports utils; `MathUtil`/`ViteUtil` subpaths; missing peers                                                            |
-| `types`         | 4     | Runtime import of a type-only package; required `TreeLike` children; global entries imported instead of configured; callback ref with `PropsWithRef`         |
-| `utils`         | 6     | `merge` matcher append assumption; rejected tree parent; `find` mutation; `isChineseID` checksum assumption; `MathUtil` subpath; static class instantiation  |
+| `types`         | 4     | Runtime import of a type-only package; `TreeLike` shape misuse (optional vs nullable); global entries imported instead of configured; callback ref with `PropsWithRef`         |
+| `utils`         | 10    | `merge` matcher append assumption; rejected tree parent; `map` / `filter` result treated as a required tree; `find` mutation; `isChineseID` checksum assumption; `MathUtil` subpath; static class instantiation; `MathUtil.toBignumber` treated as strict  |
 | `react-hooks`   | 4     | Async `useMount` cleanup; SSR `useResponsive`; `useLatest` re-render assumption; multiple `useTitle` instances                                               |
 | `alova-hooks`   | 9     | Assuming default sharing; nesting inheriting a generation; calling `send` inside `track`; treating `ctx` as a transaction; expecting the raw `send` response or exposure callbacks; using `/alova-react` in Vue / Svelte / Solid; importing the internal middleware helper; passing `abortLast`; replacing Vue options per render |
-| `eslint-preset` | 7     | JavaScript rules default off; `rules: false` does not remove parsers; factory `ignores`/`renamePlugins`; manual upstream plugins; React type-aware without TypeScript; quick switch precedence vs `overrides` |
+| `eslint-preset` | 9     | JavaScript rules default off; `rules: false` does not remove parsers; factory `ignores`/`renamePlugins`; manual upstream plugins; React type-aware without TypeScript; quick switch precedence vs `overrides`; Vue naming `"off"` needs the template layer and is not a hard disable; removed flat Vue naming fields; `vueTemplate.stylistic: false` scope and template-layer boundary |
 | `zod-schemas`   | 4     | `AllowEmpty` naming; `id` domain; `empty` meaning; safe-int bound (`int*`)                                                                                   |
 
 ## Tensions and cross-references
@@ -190,6 +190,30 @@ non-obvious failure modes that are not visible from the type signatures alone.
   `test/unit/utils/{mathUtil,currencyUtil}.test.ts`.
 - Checks: `pnpm vitest run` on the two unit files — 131 passed;
   `pnpm check:skills` after recording.
+
+### 2026-12-13 — `MathUtil.toBignumberOrNull` strict parsing
+
+- Scope: `MathUtil.toBignumberOrNull(math, value)` added; `toBignumber`,
+  `toDecimal`, and `toEvaluate` are unchanged, as is every existing caller.
+- Guidance: `references/specialized.md` documents the strict variant: finite
+  numbers and numeric strings that still match after trimming return a
+  `BigNumber` (`0` / `"0"` / `"0.0"` / `"00"` / `"-0"` are real zeros), and
+  everything else returns `null` (`null`, `undefined`, `""`, `" "`, `"false"`,
+  `"NaN"`, `"Infinity"`, `NaN`, `±Infinity`, symbols, booleans, `BigNumber`
+  instances, objects). Dirty text is never extracted, so `"$1,234.56"`,
+  `"abc-123"`, `"1,2"`, and `"0x10"` return `null`. `domain_map.yaml` records
+  the `toBignumber`-as-strict-parser mistake with both patterns.
+- Source evidence: `packages/utils/src/math/mathUtil.ts`,
+  `test/unit/utils/mathUtil.test.ts`,
+  `docs/adr/0014-strict-bignumber-parse-dual-track.md`.
+- Failure mode counts for `utils` reconciled with `domain_map.yaml` (10 active
+  entries); `skill_tree.yaml` needs no change because the skill's sources,
+  references, description, and purpose are unaffected.
+- Checks: `pnpm exec vitest run test/unit/utils/mathUtil.test.ts` — 40 passed;
+  `pnpm check:types` passed; read-only ESLint clean; two mutations
+  (`Number.isFinite` removed, string branch routed through `StringUtil.toNumber`)
+  each turned their cases red and green again on revert; `pnpm check:skills`
+  after recording.
 
 ### Existing executable evidence
 
@@ -392,3 +416,156 @@ The skills reuse the repository's existing tests rather than duplicating them:
   `pnpm exec intent maintainer review` / `check`; old live entry references are
   cleared in the docs, skills, and site (historical ADR text and archived
   `.changeset/pre/` excluded).
+
+### 2026-12-12 — `TreeLike` children shape parameter and optional tree results
+
+- Scope: `TreeLike` collapses to a single type with a third `Shape` parameter
+  (`"required"` default, `"optional"`, `"nullable"`). `TreeLikeOptionalChildren`
+  is removed with no alias and `TreeLikeNullableChildren` is not added;
+  `TreeChildrenShape` and `WithoutKey` are new public names (the latter also in
+  the global entry). `TreeUtil.map` / `filter` return
+  `TreeLike<..., "optional">`; runtime writes stay unchanged.
+- Guidance: `packages/types/skills/types/SKILL.md` and
+  `references/global-entries.md` document the three shapes and the 16 base
+  global types; `packages/utils/skills/utils/SKILL.md` and
+  `references/tree.md` state that `map` / `filter` results carry an optional
+  children key and must be guarded. `site/api/types.md`, `site/examples/tree.md`,
+  `site/guide/faq.md`, and `AGENTS.md` are updated. `domain_map.yaml` gains the
+  tree-shape and optional-result failure modes, and `packages/types/CONTEXT.md`
+  records the children-shape term.
+- Decisions: `nullable` means `T[] | null` only (`undefined` belongs to
+  `optional`); `WithoutKey` distributes over unions and does not guarantee
+  removal on index-signature types; the shape parameter owns the children key
+  when `T` declares its own.
+- Source evidence: `packages/types/src/{base.ts,global.d.ts}`,
+  `packages/utils/src/tree/{treeUtil,map,filter}.ts`,
+  `test/types/types/{typesApi,globalTypes}.test.type.ts`,
+  `test/types/utils/utilsApi.test.type.ts`, `test/unit/utils/treeUtil.test.ts`,
+  `test/scripts/globalTypes.ts`.
+- Checks: `pnpm test:types`, `pnpm check:types`, `pnpm check:types:packages`,
+  targeted `vitest` run for `treeUtil`, and `pnpm check:skills` after recording.
+
+### 2026-12-14 — `RequiredNullable` shallow required-nullable mapping
+
+- Scope: `RequiredNullable<T>` is added to `packages/types/src/base.ts` and
+  projected in `src/global.d.ts`: keys lose the optional modifier, values drop
+  `undefined` while keeping `null` (opposite of `NonNullable`), unions
+  distribute per member, `readonly` and index signatures are preserved, and the
+  mapping stays shallow. No recursive variant and no readonly switch.
+- Guidance: `packages/types/skills/types/SKILL.md` and
+  `references/global-entries.md` list 17 base types including
+  `RequiredNullable`; `site/api/types.md` reports 20 exports / 17 global types
+  with a new table row; `AGENTS.md` package inventory includes the name.
+- Decisions: `RequiredNullable` is chosen over `StripUndefined` and
+  `ToRequiredNullable` because it names both axes (required keys, nullable
+  values); no standalone ADR because the JSDoc first line and examples cover
+  the `NonNullable` confusion.
+- Source evidence: `packages/types/src/base.ts`,
+  `packages/types/src/global.d.ts`,
+  `test/types/types/typesApi.test.type.ts`, `test/scripts/globalTypes.ts`.
+- Checks: `pnpm test:types`, `pnpm check:types`, `pnpm build`,
+  `pnpm test:global-types`; three mutations (`NonNullable`, missing undefined
+  strip, one-level recursion) each turned their assertions red and green on
+  revert; `pnpm check:skills` after recording.
+
+### 2026-12-15 — `useAlovaPagination` same-batch send coalescing (T4)
+
+- Scope: `createPaginationCore.ts` merges `delay <= 0` sends in one synchronous
+  batch into a single microtask send that reads the final `page` / `pageSize`;
+  `onDispose` clears the pending microtask. Same-batch `page` + `pageSize`
+  updates (including `update`) now send once with final values in Vue and
+  React; the `debounce > 0` timer path, array index mapping, and
+  `generation.invalidate()` semantics are unchanged.
+- Guidance: `packages/hooks/skills/alova-hooks/SKILL.md` (Pagination section)
+  documents coalescing, the mixed-array reverse-order double-send boundary, and
+  single positive `debounce: N` as the order-independent single-send option;
+  `site/api/hooks.md`, `site/examples/alova-request.md`, `packages/hooks/CONTEXT.md`,
+  and `NOTICE.md` state the same; both `useAlovaPagination` JSDoc entries are
+  regenerated into `site/api/hooks/**`.
+- Decisions: no auto-reset of `page` on `pageSize` change; mixed delay arrays
+  (`[0, 1]`) are not coalesced in reverse order; `generation.invalidate()` still
+  does not cancel the network request.
+- Source evidence: `packages/hooks/src/alova/pagination/createPaginationCore.ts`,
+  `packages/hooks/src/alova-vue/useAlovaPagination.ts`,
+  `packages/hooks/src/alova-react/useAlovaPagination.ts`,
+  `test/unit/hooks/pagination/paginationCore.test.ts`,
+  `test/unit/hooks/alova-vue/useAlovaPagination.test.ts`,
+  `test/unit/hooks/alova-react/useAlovaPagination.test.tsx`.
+- Checks: `pnpm test` (62 files / 1620 tests), `pnpm test:types`,
+  `pnpm check:types`, `pnpm build`; two mutations (removing the merge, removing
+  the dispose cleanup) turned 8 / 2 tests red and green on revert;
+  `pnpm check:skills` after recording.
+
+### 2026-12-18 — `TypeUtil` guard parameters accept `unknown`
+
+- Scope: `TypeUtil.isFiniteNumber` widens its parameter from
+  `number | null | undefined` to `unknown` and `TypeUtil.isEnumeration` widens
+  its parameter from `PlainObject` to `unknown` to match the sibling guards.
+  `isFiniteNumber` keeps the `value is number` predicate and `isEnumeration`
+  narrows locally with `const record = enumeration as PlainObject`; both runtime
+  checks are unchanged.
+- Guidance: `packages/utils/skills/utils/SKILL.md` states that
+  `isFiniteNumber` accepts `unknown` values and rejects non-number inputs
+  (strings, objects) in addition to `null` / `undefined` / `NaN` / `±Infinity`,
+  and that `isEnumeration` accepts `unknown` and returns `[false, false]` for
+  `null`, `undefined`, primitives, and arrays.
+- Decisions: parameter widening is a type-contract fix only; no runtime
+  behavior change, so `domain_map.yaml` needs no new failure mode and
+  `skill_tree.yaml` stays accurate.
+- Source evidence: `packages/utils/src/type/typeUtil.ts`,
+  `test/types/utils/utilsApi.test.type.ts`, `test/unit/utils/typeUtil.test.ts`.
+- Checks: `pnpm test`, `pnpm test:types`, `pnpm check:types`, `pnpm build`;
+  mutations (`value is number` → `boolean`, dropping the `enumeration === null`
+  guard) turned the type tests / unit tests red and green on revert;
+  `pnpm check:skills` after recording.
+
+### 2026-12-24 — Vue naming shortcut `"off"` (T1, Spec `.scratch/eslint-vue-naming-off/spec.md`)
+
+- Scope: `PawoverESLintVueNamingCasing` gains `"off"` (type alias, same
+  four option fields, no new exports); `resolveVueNamingShortcuts` emits rule
+  severity `0` with no options for `"off"` and keeps hyphenation mapping only
+  for the three style values. Default assembly (`vue: true` and omitted
+  shortcuts) is unchanged.
+- Guidance: `packages/eslint-rules/skills/eslint-preset/SKILL.md` covers the
+  `"off"` value, `0` compilation, precedence, non-hard-disable behavior, and
+  template-layer boundary; `references/options.md` updates the option shapes,
+  layer table, Vue quick-switch section, and common option mistakes.
+  `domain_map.yaml` adds the new coverage items and a failure mode for
+  expecting `"off"` without the template layer or as a hard disable.
+- Source evidence: `packages/eslint-rules/src/config.ts`,
+  `test/unit/eslint-rules/eslintRules.test.ts`,
+  `test/types/eslint-rules/eslintRulesApi.test.type.ts`,
+  `.changeset/eslint-rules-vue-naming-off.md`.
+- Checks: `pnpm exec vitest run test/unit/eslint-rules/eslintRules.test.ts`,
+  `pnpm test:types`, `pnpm check:types`, `pnpm check:types:packages`,
+  `pnpm check:changesets`, read-only ESLint on the changed files, and
+  `pnpm check:skills` after recording; mutation check on the `"off"` branch.
+
+### 2026-12-24 — Vue naming B1 object + `vueTemplate.stylistic` (裁定 0002, T1 rework)
+
+- Scope: `PawoverESLintVueOptions.naming` becomes
+  `PawoverESLintVueNamingCasing | PawoverESLintVueNamingOptions`
+  (`{ template?, attribute?, event? }`); the old flat fields `templateNaming` /
+  `attributeNaming` / `eventNaming` are removed with no alias. String `naming`
+  sets all three slots, object fields are independent, omitted fields produce
+  no override, and `"off"` still compiles to rule severity `0` with no options.
+  `PawoverESLintVueTemplateOptions` is a new exported interface extending the
+  override options with `stylistic?: boolean` (default `true`); `false` compiles
+  the 19 template-layer `meta.type === "layout"` rules to `0` (15 enabled + 4
+  already `0`), overridable via `vueTemplate.overrides` or `vue.overrides`
+  template keys. Both new types are exported from `src/index.ts`.
+- Guidance: `packages/eslint-rules/skills/eslint-preset/SKILL.md` and
+  `references/options.md` document the string/object naming API, migration
+  from the removed flat fields, `"off"` semantics, precedence, `vueTemplate`
+  options and `stylistic` scope/boundaries. `domain_map.yaml` updates the
+  eslint-preset coverage/tasks and adds two failure modes (removed flat fields;
+  `vueTemplate.stylistic` scope/boundary), bringing the count to 9.
+- Source evidence: `packages/eslint-rules/src/config.ts`,
+  `packages/eslint-rules/src/index.ts`,
+  `test/unit/eslint-rules/eslintRules.test.ts`,
+  `test/types/eslint-rules/eslintRulesApi.test.type.ts`,
+  `.changeset/eslint-rules-vue-naming-off.md`.
+- Checks: `pnpm exec vitest run test/unit/eslint-rules/eslintRules.test.ts`,
+  `pnpm test:types`, `pnpm check:types`, `pnpm check:types:packages`,
+  `pnpm check:changesets`, read-only ESLint on the changed files, and
+  `pnpm check:skills` after recording.

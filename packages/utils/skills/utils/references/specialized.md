@@ -244,6 +244,16 @@ trusted expressions only; do not pass untrusted user input to it.
 percent with a fixed precision, and return `null` for `null`, `undefined`, `NaN`,
 and `±Infinity`.
 
+`toBignumberOrNull` is the strict parser for unvalidated input such as amount
+fields. It accepts only finite numbers and strings that still match the numeric
+format after trimming, and returns `null` for everything else: `0`, `"0"`,
+`"0.0"`, `"00"`, and `"-0"` all give `BigNumber(0)`, while `null`, `undefined`,
+`""`, `" "`, `"false"`, `"NaN"`, `"Infinity"`, `NaN`, `±Infinity`, symbols, and
+booleans give `null`. It never extracts digits from dirty text, so
+`"$1,234.56"`, `"abc-123"`, `"1,2"`, and `"0x10"` also give `null`. Branch on
+that `null` to reject input; `toBignumber` stays the lenient variant whose
+fallback is `BigNumber(0)`.
+
 ```ts
 import { create, all } from "mathjs";
 import { MathUtil } from "@pawover/kit-utils/math";
@@ -254,6 +264,9 @@ MathUtil.toBignumber(math, "0.1");
 MathUtil.toDecimal(math, 0.12345, 2); // "0.12"
 MathUtil.toDecimal(math, 0.12345, 2, false); // BigNumber(0.12345)
 MathUtil.toEvaluate(math, "a + b", { a: math.bignumber(1), b: math.bignumber(2) }); // "3"
+
+MathUtil.toBignumberOrNull(math, "0"); // BigNumber(0)
+MathUtil.toBignumberOrNull(math, "$1,234.56"); // null
 
 MathUtil.toPercent(0.25); // 25
 MathUtil.fromPercent(25); // 0.25

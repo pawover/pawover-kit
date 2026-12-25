@@ -8,11 +8,13 @@
 
 > **useAlovaPagination**\<`AG`, `L`, `Args`\>(`methodHandler`, `hookOptions?`): [`UseAlovaPaginationResult`](../type-aliases/UseAlovaPaginationResult.md)\<`AG`, `L`, `Args`\>
 
-Defined in: [alova-react/useAlovaPagination.ts:107](https://github.com/pawover/pawover-kit/blob/aa435b853dffe77f5db2e9617c81879f465dcfdc/packages/hooks/src/alova-react/useAlovaPagination.ts#L107)
+Defined in: [alova-react/useAlovaPagination.ts:109](https://github.com/pawover/pawover-kit/blob/109885466562801ffca4e2b95a14b1978fa71e6c/packages/hooks/src/alova-react/useAlovaPagination.ts#L109)
 
 Alova 分页 Hook（React）。
 
 默认在组件挂载后请求当前页；并发请求中只有最新一次会写入分页状态。
+同批修改 `page` 与 `pageSize`（含 `update` 同时写入）在 `debounce` 缺省或 `delay <= 0` 时合并为微任务中的一次请求并取最终值；
+单值正数 `debounce` 同样只发一次，混合延迟数组（如 `[0, 1]`）反序仍双发，可靠单发请用单值正数 `debounce`。
 不支持 `abortLast`，需要取消时显式调用 `abort()` 或 `generation.invalidate()`。
 
 ## Type Parameters

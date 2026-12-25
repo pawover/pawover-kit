@@ -179,7 +179,7 @@ exports[`vue template split > should merge script and template layers back to th
   "vue/no-import-compiler-macros": 0,
   "vue/no-irregular-whitespace": 2,
   "vue/no-lifecycle-after-await": 2,
-  "vue/no-literals-in-template": 1,
+  "vue/no-literals-in-template": 0,
   "vue/no-lone-template": 2,
   "vue/no-loss-of-precision": 2,
   "vue/no-multi-spaces": 2,

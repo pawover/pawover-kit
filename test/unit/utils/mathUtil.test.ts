@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { MathJsInstance } from "mathjs";
 import { create, all } from "mathjs";
 import { MathUtil } from "@pawover/kit/utils/math";
 
@@ -80,6 +81,84 @@ describe("MathUtil", () => {
     it("should still extract numbers from dirty text", () => {
       expect(MathUtil.toBignumber(math, "$1,234.56").toString()).toBe("1234.56");
       expect(MathUtil.toBignumber(math, "abc-123").toString()).toBe("-123");
+    });
+  });
+
+  describe("toBignumberOrNull", () => {
+    it("should return null for non-numeric strings", () => {
+      expect(MathUtil.toBignumberOrNull(math, "abc")).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, "false")).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, "null")).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, "undefined")).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, "NaN")).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, "Infinity")).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, "-Infinity")).toBeNull();
+    });
+
+    it("should return null for empty and whitespace-only strings", () => {
+      expect(MathUtil.toBignumberOrNull(math, "")).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, " ")).toBeNull();
+    });
+
+    it("should keep real zeros distinct from parse failures", () => {
+      for (const value of [0, -0, "0", "0.0", "00", "-0"]) {
+        const result = MathUtil.toBignumberOrNull(math, value);
+
+        expect(math.isBigNumber(result)).toBe(true);
+        expect(result?.toString()).toBe("0");
+      }
+    });
+
+    it("should accept finite numbers", () => {
+      expect(MathUtil.toBignumberOrNull(math, 42)?.toString()).toBe("42");
+      expect(MathUtil.toBignumberOrNull(math, 1e-7)?.toString()).toBe("1e-7");
+    });
+
+    it("should keep the magnitude of scientific notation and shorthand strings", () => {
+      expect(MathUtil.toBignumberOrNull(math, "1e-7")?.toString()).toBe("1e-7");
+      expect(MathUtil.toBignumberOrNull(math, "-3e-7")?.toString()).toBe("-3e-7");
+      expect(MathUtil.toBignumberOrNull(math, "1.234e21")?.toString()).toBe("1.234e+21");
+      expect(MathUtil.toBignumberOrNull(math, "1E+3")?.toString()).toBe("1000");
+      expect(MathUtil.toBignumberOrNull(math, ".5")?.toString()).toBe("0.5");
+      expect(MathUtil.toBignumberOrNull(math, "+.5")?.toString()).toBe("0.5");
+      expect(MathUtil.toBignumberOrNull(math, "-.5")?.toString()).toBe("-0.5");
+      expect(MathUtil.toBignumberOrNull(math, "+1")?.toString()).toBe("1");
+      expect(MathUtil.toBignumberOrNull(math, "1.")?.toString()).toBe("1");
+      expect(MathUtil.toBignumberOrNull(math, " 1e-7 ")?.toString()).toBe("1e-7");
+    });
+
+    it("should return null for incompletely formed exponents", () => {
+      expect(MathUtil.toBignumberOrNull(math, "1e")).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, "1e+")).toBeNull();
+    });
+
+    it("should return null for values that are neither finite numbers nor numeric strings", () => {
+      expect(MathUtil.toBignumberOrNull(math, null)).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, undefined)).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, Symbol("test"))).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, true)).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, false)).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, Number.NaN)).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, Number.POSITIVE_INFINITY)).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, Number.NEGATIVE_INFINITY)).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, math.bignumber(1))).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, {})).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, [1])).toBeNull();
+    });
+
+    it("should not extract numbers from dirty text", () => {
+      expect(MathUtil.toBignumberOrNull(math, "$1,234.56")).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, "abc-123")).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, "1,2")).toBeNull();
+      expect(MathUtil.toBignumberOrNull(math, "0x10")).toBeNull();
+    });
+
+    it("should return null when the instance cannot build a BigNumber", () => {
+      const brokenMath = {} as MathJsInstance;
+
+      expect(() => MathUtil.toBignumberOrNull(brokenMath, "1")).not.toThrow();
+      expect(MathUtil.toBignumberOrNull(brokenMath, "1")).toBeNull();
+      expect(MathUtil.toBignumberOrNull(brokenMath, 1)).toBeNull();
     });
   });
 

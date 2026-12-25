@@ -6,7 +6,7 @@
 
 # Class: TreeUtil
 
-Defined in: [tree/treeUtil.ts:16](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L16)
+Defined in: [tree/treeUtil.ts:16](https://github.com/pawover/pawover-kit/blob/c512d2ad50d5ec652d82da1d2811f0db70a04ab9/packages/utils/src/tree/treeUtil.ts#L16)
 
 树结构工具类
 
@@ -30,13 +30,14 @@ Defined in: [tree/treeUtil.ts:16](https://github.com/pawover/pawover-kit/blob/17
 
 #### Call Signature
 
-> `static` **filter**\<`T`, `CK`\>(`tree`, `callback`, `options?`): `T`[]
+> `static` **filter**\<`T`, `CK`\>(`tree`, `callback`, `options?`): `TreeLike`\<`T`, `CK`, `"optional"`\>[]
 
-Defined in: [tree/treeUtil.ts:260](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L260)
+Defined in: [tree/treeUtil.ts:261](https://github.com/pawover/pawover-kit/blob/c512d2ad50d5ec652d82da1d2811f0db70a04ab9/packages/utils/src/tree/treeUtil.ts#L261)
 
 过滤树节点
 - 返回新的树结构，包含所有回调返回 true 的节点
 - 如果父节点被过滤，则其子节点也会被过滤 (pre 策略下)
+- 返回节点的子节点键为可选形态：叶子节点可能写入 `undefined`，访问前需判空
 
 ##### Type Parameters
 
@@ -70,9 +71,9 @@ readonly `T`[]
 
 ##### Returns
 
-`T`[]
+`TreeLike`\<`T`, `CK`, `"optional"`\>[]
 
-过滤后的树结构数组
+过滤后的树结构；每个节点的子节点键可省略
 
 ##### Example
 
@@ -88,13 +89,14 @@ TreeUtil.filter(tree[0], (node) => node.visible); // { id: 1, visible: true, chi
 
 #### Call Signature
 
-> `static` **filter**\<`T`, `CK`\>(`tree`, `callback`, `options?`): `T`
+> `static` **filter**\<`T`, `CK`\>(`tree`, `callback`, `options?`): `TreeLike`\<`T`, `CK`, `"optional"`\>
 
-Defined in: [tree/treeUtil.ts:261](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L261)
+Defined in: [tree/treeUtil.ts:262](https://github.com/pawover/pawover-kit/blob/c512d2ad50d5ec652d82da1d2811f0db70a04ab9/packages/utils/src/tree/treeUtil.ts#L262)
 
 过滤树节点
 - 返回新的树结构，包含所有回调返回 true 的节点
 - 如果父节点被过滤，则其子节点也会被过滤 (pre 策略下)
+- 返回节点的子节点键为可选形态：叶子节点可能写入 `undefined`，访问前需判空
 
 ##### Type Parameters
 
@@ -128,9 +130,9 @@ Defined in: [tree/treeUtil.ts:261](https://github.com/pawover/pawover-kit/blob/1
 
 ##### Returns
 
-`T`
+`TreeLike`\<`T`, `CK`, `"optional"`\>
 
-过滤后的树结构数组
+过滤后的树结构；每个节点的子节点键可省略
 
 ##### Example
 
@@ -150,7 +152,7 @@ TreeUtil.filter(tree[0], (node) => node.visible); // { id: 1, visible: true, chi
 
 > `static` **find**\<`T`, `CK`\>(`tree`, `callback`, `options?`): `T` \| `undefined`
 
-Defined in: [tree/treeUtil.ts:221](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L221)
+Defined in: [tree/treeUtil.ts:221](https://github.com/pawover/pawover-kit/blob/c512d2ad50d5ec652d82da1d2811f0db70a04ab9/packages/utils/src/tree/treeUtil.ts#L221)
 
 查找树节点
 - 返回第一个回调返回 true 的节点
@@ -206,7 +208,7 @@ TreeUtil.find(tree, (node) => node.id === 3, { prune: (node) => node.disabled })
 
 > `static` **forEach**\<`T`, `CK`\>(`tree`, `callback`, `options?`): `void`
 
-Defined in: [tree/treeUtil.ts:191](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L191)
+Defined in: [tree/treeUtil.ts:191](https://github.com/pawover/pawover-kit/blob/c512d2ad50d5ec652d82da1d2811f0db70a04ab9/packages/utils/src/tree/treeUtil.ts#L191)
 
 遍历树节点
 
@@ -261,12 +263,13 @@ TreeUtil.forEach(tree, (node) => enabledIds.push(node.id), { prune: (node) => no
 
 #### Call Signature
 
-> `static` **map**\<`R`, `T`, `CK`\>(`tree`, `callback`, `options?`): `TreeLike`\<`R`, `CK`\>[]
+> `static` **map**\<`R`, `T`, `CK`\>(`tree`, `callback`, `options?`): `TreeLike`\<`R`, `CK`, `"optional"`\>[]
 
-Defined in: [tree/treeUtil.ts:293](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L293)
+Defined in: [tree/treeUtil.ts:295](https://github.com/pawover/pawover-kit/blob/c512d2ad50d5ec652d82da1d2811f0db70a04ab9/packages/utils/src/tree/treeUtil.ts#L295)
 
 映射树节点
 - 返回新的树结构，保持层级关系
+- 返回节点的子节点键为可选形态：叶子节点可能写入 `undefined`，访问前需判空
 
 ##### Type Parameters
 
@@ -304,9 +307,9 @@ readonly `T`[]
 
 ##### Returns
 
-`TreeLike`\<`R`, `CK`\>[]
+`TreeLike`\<`R`, `CK`, `"optional"`\>[]
 
-映射后的树结构数组
+映射后的树结构；每个节点的子节点键可省略
 
 ##### Example
 
@@ -324,12 +327,13 @@ TreeUtil.map(tree[0], (node) => ({ ...node, val: node.val * 2 }));
 
 #### Call Signature
 
-> `static` **map**\<`R`, `T`, `CK`\>(`tree`, `callback`, `options?`): `TreeLike`\<`R`, `CK`\>
+> `static` **map**\<`R`, `T`, `CK`\>(`tree`, `callback`, `options?`): `TreeLike`\<`R`, `CK`, `"optional"`\>
 
-Defined in: [tree/treeUtil.ts:294](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L294)
+Defined in: [tree/treeUtil.ts:296](https://github.com/pawover/pawover-kit/blob/c512d2ad50d5ec652d82da1d2811f0db70a04ab9/packages/utils/src/tree/treeUtil.ts#L296)
 
 映射树节点
 - 返回新的树结构，保持层级关系
+- 返回节点的子节点键为可选形态：叶子节点可能写入 `undefined`，访问前需判空
 
 ##### Type Parameters
 
@@ -367,9 +371,9 @@ Defined in: [tree/treeUtil.ts:294](https://github.com/pawover/pawover-kit/blob/1
 
 ##### Returns
 
-`TreeLike`\<`R`, `CK`\>
+`TreeLike`\<`R`, `CK`, `"optional"`\>
 
-映射后的树结构数组
+映射后的树结构；每个节点的子节点键可省略
 
 ##### Example
 
@@ -391,7 +395,7 @@ TreeUtil.map(tree[0], (node) => ({ ...node, val: node.val * 2 }));
 
 > `static` **rowsToTree**\<`T`, `CK`, `R`, `RK`, `PK`\>(`rows`, `options?`): `R`[]
 
-Defined in: [tree/treeUtil.ts:53](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L53)
+Defined in: [tree/treeUtil.ts:53](https://github.com/pawover/pawover-kit/blob/c512d2ad50d5ec652d82da1d2811f0db70a04ab9/packages/utils/src/tree/treeUtil.ts#L53)
 
 行结构 转 树结构
 - 将平铺的数组转换为树形结构
@@ -474,7 +478,7 @@ TreeUtil.rowsToTree(menuRows, { orphan: "drop", rootParentId: "0" }); // [{ id: 
 
 > `static` **treeToRows**\<`T`, `CK`, `R`\>(`tree`, `options?`): `R`[]
 
-Defined in: [tree/treeUtil.ts:150](https://github.com/pawover/pawover-kit/blob/1778057bc57662b784abad52c005ee24ac724d65/packages/utils/src/tree/treeUtil.ts#L150)
+Defined in: [tree/treeUtil.ts:150](https://github.com/pawover/pawover-kit/blob/c512d2ad50d5ec652d82da1d2811f0db70a04ab9/packages/utils/src/tree/treeUtil.ts#L150)
 
 树结构 转 行结构
 - 将树形结构扁平化为数组
@@ -492,7 +496,7 @@ Defined in: [tree/treeUtil.ts:150](https://github.com/pawover/pawover-kit/blob/1
 
 ##### R
 
-`R` *extends* `AnyObject` = `TreeLikeOptionalChildren`\<`T`, `CK`\>
+`R` *extends* `AnyObject` = `TreeLike`\<`T`, `CK`, `"optional"`\>
 
 #### Parameters
 

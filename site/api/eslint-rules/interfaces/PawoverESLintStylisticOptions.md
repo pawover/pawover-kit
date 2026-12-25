@@ -6,12 +6,11 @@
 
 # Interface: PawoverESLintStylisticOptions
 
-Defined in: [config.ts:282](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L282)
+Defined in: [config.ts:281](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L281)
 
 stylistic 规则组选项
 
-除通用 `overrides` 外提供常用风格快捷项；快捷项在装配阶段编译为规则配置，
-优先级低于 `overrides`、高于规则映射默认值。
+除通用 `overrides` 外提供常用风格设置；`overrides` 优先级最高，可覆盖这里的风格设置。
 
 ## Examples
 
@@ -35,7 +34,7 @@ const legacy: PawoverESLintStylisticOptions = { overrides: { "stylistic/quotes":
 
 > `optional` **overrides?**: `Partial`\<`RulesConfig`\>
 
-Defined in: [config.ts:224](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L224)
+Defined in: [config.ts:224](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L224)
 
 覆盖该规则组的规则（与预设规则表浅合并，同名规则以本参数为准）
 
@@ -49,7 +48,7 @@ Defined in: [config.ts:224](https://github.com/pawover/pawover-kit/blob/41fc50c2
 
 > `optional` **quotes?**: [`PawoverESLintStylisticQuotes`](../type-aliases/PawoverESLintStylisticQuotes.md)
 
-Defined in: [config.ts:284](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L284)
+Defined in: [config.ts:283](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L283)
 
 引号风格：同时切换 `stylistic/quotes` 与 `stylistic/jsx-quotes`（不传则不产生覆写）
 
@@ -59,7 +58,7 @@ Defined in: [config.ts:284](https://github.com/pawover/pawover-kit/blob/41fc50c2
 
 > `optional` **rules?**: `boolean`
 
-Defined in: [config.ts:222](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L222)
+Defined in: [config.ts:222](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L222)
 
 是否写入该规则组的规则层，默认 `true`
 
@@ -81,6 +80,6 @@ true
 
 > `optional` **semi?**: `boolean`
 
-Defined in: [config.ts:286](https://github.com/pawover/pawover-kit/blob/41fc50c29491277084c2836fdf4d987f425a6be7/packages/eslint-rules/src/config.ts#L286)
+Defined in: [config.ts:285](https://github.com/pawover/pawover-kit/blob/d8ea37f60b51be5f75af7abca49e1d858d44d4dc/packages/eslint-rules/src/config.ts#L285)
 
 是否保留语句分号；传 `false` 时自动联动 `stylistic/member-delimiter-style`（不传则不产生覆写）

@@ -7,7 +7,7 @@
 
 让 changeset / release / sync 类 PR 在 Check Skills 的 `--base <PR base sha>` 全量净差视角下合法通过，且不削弱普通 feature PR 的审查强度（该视角与增量视角均保持原语义）。
 
-核心机制已由 intent v0.5.6 自身能力保证：**记录条目按"当前内容 hash 快照"匹配，与记录时的 `--base` 取值无关**——同一文件内容未变即视为已审（`review-CEi4n4ir.mjs:297-299`）。因此只要在 PR head 内容定格时，以 PR base 视角把待审条目记录进 `.intent/review-state.json` 并随该内容入库，PR 侧 `maintainer check --base <base sha>` 即得 0 pending。且记录不动 `baseline`（state 存在且其 baseline 可达时，`recordReview` 保留原值：`review-CEi4n4ir.mjs:463,501-503`），CI / 本地 / pre-push 的增量视角完全不受影响。
+核心机制已由 intent v0.5.7 自身能力保证：**记录条目按"当前内容 hash 快照"匹配，与记录时的 `--base` 取值无关**——同一文件内容未变即视为已审（`review-CqmpzXm_.mjs:355-357`）。因此只要在 PR head 内容定格时，以 PR base 视角把待审条目记录进 `.intent/review-state.json` 并随该内容入库，PR 侧 `maintainer check --base <base sha>` 即得 0 pending。且记录不动 `baseline`（state 存在且其 baseline 可达时，`recordReview` 保留原值：`review-CqmpzXm_.mjs:522,563`），CI / 本地 / pre-push 的增量视角完全不受影响。
 
 ## 二、验收标准
 
@@ -46,15 +46,15 @@
 2. **release-main / sync-main PR（本地脚本）**：`releaseMerge.ts` / `syncMain.ts` 现有 step ⑤/⑥（`scripts/releaseMerge.ts:239-244`、`syncMain.ts` 对应步骤）从"baseline 增量视角"升级为"`--base origin/main` 视角"：先 `maintainer review --base origin/main --json` 取待审条目 → 白名单校验（发版元数据：根/子包 `package.json`、子包 `CHANGELOG.md`、`.changeset/**`、typedoc 生成的包子目录 `site/api/<pkg>/`；`site/api/*.md` 是手写概览页，不在放行范围）→ 全部命中白名单则以固定理由逐条注解并 `--record`；否则抛错并给出人工指令（`intent maintainer review --base origin/main --interactive`）。这一步等价于"PR 侧 validate 将通过"的前置断言：PR base=main tip，净差中未记录条目会提前在脚本阶段暴露，而非等 Check Skills 红灯后救火。
 
 **记录机制**（全部复用 intent CLI 原生命令，无新存储）：
-- 报告来源：`intent maintainer review --base <ref> --json`（`maintainer review` 无 one-shot 选项时直接委托 `intent review`，`maintainer-DXmixQ6W.mjs:826-828`）；输出含 `schemaVersion/root/head/base/items[]`，`items[]` 含 `id/kind/path/fingerprint/snapshot/changedFiles/problems`（`review-CEi4n4ir.mjs:438-445`）。
-- 记录：给报告逐条注解 `outcome=no-change` + `reason` + `evidence` 后写临时 JSON，`intent maintainer review --record <file>`（`review-DK4Dt6am.mjs:11-20`；`recordReview` 校验 root / fingerprint 未变，`review-CEi4n4ir.mjs:459-474`，两阶段 TOCTOU 由 fingerprint 复检兜住）。
+- 报告来源：`intent maintainer review --base <ref> --json`（`maintainer review` 无 one-shot 选项时直接委托 `intent review`，`maintainer-CaU7fR-Y.mjs:804-806`）；输出含 `schemaVersion/root/head/base/items[]`，`items[]` 含 `id/kind/path/fingerprint/snapshot/changedFiles/problems`（`review-CqmpzXm_.mjs:497-504、366-374`）。
+- 记录：给报告逐条注解 `outcome=no-change` + `reason` + `evidence` 后写临时 JSON，`intent maintainer review --record <file>`（`review-DGkgzxU7.mjs:24-42`；`recordReview` 校验 root / fingerprint 未变，`review-CqmpzXm_.mjs:517-533`，两阶段 TOCTOU 由 fingerprint 复检兜住）。
 - 落点：`review-state.json` 常态写入 `.intent/review-state.json`（唯一存储，无备选），随版本 commit / release-main 提交进入 PR 分支，PR 侧 validate checkout PR head 后即可读到。
 - 版本 PR 固定理由（固定文案 + 白名单硬校验，语义诚实）："发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。"
 - 版本 PR 白名单（`RELEASE_METADATA_PATHS`，`scripts/intentReview.ts:19-28`，7 条）：`^package\.json$`、`^packages/[^/]+/package\.json$`、`^packages/[^/]+/CHANGELOG\.md$`、`^\.changeset/pre\.json$`、`^\.changeset/pre/`、`^\.changeset/[^/]+\.md$`（消费删除）、`^site\/api\/[^/]+\/`（typedoc 生成的包子目录；`site/api/*.md` 为手写概览页，出现即须人工审查）。不纳入 `pnpm-lock.yaml`——出现即违约阻断（version 场景 lockfile 不应变化；`ci:version` 的 `pnpm install` 对 workspace 依赖为 `workspace:*`，锁文件不受版本号影响）。
 
 **幂等与重复发版**：
 - version job 重跑：PR branch 被 action force 重写（branch 存在且 head ≠ base 时走 temp branch force 流程，`run-CIL9Fbt6.js` 的 `k()`），每次重跑记录均基于当次工作区内容重新生成并覆盖同 id 条目。
-- 重复记录同一内容：`add()` 快照匹配直接跳过（`review-CEi4n4ir.mjs:297-299`），0 pending 时记录步骤空转返回（`recordPendingReview` 对空报告抛 "Nothing is pending review."，脚本需先判 `items.length === 0` 再决定是否记录，现有 `intentReview.ts:219-223` 已是此模式）。
+- 重复记录同一内容：`add()` 快照匹配直接跳过（`review-CqmpzXm_.mjs:355-357`），0 pending 时记录步骤空转返回（`recordPendingReview` 对空报告抛 "Nothing is pending review."：`review-CqmpzXm_.mjs:506-509`，脚本需先判 `items.length === 0` 再决定是否记录，现有 `intentReview.ts:219-223` 已是此模式）。
 - releaseMerge 重跑：重建 release-main 分支 + 查重 open PR（已存在则跳过创建），记录随分支重建。
 
 **对普通 feature PR 的影响**：零改动。记录只增不改 `baseline`；agent 维护流程（`AGENTS.md` intent-maintainer 段）原样；pre-push / CI `pnpm check:skills` 语义不变。
