@@ -146,31 +146,31 @@
       ]
     },
     "skill:skills/kit/SKILL.md": {
-      "fingerprint": "bcd17f0294cb94733255eb9739484e631784784762288898f3d446916e71a716",
+      "fingerprint": "4589b1281b798c6851a6a469670df099af144aa076193c0a5365aed6b8f18d61",
       "snapshot": {
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "dfdaa4548a78238448fb828c1630a9dc46d5f3e1faa83ec907610bc23bbb36e5",
+        "package.json": "47b6830181bc0b6dfe2851a395da6e7644361f5147cab3df44ae8cbcf76773d4",
         "site/guide/import-paths.md": "ec49f4accb8baf3c05cb26624e76912ff372c2999c909fc3bbd86d7f1424675e",
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "61fed417f8f35163cfd2ffe4ae746949b80fca28",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at 61fed417f8f35163cfd2ffe4ae746949b80fca28"
+        "Changed: package.json at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9d3a2de03cff219cc62a0324375c843a10e9ec61cf29e66b6188599aa4cb74e2",
+      "fingerprint": "d710240801071fa785bf4adaa6f43d324f1b220bed9e7bd0c143ffe67819429a",
       "snapshot": {
         "_artifacts/domain_map.yaml": "f07941a0b160da556ee054a648e9dcf413d00bc81b7d85913c11c593fdb7c703",
         "_artifacts/skill_spec.md": "d58a4f9255994ff381bcd14ba35db80ac79f5e26e0b3b419ad7193a86b8a3f93",
         "_artifacts/skill_tree.yaml": "ae5580194302e1f9fb9de0e86b22ef462c7ca2680193c6f452fdffab8f4801cd",
         "entry/index.d.ts": "25dfa4d4a4603cba87161b177e3e3987a02bda95ff29b6eeac31c59742e3773f",
         "entry/metadata.json": "a28d4fb350e070fbde8560b42bbdfa384d4d5e72ffd0fb04a9469ddda289eaa9",
-        "package.json": "dfdaa4548a78238448fb828c1630a9dc46d5f3e1faa83ec907610bc23bbb36e5",
+        "package.json": "47b6830181bc0b6dfe2851a395da6e7644361f5147cab3df44ae8cbcf76773d4",
         "packages/eslint-rules/skills/eslint-preset/SKILL.md": "8055722f384040eb8e9a13332d90e3aaaf01850e3f508fc5ea61c969ced127a7",
         "packages/eslint-rules/skills/eslint-preset/references/options.md": "7ab93983d668b009be3c8326bf74c0a6d49f2dde2861c6514103718a2e58a718",
         "packages/eslint-rules/src/config.ts": "d1659e878d8ee19951d93daaa8f2375306b93ad7f9fe7b06f2499cb5e932f764",
@@ -240,11 +240,11 @@
         "site/guide/installation.md": "af4ee6d4915dd872d0130321cd89fd7e3f28a5a33b6b8a2872991f4e274270ba",
         "skills/kit/SKILL.md": "3f23239d412e411fbfa22989868413f11ffe13d1c88d204a618a194a18629a77"
       },
-      "head": "61fed417f8f35163cfd2ffe4ae746949b80fca28",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: package.json at 61fed417f8f35163cfd2ffe4ae746949b80fca28"
+        "Changed: package.json at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/tanstack-intent-skills.md": {
@@ -4750,39 +4750,39 @@
       ]
     },
     "source:.changeset/pre/eslint-rules-named-export.md": {
-      "fingerprint": "284568e17f8bc05e6fef5ca5fa03f1e1f8f94c5e23dd0d7379341e5878f46715",
+      "fingerprint": "54232e51d3759dcdefab2c9bf423dbcd63552ed8b5b5646d97b2e3d31043d553",
       "snapshot": {
-        ".changeset/pre/eslint-rules-named-export.md": "65331ff6c8739b969709e70a84418cfc6a392be9a42d0a2f26a4e78a4cb8b34d"
+        ".changeset/pre/eslint-rules-named-export.md": null
       },
-      "head": "461e00d9ca367871ff075be3d4564616f69bdac2",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/eslint-rules-named-export.md at 461e00d9ca367871ff075be3d4564616f69bdac2"
+        "Changed: .changeset/pre/eslint-rules-named-export.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/pre/oxlint-rules-scaffold.md": {
-      "fingerprint": "52b27e18591acf07489ab9a746976defbbb0f23f352b688ba565fb2ce01f475e",
+      "fingerprint": "b5c759b125a8974e520f3caa3f5ad468c0589c1d8c727f1ad5b6198a126d0f43",
       "snapshot": {
-        ".changeset/pre/oxlint-rules-scaffold.md": "97900b624bb2e8b2192ef08368b4339f8a9a4cbccd3209e79e1f409cd60208fb"
+        ".changeset/pre/oxlint-rules-scaffold.md": null
       },
-      "head": "461e00d9ca367871ff075be3d4564616f69bdac2",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/oxlint-rules-scaffold.md at 461e00d9ca367871ff075be3d4564616f69bdac2"
+        "Changed: .changeset/pre/oxlint-rules-scaffold.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/pre/vite-plugins-scaffold.md": {
-      "fingerprint": "c46f147e8bc3c0898dcdc1f71b5815c0cc4a67f40c4d7a63811b0d0b80040efc",
+      "fingerprint": "3c7da73881d7563f218250692ed7cdb227cc1bd53935a5b7c4eb7077bc55326a",
       "snapshot": {
-        ".changeset/pre/vite-plugins-scaffold.md": "c7cadb15cf2338f43c64ae30705d17010de5ea7d0e551e811457a6b66bf43469"
+        ".changeset/pre/vite-plugins-scaffold.md": null
       },
-      "head": "461e00d9ca367871ff075be3d4564616f69bdac2",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/vite-plugins-scaffold.md at 461e00d9ca367871ff075be3d4564616f69bdac2"
+        "Changed: .changeset/pre/vite-plugins-scaffold.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:packages/oxlint-rules/CHANGELOG.md": {
@@ -4822,15 +4822,15 @@
       ]
     },
     "source:.changeset/pre/oxlint-rules-unsupported-export.md": {
-      "fingerprint": "d2092b9b5c0a2367f1afd63e53e3a033fef11eef17c438dcb9505a1aefd29992",
+      "fingerprint": "0cff4285719ae82dae1ff1a8e207741c22d6e8b877fa0b1ddae09201cd8cc9c0",
       "snapshot": {
-        ".changeset/pre/oxlint-rules-unsupported-export.md": "a1f35904346ed01d131c6ebfaa6c507fdbfca5c84b8c5a89eb94bb9c2fa65e29"
+        ".changeset/pre/oxlint-rules-unsupported-export.md": null
       },
-      "head": "3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/oxlint-rules-unsupported-export.md at 3cf47e10b7989ca2e9d61ef0fff870f6d9d0c39b"
+        "Changed: .changeset/pre/oxlint-rules-unsupported-export.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/eslint-rules-namespace.md": {
@@ -4870,27 +4870,27 @@
       ]
     },
     "source:.changeset/pre/eslint-rules-namespace.md": {
-      "fingerprint": "bbba68a1ba95cf75ebdbd8c1bc093306fa6248cc549478c7e7f8ad0d14e5c4be",
+      "fingerprint": "9fbce6cbc9349f9d5ffb7d718ac8492ae3048922671d001d6743cf65d2993b16",
       "snapshot": {
-        ".changeset/pre/eslint-rules-namespace.md": "fcf60aa318329ef7c23aec00f0361e92bbe789f03affcec96656cee554e31dca"
+        ".changeset/pre/eslint-rules-namespace.md": null
       },
-      "head": "c18e389beb11fb4191650cfa0a769a71059b9350",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/eslint-rules-namespace.md at c18e389beb11fb4191650cfa0a769a71059b9350"
+        "Changed: .changeset/pre/eslint-rules-namespace.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/pre/oxlint-rules-unsupported-namespace.md": {
-      "fingerprint": "63e674a06f1fee219f663fde46c0ff88f58af340b7ac8642dbf2cd5b9ae31070",
+      "fingerprint": "3e6138d6402675be78d6fdf18a8b5e197bc562a3bbedaf5e8c85c96d4b7f2f14",
       "snapshot": {
-        ".changeset/pre/oxlint-rules-unsupported-namespace.md": "e6ad8c27aa8835f8af56cff5a8ef84771dd97b3efb58daedbac39a237440ab19"
+        ".changeset/pre/oxlint-rules-unsupported-namespace.md": null
       },
-      "head": "c18e389beb11fb4191650cfa0a769a71059b9350",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/oxlint-rules-unsupported-namespace.md at c18e389beb11fb4191650cfa0a769a71059b9350"
+        "Changed: .changeset/pre/oxlint-rules-unsupported-namespace.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/eslint-rules-javascript-default.md": {
@@ -4944,39 +4944,39 @@
       ]
     },
     "source:.changeset/pre/eslint-rules-javascript-default.md": {
-      "fingerprint": "146af074dd7e5c70fe156db8d2d9e615483f51a770db3e16f7cc8ad060caf144",
+      "fingerprint": "db7b0ff46314304e864b4a75afb0090e4080d42ccc932077172120d229c8863c",
       "snapshot": {
-        ".changeset/pre/eslint-rules-javascript-default.md": "33028909d34b1a0b43c423386a48c76d7d2f4204dd392e5059d65302222f9ecc"
+        ".changeset/pre/eslint-rules-javascript-default.md": null
       },
-      "head": "1383d1bbd29a03f63f728bc1179dc7683950c4be",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/eslint-rules-javascript-default.md at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
+        "Changed: .changeset/pre/eslint-rules-javascript-default.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/pre/oxlint-rules-javascript-default.md": {
-      "fingerprint": "3f6c7f4e6eca95b7a9c717928d62c4cc55b8d392bb102291f73de5d3a2fd17e2",
+      "fingerprint": "c7ce16763f576c45be52d075c3682a1c9fdcfc6b2bb46d3439ef5f488509adfd",
       "snapshot": {
-        ".changeset/pre/oxlint-rules-javascript-default.md": "146ae283dd3c21934348eda76d865e0c12ec2dabc7509b6108cf12bb497a91aa"
+        ".changeset/pre/oxlint-rules-javascript-default.md": null
       },
-      "head": "1383d1bbd29a03f63f728bc1179dc7683950c4be",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/oxlint-rules-javascript-default.md at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
+        "Changed: .changeset/pre/oxlint-rules-javascript-default.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/pre/oxlint-rules-type-aware-backends.md": {
-      "fingerprint": "f14f5990e484c87d458029c5e7c4162bf72675b7064c158014b31acef0b2fdf0",
+      "fingerprint": "76d5e151dc1cee0d715e6a10e2bbbcafb7c8e775bb786ace54481d91ce27cbf6",
       "snapshot": {
-        ".changeset/pre/oxlint-rules-type-aware-backends.md": "20a72a3e0e2e0e9c20d094f7b57a1a6fadb11286972c8f703193995fd025164f"
+        ".changeset/pre/oxlint-rules-type-aware-backends.md": null
       },
-      "head": "1383d1bbd29a03f63f728bc1179dc7683950c4be",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/oxlint-rules-type-aware-backends.md at 1383d1bbd29a03f63f728bc1179dc7683950c4be"
+        "Changed: .changeset/pre/oxlint-rules-type-aware-backends.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/oxlint-rules-catalog.md": {
@@ -5268,15 +5268,15 @@
       ]
     },
     "source:.changeset/pre/oxlint-rules-catalog.md": {
-      "fingerprint": "dae35bfba3268cac8163bbae6ec06d9ffa9be888f5c4bc62b09b5f5e46d6e71e",
+      "fingerprint": "404a2bc0130a9d4197d44fd47430b027fe91a1659e4c15ed29afdf84eb5474ba",
       "snapshot": {
-        ".changeset/pre/oxlint-rules-catalog.md": "14fc6d9184f8264db3127eb9f54ecf1ae1e8bee1dfe21373130b70f78bb109b7"
+        ".changeset/pre/oxlint-rules-catalog.md": null
       },
-      "head": "e6b9408c94dafa92ac7d8882be632f0e5290dbd5",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/oxlint-rules-catalog.md at e6b9408c94dafa92ac7d8882be632f0e5290dbd5"
+        "Changed: .changeset/pre/oxlint-rules-catalog.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:packages/oxlint-rules/scripts/deprecatedGuard.mts": {
@@ -5340,15 +5340,15 @@
       ]
     },
     "source:.changeset/pre/eslint-rules-comma-dangle.md": {
-      "fingerprint": "adcaf90e1888e135d9262944e7565d228a8517b136ed734ddf201aa9962dadc4",
+      "fingerprint": "6f86ac583edba6931cd60672dfd3880470c4e3cf25c3f38bc12757e94433a7a0",
       "snapshot": {
-        ".changeset/pre/eslint-rules-comma-dangle.md": "cd6efb1a6dd1f0e1f6f5010e3bd8436c82e22a781dfd8f5cdc3ca0b25ec59916"
+        ".changeset/pre/eslint-rules-comma-dangle.md": null
       },
-      "head": "99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/eslint-rules-comma-dangle.md at 99a870aa91d3d6f3c926a7bd4f9eadeaa4e7aee1"
+        "Changed: .changeset/pre/eslint-rules-comma-dangle.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:packages/eslint-rules/src/core.imports.ts": {
@@ -5388,15 +5388,15 @@
       ]
     },
     "source:.changeset/pre/oxlint-rules-import-rules-enabled.md": {
-      "fingerprint": "c419615dc16a75a793e9228916583cddc6f34c6431d2588159d5232b1b36fae7",
+      "fingerprint": "cfc14d6ebf2540d4beac5f5827cc4cd3244df42112e4bf5dfb61d1d8c099fd29",
       "snapshot": {
-        ".changeset/pre/oxlint-rules-import-rules-enabled.md": "25fc1616f9bce6b92faf7379d927cd6fa384d2d32b9fc459f4f7f9bf9a5a866d"
+        ".changeset/pre/oxlint-rules-import-rules-enabled.md": null
       },
-      "head": "58cc5dabb3a8262217af668f0f5c34b47fc7dfce",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/oxlint-rules-import-rules-enabled.md at 58cc5dabb3a8262217af668f0f5c34b47fc7dfce"
+        "Changed: .changeset/pre/oxlint-rules-import-rules-enabled.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/alova-hooks-generation.md": {
@@ -6025,15 +6025,15 @@
       ]
     },
     "source:.changeset/pre/alova-hooks-generation.md": {
-      "fingerprint": "ff80e55ebc24b19edf8cfacc1ede996638378bdeb18192b1802c00ea001e3dbc",
+      "fingerprint": "8af8cbb75c39aece2bacb512beb07755c6bdd244b46a4b1f69deb10cbd50c317",
       "snapshot": {
-        ".changeset/pre/alova-hooks-generation.md": "87978a75e23966f8dacd615cba5efd571db364a6426f48572bf72a2d8c9bd0d9"
+        ".changeset/pre/alova-hooks-generation.md": null
       },
-      "head": "bb067a81ec89e28471e08e54579215dbd0e48f21",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/alova-hooks-generation.md at bb067a81ec89e28471e08e54579215dbd0e48f21"
+        "Changed: .changeset/pre/alova-hooks-generation.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/hooks-entry-layout.md": {
@@ -6999,15 +6999,15 @@
       ]
     },
     "source:.changeset/pre/hooks-entry-layout.md": {
-      "fingerprint": "28d30fbbfd4e7d60c041e81ad1fdd95072206c10d48762b714ad7de46dae96db",
+      "fingerprint": "cb46290c2a1b8007bf51b213fc18122e354122f841c23c820b85ac3cbf07344f",
       "snapshot": {
-        ".changeset/pre/hooks-entry-layout.md": "25d23b6171da4e0364aced923571fd60641a7b7f9b02178d4a25abf8a01c31b1"
+        ".changeset/pre/hooks-entry-layout.md": null
       },
-      "head": "773f3b16df262e7d0a99b5e699b36d9c8b8282fc",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅版本号 / CHANGELOG / changeset 归档变更，无源码实现、skill 内容或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/hooks-entry-layout.md at 773f3b16df262e7d0a99b5e699b36d9c8b8282fc"
+        "Changed: .changeset/pre/hooks-entry-layout.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:test/unit/utils/scripts/verifyReleasePlan.test.ts": {
@@ -7144,27 +7144,27 @@
       ]
     },
     "source:.changeset/pre/tree-like-shape-parameter.md": {
-      "fingerprint": "dcf3ba5bb38a05f676b31d7a40daba0e991c6ab9f73e1223fbf81fc7656125cd",
+      "fingerprint": "17f09515282647d2b688c0b6c7c7146e85de1e93235ab51c03d9b1da6eda4c5f",
       "snapshot": {
-        ".changeset/pre/tree-like-shape-parameter.md": "331ac923bd876ce9d18a12c6ff0be336c42ec41cb7d6f9cd897cb559a658b123"
+        ".changeset/pre/tree-like-shape-parameter.md": null
       },
-      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/tree-like-shape-parameter.md at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
+        "Changed: .changeset/pre/tree-like-shape-parameter.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/pre/tree-util-optional-return.md": {
-      "fingerprint": "674a1c30f81b8f1660c9053fb96b71efd97485e2889850d3baf1c01a6ed66211",
+      "fingerprint": "cb66c3055a326707da989c3f89dc2eb8ae0027c872433afa037786bf9c52ca90",
       "snapshot": {
-        ".changeset/pre/tree-util-optional-return.md": "b33c3ebed79ced6cc99aab947b5b82018e08146a0c8c63655038745e636b44f6"
+        ".changeset/pre/tree-util-optional-return.md": null
       },
-      "head": "bb6550e55d46ae47ffbb4b20276b6ac41ec54725",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/tree-util-optional-return.md at bb6550e55d46ae47ffbb4b20276b6ac41ec54725"
+        "Changed: .changeset/pre/tree-util-optional-return.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/tree-like-readonly.md": {
@@ -7193,15 +7193,15 @@
       ]
     },
     "source:.changeset/pre/tree-like-readonly.md": {
-      "fingerprint": "48c79f36e92e41d36e37186b317ced701f1c2fce04c8b05a00f04eb0510ad9fe",
+      "fingerprint": "1d9c2e8ea045f97b565fdf748029461d8395adc4642d1395bfba536b57907394",
       "snapshot": {
-        ".changeset/pre/tree-like-readonly.md": "67ac1a71a04b3a723699b4c3c3218880827c8e371f7405c62555b7dbef67f266"
+        ".changeset/pre/tree-like-readonly.md": null
       },
-      "head": "41d8a5d8fdcaad584513f7da5c6f0568072b7da1",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/tree-like-readonly.md at 41d8a5d8fdcaad584513f7da5c6f0568072b7da1"
+        "Changed: .changeset/pre/tree-like-readonly.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/strict-bignumber-parse.md": {
@@ -7229,15 +7229,15 @@
       ]
     },
     "source:.changeset/pre/strict-bignumber-parse.md": {
-      "fingerprint": "1786a116b23d6ca6c7c8b9b57c48e1ffc91f211700a78ee4b2e4e8f647addbcd",
+      "fingerprint": "ce39de73689146f28fba2dfe583d89e41689de9096993deb7c0b80ebf3d96e82",
       "snapshot": {
-        ".changeset/pre/strict-bignumber-parse.md": "75a461349fae53bd98218600c21a05cf68731a281d5569a804e34abb19042b0c"
+        ".changeset/pre/strict-bignumber-parse.md": null
       },
-      "head": "90a74e107b7deccca960e3ca45da23704f224b08",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/strict-bignumber-parse.md at 90a74e107b7deccca960e3ca45da23704f224b08"
+        "Changed: .changeset/pre/strict-bignumber-parse.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/eslint-rules-vue-template-literals.md": {
@@ -7265,15 +7265,15 @@
       ]
     },
     "source:.changeset/pre/eslint-rules-vue-template-literals.md": {
-      "fingerprint": "0c5d0759d173986e3230a44c7188a60f31c91ab1213d5a0748e913a1bad40130",
+      "fingerprint": "0646a591ac983ca6071a11841de295a6fe919c38e7689f476927229234155373",
       "snapshot": {
-        ".changeset/pre/eslint-rules-vue-template-literals.md": "c65bd241759501fc692b93f60da30d0f51795c8a041dbee99d9f10852947f749"
+        ".changeset/pre/eslint-rules-vue-template-literals.md": null
       },
-      "head": "5a252293487d6a7db3565978bb75c40218981f44",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/eslint-rules-vue-template-literals.md at 5a252293487d6a7db3565978bb75c40218981f44"
+        "Changed: .changeset/pre/eslint-rules-vue-template-literals.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/required-nullable-shallow.md": {
@@ -7301,15 +7301,15 @@
       ]
     },
     "source:.changeset/pre/required-nullable-shallow.md": {
-      "fingerprint": "466dc16c1940d3fb2ceb075374555e4276f96ce59a1dba0f0c736230a49e37c5",
+      "fingerprint": "34809c7335413de28c7496b351fdce11b34bc2f36d7e8d7dbb9ee0ed2408ff3b",
       "snapshot": {
-        ".changeset/pre/required-nullable-shallow.md": "e714b977dac0886fd01d031df56a4d0b6cc91265786064d77854c01344f8a0f0"
+        ".changeset/pre/required-nullable-shallow.md": null
       },
-      "head": "f8e405a62be21073b444d6edc8b48d961a00ffa2",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/required-nullable-shallow.md at f8e405a62be21073b444d6edc8b48d961a00ffa2"
+        "Changed: .changeset/pre/required-nullable-shallow.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/hooks-pagination-same-batch-merge.md": {
@@ -7325,15 +7325,15 @@
       ]
     },
     "source:.changeset/pre/hooks-pagination-same-batch-merge.md": {
-      "fingerprint": "e22896b3df408d9082bda18f4c7831b8f38e36b6dca7af2b55fbc61025dac7e4",
+      "fingerprint": "e93226fcda53203491bc77efbb4b2352ef81a28e218ea5bdae038148d0cc9583",
       "snapshot": {
-        ".changeset/pre/hooks-pagination-same-batch-merge.md": "28ef7e909971db8263077a2dcc14e9fbb6106e941c092d0f7228fe5cc6b0affe"
+        ".changeset/pre/hooks-pagination-same-batch-merge.md": null
       },
-      "head": "c8bace0973d711d60330529b6cd042f17878d967",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/hooks-pagination-same-batch-merge.md at c8bace0973d711d60330529b6cd042f17878d967"
+        "Changed: .changeset/pre/hooks-pagination-same-batch-merge.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/type-util-is-finite-number-unknown.md": {
@@ -7349,15 +7349,15 @@
       ]
     },
     "source:.changeset/pre/type-util-is-finite-number-unknown.md": {
-      "fingerprint": "2c7d698378792520a652b176444c509c534d52d8717a5698983f457562c35f49",
+      "fingerprint": "76c7e33bc4edfb90863048b045d223f4f73d3b7f72673d6158edea4786d0b3d8",
       "snapshot": {
-        ".changeset/pre/type-util-is-finite-number-unknown.md": "dce30fbbeb1c8bab80367a357600299d77b741ea8ad751af17fb712e7dad2dfe"
+        ".changeset/pre/type-util-is-finite-number-unknown.md": null
       },
-      "head": "a75f8dc49bb74785ed3b84e203b3365608c0d29b",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/type-util-is-finite-number-unknown.md at a75f8dc49bb74785ed3b84e203b3365608c0d29b"
+        "Changed: .changeset/pre/type-util-is-finite-number-unknown.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     },
     "source:.changeset/eslint-rules-vue-naming-off.md": {
@@ -7401,15 +7401,15 @@
       ]
     },
     "source:.changeset/pre/eslint-rules-vue-naming-off.md": {
-      "fingerprint": "87946d7391a91af13408a10414d15f89c0e565802c48007d6c30e9c7ba0382b6",
+      "fingerprint": "dbe46e29d6a07545a54c270ad7242186b08db8df656ebe4df6a1d9ff9930dacc",
       "snapshot": {
-        ".changeset/pre/eslint-rules-vue-naming-off.md": "17fa378be93101872d71a553a2b7e70695f54ae1558ee12ff81a97639c9c35f5"
+        ".changeset/pre/eslint-rules-vue-naming-off.md": null
       },
-      "head": "61fed417f8f35163cfd2ffe4ae746949b80fca28",
+      "head": "63da0fea6407290708c04cc87f7551ecc05e8f08",
       "outcome": "no-change",
-      "reason": "发版版本号 bump：changeset version 消费待发 changeset，仅发布元数据与 typedoc 生成文档变更，无源码实现、skill 或 planning 记录变动。",
+      "reason": "稳定版基线同步：main 1.8.0 发布后把稳定版版本号回推 feature 并移除 .changeset/pre 归档，仅发版元数据变更，无源码实现、skill 或 planning 记录变动。",
       "evidence": [
-        "Changed: .changeset/pre/eslint-rules-vue-naming-off.md at 61fed417f8f35163cfd2ffe4ae746949b80fca28"
+        "Changed: .changeset/pre/eslint-rules-vue-naming-off.md at 63da0fea6407290708c04cc87f7551ecc05e8f08"
       ]
     }
   }
